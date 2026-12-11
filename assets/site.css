@@ -28,6 +28,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 /* brand bar and breadcrumbs */
 .brand{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font:700 .82rem Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);border-bottom:2px solid var(--ink);padding:0 0 8px;margin-bottom:10px}
 .brand b{color:var(--ink)}
+.brand{position:relative;padding-left:52px;min-height:40px}
+.brand img.crest{position:absolute;left:0;top:0;height:40px;width:auto}
 .brand .sep{opacity:.5}
 .crumbs{font-size:.85rem;color:var(--mute);margin:0 0 6px}
 .crumbs a{color:var(--acc)}

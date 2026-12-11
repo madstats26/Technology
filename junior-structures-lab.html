@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Structures lab: Junior Cycle</title>
+<meta name="description" content="Name the forces, build and load-test bridges and towers, find struts and ties, compare bridge types and beam shapes, test stability.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.sbox{background:#eaf4fb;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.sbox svg{display:block;width:100%;height:auto;max-height:520px;touch-action:none;user-select:none;-webkit-user-select:none}
+.gp{fill:#9fb3c4;cursor:pointer}
+.gp.pend{fill:#0b6e99;r:8}
+.mem{stroke:#7a5020;stroke-width:7;stroke-linecap:round;cursor:pointer}
+.mem.lock{stroke:#3a3f46}
+.mem.loose{stroke:#c9b39a;stroke-dasharray:6 5}
+.mem.selm{stroke:#f5c400}
+.mem.broke{stroke:#e0281d;stroke-dasharray:4 6}
+.jt{fill:#fff;stroke:#14283c;stroke-width:2.5}
+.lbl{font:700 13px Archivo,sans-serif;fill:#14283c}
+.lbls{font:600 11px Archivo,sans-serif;fill:#5b6b7a}
+.lblb{font:800 15px Archivo,sans-serif;fill:#14283c}
+.sbin{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;margin:6px 0}
+.legend span::before{content:"";display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.bt{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.btc{border:2px solid var(--ink);border-radius:8px;background:var(--card);padding:10px}
+.btc svg{width:100%;height:auto;background:#eaf4fb;border-radius:6px}
+.btc h3{margin:6px 0 2px}
+.btc.ok{border-color:var(--ok);box-shadow:4px 4px 0 var(--ok)}.btc.no{opacity:.5}
+.scene svg{width:100%;max-width:420px;height:auto;background:#fbfaf6;border:2px solid var(--ink);border-radius:10px}
+.big3{font-size:2.6rem}
+.res{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:8px 0}
+.res .box{text-align:center}.res b{display:block;font:800 1.6rem Archivo,sans-serif;color:var(--acc)}
+@keyframes pullL{0%,100%{transform:translateX(0)}50%{transform:translateX(-10px)}}
+@keyframes pullR{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@keyframes pushD{0%,100%{transform:translateY(-12px)}50%{transform:translateY(0)}}
+@keyframes twist{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(25deg)}}
+@keyframes snip{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(0)}}
+@keyframes snip2{0%,100%{transform:rotate(18deg)}50%{transform:rotate(0)}}
+@keyframes bendd{0%,100%{d:path("M40 90 Q120 90 200 90")}50%{d:path("M40 90 Q120 100 200 125")}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(22px)}}
+@keyframes sag{0%,100%{d:path("M30 80 Q130 80 230 80")}50%{d:path("M30 80 Q130 112 230 80")}}
+.an{animation-duration:1.8s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Applied Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="junior.html">Junior Cycle</a><span class="gt">&rsaquo;</span><a href="junior-structures.html">Structures</a><span class="gt">&rsaquo;</span>Lab</p>
+<h1>Structures <span>lab</span></h1>
+<p class="lead">Build it, load it, watch the forces. Red members are being squashed (compression). Blue members are being pulled (tension).</p>
+<nav class="tabs" aria-label="Structures lab sections">
+<a href="#forces">Name the force</a><a href="#bridge">Bridge builder</a><a href="#struts">Struts and ties</a><a href="#types">Bridge types</a><a href="#beams">Beam shapes</a><a href="#fold">Folding and corrugation</a><a href="#tip">Tip it over</a><a href="#tower">Tower challenge</a><a href="#quiz">Frame, shell and loads</a>
+</nav>
+
+<section class="view" id="forces"><div class="panel">
+<h2>Name the force</h2><p style="margin-top:0">Watch each one, then name the force acting on the part in <b>bold</b>.</p>
+<div class="gamebar"><div class="hud"><span>Item <b id="fi">1</b>/10</span><span>Score <b id="fs">0</b></span></div></div>
+<div class="stage scene"><div id="fsvg"></div><p class="qtitle" id="fq" style="font-size:1.1rem"></p><div class="bins" id="fopts"></div><div class="fbk" id="ffb"></div></div>
+</div></section>
+
+<section class="view" id="bridge">
+<div class="panel"><h2>Bridge builder</h2>
+<p style="margin-top:0">The road (grey) spans the river but it can't hold itself up. Add members to support it: tap a dot, then another dot, to add a member. Keep tapping to carry on from the last dot. Then run the truck across.</p>
+<div class="chips" id="bch" role="group" aria-label="Challenge"></div>
+<div class="sbox"><svg id="bsvg" role="img" aria-label="Bridge building area"></svg></div>
+<div class="legend"><span style="--c:#e0281d">Compression (squashed)</span><span style="--c:#1d5fd1">Tension (pulled)</span><span style="--c:#3a3f46">Road deck</span><span style="--c:#c9b39a">Loose: not connected</span></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<label class="sw" style="font-weight:700">Truck <select id="btruck"><option value="10">Car (10 t)</option><option value="20">Van (20 t)</option><option value="30">Truck (30 t)</option><option value="40" selected>Lorry (40 t)</option></select></label>
+<button class="btn cta" id="btest">▶ Run the test</button><button class="btn" id="bmax">Find the maximum load</button><button class="btn" id="bundo">↶ Undo</button><button class="btn" id="bdel">🗑 Delete member</button><button class="btn" id="bclear">Clear</button></div>
+<div class="res" id="bres"></div><div class="fbk" id="bfb"></div>
+</div>
+</section>
+
+<section class="view" id="struts"><div class="panel">
+<h2>Struts and ties</h2>
+<p style="margin-top:0">A load sits in the middle of this truss bridge. Tap each member to label it: <b>S</b> = strut (squashed, compression) or <b>T</b> = tie (pulled, tension). Then check.</p>
+<div class="sbox"><svg id="ssvg" role="img" aria-label="Truss with members to label"></svg></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn cta" id="schk">Check my labels</button><button class="btn" id="snew">Another truss</button></div>
+<div class="fbk" id="sfb"></div>
+<p class="tag">Tip: in a bridge truss loaded from above, the top chord is usually squashed and the bottom chord is usually pulled.</p>
+</div></section>
+
+<section class="view" id="types"><div class="panel">
+<h2>Bridge types</h2>
+<p style="margin-top:0">Different bridge types suit different spans. Slide the span to see which types could cross the gap. Red shows compression, blue shows tension.</p>
+<div class="slider"><label for="tspan">Span to cross</label><input type="range" id="tspan" min="10" max="2000" step="10" value="100"><output id="tspano">100 m</output></div>
+<div class="bt" id="tlist"></div>
+<p class="tag">Spans are typical longest single spans for each type, rounded. Record-breaking bridges go further.</p>
+</div></section>
+
+<section class="view" id="beams"><div class="panel">
+<h2>Beam shapes</h2>
+<p style="margin-top:0">Every beam below uses <b>exactly the same amount of steel</b> (the same weight), shaped differently. The same load hangs from the middle of each. Which bends least?</p>
+<div class="slider"><label for="bload">Load</label><input type="range" id="bload" min="0" max="100" step="5" value="60"><output id="bloado">60 kg</output></div>
+<div class="sbox" style="background:#fbfaf6"><svg id="bmsvg" viewBox="0 0 900 470" role="img" aria-label="Beams of different shapes bending"></svg></div>
+<div class="fbk" id="bmfb"></div>
+<p>Why? Material far from the middle of the beam (top and bottom) resists bending best. An <b>I-beam</b> puts most of its steel in the top and bottom flanges, so it is very stiff for its weight. Try it with a ruler: it bends easily flat, but hardly at all on its edge.</p>
+</div></section>
+
+<section class="view" id="fold"><div class="panel">
+<h2>Folding and corrugation</h2>
+<p style="margin-top:0">The same sheet of card, three ways. Add weight and watch. Folding or corrugating a sheet makes it much stiffer without adding any material.</p>
+<div class="slider"><label for="cw">Weight on top</label><input type="range" id="cw" min="0" max="200" step="10" value="50"><output id="cwo">50 g</output></div>
+<div class="sbox" style="background:#fbfaf6"><svg id="csvg" viewBox="0 0 900 420" role="img" aria-label="Flat, folded and corrugated sheets"></svg></div>
+<p>Corrugated cardboard boxes, roofing sheets, and the folds in a car bonnet all use this trick.</p>
+</div></section>
+
+<section class="view" id="tip"><div class="panel">
+<h2>Tip it over: stability</h2>
+<p style="margin-top:0">Tilt the table. An object falls over when the line straight down from its <b>centre of gravity</b> (red dot) goes outside its base. A wide base and a low centre of gravity make it stable.</p>
+<div class="chips" id="tobj" role="group" aria-label="Object"></div>
+<div class="two-col"><div class="sbox" style="background:#fbfaf6"><svg id="tsvg" viewBox="0 0 480 400" role="img" aria-label="Object on a tilting table"></svg></div>
+<div><div class="slider"><label for="tbase">Base width</label><input type="range" id="tbase" min="40" max="220" step="10"><output id="tbaseo"></output></div>
+<div class="slider"><label for="tcg">Centre of gravity height</label><input type="range" id="tcg" min="30" max="220" step="10"><output id="tcgo"></output></div>
+<div class="slider"><label for="tang">Tilt the table</label><input type="range" id="tang" min="0" max="45" step="1" value="0"><output id="tango">0°</output></div>
+<div class="calc" id="tcalc"></div><div class="fbk" id="tfb"></div></div></div>
+</div></section>
+
+<section class="view" id="tower"><div class="panel">
+<h2>Tower challenge</h2>
+<p style="margin-top:0">Build the tallest tower you can from the base supports (black). Then test it with <b>wind</b> and a <b>shake</b>. Tall, thin and unbraced towers sway and collapse: use triangles and a wide base.</p>
+<div class="sbox"><svg id="wsvg" role="img" aria-label="Tower building area"></svg></div>
+<div class="legend"><span style="--c:#e0281d">Compression</span><span style="--c:#1d5fd1">Tension</span></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn cta" id="wtest">🌬 Wind and shake test</button><button class="btn" id="wundo">↶ Undo</button><button class="btn" id="wdel">🗑 Delete member</button><button class="btn" id="wclear">Clear</button></div>
+<div class="res" id="wres"></div><div class="fbk" id="wfb"></div>
+</div></section>
+
+<section class="view" id="quiz"><div class="panel">
+<h2>Frame, shell and loads</h2>
+<div class="chips" id="qmode" role="group" aria-label="Quiz"></div>
+<div class="gamebar"><div class="hud"><span>Item <b id="qi">1</b>/10</span><span>Score <b id="qs">0</b></span></div></div>
+<div class="stage"><div style="font-size:4rem;line-height:1.2" id="qe"></div><div class="qtitle" id="qn"></div><div class="bins" id="qopts"></div><div class="fbk" id="qfb"></div></div>
+<div id="qhelp"></div>
+</div></section>
+</div>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+"use strict";
+var T=TECH,$=T.$,esc=T.esc,PG=T.ld("tech-struct",{best:{}});
+function save(){T.sv("tech-struct",PG)}
+var running={},last=0;function loop(t){var dt=Math.min(.05,(t-(last||t))/1000);last=t;Object.keys(running).forEach(function(k){running[k]&&running[k](dt)});requestAnimationFrame(loop)}requestAnimationFrame(loop);
+
+/* ================= TRUSS SOLVER (direct stiffness method) ================= */
+var EA=1e4;
+function solveTruss(nodes,members,loads,fixed){
+ /* nodes: {key:[x,y]}, members: [[ka,kb]], loads: {key:[fx,fy]}, fixed: {key:"pin"|"roller"} */
+ var keys=Object.keys(nodes),idx={};keys.forEach(function(k,i){idx[k]=i});
+ var n=keys.length*2,K=[],F=new Float64Array(n);for(var i=0;i<n;i++)K.push(new Float64Array(n));
+ var info=members.map(function(m){var a=nodes[m[0]],b=nodes[m[1]],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),c=dx/L,s=dy/L,k=EA/L,ia=idx[m[0]]*2,ib=idx[m[1]]*2,
+  kk=[[c*c,c*s],[c*s,s*s]];
+  [[ia,ia,1],[ib,ib,1],[ia,ib,-1],[ib,ia,-1]].forEach(function(q){for(var r=0;r<2;r++)for(var cc=0;cc<2;cc++)K[q[0]+r][q[1]+cc]+=q[2]*k*kk[r][cc]});
+  return {L:L,c:c,s:s,k:k,ia:ia,ib:ib}});
+ Object.keys(loads).forEach(function(k){if(idx[k]===undefined)return;F[idx[k]*2]+=loads[k][0];F[idx[k]*2+1]+=loads[k][1]});
+ var free=[];for(var d=0;d<n;d++){var k2=keys[d>>1],f=fixed[k2];if(f==="pin")continue;if(f==="roller"&&(d&1))continue;free.push(d)}
+ var m=free.length,A=[],b=[],maxd=0;for(var i2=0;i2<m;i2++){var row=new Float64Array(m);for(var j=0;j<m;j++)row[j]=K[free[i2]][free[j]];A.push(row);b.push(F[free[i2]]);maxd=Math.max(maxd,row[i2])}
+ var mech=false;
+ for(var p=0;p<m;p++){var piv=p,mx=Math.abs(A[p][p]);for(var r2=p+1;r2<m;r2++)if(Math.abs(A[r2][p])>mx){mx=Math.abs(A[r2][p]);piv=r2}
+  if(mx<1e-7*Math.max(maxd,1)){mech=true;break}
+  if(piv!==p){var t=A[p];A[p]=A[piv];A[piv]=t;var tb=b[p];b[p]=b[piv];b[piv]=tb}
+  for(var r3=p+1;r3<m;r3++){var fct=A[r3][p]/A[p][p];if(!fct)continue;for(var c2=p;c2<m;c2++)A[r3][c2]-=fct*A[p][c2];b[r3]-=fct*b[p]}}
+ if(mech)return {mech:true};
+ var x=new Float64Array(m);for(var i3=m-1;i3>=0;i3--){var sm=b[i3];for(var j2=i3+1;j2<m;j2++)sm-=A[i3][j2]*x[j2];x[i3]=sm/A[i3][i3]}
+ var u=new Float64Array(n);free.forEach(function(d,i){u[d]=x[i]});
+ var big=0;for(var q=0;q<n;q++)big=Math.max(big,Math.abs(u[q]));
+ if(big>5)return {mech:true};
+ var forces=info.map(function(f){return f.k*((u[f.ib]-u[f.ia])*f.c+(u[f.ib+1]-u[f.ia+1])*f.s)});
+ return {mech:false,forces:forces,u:u,idx:idx,info:info};
+}
+function capacity(L,N){return N>=0?60:-Math.min(60,170/(L*L))}   /* tension cap 60, compression buckling gets weaker with length */
+function ratio(L,N){var c=capacity(L,N);return N/c}
+
+/* ================= BUILDER (shared by bridge and tower) ================= */
+function Builder(svg,cfg){
+ var B={cfg:cfg,mem:[],pend:null,sel:-1,hist:[],res:null,broken:{},anim:null};
+ var S=cfg.S||46,ox=cfg.ox,oy=cfg.oy;   /* screen = (ox + x*S, oy - y*S) */
+ function px(p){return [ox+p[0]*S,oy-p[1]*S]}
+ function key(p){return p[0]+","+p[1]}
+ function pt(k){return k.split(",").map(Number)}
+ B.reset=function(){B.mem=(cfg.pre||[]).map(function(m){return {a:key(m[0]),b:key(m[1]),lock:true}});B.pend=null;B.sel=-1;B.hist=[];B.res=null;B.broken={};B.draw()};
+ B.points=function(){var pts=[];for(var x=cfg.x0;x<=cfg.x1;x++)for(var y=cfg.y0;y<=cfg.y1;y++)if(!cfg.allowed||cfg.allowed(x,y))pts.push([x,y]);return pts};
+ B.active=function(){ /* drop members hanging on a node with only one member (repeat) */
+  var mem=B.mem.filter(function(m,i){return !B.broken[i]}).map(function(m){return m}),changed=true,fixed=cfg.fixed;
+  while(changed){changed=false;var deg={};mem.forEach(function(m){deg[m.a]=(deg[m.a]||0)+1;deg[m.b]=(deg[m.b]||0)+1});
+   mem=mem.filter(function(m){var bad=(deg[m.a]===1&&!fixed[m.a])||(deg[m.b]===1&&!fixed[m.b]);if(bad)changed=true;return !bad})}
+  return mem};
+ B.solve=function(loadsFn){var act=B.active(),nodes={};act.forEach(function(m){nodes[m.a]=pt(m.a);nodes[m.b]=pt(m.b)});
+  Object.keys(cfg.fixed).forEach(function(k){if(nodes[k])return});
+  var loads=loadsFn(nodes,act);act.forEach(function(m){var L=Math.hypot(pt(m.a)[0]-pt(m.b)[0],pt(m.a)[1]-pt(m.b)[1]),w=0.25*L;[m.a,m.b].forEach(function(k){loads[k]=loads[k]||[0,0];loads[k][1]-=w/2})});
+  var fx={};Object.keys(cfg.fixed).forEach(function(k){if(nodes[k])fx[k]=cfg.fixed[k]});
+  var r=solveTruss(nodes,act.map(function(m){return [m.a,m.b]}),loads,fx);r.act=act;r.nodes=nodes;return r};
+ B.draw=function(extra){
+  var s='',pts=B.points(),used={};B.mem.forEach(function(m){used[m.a]=1;used[m.b]=1});
+  s+=cfg.bg?cfg.bg(px,S):"";
+  var act=B.active(),actSet=new Set(act);
+  var res=B.res,disp=function(k){var p=px(pt(k));if(res&&res.u&&res.idx[k]!==undefined){var i=res.idx[k]*2;p=[p[0]+res.u[i]*S*(cfg.exag||60),p[1]-res.u[i+1]*S*(cfg.exag||60)]}return p};
+  B.mem.forEach(function(m,i){var a=disp(m.a),b=disp(m.b),cls="mem"+(m.lock?" lock":"")+(B.sel===i?" selm":"")+(B.broken[i]?" broke":(actSet.has(m)?"":" loose")),st="";
+   if(res&&res.forces&&!B.broken[i]){var j=res.act.indexOf(m);if(j>=0){var N=res.forces[j],L=Math.hypot(pt(m.a)[0]-pt(m.b)[0],pt(m.a)[1]-pt(m.b)[1]),rr=Math.min(1.2,Math.abs(ratio(L,N)));if(Math.abs(N)>0.05){st=' style="stroke:'+(N<0?"#e0281d":"#1d5fd1")+';stroke-width:'+(4+rr*10).toFixed(1)+'"'}}}
+   s+='<line class="'+cls+'"'+st+' data-m="'+i+'" x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'"/>'});
+  pts.forEach(function(p){var k=key(p),q=px(p);if(used[k]||cfg.fixed[k]){var d=disp(k);s+='<circle class="jt" cx="'+d[0].toFixed(1)+'" cy="'+d[1].toFixed(1)+'" r="6"/>'}
+   s+='<circle class="gp'+(B.pend===k?" pend":"")+'" data-p="'+k+'" cx="'+q[0]+'" cy="'+q[1]+'" r="'+(B.pend===k?9:4.5)+'" fill-opacity="'+(used[k]?0:1)+'"/><circle data-p="'+k+'" cx="'+q[0]+'" cy="'+q[1]+'" r="16" fill="transparent" style="cursor:pointer"/>'});
+  Object.keys(cfg.fixed).forEach(function(k){var q=px(pt(k)),t=cfg.fixed[k];s+=t==="roller"?'<circle cx="'+q[0]+'" cy="'+(q[1]+13)+'" r="7" fill="#14283c"/><path d="M'+(q[0]-12)+' '+(q[1]+21)+' H'+(q[0]+12)+'" stroke="#14283c" stroke-width="3"/>':'<path d="M'+q[0]+' '+(q[1]+4)+' l-11 17 h22z" fill="#14283c"/>'});
+  (B.wob||[]).forEach(function(k){var q=px(pt(k));s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="15" fill="none" stroke="#f07c12" stroke-width="4"><animate attributeName="r" values="12;18;12" dur="1s" repeatCount="indefinite"/></circle>'});
+  s+=extra||"";
+  svg.innerHTML=s};
+ svg.setAttribute("viewBox","0 0 "+cfg.W+" "+cfg.H);
+ svg.addEventListener("pointerdown",function(ev){if(B.anim)return;var t=ev.target,k=t.getAttribute("data-p"),mi=t.getAttribute("data-m");
+  if(k){B.sel=-1;if(!B.pend){B.pend=k}else if(B.pend===k){B.pend=null}else{var a=B.pend,b=k;
+    if(!B.mem.some(function(m){return (m.a===a&&m.b===b)||(m.a===b&&m.b===a)})){var L=Math.hypot(pt(a)[0]-pt(b)[0],pt(a)[1]-pt(b)[1]);
+     if(L>(cfg.maxLen||5)){T.toast("That member is too long. Keep members to "+(cfg.maxLen||5)+" squares or less.");B.pend=b;B.draw();return}
+     if(cfg.maxMem&&B.mem.filter(function(m){return !m.lock}).length>=cfg.maxMem){T.toast("You've used all "+cfg.maxMem+" members for this challenge.");B.draw();return}
+     B.hist.push(JSON.stringify(B.mem));B.mem.push({a:a,b:b});B.res=null;B.broken={};B.wob=null}B.pend=b}B.draw();if(cfg.onChange)cfg.onChange();return}
+  if(mi!==null){B.sel=+mi;B.pend=null;B.draw()}});
+ B.undo=function(){if(!B.hist.length)return;B.mem=JSON.parse(B.hist.pop());B.res=null;B.broken={};B.pend=null;B.draw();if(cfg.onChange)cfg.onChange()};
+ B.del=function(){if(B.sel<0){T.toast("Tap a member first, then press Delete.");return}if(B.mem[B.sel].lock){T.toast("The road deck can't be deleted.");return}B.hist.push(JSON.stringify(B.mem));B.mem.splice(B.sel,1);B.sel=-1;B.res=null;B.broken={};B.draw();if(cfg.onChange)cfg.onChange()};
+ B.wobbly=function(){var act=B.active(),inc={},out=[];act.forEach(function(m){[[m.a,m.b],[m.b,m.a]].forEach(function(p){(inc[p[0]]=inc[p[0]]||[]).push(p[1])})});
+  Object.keys(inc).forEach(function(k){if(cfg.fixed[k])return;var p=pt(k),dirs=inc[k].map(function(o){var q=pt(o),dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);return [dx/L,dy/L]});
+   var allPar=dirs.every(function(d){return Math.abs(d[0]*dirs[0][1]-d[1]*dirs[0][0])<1e-6});if(allPar)out.push(k)});return out};
+ B.length=function(){return B.mem.filter(function(m){return !m.lock}).reduce(function(s,m){return s+Math.hypot(pt(m.a)[0]-pt(m.b)[0],pt(m.a)[1]-pt(m.b)[1])},0)};
+ B.reset();return B;
+}
+
+/* ================= BRIDGE ================= */
+var CH=[{id:"short",n:"Short crossing: 6 m",gap:6,truck:20,max:0},{id:"long",n:"Long crossing: 10 m",gap:10,truck:30,max:0},{id:"budget",n:"Budget bridge: 8 m, 14 members",gap:8,truck:30,max:14},{id:"free",n:"Free build: 12 m",gap:12,truck:40,max:0}];
+var bc=CH[0],BB=null;
+function bridgeInit(){
+ $("bch").innerHTML=CH.map(function(c){return '<button class="chip" data-c="'+c.id+'" aria-pressed="'+(c===bc)+'">'+c.n+(PG.best[c.id]?' ✓':'')+'</button>'}).join("");
+ [].forEach.call($("bch").children,function(b){b.onclick=function(){bc=CH.filter(function(c){return c.id===b.dataset.c})[0];bridgeInit()}});
+ $("btruck").value=String(bc.truck);
+ var gap=bc.gap,S=Math.min(62,760/(gap+2)),W=(gap+2)*S+40,ox=20+S,oy=S*4.6+20,H=oy+S*3+30,fixed={};
+ fixed["0,0"]="pin";fixed[gap+",0"]="roller";[-1,-2].forEach(function(y){fixed["0,"+y]="pin";fixed[gap+","+y]="pin"});
+ var pre=[];for(var x=0;x<gap;x++)pre.push([[x,0],[x+1,0]]);
+ BB=Builder($("bsvg"),{W:W,H:H,S:S,ox:ox,oy:oy,x0:0,x1:gap,y0:-2,y1:4,fixed:fixed,pre:pre,maxMem:bc.max,maxLen:4.5,exag:40,
+  allowed:function(x,y){return y>=0||(x>=0&&x<=gap)},
+  bg:function(p,S){var a=p([0,0]),b=p([gap,0]),lo=p([0,-2.6]);return '<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#eaf4fb"/><path d="M0 '+(a[1]+2)+' H'+a[0]+' V'+H+' H0Z" fill="#7a9a5a"/><path d="M'+b[0]+' '+(b[1]+2)+' H'+W+' V'+H+' H'+b[0]+'Z" fill="#7a9a5a"/><rect x="'+a[0]+'" y="'+(lo[1])+'" width="'+(b[0]-a[0])+'" height="'+(H-lo[1])+'" fill="#4f8fe0" opacity=".55"/><text x="'+(a[0]+b[0])/2+'" y="'+(H-12)+'" text-anchor="middle" class="lbls" style="fill:#fff">River: '+gap+' m wide · each square is 1 m</text>'},
+  onChange:function(){$("bres").innerHTML=stats();$("bfb").innerHTML=""}});
+ $("bres").innerHTML=stats();$("bfb").innerHTML="";
+}
+function stats(){var n=BB.mem.filter(function(m){return !m.lock}).length;return '<div class="box">Members<b>'+n+(bc.max?' / '+bc.max:'')+'</b></div><div class="box">Steel used<b>'+BB.length().toFixed(1)+' m</b></div>'}
+function truckLoads(x,W){return function(nodes){var loads={},x0=Math.floor(x),x1=Math.min(bc.gap,x0+1),f=x-x0;loads[x0+",0"]=[0,-W*(1-f)];if(x1!==x0)loads[x1+",0"]=[0,-W*f];return loads}}
+function testAt(W){/* returns {ok, failX, worst} */
+ for(var x=0;x<=bc.gap+1e-9;x+=0.5){var r=BB.solve(truckLoads(x,W));if(r.mech)return {ok:false,mech:true,x:x,r:r};
+  var worst=0,wi=-1;r.forces.forEach(function(N,i){var m=r.act[i],a=m.a.split(",").map(Number),b=m.b.split(",").map(Number),L=Math.hypot(a[0]-b[0],a[1]-b[1]),q=ratio(L,N);if(q>worst){worst=q;wi=i}});
+  if(worst>1)return {ok:false,x:x,r:r,wi:wi}}
+ return {ok:true}}
+function truckSvg(x,W,fall){var p=[BB.cfg.ox+x*BB.cfg.S,BB.cfg.oy],w=Math.min(110,30+W*1.8);return '<g transform="translate('+(p[0]-w/2).toFixed(1)+','+(p[1]-46+(fall||0)).toFixed(1)+')"><rect x="0" y="0" width="'+(w*0.72)+'" height="34" rx="4" fill="#f5c400" stroke="#14283c" stroke-width="2"/><rect x="'+(w*0.72)+'" y="8" width="'+(w*0.28)+'" height="26" rx="4" fill="#d0231c" stroke="#14283c" stroke-width="2"/><circle cx="'+(w*0.18)+'" cy="38" r="7" fill="#222"/><circle cx="'+(w*0.82)+'" cy="38" r="7" fill="#222"/><text x="'+(w*0.36)+'" y="22" text-anchor="middle" style="font:800 12px Archivo,sans-serif">'+W+' t</text></g>'}
+function runTest(){if(BB.anim)return;var W=+$("btruck").value,x=0,res=testAt(W),stop=res.ok?bc.gap:res.x;BB.anim=true;$("bfb").innerHTML="Testing…";
+ var t=0;running.bridge=function(dt){t+=dt;x=Math.min(stop,t*2.2);var r=BB.solve(truckLoads(x,W));BB.res=r.mech?null:r;BB.draw(truckSvg(x,W));
+  if(x>=stop){running.bridge=null;BB.anim=false;
+   if(res.ok){BB.res=BB.solve(truckLoads(bc.gap/2,W));BB.draw(truckSvg(bc.gap,W));var sc=Math.round(W/Math.max(1,BB.length())*100)/10;
+    $("bfb").innerHTML='<span class="good">✓ The '+W+' t truck made it across!</span> Strength-to-weight score: <b>'+sc+'</b> (tonnes carried ÷ metres of steel).';
+    T.award("bridge-eng");var bk=PG.best[bc.id]||0;if(sc>bk){PG.best[bc.id]=sc;save();T.toast("New best score for this challenge: "+sc)}T.record("struct-bridge",{score:sc});bridgeChips()}
+   else{if(res.wi!==undefined){var bi=BB.mem.indexOf(res.r.act[res.wi]);BB.broken[bi]=1}BB.res=null;
+    var f=0;running.bridge=function(dt){f+=dt*260;BB.draw(truckSvg(stop,W,Math.min(f,260)));if(f>300)running.bridge=null};
+    if(res.mech){BB.wob=BB.wobbly();BB.draw(truckSvg(stop,W))}
+    $("bfb").innerHTML='<span class="badc">✗ '+(res.mech?'Collapse! The structure is wobbly: it can change shape.'+(BB.wob&&BB.wob.length?' The joints ringed in orange only have members in a straight line, so they can move. Every joint on the road needs a member going up or down from it.':'')+' Add diagonal members to make triangles.':'A member failed at '+res.x+' m. The dashed red member snapped or buckled. Long members in compression buckle easily: make them shorter, or add more support.')+'</span> <button class="btn small" id="breset">Rebuild</button>';
+    $("breset").onclick=function(){BB.broken={};BB.res=null;BB.draw()}}}}}
+function bridgeChips(){[].forEach.call($("bch").children,function(b){var c=CH.filter(function(x){return x.id===b.dataset.c})[0];b.innerHTML=c.n+(PG.best[c.id]?' ✓':'')})}
+function maxLoad(){var best=0;for(var W=5;W<=150;W+=5){if(testAt(W).ok)best=W;else break}
+ $("bfb").innerHTML=best?'Your bridge can carry up to about <b>'+best+' t</b>. Strength-to-weight: <b>'+Math.round(best/Math.max(1,BB.length())*100)/10+'</b>':'<span class="badc">It can\'t even hold a 5 t car yet. Add triangles!</span>';BB.broken={};BB.res=null;BB.draw()}
+
+/* ================= STRUTS AND TIES ================= */
+var st=null;
+function struts(){var gap=T.pick([4,6]),h=T.pick([1,2]),S=70,W=(gap+2)*S,ox=S,oy=S*(h+1.4),H=oy+S*1.2,nodes={},mem=[];
+ for(var x=0;x<gap;x++)mem.push([[x,0],[x+1,0]]);
+ var warren=Math.random()<0.5;
+ if(warren){for(var x2=0;x2<gap;x2++){if(x2<gap-1)mem.push([[x2+0.5,h],[x2+1.5,h]]);mem.push([[x2,0],[x2+0.5,h]]);mem.push([[x2+0.5,h],[x2+1,0]])}}
+ else{for(var x3=1;x3<gap;x3++){mem.push([[x3,0],[x3,h]]);if(x3<gap-1)mem.push([[x3,h],[x3+1,h]])}mem.push([[0,0],[1,h]]);mem.push([[gap,0],[gap-1,h]]);
+  for(var x4=1;x4<gap-1;x4++){if(x4<gap/2)mem.push([[x4,0],[x4+1,h]]);else mem.push([[x4,h],[x4+1,0]])}}
+ var nd={},ms=mem.map(function(m){var a=m[0].join(","),b=m[1].join(",");nd[a]=m[0];nd[b]=m[1];return [a,b]});
+ var loads={};loads[(gap/2)+",0"]=[0,-20];var r=solveTruss(nd,ms,loads,{"0,0":"pin"}),fx={};fx["0,0"]="pin";fx[gap+",0"]="roller";r=solveTruss(nd,ms,loads,fx);
+ st={gap:gap,h:h,S:S,W:W,H:H,ox:ox,oy:oy,nd:nd,ms:ms,f:r.forces,lab:ms.map(function(){return ""}),checked:false};strutDraw()}
+function strutDraw(){var s='<rect width="'+st.W+'" height="'+st.H+'" fill="#eaf4fb"/>',P=function(p){return [st.ox+p[0]*st.S,st.oy-p[1]*st.S]};
+ st.ms.forEach(function(m,i){var a=P(st.nd[m[0]]),b=P(st.nd[m[1]]),N=st.f[i],col="#7a5020",lab=st.lab[i];
+  if(st.checked){col=Math.abs(N)<0.3?"#9aa3ab":N<0?"#e0281d":"#1d5fd1"}
+  var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,ok=st.checked?(Math.abs(N)<0.3||(lab==="S"&&N<0)||(lab==="T"&&N>0)):null;
+  s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" class="mem" style="stroke:'+col+'" data-i="'+i+'"/>';
+  s+='<g data-i="'+i+'" style="cursor:pointer"><circle cx="'+mx+'" cy="'+my+'" r="15" fill="'+(ok===null?"#fff":ok?"#d9f2e3":"#fde0de")+'" stroke="#14283c" stroke-width="2"/><text x="'+mx+'" y="'+(my+5)+'" text-anchor="middle" class="lblb">'+(lab||"?")+'</text></g>'});
+ Object.keys(st.nd).forEach(function(k){var q=P(st.nd[k]);s+='<circle class="jt" cx="'+q[0]+'" cy="'+q[1]+'" r="5"/>'});
+ var a=P([0,0]),b=P([st.gap,0]),c=P([st.gap/2,0]);s+='<path d="M'+a[0]+' '+(a[1]+4)+' l-11 17 h22z" fill="#14283c"/><circle cx="'+b[0]+'" cy="'+(b[1]+12)+'" r="7" fill="#14283c"/>';
+ s+='<line x1="'+c[0]+'" y1="'+(c[1]+10)+'" x2="'+c[0]+'" y2="'+(c[1]+52)+'" stroke="#14283c" stroke-width="3"/><rect x="'+(c[0]-22)+'" y="'+(c[1]+52)+'" width="44" height="30" fill="#1d5fd1"/><text x="'+c[0]+'" y="'+(c[1]+72)+'" text-anchor="middle" style="font:800 12px Archivo,sans-serif;fill:#fff">LOAD</text>';
+ $("ssvg").setAttribute("viewBox","0 0 "+st.W+" "+(st.H+60));$("ssvg").innerHTML=s;
+ [].forEach.call($("ssvg").querySelectorAll("[data-i]"),function(g){g.onclick=function(){if(st.checked)return;var i=+g.getAttribute("data-i");st.lab[i]=st.lab[i]===""?"S":st.lab[i]==="S"?"T":"";strutDraw()}})}
+function strutCheck(){if(st.lab.some(function(l,i){return !l&&Math.abs(st.f[i])>=0.3})){$("sfb").innerHTML='<span class="badc">Label every member first (grey members with almost no force can be either).</span>';return}
+ st.checked=true;strutDraw();var right=0,tot=0;st.ms.forEach(function(m,i){var N=st.f[i];if(Math.abs(N)<0.3)return;tot++;if((st.lab[i]==="S"&&N<0)||(st.lab[i]==="T"&&N>0))right++});
+ T.record("struct-struts",{score:Math.round(right/tot*100),unit:"%"});
+ $("sfb").innerHTML=(right===tot?'<span class="good">✓ All '+tot+' correct!</span>':'<span class="badc">'+right+' of '+tot+' correct.</span>')+' <span class="tag">Red = strut (compression), blue = tie (tension), grey = almost no force.</span>'}
+
+/* ================= NAME THE FORCE ================= */
+var FS=[
+ {f:"Tension",q:"The <b>tow rope</b> pulling a car",s:'<rect x="150" y="70" width="90" height="40" rx="8" fill="#1d5fd1"/><circle cx="170" cy="114" r="10" fill="#222"/><circle cx="222" cy="114" r="10" fill="#222"/><g class="an" style="animation-name:pullL"><rect x="10" y="60" width="80" height="50" rx="8" fill="#d0231c"/><circle cx="30" cy="114" r="10" fill="#222"/><circle cx="72" cy="114" r="10" fill="#222"/><line x1="90" y1="88" x2="150" y2="88" stroke="#c9a227" stroke-width="5"/></g>'},
+ {f:"Compression",q:"The <b>table leg</b> holding up a heavy load",s:'<rect x="40" y="60" width="180" height="16" fill="#8b5a2b"/><rect x="60" y="76" width="14" height="80" fill="#a06a2e"/><rect x="186" y="76" width="14" height="80" fill="#a06a2e"/><g class="an" style="animation-name:pushD"><rect x="90" y="20" width="80" height="40" fill="#1d5fd1"/></g><path d="M67 92 v-10 M67 140 v10" stroke="#e0281d" stroke-width="3"/>'},
+ {f:"Torsion",q:"The <b>screwdriver shaft</b> as it turns a screw",s:'<g class="an" style="animation-name:twist;transform-origin:130px 85px"><rect x="40" y="70" width="80" height="30" rx="12" fill="#f07c12"/><rect x="120" y="80" width="110" height="10" fill="#9aa3ab"/></g><path d="M100 40 a30 30 0 1 1 0 90" fill="none" stroke="#e0281d" stroke-width="3" stroke-dasharray="6 4"/>'},
+ {f:"Shear",q:"The <b>paper</b> being cut by scissors",s:'<rect x="20" y="78" width="160" height="14" fill="#fff" stroke="#999"/><g class="an" style="animation-name:snip;transform-origin:170px 85px"><path d="M170 85 L250 60 L250 70 Z" fill="#9aa3ab"/></g><g class="an" style="animation-name:snip2;transform-origin:170px 85px"><path d="M170 85 L250 110 L250 100 Z" fill="#9aa3ab"/></g><circle cx="250" cy="55" r="12" fill="none" stroke="#d0231c" stroke-width="5"/><circle cx="250" cy="115" r="12" fill="none" stroke="#d0231c" stroke-width="5"/>'},
+ {f:"Bending",q:"The <b>diving board</b> as someone stands on the end",s:'<rect x="10" y="80" width="40" height="80" fill="#9aa3ab"/><path class="an" style="animation-name:bendd" d="M40 90 Q120 90 200 90" stroke="#1d5fd1" stroke-width="10" fill="none"/><g class="an" style="animation-name:bob"><circle cx="190" cy="40" r="10" fill="#f0c19b"/><rect x="184" y="50" width="12" height="30" fill="#d0231c"/></g>'},
+ {f:"Tension",q:"The <b>cable</b> holding up a hanging basket",s:'<rect x="20" y="10" width="220" height="12" fill="#8b5a2b"/><line x1="130" y1="22" x2="130" y2="90" stroke="#555" stroke-width="3"/><g class="an" style="animation-name:bob;animation-duration:3s"><path d="M95 90 H165 L150 130 H110Z" fill="#7a9a5a"/><circle cx="115" cy="88" r="8" fill="#e05a8a"/><circle cx="140" cy="84" r="9" fill="#f5c400"/></g>'},
+ {f:"Compression",q:"The <b>pillar</b> holding up a bridge",s:'<rect x="0" y="40" width="260" height="20" fill="#9aa3ab"/><rect x="110" y="60" width="40" height="100" fill="#c9cdd2" stroke="#555"/><g class="an" style="animation-name:pullR"><rect x="20" y="16" width="60" height="24" rx="5" fill="#d0231c"/></g><path d="M130 62 v18 M130 158 v-18" stroke="#e0281d" stroke-width="3"/>'},
+ {f:"Torsion",q:"The <b>towel</b> being wrung out",s:'<g class="an" style="animation-name:twist;transform-origin:60px 85px"><rect x="40" y="60" width="40" height="50" rx="10" fill="#f0c19b"/></g><path d="M80 80 C120 60 140 110 180 90" stroke="#5ec0e8" stroke-width="22" fill="none"/><g class="an" style="animation-name:twist;animation-direction:reverse;transform-origin:200px 85px"><rect x="180" y="60" width="40" height="50" rx="10" fill="#f0c19b"/></g>'},
+ {f:"Shear",q:"The <b>bolt</b> holding two plates that are pulled apart sideways",s:'<g class="an" style="animation-name:pullL"><rect x="20" y="60" width="140" height="22" fill="#9aa3ab" stroke="#555"/></g><g class="an" style="animation-name:pullR"><rect x="100" y="82" width="140" height="22" fill="#b8bec5" stroke="#555"/></g><rect x="124" y="50" width="14" height="66" fill="#555"/><circle cx="131" cy="50" r="10" fill="#555"/>'},
+ {f:"Bending",q:"The <b>shelf</b> loaded with heavy books",s:'<rect x="20" y="40" width="10" height="100" fill="#555"/><rect x="230" y="40" width="10" height="100" fill="#555"/><path class="an" style="animation-name:sag" d="M30 80 Q130 80 230 80" stroke="#c98f4f" stroke-width="10" fill="none"/><g class="an" style="animation-name:bob;animation-duration:1.8s"><rect x="90" y="40" width="14" height="36" fill="#d0231c"/><rect x="106" y="38" width="14" height="38" fill="#1d5fd1"/><rect x="122" y="42" width="14" height="34" fill="#1f9a3d"/><rect x="138" y="40" width="14" height="36" fill="#f5c400"/></g>'},
+ {f:"Tension",q:"The <b>guitar string</b> when it is tightened",s:'<rect x="20" y="70" width="220" height="40" rx="18" fill="#c98f4f"/><line x1="30" y1="90" x2="230" y2="90" stroke="#ddd" stroke-width="2"/><g class="an" style="animation-name:twist;transform-origin:240px 90px"><rect x="232" y="72" width="16" height="36" rx="4" fill="#9aa3ab"/></g>'},
+ {f:"Compression",q:"The <b>legs</b> of a person standing still",s:'<circle cx="130" cy="30" r="14" fill="#f0c19b"/><rect x="115" y="44" width="30" height="50" rx="6" fill="#1d5fd1"/><rect x="117" y="94" width="10" height="60" fill="#14283c"/><rect x="133" y="94" width="10" height="60" fill="#14283c"/><rect x="0" y="154" width="260" height="16" fill="#c9cdd2"/><path d="M122 100 v12 M122 150 v-12" stroke="#e0281d" stroke-width="3"/>'}
+];
+var fr=null;
+function forces(){fr={qs:T.shuffle(FS).slice(0,10),i:0,s:0};forceQ()}
+function forceQ(){if(fr.i>=10){T.record("struct-forces",{score:fr.s,unit:"/10"});if(fr.s===10)T.award("force-namer");$("fsvg").innerHTML='<div class="big" style="color:var(--acc)">'+fr.s+' / 10</div>';$("fq").innerHTML="";$("fopts").innerHTML="";$("ffb").innerHTML='<button class="btn cta" id="fagain">Play again</button>';$("fagain").onclick=forces;return}
+ var q=fr.qs[fr.i];$("fi").textContent=fr.i+1;$("fs").textContent=fr.s;$("fsvg").innerHTML='<svg viewBox="0 0 260 170">'+q.s+'</svg>';$("fq").innerHTML=q.q;$("ffb").innerHTML="";
+ $("fopts").innerHTML=["Tension","Compression","Torsion","Shear","Bending"].map(function(f){return '<button class="bin" data-f="'+f+'">'+f+'</button>'}).join("");
+ var D={Tension:"A pulling force that stretches.",Compression:"A pushing force that squashes.",Torsion:"A twisting force.",Shear:"Forces that make one part slide past another.",Bending:"A force that makes something curve: one side is squashed, the other stretched."};
+ [].forEach.call($("fopts").children,function(b){b.onclick=function(){var ok=b.dataset.f===q.f;[].forEach.call($("fopts").children,function(x){x.disabled=true;if(x.dataset.f===q.f)x.classList.add("right")});if(!ok)b.classList.add("wrong");if(ok)fr.s++;$("fs").textContent=fr.s;
+  $("ffb").innerHTML=(ok?'<span class="good">✓ '+q.f+'.</span> ':'<span class="badc">✗ It is '+q.f.toLowerCase()+'.</span> ')+'<span class="tag">'+D[q.f]+'</span> <button class="btn small" id="fnext">Next</button>';$("fnext").onclick=function(){fr.i++;forceQ()}}})}
+
+/* ================= BRIDGE TYPES ================= */
+var BT=[{n:"Beam",max:250,ex:"Most motorway overpasses",d:"A beam resting on supports. The top is squashed, the bottom is pulled. Simple and cheap for short gaps.",s:'<rect x="0" y="90" width="300" height="40" fill="#7a9a5a"/><rect x="20" y="60" width="260" height="14" fill="#9aa3ab"/><line x1="20" y1="61" x2="280" y2="61" stroke="#e0281d" stroke-width="3"/><line x1="20" y1="73" x2="280" y2="73" stroke="#1d5fd1" stroke-width="3"/><rect x="40" y="74" width="12" height="30" fill="#555"/><rect x="248" y="74" width="12" height="30" fill="#555"/>'},
+ {n:"Truss",max:500,ex:"Many railway bridges",d:"A beam made of triangles. Strong and light, because each member is only squashed or pulled.",s:'<rect x="0" y="100" width="300" height="30" fill="#7a9a5a"/><path d="M30 90 H270 M30 90 L60 50 L90 90 L120 50 L150 90 L180 50 L210 90 L240 50 L270 90" stroke="#1d5fd1" stroke-width="3" fill="none"/><path d="M60 50 H240" stroke="#e0281d" stroke-width="4"/><path d="M30 90 L60 50 M90 90 L120 50 M150 90 L180 50 M210 90 L240 50" stroke="#e0281d" stroke-width="3"/>'},
+ {n:"Arch",max:550,ex:"The Ha'penny Bridge, Dublin (cast iron arch)",d:"The curved arch carries the load outwards into the banks, so the whole arch is in compression.",s:'<rect x="0" y="100" width="300" height="30" fill="#7a9a5a"/><path d="M20 100 Q150 0 280 100" stroke="#e0281d" stroke-width="8" fill="none"/><rect x="20" y="55" width="260" height="8" fill="#9aa3ab"/><path d="M60 63 V82 M100 63 V55 M200 63 V55 M240 63 V82" stroke="#9aa3ab" stroke-width="4"/>'},
+ {n:"Cantilever",max:550,ex:"The Forth Bridge, Scotland",d:"Arms stick out from towers and meet in the middle. Each arm is balanced by its other side.",s:'<rect x="0" y="100" width="300" height="30" fill="#7a9a5a"/><path d="M40 100 L80 40 L120 80 M260 100 L220 40 L180 80" stroke="#e0281d" stroke-width="5" fill="none"/><path d="M0 80 H300" stroke="#9aa3ab" stroke-width="6"/><path d="M80 40 L10 80 M220 40 L290 80 M80 40 L150 80 M220 40 L150 80" stroke="#1d5fd1" stroke-width="3"/>'},
+ {n:"Cable-stayed",max:1100,ex:"Samuel Beckett Bridge (Dublin) and the Mary McAleese Boyne Valley Bridge",d:"Cables run straight from a tower to the deck. The cables are in tension; the tower is in compression.",s:'<rect x="0" y="100" width="300" height="30" fill="#7a9a5a"/><rect x="144" y="10" width="12" height="90" fill="#e0281d"/><rect x="10" y="80" width="280" height="8" fill="#9aa3ab"/><path d="M150 14 L30 80 M150 20 L60 80 M150 28 L95 80 M150 14 L270 80 M150 20 L240 80 M150 28 L205 80" stroke="#1d5fd1" stroke-width="2.5"/>'},
+ {n:"Suspension",max:2000,ex:"The Clifton Suspension Bridge (Bristol) and the Golden Gate Bridge",d:"The deck hangs from vertical cables attached to two big main cables draped over towers.",s:'<rect x="0" y="100" width="300" height="30" fill="#7a9a5a"/><rect x="70" y="20" width="10" height="80" fill="#e0281d"/><rect x="220" y="20" width="10" height="80" fill="#e0281d"/><path d="M0 50 L75 22 Q150 90 225 22 L300 50" stroke="#1d5fd1" stroke-width="4" fill="none"/><rect x="0" y="80" width="300" height="7" fill="#9aa3ab"/><path d="M100 41 V80 M125 55 V80 M150 60 V80 M175 55 V80 M200 41 V80" stroke="#1d5fd1" stroke-width="2"/>'}];
+function types(){var sp=+$("tspan").value;$("tspano").textContent=sp+" m";
+ $("tlist").innerHTML=BT.map(function(b){var ok=sp<=b.max;return '<div class="btc '+(ok?"ok":"no")+'"><svg viewBox="0 0 300 130">'+b.s+'</svg><h3>'+b.n+(ok?' ✓':'')+'</h3><p style="margin:2px 0;font-size:.9rem">'+b.d+'</p><p class="tag" style="margin:2px 0">Up to about '+b.max+' m · e.g. '+b.ex+'</p></div>'}).join("")}
+
+/* ================= BEAM SHAPES ================= */
+function I_rect(b,h){return b*h*h*h/12}
+var BEAMS=[{n:"Flat bar (laid flat)",I:I_rect(60,10),sec:'<rect x="-30" y="-5" width="60" height="10"/>'},
+ {n:"Flat bar (on its edge)",I:I_rect(10,60),sec:'<rect x="-5" y="-30" width="10" height="60"/>'},
+ {n:"Square tube",I:(Math.pow(40,4)-Math.pow(32,4))/12,sec:'<path d="M-20 -20 H20 V20 H-20Z M-16 -16 V16 H16 V-16Z" fill-rule="evenodd"/>'},
+ {n:"Round tube",I:Math.PI/64*(Math.pow(46,4)-Math.pow(37,4)),sec:'<path d="M-23 0 A23 23 0 1 0 23 0 A23 23 0 1 0 -23 0Z M-18.5 0 A18.5 18.5 0 1 1 18.5 0 A18.5 18.5 0 1 1 -18.5 0Z" fill-rule="evenodd"/>'},
+ {n:"Angle (L-section)",I:(function(){/* 40x40x8 angle, about horizontal centroid axis */var A1=40*8,y1=4,A2=32*8,y2=8+16,yc=(A1*y1+A2*y2)/(A1+A2);return 40*512/12+A1*(y1-yc)*(y1-yc)+8*32768/12+A2*(y2-yc)*(y2-yc)})(),sec:'<path d="M-20 -20 H-12 V12 H20 V20 H-20Z"/>'},
+ {n:"I-beam",I:2*(40*125/12+40*5*27.5*27.5)+4*125000/12,sec:'<path d="M-20 -30 H20 V-25 H2 V25 H20 V30 H-20 V25 H-2 V-25 H-20Z"/>'}];
+function beams(){var kg=+$("bload").value;$("bloado").textContent=kg+" kg";var Imax=Math.max.apply(null,BEAMS.map(function(b){return b.I})),s='';
+ BEAMS.forEach(function(b,i){var y=30+i*72,sag=Math.min(60,kg*0.9*(Imax/b.I)/18);
+  s+='<g transform="translate(110,'+(y+18)+')" fill="#5b6b7a">'+b.sec+'</g>';
+  s+='<rect x="190" y="'+(y+10)+'" width="10" height="26" fill="#555"/><rect x="690" y="'+(y+10)+'" width="10" height="26" fill="#555"/>';
+  s+='<path d="M195 '+(y+10)+' Q445 '+(y+10+sag*2).toFixed(1)+' 695 '+(y+10)+'" stroke="#8a9199" stroke-width="8" fill="none"/>';
+  if(kg)s+='<line x1="445" y1="'+(y+10+sag).toFixed(1)+'" x2="445" y2="'+(y+26+sag).toFixed(1)+'" stroke="#14283c" stroke-width="2"/><rect x="433" y="'+(y+26+sag).toFixed(1)+'" width="24" height="14" fill="#1d5fd1"/>';
+  s+='<text x="720" y="'+(y+18)+'" class="lbl">'+b.n+'</text><text x="720" y="'+(y+34)+'" class="lbls">bends '+(sag<0.05?'almost 0':sag.toFixed(1))+' mm (scaled)</text>'});
+ s+='<text x="110" y="20" text-anchor="middle" class="lbls">Cross-section</text>';
+ $("bmsvg").innerHTML=s;var best=BEAMS.slice().sort(function(a,b){return b.I-a.I})[0];
+ $("bmfb").innerHTML=kg?'Stiffest: <b>'+best.n+'</b>. Least stiff: <b>'+BEAMS.slice().sort(function(a,b){return a.I-b.I})[0].n+'</b>, which bends about '+Math.round(best.I/BEAMS[0].I)+' times more.':''}
+
+/* ================= FOLDING ================= */
+function fold(){var g=+$("cw").value;$("cwo").textContent=g+" g";var s='',S=[["Flat sheet",1],["Folded (V shapes)",40],["Corrugated",25]];
+ S.forEach(function(x,i){var y=70+i*120,sag=Math.min(70,g*0.55/x[1]),collapse=g*0.55/x[1]>70;
+  s+='<rect x="120" y="'+y+'" width="16" height="50" fill="#555"/><rect x="680" y="'+y+'" width="16" height="50" fill="#555"/>';
+  var path=x[1]===1?'M128 '+y+' Q408 '+(y+sag*2)+' 688 '+y:'M128 '+y+' Q408 '+(y+sag*2)+' 688 '+y;
+  s+='<path d="'+path+'" stroke="#c98f4f" stroke-width="'+(x[1]===1?4:12)+'" fill="none" '+(x[1]===40?'stroke-dasharray="14 4"':x[1]===25?'stroke-dasharray="6 3"':'')+'/>';
+  if(g)s+='<rect x="'+(398)+'" y="'+(y+sag-20).toFixed(1)+'" width="22" height="20" fill="#1d5fd1"/>';
+  s+='<g transform="translate(40,'+(y+8)+')">'+(x[1]===1?'<rect x="-30" y="0" width="60" height="4" fill="#c98f4f"/>':x[1]===40?'<path d="M-30 12 L-15 -6 L0 12 L15 -6 L30 12" stroke="#c98f4f" stroke-width="4" fill="none"/>':'<path d="M-30 4 q7.5 -12 15 0 t15 0 t15 0 t15 0" stroke="#c98f4f" stroke-width="4" fill="none"/>')+'</g>';
+  s+='<text x="720" y="'+(y+20)+'" class="lbl">'+x[0]+'</text><text x="720" y="'+(y+38)+'" class="lbls">'+(collapse?'collapses!':'sags '+sag.toFixed(1)+' (scaled)')+'</text>'});
+ $("csvg").innerHTML=s}
+
+/* ================= TIP IT OVER ================= */
+var OBJS={lamp:{n:"Lamp",b:80,h:160},stool:{n:"Stool",b:140,h:100},stand:{n:"Phone stand",b:70,h:90},vase:{n:"Vase",b:60,h:120}},ob="lamp",tipState={};
+function tipInit(){$("tobj").innerHTML=Object.keys(OBJS).map(function(k){return '<button class="chip" data-k="'+k+'" aria-pressed="'+(k===ob)+'">'+OBJS[k].n+'</button>'}).join("");
+ [].forEach.call($("tobj").children,function(b){b.onclick=function(){ob=b.dataset.k;$("tbase").value=OBJS[ob].b;$("tcg").value=OBJS[ob].h;$("tang").value=0;tipInit()}});
+ if(!tipState.init){$("tbase").value=OBJS[ob].b;$("tcg").value=OBJS[ob].h;tipState.init=1}
+ ["tbase","tcg","tang"].forEach(function(id){$(id).oninput=tip});tip()}
+function tip(){var b=+$("tbase").value,h=+$("tcg").value,a=+$("tang").value;$("tbaseo").textContent=b+" mm";$("tcgo").textContent=h+" mm";$("tango").textContent=a+"°";
+ var crit=Math.atan((b/2)/h)*180/Math.PI,falls=a>crit,s='<rect width="480" height="400" fill="#fbfaf6"/>';
+ var cx=240,cy=300,rad=a*Math.PI/180;
+ s+='<path d="M'+(cx-12)+' 380 L'+cx+' '+(cy+10)+' L'+(cx+12)+' 380Z" fill="#555"/>';
+ s+='<g transform="rotate('+(-a)+' '+cx+' '+cy+')"><rect x="'+(cx-200)+'" y="'+cy+'" width="400" height="14" fill="#8b5a2b"/>';
+ var fall=falls?Math.min(90,(a-crit)*6+30):0;
+ s+='<g transform="rotate('+(-fall)+' '+(cx-b/2)+' '+cy+')">';
+ if(ob==="lamp")s+='<rect x="'+(cx-b/2)+'" y="'+(cy-14)+'" width="'+b+'" height="14" fill="#14283c"/><rect x="'+(cx-4)+'" y="'+(cy-h*1.6)+'" width="8" height="'+(h*1.6-14)+'" fill="#9aa3ab"/><path d="M'+(cx-40)+' '+(cy-h*1.6)+' L'+(cx-25)+' '+(cy-h*1.6-40)+' H'+(cx+25)+' L'+(cx+40)+' '+(cy-h*1.6)+'Z" fill="#f5c400" stroke="#14283c"/>';
+ else if(ob==="stool")s+='<rect x="'+(cx-b/2)+'" y="'+(cy-h*1.6)+'" width="'+b+'" height="12" fill="#c98f4f"/><path d="M'+(cx-b/2+6)+' '+(cy-h*1.6)+' L'+(cx-b/2)+' '+cy+' M'+(cx+b/2-6)+' '+(cy-h*1.6)+' L'+(cx+b/2)+' '+cy+'" stroke="#8b5a2b" stroke-width="8"/>';
+ else if(ob==="stand")s+='<rect x="'+(cx-b/2)+'" y="'+(cy-10)+'" width="'+b+'" height="10" fill="#1d5fd1"/><path d="M'+(cx-b/2+10)+' '+(cy-10)+' L'+(cx+10)+' '+(cy-h*1.6)+'" stroke="#1d5fd1" stroke-width="8"/><rect x="'+(cx-6)+'" y="'+(cy-h*1.6-60)+'" width="34" height="64" rx="5" fill="#14283c" transform="rotate(-20 '+cx+' '+(cy-h*1.6)+')"/>';
+ else s+='<path d="M'+(cx-b/2)+' '+cy+' Q'+(cx-b)+' '+(cy-h)+' '+(cx-b/4)+' '+(cy-h*1.8)+' H'+(cx+b/4)+' Q'+(cx+b)+' '+(cy-h)+' '+(cx+b/2)+' '+cy+'Z" fill="#5ec0e8" stroke="#14283c" stroke-width="2"/>';
+ s+='<circle cx="'+cx+'" cy="'+(cy-h)+'" r="8" fill="#e0281d" stroke="#fff" stroke-width="2"/></g></g>';
+ /* vertical line from CoG (world) */
+ if(!falls){var gx=cx+(-h)*Math.sin(-rad)*-1,gy=cy-h*Math.cos(rad);gx=cx-h*Math.sin(rad)*-1;
+  var X=cx+(0*Math.cos(rad)-(-h)*Math.sin(-rad)),Y=cy+(0*Math.sin(-rad)+(-h)*Math.cos(rad));
+  var px=cx+h*Math.sin(-rad)*-1;X=cx-h*Math.sin(rad);Y=cy-h*Math.cos(rad);
+  s+='<line x1="'+X.toFixed(1)+'" y1="'+Y.toFixed(1)+'" x2="'+X.toFixed(1)+'" y2="'+(cy+40)+'" stroke="#e0281d" stroke-width="2" stroke-dasharray="6 4"/>';
+  var ex=cx-(b/2)*Math.cos(rad),ey=cy+(b/2)*Math.sin(rad);s+='<circle cx="'+ex.toFixed(1)+'" cy="'+ey.toFixed(1)+'" r="5" fill="#14283c"/>'}
+ $("tsvg").innerHTML=s;
+ $("tcalc").innerHTML='It tips over at about <b>'+crit.toFixed(0)+'°</b><br>(when tan(angle) = half the base ÷ height of the centre of gravity = '+(b/2)+' ÷ '+h+')';
+ $("tfb").innerHTML=falls?'<span class="badc">💥 It falls over! The line from the centre of gravity is outside the base.</span>':a?'<span class="good">Still standing.</span> The red line is inside the base.':'';
+ if(!falls&&a>=25&&ob==="lamp")T.record("struct-tip",{score:a,unit:"°"})}
+
+/* ================= TOWER ================= */
+var TW=null;
+function towerInit(){var fixed={};[1,2,3,4].forEach(function(x){fixed[x+",0"]="pin"});
+ TW=Builder($("wsvg"),{W:400,H:620,S:52,ox:70,oy:590,x0:0,x1:5,y0:0,y1:11,fixed:fixed,pre:[],maxLen:3.2,exag:25,
+  bg:function(px){return '<rect width="400" height="620" fill="#eaf4fb"/><rect x="0" y="594" width="400" height="30" fill="#7a9a5a"/>'+[2,4,6,8,10].map(function(y){var p=px([0,y]);return '<line x1="20" y1="'+p[1]+'" x2="380" y2="'+p[1]+'" stroke="#c9dcea" stroke-dasharray="4 6"/><text x="22" y="'+(p[1]-4)+'" class="lbls">'+y+' m</text>'}).join("")},
+  onChange:function(){$("wres").innerHTML=tstats();$("wfb").innerHTML=""}});$("wres").innerHTML=tstats()}
+function towerH(){var act=TW.active(),h=0;act.forEach(function(m){[m.a,m.b].forEach(function(k){h=Math.max(h,+k.split(",")[1])})});return h}
+function tstats(){return '<div class="box">Height<b>'+towerH()+' m</b></div><div class="box">Members<b>'+TW.mem.length+'</b></div><div class="box">Best<b>'+(PG.tower||0)+' m</b></div>'}
+function towerTest(){if(TW.anim)return;var H=towerH();if(!H){$("wfb").innerHTML='<span class="badc">Build something first!</span>';return}
+ var fail=null,cases=[1,-1].map(function(dir){return function(nodes){var l={};Object.keys(nodes).forEach(function(k){var y=nodes[k][1];if(y>0)l[k]=[dir*(0.6+0.25*y),0]});return l}});
+ var rs=cases.map(function(f){return TW.solve(f)});
+ rs.forEach(function(r){if(fail)return;if(r.mech){fail={mech:true,r:r};return}r.forces.forEach(function(N,i){var m=r.act[i],a=m.a.split(",").map(Number),b=m.b.split(",").map(Number),L=Math.hypot(a[0]-b[0],a[1]-b[1]);if(!fail&&ratio(L,N)>1)fail={r:r,i:i}})});
+ TW.anim=true;var t=0;running.tower=function(dt){t+=dt;var w=Math.sin(t*9)*Math.min(1,t);TW.res=fail&&fail.mech?null:(w>0?rs[0]:rs[1]);
+  if(TW.res&&TW.res.u){var k=Math.abs(w);TW.res={act:TW.res.act,forces:TW.res.forces,idx:TW.res.idx,u:TW.res.u.map(function(v){return v*k})}}
+  var sway=fail?Math.min(40,t*30):0;TW.draw('<g opacity=".9">'+(fail?'':'')+'</g><text x="200" y="40" text-anchor="middle" class="lblb">🌬 '+(t<2?'Wind and shake…':'')+'</text>');
+  if(fail&&fail.mech)$("wsvg").style.transform="rotate("+(Math.min(12,t*8)).toFixed(1)+"deg)";
+  if(t>2.2){running.tower=null;TW.anim=false;$("wsvg").style.transform="";
+   if(fail){if(fail.i!==undefined)TW.broken[TW.mem.indexOf(fail.r.act[fail.i])]=1;TW.res=null;TW.draw();
+    $("wfb").innerHTML='<span class="badc">✗ '+(fail.mech?'It wobbled and collapsed! Some part of it can change shape. Add diagonals to make triangles.':'A member snapped or buckled (dashed red). Brace it, or use shorter members.')+'</span> <button class="btn small" id="wreset">Repair</button>';$("wreset").onclick=function(){TW.broken={};TW.draw()}}
+   else{TW.res=rs[0];TW.draw();if(H>(PG.tower||0)){PG.tower=H;save()}if(H>=6)T.award("tower");T.record("struct-tower",{score:H,unit:" m"});$("wres").innerHTML=tstats();
+    $("wfb").innerHTML='<span class="good">✓ Your '+H+' m tower survived the wind and the shake!</span>'+(H<8?' Can you go higher?':' Brilliant engineering!')}}}}
+
+/* ================= QUIZZES ================= */
+var QZ={shell:{n:"Frame or shell?",o:["Frame","Shell"],items:[["🚲","Bicycle","Frame"],["🥚","Egg","Shell"],["⛑️","Helmet","Shell"],["🥫","Tin can","Shell"],["🪜","Ladder","Frame"],["🪑","Chair","Frame"],["🚗","Car body","Shell"],["🗼","Electricity pylon","Frame"],["🐢","Tortoise","Shell"],["🏗️","Crane","Frame"],["🛶","Canoe","Shell"],["⛺","Tent poles","Frame"],["🧴","Plastic bottle","Shell"],["🏠","Roof truss","Frame"]],help:'<p><b>Frame structures</b> are made of a skeleton of members joined together (a bike frame, a pylon). <b>Shell structures</b> use a thin outer skin to hold their shape and protect what is inside (an egg, a car body).</p>'},
+ load:{n:"Static or dynamic load?",o:["Static","Dynamic"],items:[["📚","Books sitting on a shelf","Static"],["🤸","People jumping on a trampoline","Dynamic"],["🏢","A building's own weight","Static"],["🌬️","Wind blowing on a road sign","Dynamic"],["🅿️","A parked car on a bridge","Static"],["🚚","Lorries driving over a bridge","Dynamic"],["🎸","A crowd jumping at a concert","Dynamic"],["💧","Water sitting in a tank","Static"],["🌊","Waves hitting a pier","Dynamic"],["🏋️","A weight lifted suddenly","Dynamic"],["🛋️","A sofa on the floor","Static"],["🎢","A rollercoaster on its track","Dynamic"]],help:'<p>A <b>static load</b> doesn\'t move or change. A <b>dynamic load</b> moves or changes, like traffic or wind, and can be much harder on a structure. A <b>point load</b> presses on one spot (a person standing); a <b>distributed load</b> is spread out (snow on a roof).</p>'}};
+var qm="shell",qq=null;
+function quizInit(){$("qmode").innerHTML=Object.keys(QZ).map(function(k){return '<button class="chip" data-k="'+k+'" aria-pressed="'+(k===qm)+'">'+QZ[k].n+'</button>'}).join("");
+ [].forEach.call($("qmode").children,function(b){b.onclick=function(){qm=b.dataset.k;quizInit()}});$("qhelp").innerHTML=QZ[qm].help;qq={items:T.shuffle(QZ[qm].items).slice(0,10),i:0,s:0};quizQ()}
+function quizQ(){var Z=QZ[qm];if(qq.i>=10){T.record("struct-"+qm,{score:qq.s,unit:"/10"});$("qe").textContent="";$("qn").innerHTML=qq.s+" / 10";$("qopts").innerHTML="";$("qfb").innerHTML='<button class="btn cta" id="qagain">Play again</button>';$("qagain").onclick=quizInit;return}
+ var it=qq.items[qq.i];$("qi").textContent=qq.i+1;$("qs").textContent=qq.s;$("qe").textContent=it[0];$("qn").textContent=it[1];$("qfb").innerHTML="";
+ $("qopts").innerHTML=Z.o.map(function(o){return '<button class="bin" data-o="'+o+'">'+o+'</button>'}).join("");
+ [].forEach.call($("qopts").children,function(b){b.onclick=function(){var ok=b.dataset.o===it[2];[].forEach.call($("qopts").children,function(x){x.disabled=true;if(x.dataset.o===it[2])x.classList.add("right")});if(!ok)b.classList.add("wrong");if(ok)qq.s++;$("qs").textContent=qq.s;
+  $("qfb").innerHTML=(ok?'<span class="good">✓ Correct.</span>':'<span class="badc">✗ It is '+it[2].toLowerCase()+'.</span>')+' <button class="btn small" id="qnext">Next</button>';$("qnext").onclick=function(){qq.i++;quizQ()}}})}
+
+/* ================= ROUTER ================= */
+var V=["forces","bridge","struts","types","beams","fold","tip","tower","quiz"],inited={};
+function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="forces";running={};
+ V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ if(id==="forces"&&!inited.forces)forces();
+ if(id==="bridge"&&!inited.bridge){bridgeInit();$("btest").onclick=runTest;$("bmax").onclick=maxLoad;$("bundo").onclick=function(){BB.undo()};$("bdel").onclick=function(){BB.del()};$("bclear").onclick=function(){bridgeInit()}}
+ if(id==="bridge"&&BB)BB.anim=false;
+ if(id==="struts"&&!inited.struts){struts();$("schk").onclick=strutCheck;$("snew").onclick=function(){$("sfb").innerHTML="";struts()}}
+ if(id==="types"){$("tspan").oninput=types;types()}
+ if(id==="beams"){$("bload").oninput=beams;beams()}
+ if(id==="fold"){$("cw").oninput=fold;fold()}
+ if(id==="tip")tipInit();
+ if(id==="tower"&&!inited.tower){towerInit();$("wtest").onclick=towerTest;$("wundo").onclick=function(){TW.undo()};$("wdel").onclick=function(){TW.del()};$("wclear").onclick=function(){TW.reset();$("wres").innerHTML=tstats()}}
+ if(id==="tower"&&TW)TW.anim=false;
+ if(id==="quiz"&&!inited.quiz)quizInit();
+ inited[id]=1;window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
