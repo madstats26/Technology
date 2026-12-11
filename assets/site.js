@@ -32,6 +32,55 @@ T.shuffle = function(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ v
 T.pick = function(a){ return a[Math.floor(Math.random() * a.length)]; };
 T.today = function(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
+/* ---------- page backgrounds ----------
+   Change DEFAULT_BG to set the background for everyone. Preview any one with ?bg=name in the address
+   (it's remembered on that device; ?bg=default goes back). Names: grid, blueprint, iso, circuit, gears, doodles, crest, pegboard */
+T.DEFAULT_BG = "grid";
+(function(){
+  function svg(s, w, h){ return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' + s + '</svg>') + '")'; }
+  function gear(cx, cy, r, n){ var d = "", k = n * 2; for(var i = 0; i <= k * 2; i++){ var a = i / (k * 2) * Math.PI * 2, rr = (Math.floor(i / 2) % 2) ? r * 0.82 : r; d += (i ? "L" : "M") + (cx + Math.cos(a) * rr).toFixed(1) + " " + (cy + Math.sin(a) * rr).toFixed(1); } return '<path d="' + d + 'Z"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.3).toFixed(1) + '"/>'; }
+  function circuit(c){ return svg('<g fill="none" stroke="' + c + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 40H60L80 60H140L160 40H200M40 0V20L60 40M40 200V170L20 150H0M200 150H160L140 130V90M120 0V20L140 40M120 200V180L100 160H60L40 140V100M0 100H20M200 100H180"/><rect x="88" y="78" width="44" height="28" rx="3"/><path d="M96 78V70M106 78V70M116 78V70M126 78V70M96 106V114M106 106V114M116 106V114M126 106V114"/></g><g fill="' + c + '"><circle cx="60" cy="40" r="4"/><circle cx="140" cy="60" r="4"/><circle cx="20" cy="100" r="4"/><circle cx="180" cy="100" r="4"/><circle cx="40" cy="100" r="4"/><circle cx="140" cy="90" r="4"/><circle cx="60" cy="160" r="4"/></g>', 200, 200); }
+  function gears(c){ return svg('<g fill="none" stroke="' + c + '" stroke-width="2" stroke-linejoin="round">' + gear(70, 70, 46, 12) + gear(140, 118, 28, 8) + gear(220, 220, 58, 14) + gear(60, 230, 22, 7) + '</g>', 300, 300); }
+  function doodles(c){ return svg('<g fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M40 70a22 22 0 1 1 28 0v12h-28z M44 90h20 M46 97h16 M54 30v-8 M28 40l-6-6 M80 40l6-6"/>' +
+    '<g transform="translate(200 60)">' + gear(0, 0, 26, 9) + '</g>' +
+    '<path d="M110 150l90-30 6 18-90 30z M128 145l3 8 M146 139l3 8 M164 133l3 8 M182 127l3 8"/>' +
+    '<path d="M270 160h20 M280 150v20 M300 160h20 M310 150v20 M262 190l14-14 M318 190l-14-14"/>' +
+    '<path d="M60 220l14 22 14-22 M74 242v26 M60 220h28"/>' +
+    '<path d="M180 230h40l10 16h-60z M188 230v-18h24v18 M196 212v-10h8v10"/>' +
+    '<path d="M290 250c0-16 30-16 30 0s-30 16-30 0z M305 234v-14 M305 266v14"/>' +
+    '<path d="M20 300l30 30 M50 300l-30 30"/><circle cx="140" cy="300" r="14"/><path d="M128 300h24 M140 288v24"/>' +
+    '</g>', 340, 340); }
+  var DOTS = function(c){ return svg('<g fill="' + c + '"><circle cx="0" cy="0" r="1.6"/><circle cx="24" cy="0" r="1.6"/><circle cx="12" cy="20.78" r="1.6"/><circle cx="0" cy="41.57" r="1.6"/><circle cx="24" cy="41.57" r="1.6"/></g>', 24, 41.57); };
+  var BG = {
+    grid: null,
+    blueprint: { l: "background-color:#dbe7f2;background-image:linear-gradient(rgba(255,255,255,.95) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.95) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px",
+                 d: "background-color:#0e2f4d;background-image:linear-gradient(rgba(255,255,255,.14) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.14) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px" },
+    iso:      { l: "background-color:#f3f5f7;background-image:" + DOTS("#9fb0c0") + ";background-size:24px 41.57px", d: "background-color:#0f1a25;background-image:" + DOTS("#33495e") + ";background-size:24px 41.57px" },
+    circuit:  { l: "background-color:#eaf3ef;background-image:" + circuit("#bfd9cc") + ";background-size:200px 200px", d: "background-color:#0d1f19;background-image:" + circuit("#1e3d31") + ";background-size:200px 200px" },
+    gears:    { l: "background-color:#f6f2ea;background-image:" + gears("#e2d6c1") + ";background-size:300px 300px", d: "background-color:#1a1712;background-image:" + gears("#3a3226") + ";background-size:300px 300px" },
+    doodles:  { l: "background-color:#f1f5fa;background-image:" + doodles("#cfdbe8") + ";background-size:340px 340px", d: "background-color:#0f1a25;background-image:" + doodles("#24384b") + ";background-size:340px 340px" },
+    crest:    { l: "background-color:#f4f6f8;background-image:radial-gradient(circle at 0% 0%,rgba(31,95,174,.22),transparent 42%),radial-gradient(circle at 100% 0%,rgba(245,196,0,.28),transparent 42%),radial-gradient(circle at 0% 100%,rgba(31,154,61,.2),transparent 45%),radial-gradient(circle at 100% 100%,rgba(208,35,28,.16),transparent 45%),linear-gradient(rgba(20,40,60,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(20,40,60,.05) 1px,transparent 1px);background-size:100% 100%,100% 100%,100% 100%,100% 100%,28px 28px,28px 28px",
+                d: "background-color:#0f1a25;background-image:radial-gradient(circle at 0% 0%,rgba(31,95,174,.35),transparent 42%),radial-gradient(circle at 100% 0%,rgba(245,196,0,.18),transparent 42%),radial-gradient(circle at 0% 100%,rgba(31,154,61,.25),transparent 45%),radial-gradient(circle at 100% 100%,rgba(208,35,28,.2),transparent 45%);background-size:100% 100%" },
+    pegboard: { l: "background-color:#ece2d1;background-image:radial-gradient(circle at 14px 14px,rgba(90,60,30,.2) 2.2px,rgba(90,60,30,.07) 3.2px,transparent 3.6px);background-size:28px 28px", d: "background-color:#241d15;background-image:radial-gradient(circle at 14px 14px,rgba(0,0,0,.6) 3px,transparent 4px);background-size:28px 28px" }
+  };
+  T.BGS = Object.keys(BG);
+  T.setBg = function(name){
+    var el = document.getElementById("tech-bg-style"), b = BG[name];
+    if(!b){ if(el) el.remove(); return; }
+    if(!el){ el = document.createElement("style"); el.id = "tech-bg-style"; (document.head || document.documentElement).appendChild(el); }
+    el.textContent = "html body{" + b.l.replace(/;/g, " !important;") + " !important;background-attachment:fixed !important}" +
+      "@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body{" + b.d.replace(/;/g, " !important;") + " !important}}" +
+      ":root[data-theme=dark] body{" + b.d.replace(/;/g, " !important;") + " !important}";
+  };
+  var m = /[?&]bg=([a-z]+)/.exec(location.search), pick = null;
+  try{
+    if(m){ if(m[1] === "default"){ localStorage.removeItem("tech-bg"); } else if(BG.hasOwnProperty(m[1])){ localStorage.setItem("tech-bg", m[1]); } }
+    pick = localStorage.getItem("tech-bg");
+  }catch(e){}
+  T.setBg(pick && BG.hasOwnProperty(pick) ? pick : T.DEFAULT_BG);
+})();
+
 /* ---------- toasts ---------- */
 T.toast = function(msg, cls, ms){
   var box = T.$("toasts");
