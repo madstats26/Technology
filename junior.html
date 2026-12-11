@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Junior Cycle Applied Technology</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
 <style>
 :root{--bg:#f1f4f6;--card:#fff;--ink:#14283c;--mute:#5b6b7a;--line:#c9d3db;--acc:#0b6e99;--hi:#f5c400;--ok:#1d7a4a;--bad:#b3261e;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -77,11 +79,21 @@ dl{margin:0}dt{font:700 1rem Archivo,sans-serif;margin-top:12px}dd{margin:2px 0 
 </head>
 <body>
 <div class="wrap">
-<p class="tag"><a href="index.html">&larr; Home</a> &middot; <a href="senior.html">Senior Cycle</a></p>
+<div class="brand"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Applied Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="#" id="crjc">Junior Cycle</a><span id="crsec"></span></p>
 <h1>Junior Cycle <span>Applied Technology</span></h1>
-<p class="lead">Your year plan, notes, learning outcomes, how you are assessed, CBA planners, key terms and practice questions.</p>
-<nav role="tablist" id="tabs"></nav>
-<div class="chips" id="subtabs" aria-label="Sections"></div>
+<div id="home">
+<p class="lead">Learn it, play it, practise it. Choose your year and the things for you come first.</p>
+<div class="yearrow"><b style="font-family:Archivo,sans-serif">I'm in</b><div class="chips" id="yearpick" role="group" aria-label="Your year"></div></div>
+<div class="search"><input id="q" type="search" placeholder="Search notes, key terms, games and guides" aria-label="Search the Junior Cycle pages" autocomplete="off"><div class="sres" id="qres" hidden></div></div>
+<div class="homegrid">
+<div class="panel flat"><h2 class="mini">What's due</h2><div class="due" id="due"></div></div>
+<div class="panel flat"><h2 class="mini">My progress</h2><div id="mini"></div><a href="#progress">See all my progress and badges &rarr;</a></div>
+</div>
+<div id="groups"></div>
+<p class="tag" style="margin-top:28px">In 5th or 6th year? Go to <a href="senior.html">Senior Cycle</a>.</p>
+</div>
+<p id="secbar" hidden><a class="btn small" href="#">&larr; Junior Cycle home</a></p>
 
 <section id="course">
 <h2>The course</h2>
@@ -138,7 +150,7 @@ dl{margin:0}dt{font:700 1rem Archivo,sans-serif;margin-top:12px}dd{margin:2px 0 
 <h2>Key terms</h2>
 <p class="lead" style="margin-top:0">Short definitions of words you will meet in class and in the exam.</p>
 <input id="gfind" type="search" placeholder="Search terms" aria-label="Search key terms">
-<dl id="gl"><dt>Actuator</dt><dd>An output device that causes movement or action, such as a motor, buzzer or solenoid.</dd><dt>Analogue signal</dt><dd>A signal that can take any value within a range, such as the voltage from a light sensor.</dd><dt>Brief</dt><dd>A short description of the problem to be solved and what the solution must do.</dd><dt>Closed loop system</dt><dd>A control system that uses a sensor to feed information back, so the system can correct itself (a thermostat is an example).</dd><dt>Constraint</dt><dd>A limit on a design, such as cost, time, size, materials or safety rules.</dd><dt>Control system</dt><dd>A set of components that works together to make a device or process behave in a chosen way.</dd><dt>Controlled system</dt><dd>A system where components are used to change its behaviour so that it behaves in a specific way.</dd><dt>Defined function</dt><dd>A clear statement of what a system or part is meant to do.</dd><dt>Digital signal</dt><dd>A signal with only two states, on or off (1 or 0).</dd><dt>Design solution</dt><dd>The idea, model or product that answers the brief.</dd><dt>Efficiency</dt><dd>How much of the energy put into a system comes out as useful work. Wasted energy is often lost as heat.</dd><dt>End user</dt><dd>The person who will actually use the product.</dd><dt>Energy conservation</dt><dd>Using less energy by avoiding waste, for example by switching things off or using insulation.</dd><dt>Ergonomics</dt><dd>Designing products to fit the human body and be comfortable and safe to use.</dd><dt>Evaluate</dt><dd>To judge how well something works, using evidence and giving reasons.</dd><dt>Feedback</dt><dd>Information from the output sent back to the input so a system can adjust.</dd><dt>Flowchart</dt><dd>A diagram that uses standard shapes and arrows to show the steps of a process or program.</dd><dt>Input</dt><dd>Something that goes into a system, such as a button press or a reading from a sensor.</dd><dt>Iterative design</dt><dd>Repeating the cycle of designing, making, testing and improving.</dd><dt>Learning log</dt><dd>A record of your work and thinking as you go. It is used as evidence in the CBAs.</dd><dt>Microcontroller</dt><dd>A small programmable computer on one chip that reads inputs and controls outputs.</dd><dt>Open loop system</dt><dd>A control system with no feedback. It carries out its instructions without checking the result (a basic timer is an example).</dd><dt>Output</dt><dd>What a system produces, such as light, sound or movement.</dd><dt>Process</dt><dd>The part of a system that decides what to do with the inputs.</dd><dt>Prototype</dt><dd>A first model of a design, made to test and improve ideas.</dd><dt>Renewable energy</dt><dd>Energy from sources that are naturally replaced, such as wind, solar and hydro.</dd><dt>Risk assessment</dt><dd>Identifying hazards, deciding how likely and serious the harm could be, and choosing ways to reduce it.</dd><dt>Sensor</dt><dd>An input device that detects something in the environment, such as light, heat or movement.</dd><dt>Simulation</dt><dd>Testing an idea using a model, often on a computer, before building the real thing.</dd><dt>Sustainability</dt><dd>Meeting present needs without damaging the environment or the ability of future generations to meet theirs.</dd><dt>System</dt><dd>A group of parts that work together to do a job.</dd><dt>Transformation</dt><dd>A change of one form of energy into another, such as electrical energy into light.</dd><dt>User needs</dt><dd>What the people using a product require from it, such as comfort, safety or ease of use.</dd></dl>
+<p class="tag" id="glcount"></p><p><a class="btn small" href="junior-keyterms.html">Play the key terms games &rarr;</a></p><dl id="gl"></dl>
 </section>
 
 <section id="practice">
@@ -193,8 +205,22 @@ dl{margin:0}dt{font:700 1rem Archivo,sans-serif;margin-top:12px}dd{margin:2px 0 
 <div id="mocklist"></div>
 </section>
 
+<section id="progress">
+<h2>My progress</h2>
+<p class="lead" style="margin-top:0">Your games, badges and ticks. These are saved on this device for now. Sign-in is coming, so your progress will follow you to any laptop and on into 2nd and 3rd year.</p>
+<div class="ministats" id="pstats"></div>
+<h3>Badges</h3><div class="badges" id="pbadges"></div>
+<h3>Games</h3><div class="scroll"><table id="pgames"></table></div>
+<h3>Learning outcomes and plans</h3><div id="pticks"></div>
+</section>
+
+
 </div>
 <script src="mocks.js"></script>
+<script src="assets/site.js"></script>
+<script src="data/jc-terms.js"></script>
+<script src="data/dates.js"></script>
+<script src="data/search-jc.js"></script>
 <script>
 var $=function(i){return document.getElementById(i)};
 
@@ -204,20 +230,7 @@ function mockRender(cycle){var L=(window.MOCKS||[]).filter(function(m){return m.
  L.forEach(function(m){h+='<tr><td><b>'+m.title+'</b>'+(m.date?'<br><span class="tag">'+m.date+'</span>':'')+(m.note?'<br><span class="tag">'+m.note+'</span>':'')+'</td><td>'+(m.paper?'<a href="mocks/'+m.paper+'" target="_blank" rel="noopener">Open paper</a>':'')+'</td><td>'+(m.solutions?'<a href="mocks/'+m.solutions+'" target="_blank" rel="noopener">Open solutions</a>':'<span class="tag">Coming soon</span>')+'</td></tr>'});
  el.innerHTML=h+'</table></div>'}
 
-var groups=[["Course",[["course","The course"],["jplan","Year plan"],["ctopics","Topics"],["jnotes","Notes"],["terms","Key terms"],["outcomes","Learning outcomes"]]],
-["Assess",[["assess","How you are assessed"],["jproj","CBA planners"]]],
-["Exams",[["practice","Quiz"],["papers","Past papers"],["mocks","Mock papers"]]]];
-var allIds=[];groups.forEach(function(g){g[1].forEach(function(t){allIds.push(t[0])})});
-var curG=0;
-function showSec(id){allIds.forEach(function(x){$(x).classList.toggle("on",x===id)});
- [].forEach.call($("subtabs").children,function(b){b.setAttribute("aria-pressed",b.dataset.id===id)})}
-function showGroup(gi){curG=gi;groups.forEach(function(g,i){$("t-"+i).setAttribute("aria-selected",i===gi)});
- var secs=groups[gi][1];$("subtabs").innerHTML=secs.length>1?secs.map(function(t){return '<button class="chip" data-id="'+t[0]+'">'+t[1]+'</button>'}).join(""):"";
- [].forEach.call($("subtabs").children,function(b){b.onclick=function(){showSec(b.dataset.id)}});showSec(secs[0][0])}
-function show(id){groups.forEach(function(g,gi){g[1].forEach(function(t){if(t[0]===id){showGroup(gi);showSec(id)}})})}
-groups.forEach(function(g,i){var b=document.createElement("button");b.id="t-"+i;b.textContent=g[0];b.setAttribute("role","tab");b.onclick=function(){showGroup(i)};$("tabs").appendChild(b)});
-[["junior-project-jc.html","Junior Cycle project"],["junior-projects.html","Projects"],["junior-tinkercad.html","Tinkercad"],["junior-onshape.html","Onshape"]].forEach(function(l){var x=document.createElement("a");x.href=l[0];x.textContent=l[1];x.className="tablink";$("tabs").appendChild(x)});
-showGroup(0);
+/* navigation: see the home router at the end of this script */
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 /* learning outcomes */
@@ -288,6 +301,90 @@ function finish(){
  $("quiz").hidden=true;$("result").hidden=false;$("result").innerHTML=h;window.scrollTo(0,0);
  $("again").onclick=function(){$("result").hidden=true;$("setup").hidden=false;hist()}}
 mockRender("junior");
+/* ===== Junior Cycle home: cards, year choice, search, what's due, progress ===== */
+(function(){
+var T=window.TECH, Y=["1","2","3"];
+var SECS={course:"The course",outcomes:"Learning outcomes",assess:"How you are assessed",terms:"Key terms",practice:"Practice quiz",ctopics:"Topics",jplan:"Year plan",jnotes:"Notes",jproj:"CBA planners",papers:"Past papers",mocks:"Mock papers",progress:"My progress"};
+var CARDS=[
+ ["Play","Games and labs to learn as you play",[
+  {t:"Key terms games",d:"Flip cards, a match-up race and fill the gap",u:"junior-keyterms.html",y:[1,2,3],e:"🃏",nw:1},
+  {t:"Circuit lab",d:"Build circuits, watch the current flow, fix faults",u:"junior-circuit-lab.html",y:[1,2],e:"💡",nw:1},
+  {t:"Resistor colour code",d:"Read and make resistors against the clock",u:"junior-resistors.html",y:[1,2],e:"🌈",nw:1}]],
+ ["Learn","Topics, notes and key terms",[
+  {t:"Electronics",d:"Components, Ohm's law, series and parallel",u:"junior-electronics.html",y:[1,2],e:"🔋"},
+  {t:"Mechanisms",d:"Motion, levers, gears, pulleys and cams",u:"junior-mechanisms.html",y:[1,2,3],e:"⚙️"},
+  {t:"Materials",d:"Woods, metals, plastics and their properties",u:"junior-materials.html",y:[1],e:"🪵"},
+  {t:"Structures and forces",d:"Forces, triangulation, stability and bridges",u:"junior-structures.html",y:[1],e:"🌉"},
+  {t:"Logic gates",d:"AND, OR, NOT, truth tables and control",u:"junior-logic.html",y:[2],e:"🔀"},
+  {t:"Design process",d:"From brief to evaluation",u:"junior-design.html",y:[1,2,3],e:"✏️"},
+  {t:"Notes",d:"Short notes on the three strands",u:"#jnotes",y:[1,2,3],e:"📝"},
+  {t:"Key terms",d:"Every word you need, with definitions",u:"#terms",y:[1,2,3],e:"📖"},
+  {t:"Year plan",d:"What your class covers and when",u:"#jplan",y:[1,2,3],e:"🗓️"},
+  {t:"Learning outcomes",d:"Tick the ones you can do",u:"#outcomes",y:[1,2,3],e:"✅"},
+  {t:"The course",d:"The three strands and four skills",u:"#course",y:[1,2,3],e:"🧭"}]],
+ ["Projects and CAD","Your projects and design software",[
+  {t:"1st and 2nd year projects",d:"Lamp, bridge, cams and mechanisms",u:"junior-projects.html",y:[1,2],e:"🛠️"},
+  {t:"3rd year project",d:"The SEC brief, steps and examples",u:"junior-project-jc.html",y:[3],e:"🏁"},
+  {t:"Tinkercad",d:"Circuits, Arduino code and 3D design",u:"junior-tinkercad.html",y:[1,2],e:"🧩"},
+  {t:"Onshape",d:"Sketches, features, assemblies, drawings",u:"junior-onshape.html",y:[1,2,3],e:"📐"}]],
+ ["CBAs and assessment","How you are assessed and your CBA planners",[
+  {t:"How you are assessed",d:"The project, the exam and the CBAs",u:"#assess",y:[1,2,3],e:"⚖️"},
+  {t:"CBA planners",d:"Step checklists for CBA 1 and CBA 2",u:"#jproj",y:[2,3],e:"📋"}]],
+ ["Exam","Practise for the 3rd year exam",[
+  {t:"Practice quiz",d:"Questions on every strand, with explanations",u:"#practice",y:[1,2,3],e:"❓"},
+  {t:"Past papers",d:"State exam papers",u:"#papers",y:[3],e:"📄"},
+  {t:"Mock papers",d:"Practice papers and solutions",u:"#mocks",y:[3],e:"⏱️"}]]
+];
+var year=T.year(); if(Y.indexOf(year)<0) year=null;
+
+function cardHtml(c){var mine=!year||c.y.indexOf(+year)>=0;
+ return '<a class="card'+(mine?'':' dim')+'" href="'+c.u+'">'+(c.nw?'<span class="new">NEW</span>':'')+'<span class="icon" aria-hidden="true">'+c.e+'</span><h3>'+c.t+'</h3><p>'+c.d+'</p><span class="yrs">'+c.y.map(function(n){return ["","1st","2nd","3rd"][n]}).join(", ")+' year</span></a>'}
+function renderGroups(){
+ $("groups").innerHTML=CARDS.map(function(g){
+  var items=g[2].slice().sort(function(a,b){if(!year)return 0;var ma=a.y.indexOf(+year)>=0,mb=b.y.indexOf(+year)>=0;return ma===mb?0:(ma?-1:1)});
+  return '<div class="group"><h2>'+g[0]+'</h2><span class="tag">'+g[1]+'</span></div><div class="cards">'+items.map(cardHtml).join("")+'</div>'}).join("")}
+function renderYear(){
+ $("yearpick").innerHTML=[["1","1st year"],["2","2nd year"],["3","3rd year"],["","All years"]].map(function(o){return '<button class="chip" aria-pressed="'+((year||"")===o[0])+'" data-y="'+o[0]+'">'+o[1]+'</button>'}).join("");
+ [].forEach.call($("yearpick").children,function(b){b.onclick=function(){year=b.dataset.y||null;T.year(year);renderYear();renderGroups();renderDue()}})}
+function renderDue(){var all=window.DATES||[];var list=year?T.upcoming(all,year,4):T.upcoming(all.filter(function(d){return !d.who||d.who.some(function(w){return Y.indexOf(w)>=0||w==="all"})}),null,4);T.renderDue($("due"),list)}
+function loCount(){var d=T.ld("jc-at-lo",{});return Object.keys(d).length}
+function renderMini(){var p=T.progress(),nb=Object.keys(p.badges).length,ng=Object.keys(p.games).reduce(function(s,k){return s+(p.games[k].plays||0)},0);
+ $("mini").innerHTML='<div class="ministats"><div><b>'+T.streak(p)+'</b>day streak</div><div><b>'+nb+'</b>badges</div><div><b>'+ng+'</b>games played</div><div><b>'+loCount()+'/32</b>outcomes ticked</div></div>'}
+var GNAMES={"terms-flip":"Key terms: flip cards","terms-match":"Key terms: match-up race","terms-gap":"Key terms: fill the gap","res-read":"Resistor code: read it","res-make":"Resistor code: make it","circuit":"Circuit lab levels"};
+function renderProgress(){var p=T.progress();
+ $("pstats").innerHTML=$("mini").querySelector(".ministats").innerHTML;
+ $("pbadges").innerHTML=Object.keys(T.BADGES).map(function(k){var b=T.BADGES[k],got=p.badges[k];return '<span class="bdg'+(got?'':' locked')+'" title="'+T.esc(b.d)+'"><span class="e">'+b.e+'</span>'+T.esc(b.n)+'</span>'}).join("");
+ var keys=Object.keys(p.games);
+ $("pgames").innerHTML=keys.length?'<tr><th>Game</th><th>Played</th><th>Best</th><th>Last played</th></tr>'+keys.map(function(k){var g=p.games[k];return '<tr><td>'+(GNAMES[k]||k)+'</td><td>'+g.plays+'</td><td>'+(g.best!==undefined?g.best+(g.unit||""):"")+'</td><td>'+(g.last||"")+'</td></tr>'}).join(""):'<tr><td>No games played yet. Try the <a href="junior-keyterms.html">key terms games</a> or the <a href="junior-circuit-lab.html">circuit lab</a>.</td></tr>';
+ var pl=T.ld("jc-plan",{}),pj=T.ld("jc-proj",{});
+ $("pticks").innerHTML='<p>Learning outcomes ticked: <b>'+loCount()+' of 32</b> &middot; Year plan topics done: <b>'+Object.keys(pl).length+'</b> &middot; CBA planner steps done: <b>'+Object.keys(pj).length+'</b></p>'}
+
+/* key terms list from data/jc-terms.js */
+if(window.JC_TERMS){var terms=JC_TERMS.slice().sort(function(a,b){return a[0].localeCompare(b[0])});
+ $("gl").innerHTML=terms.map(function(t){return '<dt>'+T.esc(t[0])+' <span class="tag">'+t[2]+'</span></dt><dd>'+T.esc(t[1])+'</dd>'}).join("");
+ $("glcount").textContent=terms.length+" key terms."}
+
+/* router: #section opens a section, empty hash shows the home cards */
+function route(){var id=location.hash.slice(1),on=!!SECS[id];
+ $("home").hidden=on;$("secbar").hidden=!on;
+ Object.keys(SECS).forEach(function(s){var el=$(s);if(el)el.classList.toggle("on",s===id)});
+ $("crsec").innerHTML=on?'<span class="gt">&rsaquo;</span>'+SECS[id]:"";
+ document.title=on?SECS[id]+" · Junior Cycle Applied Technology":"Junior Cycle Applied Technology";
+ if(id==="progress"){renderMini();renderProgress()}
+ if(!on){renderMini()}
+ window.scrollTo(0,0)}
+$("crjc").onclick=function(e){e.preventDefault();history.pushState(null,"",location.pathname);route()};
+$("secbar").querySelector("a").onclick=function(e){e.preventDefault();history.pushState(null,"",location.pathname);route()};
+window.addEventListener("hashchange",route);window.addEventListener("popstate",route);
+renderYear();renderGroups();renderDue();renderMini();
+var IDX=[];CARDS.forEach(function(g){g[2].forEach(function(c){IDX.push({t:c.t,d:g[0]+" · "+c.d,u:c.u,w:4})})});
+Object.keys(SECS).forEach(function(s){IDX.push({t:SECS[s],d:"Junior Cycle",u:"#"+s,w:2})});
+(window.JC_TERMS||[]).forEach(function(t){IDX.push({t:t[0],d:"Key term: "+t[1],u:"?t="+encodeURIComponent(t[0])+"#terms",w:2})});
+T.search($("q"),$("qres"),IDX.concat(window.JC_SEARCH||[]));
+var qt=new URLSearchParams(location.search).get("t");if(qt&&location.hash==="#terms"){setTimeout(function(){$("gfind").value=qt;$("gfind").oninput()},0)}
+route();
+})();
+
 </script>
 </body>
 </html>

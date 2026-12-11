@@ -31,3 +31,14 @@ Exam papers and marking schemes are copyright of the State Examinations Commissi
 1. Put the PDF files in the `mocks/` folder.
 2. Open `mocks.js` and add one line per mock paper (there are example lines to copy).
 3. Leave `solutions:""` until you want to release the solutions; students will see "Coming soon".
+
+## Added December 2026
+- `junior.html` now opens on a card home screen: year filter, search, "What's due", My progress and badges. Sections open from links such as `junior.html#terms`.
+- `junior-keyterms.html`: key terms games (flip cards, match-up race, fill the gap). Terms live in `data/jc-terms.js`: add a line there and it appears in the list and all three games.
+- `junior-circuit-lab.html`: the circuit lab (levels for 1st and 2nd year, plus a sandbox). Code in `assets/circuit-engine.js` (solver), `assets/circuit-draw.js` (parts), `assets/circuit-lab.js` (the lab); levels in `data/circuit-levels.js`.
+- `junior-resistors.html`: resistor colour code game.
+- `senior-project.html`: the 6th year project hub (countdown, milestones, folio planner, artefact checklist, photo log). Plan and milestone dates in `data/lc-project.js`.
+- `data/dates.js`: the key dates shown in "What's due". Edit the dates there.
+- `assets/site.css` and `assets/site.js`: shared styles, saved progress, badges and search for the new pages.
+- `tools/build-search.py`: rebuilds `data/search-jc.js` (run it after adding or changing a Junior Cycle page).
+- Progress, scores and photos are saved on each student's device for now. Sign-in with school Microsoft accounts is planned.

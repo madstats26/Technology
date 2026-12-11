@@ -1,0 +1,235 @@
+/* Circuit lab drawings: realistic parts and schematic symbols.
+   Every part is drawn at rotation 0 in local coordinates, with one grid square = 40 units. */
+(function(){
+"use strict";
+var Dr = window.CircuitDraw = {}, E = window.CircuitEngine, G = 40;
+Dr.G = G;
+var RC = ["#111","#7b4a1e","#d0231c","#f07c12","#f4d000","#1f9a3d","#1d5fd1","#8a3fc7","#8c8c8c","#f4f4f4"];
+function bands(v){ var m = 0; while(v >= 100 && m < 9){ v /= 10; m++; } v = Math.round(v); return [Math.floor(v/10), v%10, m]; }
+Dr.ohms = function(v){ if(v >= 1e6) return +(v/1e6).toPrecision(3) + " MΩ"; if(v >= 1e3) return +(v/1e3).toPrecision(3) + " kΩ"; return +v.toPrecision(3) + " Ω"; };
+function lead(x1, y1, x2, y2){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="lead"/>'; }
+function sl(x1, y1, x2, y2, extra){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"'+(extra||"")+'/>'; }
+function glow(x, y, r, c, b){ b = Math.min(1.2, b); return '<g class="glow" pointer-events="none"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+(0.16*b)+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*0.62)+'" fill="'+c+'" opacity="'+(0.28*b)+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*0.32)+'" fill="#fff" opacity="'+(0.45*b)+'"/></g>'; }
+function txt(x, y, s, cls, anchor){ return '<text x="'+x+'" y="'+y+'" class="'+(cls||"lbl")+'" text-anchor="'+(anchor||"middle")+'">'+s+'</text>'; }
+
+/* shared SVG defs (gradients and filters), added once per board */
+Dr.defs = function(){ return '<defs>'+
+ '<linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f4f6"/><stop offset=".5" stop-color="#b8bec5"/><stop offset="1" stop-color="#7d858e"/></linearGradient>'+
+ '<linearGradient id="gBlack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5058"/><stop offset=".5" stop-color="#25292e"/><stop offset="1" stop-color="#0d0f11"/></linearGradient>'+
+ '<linearGradient id="gRes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e4bd"/><stop offset=".45" stop-color="#e2c28c"/><stop offset="1" stop-color="#b38c52"/></linearGradient>'+
+ '<linearGradient id="gCell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8f5a"/><stop offset=".5" stop-color="#1f5e36"/><stop offset="1" stop-color="#103b20"/></linearGradient>'+
+ '<linearGradient id="gPP3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4b66"/><stop offset=".5" stop-color="#1f2c42"/><stop offset="1" stop-color="#121a28"/></linearGradient>'+
+ '<linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8fe0"/><stop offset="1" stop-color="#1c4f9c"/></linearGradient>'+
+ '<radialGradient id="gGlow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="currentColor" stop-opacity=".75"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="gBulb" cx=".4" cy=".35"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#d7e6f0" stop-opacity=".35"/></radialGradient>'+
+ '<pattern id="gDots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="1.6" class="gdot"/><circle cx="40" cy="0" r="1.6" class="gdot"/><circle cx="0" cy="40" r="1.6" class="gdot"/><circle cx="40" cy="40" r="1.6" class="gdot"/></pattern>'+
+ '<marker id="mArr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0L8,4L0,8z" fill="currentColor"/></marker>'+
+ '</defs>'; };
+
+/* ================= REAL PARTS ================= */
+var REAL = {
+ cell:function(p){ return lead(-40,0,-30,0)+lead(30,0,40,0)+
+   '<rect x="-30" y="-5" width="6" height="10" rx="2" fill="url(#gMetal)" stroke="#666"/>'+
+   '<rect x="-25" y="-13" width="55" height="26" rx="5" fill="url(#gCell)" stroke="#0b2815"/>'+
+   '<rect x="18" y="-13" width="12" height="26" rx="3" fill="url(#gMetal)" stroke="#666"/>'+
+   txt(-5,4,"1.5V","rtxt")+txt(-19,-17,"+","rsign"); },
+ battery:function(p){ var v = p.p.v, s = '';
+   s += '<path d="M-80 0 H-62" class="wire-r"/><path d="M62 0 H80" class="wire-b"/>';
+   if(v <= 6){ var n = Math.round(v/1.5), h = 44/n;
+     s += '<rect x="-62" y="-26" width="124" height="52" rx="5" fill="#1c1f23" stroke="#000"/>';
+     for(var i = 0; i < n; i++){ var y = -22 + i*h, flip = i % 2;
+       s += '<rect x="-54" y="'+(y+1)+'" width="108" height="'+(h-2)+'" rx="'+(h/2-1)+'" fill="url(#gCell)"/>'+
+            '<rect x="'+(flip?-54:40)+'" y="'+(y+1)+'" width="14" height="'+(h-2)+'" rx="3" fill="url(#gMetal)"/>'; }
+     s += txt(-70,-14,"+","rsign")+txt(70,-14,"−","rsign");
+   } else {
+     s += '<rect x="-62" y="-24" width="124" height="48" rx="6" fill="url(#gPP3)" stroke="#0a0f18"/>'+
+          '<rect x="-62" y="-24" width="20" height="48" rx="4" fill="#c9cdd2" stroke="#666"/>'+
+          txt(6,9,v+"V","rbig")+txt(-52,6,"+","rsign2")+txt(54,-10,"−","rsign");
+   }
+   return s; },
+ switch:function(p){ var on = p.s.closed;
+   return lead(-40,0,-22,0)+lead(22,0,40,0)+
+   '<rect x="-24" y="-14" width="48" height="28" rx="4" fill="url(#gBlack)" stroke="#000"/>'+
+   '<rect x="-14" y="-9" width="28" height="18" rx="3" fill="#2d3238"/>'+
+   '<g transform="rotate('+(on?28:-28)+')"><rect x="-4" y="-26" width="8" height="24" rx="3" fill="url(#gMetal)" stroke="#555"/></g>'+
+   txt(0,26,on?"ON":"OFF","rtxt "+(on?"ontxt":"offtxt")); },
+ ptm:function(p){ var d = p.s.pressed;
+   return lead(-40,0,-16,0)+lead(16,0,40,0)+
+   '<rect x="-17" y="-17" width="34" height="34" rx="4" fill="url(#gBlack)" stroke="#000"/>'+
+   '<circle r="'+(d?10:12)+'" fill="'+(d?"#a3160f":"#e0281d")+'" stroke="#600"/>'+(d?'':'<circle r="12" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="8 30"/>')+
+   txt(0,30,"PUSH","rtxt"); },
+ ptb:function(p){ var d = p.s.pressed;
+   return lead(-40,0,-16,0)+lead(16,0,40,0)+
+   '<rect x="-17" y="-17" width="34" height="34" rx="4" fill="url(#gBlack)" stroke="#000"/>'+
+   '<circle r="'+(d?10:12)+'" fill="'+(d?"#1a3d8f":"#2f63d6")+'" stroke="#0a2050"/>'+
+   txt(0,30,"PTB","rtxt"); },
+ micro:function(p){ var d = p.s.pressed;
+   return lead(-40,0,-22,0)+lead(22,0,40,0)+'<path d="M22 -12 H40 V-40" class="lead" fill="none"/>'+
+   '<rect x="-24" y="-16" width="48" height="30" rx="3" fill="url(#gBlack)" stroke="#000"/>'+
+   '<path d="M-18 -16 L'+(d?'20 -20':'22 -34')+'" stroke="url(#gMetal)" stroke-width="4" stroke-linecap="round"/>'+
+   '<circle cx="'+(d?20:22)+'" cy="'+(d?-20:-34)+'" r="4" fill="#ccc" stroke="#666"/>'+
+   '<rect x="-4" y="-21" width="8" height="6" fill="#d33"/>'; },
+ dpdt:function(p){ var a = p.s.pos === 0, s = '';
+   [[-80,-40],[0,-40],[80,-40],[-80,40],[0,40],[80,40]].forEach(function(q){ s += lead(q[0], q[1], q[0]*0.6, q[1]*0.6); });
+   s += '<rect x="-60" y="-28" width="120" height="56" rx="5" fill="url(#gBlack)" stroke="#000"/>'+
+        '<rect x="-48" y="-14" width="96" height="28" rx="4" fill="#2b3036"/>'+
+        '<rect x="'+(a?-46:2)+'" y="-12" width="44" height="24" rx="4" fill="url(#gMetal)" stroke="#555"/>'+
+        txt(-30,-18,"A","rtxt dim")+txt(30,-18,"B","rtxt dim");
+   return s; },
+ resistor:function(p){ var b = bands(p.p.r);
+   return lead(-40,0,-26,0)+lead(26,0,40,0)+
+   '<path d="M-26 -6 Q-26 -10 -20 -10 L-12 -10 Q-9 -10 -8 -7 L8 -7 Q9 -10 12 -10 L20 -10 Q26 -10 26 -6 L26 6 Q26 10 20 10 L12 10 Q9 10 8 7 L-8 7 Q-9 10 -12 10 L-20 10 Q-26 10 -26 6Z" fill="url(#gRes)" stroke="#8a6a3a"/>'+
+   '<rect x="-20" y="-10" width="5" height="20" fill="'+RC[b[0]]+'"/><rect x="-6" y="-7" width="4" height="14" fill="'+RC[b[1]]+'"/><rect x="2" y="-7" width="4" height="14" fill="'+RC[b[2]]+'"/><rect x="15" y="-10" width="4" height="20" fill="#c9a227"/>'; },
+ pot:function(p){ var ang = -135 + 270 * p.s.knob;
+   return lead(-40,0,-22,0)+lead(22,0,40,0)+lead(0,22,0,40)+
+   '<rect x="-24" y="-24" width="48" height="46" rx="4" fill="url(#gBlue)" stroke="#0e2d5c"/>'+
+   '<circle r="17" fill="url(#gBlack)" stroke="#000"/><circle r="12" fill="#3a3f46"/>'+
+   '<g transform="rotate('+ang+')"><rect x="-2" y="-16" width="4" height="12" rx="1" fill="#fff"/></g>'; },
+ ldr:function(){ return lead(-40,0,-14,0)+lead(14,0,40,0)+
+   '<circle r="15" fill="#d9c9a3" stroke="#8a7a50"/><circle r="12" fill="#c76a1e"/>'+
+   '<path d="M-8 -6 H8 M-8 -2 H8 M-8 2 H8 M-8 6 H8" stroke="#f4e3c3" stroke-width="1.6"/>'+
+   '<path d="M-8 -6 V-2 M8 -2 V2 M-8 2 V6" stroke="#f4e3c3" stroke-width="1.6"/>'; },
+ therm:function(){ return lead(-40,0,-10,0)+lead(10,0,40,0)+
+   '<ellipse rx="13" ry="11" fill="#1f6fa8" stroke="#0b3554"/><ellipse cx="-3" cy="-4" rx="5" ry="3" fill="rgba(255,255,255,.35)"/>'+txt(0,24,"NTC","rtxt"); },
+ led:function(p){ var c = (E.LEDC[p.p.c] || E.LEDC.red).c, r = p.r || {}, b = p.s.blown ? 0 : (r.b || 0), s = '';
+   s += lead(-40,0,-10,0)+'<path d="M10 0 H40" class="lead"/>';
+   if(b > 0.02) s += glow(0, -4, 14 + 26*Math.min(1,b), c, b);
+   s += '<path d="M-12 -2 A12 12 0 1 1 10 -8 L10 6 Z" fill="'+(p.s.blown?"#555":c)+'" fill-opacity="'+(p.s.blown?0.9:(0.45+0.55*Math.min(1,b)))+'" stroke="'+(p.s.blown?"#222":"rgba(0,0,0,.45)")+'"/>'+
+        '<rect x="-14" y="-2" width="26" height="6" rx="1" fill="'+(p.s.blown?"#444":c)+'" fill-opacity=".85" stroke="rgba(0,0,0,.35)"/>'+
+        '<path d="M-6 -14 Q-2 -18 3 -15" stroke="rgba(255,255,255,.7)" stroke-width="2" fill="none"/>';
+   if(p.s.blown) s += '<path d="M-6 -16 L-1 -8 L-5 -2 M3 -18 L1 -10" stroke="#ddd" stroke-width="1.5" fill="none"/><g class="smoke"><circle cx="0" cy="-26" r="6"/><circle cx="6" cy="-34" r="5"/><circle cx="-4" cy="-40" r="4"/></g>';
+   s += txt(-24,-6,"+","rsign")+txt(26,-6,"−","rsign");
+   return s; },
+ bulb:function(p){ var r = p.r || {}, b = p.s.blown ? 0 : (r.b || 0), s = lead(-40,0,-12,0)+lead(12,0,40,0);
+   if(b > 0.03) s += glow(0, -14, 18 + 30*Math.min(1,b), "#ffd84a", b);
+   s += '<rect x="-12" y="0" width="24" height="12" rx="2" fill="url(#gMetal)" stroke="#666"/><path d="M-12 4 H12 M-12 8 H12" stroke="#888"/>'+
+        '<circle cy="-14" r="17" fill="url(#gBulb)" stroke="#8aa1b1"/>'+
+        (p.s.blown ? '<path d="M-6 -4 L-6 -14 L-2 -18 M6 -4 L6 -12 L3 -15" stroke="#555" fill="none" stroke-width="1.5"/>'
+                   : '<path d="M-6 -2 L-6 -14 L-3 -18 L0 -14 L3 -18 L6 -14 L6 -2" stroke="'+(b>0.05?"#fff6c0":"#7a6a50")+'" fill="none" stroke-width="'+(b>0.05?2:1.4)+'"/>');
+   return s; },
+ buzzer:function(p){ var on = p.r && p.r.on;
+   return lead(-40,0,-18,0)+lead(18,0,40,0)+
+   '<circle r="19" fill="url(#gBlack)" stroke="#000"/><circle r="4" fill="#000" stroke="#444"/>'+txt(-10,-22,"+","rsign")+
+   (on?'<g class="waves" fill="none" stroke="#e0281d" stroke-width="2.5"><path d="M24 -12 Q32 0 24 12"/><path d="M31 -18 Q42 0 31 18"/></g>':''); },
+ motor:function(p){ return lead(-40,0,-22,0)+lead(22,0,40,0)+
+   '<rect x="-22" y="-20" width="44" height="40" rx="10" fill="url(#gMetal)" stroke="#666"/>'+
+   '<g data-rotor="1"><circle r="15" fill="#f5c400" stroke="#8a6d00"/><path d="M0 -15 L4 0 L0 15 L-4 0Z" fill="#14283c"/><path d="M-15 0 L0 4 L15 0 L0 -4Z" fill="#d0231c"/><circle r="3" fill="#333"/></g>'; },
+ diode:function(){ return lead(-40,0,-14,0)+lead(14,0,40,0)+
+   '<rect x="-14" y="-7" width="28" height="14" rx="3" fill="url(#gBlack)" stroke="#000"/><rect x="7" y="-7" width="4" height="14" fill="#cfd3d8"/>'; },
+ npn:function(p){ return lead(-40,0,-10,0)+lead(0,-40,0,-12)+lead(0,12,0,40)+
+   '<path d="M-14 -14 H6 A14 14 0 0 1 6 14 H-14 Z" fill="url(#gBlack)" stroke="#000"/>'+txt(-2,4,"NPN","rtxt light"); },
+ relay:function(p){ var on = p.s.on, s = '';
+   [[-120,-40],[-120,40],[-40,-40],[40,-40],[120,-40],[-40,40],[40,40],[120,40]].forEach(function(q){ s += lead(q[0], q[1], q[0], q[1]*0.7); });
+   s += '<rect x="-145" y="-28" width="290" height="56" rx="5" fill="url(#gBlue)" stroke="#0e2d5c"/>'+
+        txt(-70,6,"RELAY 9V","rbig light")+
+        '<circle cx="110" cy="0" r="7" fill="'+(on?"#ff3b2f":"#4a1512")+'" stroke="#000"/>'+(on?glow(110, 0, 14, "#ff3b2f", 0.8):'');
+   return s; },
+ track:function(p){ var x = -190 + 380 * p.s.x, L = p.s.x <= 0.005, R = p.s.x >= 0.995, s = '';
+   s += '<rect x="-270" y="-92" width="540" height="146" rx="8" fill="#e6dcc6" stroke="#a89a78"/>';
+   [-240,-200,-160,-40,40,160,200,240].forEach(function(xx){ s += lead(xx, 40, xx, 80); });
+   s += '<rect x="-236" y="-46" width="472" height="12" rx="6" fill="url(#gMetal)" stroke="#777"/>'+
+        '<path d="M-230 -40 H230" stroke="#888" stroke-dasharray="3 4" class="screw"/>'+
+        '<g data-carr="1" transform="translate('+x+',0)"><rect x="-26" y="-64" width="52" height="40" rx="5" fill="#d0231c" stroke="#6b0d08"/><rect x="-20" y="-58" width="40" height="8" rx="2" fill="rgba(255,255,255,.35)"/></g>';
+   function sw(cx, dir, pressed){ return '<rect x="'+(cx-16)+'" y="-74" width="32" height="26" rx="3" fill="url(#gBlack)"/>'+
+      '<path d="M'+cx+' -74 L'+(cx + dir*(pressed?4:16))+' '+(pressed?-80:-88)+'" stroke="url(#gMetal)" stroke-width="4" stroke-linecap="round"/>'; }
+   s += sw(-246, 1, L) + sw(246, -1, R);
+   s += '<path d="M-246 -48 V-10 H-200 V40 M-240 -10 V40 M-252 -48 V0 H-160 V40" stroke="#555" fill="none" stroke-width="1.5"/>';
+   s += '<path d="M246 -48 V-10 H200 V40 M240 -10 V40 M252 -48 V0 H160 V40" stroke="#555" fill="none" stroke-width="1.5"/>';
+   s += '<rect x="-30" y="-14" width="60" height="40" rx="8" fill="url(#gMetal)" stroke="#666"/><g data-rotor="1" transform="translate(0,6)"><circle r="12" fill="#f5c400" stroke="#8a6d00"/><path d="M0 -12 L3 0 L0 12 L-3 0Z" fill="#14283c"/></g>'+
+        '<path d="M-20 26 V40 H-40 M20 26 V40 H40" stroke="#555" fill="none" stroke-width="1.5"/>';
+   var lab = ["NC","COM","NO","M","M","NO","COM","NC"];
+   [-240,-200,-160,-40,40,160,200,240].forEach(function(xx, i){ s += txt(xx, 52, lab[i], "rtxt tiny"); });
+   s += txt(-200,-80,"Left limit","rtxt tiny")+txt(200,-80,"Right limit","rtxt tiny");
+   return s; }
+};
+
+/* ================= SCHEMATIC SYMBOLS ================= */
+var SCH = {
+ cell:function(){ return sl(-40,0,-5,0)+sl(5,0,40,0)+sl(-5,-18,-5,18,' class="thick"')+sl(5,-9,5,9,' class="thick heavy"')+txt(-16,-12,"+","stxt"); },
+ battery:function(){ return sl(-80,0,-17,0)+sl(17,0,80,0)+sl(-17,-18,-17,18,' class="thick"')+sl(-9,-9,-9,9,' class="thick heavy"')+sl(-5,0,5,0,' stroke-dasharray="2 3"')+sl(9,-18,9,18,' class="thick"')+sl(17,-9,17,9,' class="thick heavy"')+txt(-28,-12,"+","stxt"); },
+ switch:function(p){ return sl(-40,0,-18,0)+sl(18,0,40,0)+'<circle cx="-18" r="3"/><circle cx="18" r="3" class="hollowc"/>'+(p.s.closed?sl(-18,0,18,-1):sl(-18,0,16,-16)); },
+ ptm:function(p){ var d = p.s.pressed?8:0; return sl(-40,0,-18,0)+sl(18,0,40,0)+'<circle cx="-18" r="3"/><circle cx="18" r="3"/>'+sl(-20,-12+d,20,-12+d)+sl(0,-12+d,0,-26+d)+sl(-7,-26+d,7,-26+d); },
+ ptb:function(p){ var d = p.s.pressed?-10:0; return sl(-40,0,-18,0)+sl(18,0,40,0)+'<circle cx="-18" r="3"/><circle cx="18" r="3"/>'+sl(-20,4+d,20,4+d)+sl(0,4+d,0,-20+d)+sl(-7,-20+d,7,-20+d); },
+ micro:function(p){ return sl(-40,0,-16,0)+sl(16,0,40,0)+'<path d="M16 -18 H40 V-40" fill="none"/>'+'<circle cx="-16" r="3"/><circle cx="16" r="3" class="hollowc"/><circle cx="16" cy="-18" r="3" class="hollowc"/>'+(p.s.pressed?sl(-16,0,15,-2):sl(-16,0,15,-16))+txt(-2,22,"COM · NO · NC","stxt tiny"); },
+ dpdt:function(p){ var a = p.s.pos === 0, s = '';
+   [-40,40].forEach(function(y){ s += sl(-80,y,-24,y)+sl(24,y,80,y)+sl(0,y,0,y)+'<circle cx="-24" cy="'+y+'" r="3" class="hollowc"/><circle cx="24" cy="'+y+'" r="3" class="hollowc"/><circle cx="0" cy="'+(y+0)+'" r="3"/>'+
+     (a?sl(0,y,-22,y-12):sl(0,y,22,y-12)); });
+   s += sl(a?-11:11,-46,a?-11:11,34,' stroke-dasharray="4 4"');
+   s += txt(-52,-48,"A","stxt tiny")+txt(52,-48,"B","stxt tiny");
+   return s; },
+ resistor:function(){ return sl(-40,0,-22,0)+sl(22,0,40,0)+'<rect x="-22" y="-8" width="44" height="16" class="nofill"/>'; },
+ pot:function(){ return sl(-40,0,-22,0)+sl(22,0,40,0)+'<rect x="-22" y="-8" width="44" height="16" class="nofill"/>'+'<line x1="0" y1="40" x2="0" y2="11" marker-end="url(#mArr)"/>'; },
+ ldr:function(){ return '<circle r="27" class="nofill"/>'+sl(-40,0,-22,0)+sl(22,0,40,0)+'<rect x="-22" y="-8" width="44" height="16" class="nofill"/>'+
+   '<line x1="-30" y1="-36" x2="-14" y2="-18" marker-end="url(#mArr)"/><line x1="-18" y1="-40" x2="-2" y2="-22" marker-end="url(#mArr)"/>'; },
+ therm:function(){ return sl(-40,0,-22,0)+sl(22,0,40,0)+'<rect x="-22" y="-8" width="44" height="16" class="nofill"/>'+'<path d="M-26 16 L-16 16 L22 -16" class="nofill"/>'+txt(18,-20,"−t°","stxt tiny"); },
+ led:function(){ return sl(-40,0,-12,0)+sl(12,0,40,0)+'<path d="M-12 -12 L12 0 L-12 12 Z" class="nofill"/>'+sl(12,-12,12,12)+
+   '<line x1="0" y1="-14" x2="12" y2="-28" marker-end="url(#mArr)"/><line x1="10" y1="-10" x2="22" y2="-24" marker-end="url(#mArr)"/>'; },
+ diode:function(){ return sl(-40,0,-12,0)+sl(12,0,40,0)+'<path d="M-12 -12 L12 0 L-12 12 Z" class="fillc"/>'+sl(12,-12,12,12); },
+ bulb:function(){ return sl(-40,0,-16,0)+sl(16,0,40,0)+'<circle r="16" class="nofill"/>'+sl(-11,-11,11,11)+sl(-11,11,11,-11); },
+ buzzer:function(){ return sl(-40,0,-14,0)+sl(14,0,40,0)+'<path d="M-14 8 V0 M14 8 V0" />'+'<path d="M-16 8 H16 M-16 8 A16 16 0 0 1 16 8" class="nofill"/>'+txt(-20,-4,"+","stxt tiny"); },
+ motor:function(){ return sl(-40,0,-18,0)+sl(18,0,40,0)+'<circle r="18" class="nofill"/>'+txt(0,6,"M","stxt big"); },
+ npn:function(){ return '<circle cx="-4" r="24" class="nofill"/>'+sl(-40,0,-14,0)+sl(-14,-13,-14,13,' class="thick"')+sl(-14,-6,0,-18)+sl(0,-18,0,-40)+
+   '<line x1="-14" y1="6" x2="-2" y2="16" marker-end="url(#mArr)"/>'+sl(0,18,0,40)+txt(-34,-6,"B","stxt tiny")+txt(9,-30,"C","stxt tiny")+txt(9,34,"E","stxt tiny"); },
+ relay:function(p){ var on = p.s.on, s = '';
+   s += sl(-120,-40,-120,-16)+sl(-120,16,-120,40)+'<rect x="-132" y="-16" width="24" height="32" class="nofill"/>'+sl(-132,16,-108,-16);
+   [-40,40].forEach(function(y){ s += sl(-40,y,-24,y)+sl(24,y,40,y)+sl(40,y,40,y)+sl(80,y,120,y)+
+     '<circle cx="-24" cy="'+y+'" r="3" class="hollowc"/><circle cx="24" cy="'+y+'" r="3"/><circle cx="80" cy="'+y+'" r="3" class="hollowc"/>'+
+     sl(24,y,40,y)+(on?sl(40,y,78,y-12):sl(40,y,-22,y-12)); });
+   s += sl(-108,0,on?59:9,0,' stroke-dasharray="4 4"');
+   s += txt(-24,-50,"NC","stxt tiny")+txt(40,-50,"COM","stxt tiny")+txt(80,-50,"NO","stxt tiny");
+   return s; }
+};
+/* in the schematic the track's microswitch layout is drawn to match its pins: left switch pins at -240 (NC), -200 (COM), -160 (NO) */
+SCH.track = (function(){ return function(p){ var L = p.s.x <= 0.005, R = p.s.x >= 0.995, s = '';
+   s += '<rect x="-270" y="-92" width="540" height="146" rx="6" class="nofill" stroke-dasharray="6 5"/>';
+   s += sl(-40,80,-40,20)+sl(40,80,40,20)+sl(-40,20,-18,20)+sl(18,20,40,20)+'<circle cy="20" r="18" class="nofill"/>'+txt(0,26,"M","stxt big");
+   function ms(nc, com, no, pressed){ return sl(com,80,com,-6)+sl(nc,80,nc,-36)+sl(no,80,no,-6)+'<circle cx="'+com+'" cy="-6" r="3"/><circle cx="'+nc+'" cy="-36" r="3" class="hollowc"/><circle cx="'+no+'" cy="-6" r="3" class="hollowc"/>'+
+       (pressed?sl(com,-6,no+(no>com?-4:4),-9):sl(com,-6,nc+(nc>com?-3:3),-33)); }
+   s += ms(-240,-200,-160,L)+ms(240,200,160,R);
+   s += txt(-200,-56,"Left limit switch","stxt tiny")+txt(200,-56,"Right limit switch","stxt tiny")+txt(0,-28,"Motor drive","stxt tiny");
+   var lab = ["NC","COM","NO","M","M","NO","COM","NC"];
+   [-240,-200,-160,-40,40,160,200,240].forEach(function(xx, i){ s += txt(xx+10, 72, lab[i], "stxt tiny", "start"); });
+   return s; }; })();
+
+Dr.part = function(p, view){ var fn = (view === "sch" ? SCH : REAL)[p.t]; return fn ? fn(p) : ""; };
+
+/* label text placed beside a part (global coordinates, never rotated) */
+Dr.label = function(p, view){
+  var t = null;
+  if(p.t === "resistor") t = Dr.ohms(p.p.r);
+  else if(p.t === "battery" || p.t === "cell") t = p.p.v + " V";
+  else if(p.t === "pot") t = Dr.ohms(p.p.r);
+  else if(p.t === "led" && view === "sch") t = (E.LEDC[p.p.c] || E.LEDC.red).n + " LED";
+  else if(p.t === "led") t = null;
+  if(p.label) t = p.label.indexOf("?") >= 0 ? p.label : p.label + (t ? " · " + t : "");
+  if(!t) return "";
+  var big = {battery:1, dpdt:1, relay:1, track:1}[p.t], vert = (p.rot & 1) === 1;
+  var off = big ? 1.05 : 0.62;
+  if(p.t === "track") return "";
+  var x = (p.x + (vert ? off + 0.05 : 0)) * G, y = (p.y - (vert ? 0 : off)) * G + (vert ? 4 : 0);
+  return '<text x="'+x+'" y="'+y+'" class="plabel" text-anchor="'+(vert?"start":"middle")+'">'+t+'</text>';
+};
+/* pin names for parts with several terminals */
+Dr.pins = function(p){
+  if({npn:1, dpdt:1, relay:1, micro:1, pot:1}[p.t] !== 1) return "";
+  var d = E.DEFS[p.t], tp = E.termPos(p), s = "";
+  tp.forEach(function(q, i){ var nm = d.tn[i]; if(!nm) return; s += '<text x="'+(q[0]*G+5)+'" y="'+(q[1]*G-5)+'" class="pin">'+nm+'</text>'; });
+  return s;
+};
+/* the line(s) that current dots travel along inside a part: [[x1,y1,x2,y2,current], ...] in grid units */
+Dr.paths = function(p){
+  var tp = E.termPos(p), e = p._e || {}, out = [];
+  function add(i, j, cur){ if(Math.abs(cur) > 0.0005) out.push([tp[i][0], tp[i][1], tp[j][0], tp[j][1], cur]); }
+  if(tp.length === 2){ var r = p.r || {}; var c = p.t === "cell" || p.t === "battery" ? -(r.i || 0) : (r.i || 0); add(0, 1, c); }
+  else if(p.t === "pot"){ if(e.aw) add(0, 2, e.aw.i); if(e.wb) add(2, 1, e.wb.i); }
+  else if(p.t === "npn"){ var q = e.main || {}; if(q.ib) add(0, 2, q.ib); if(q.ic) add(1, 2, q.ic); }
+  else if(p.t === "micro"){ if(e.no) add(0, 1, e.no.i); if(e.nc) add(0, 2, e.nc.i); }
+  else if(p.t === "dpdt"){ if(e.p1a) add(1, 0, e.p1a.i); if(e.p1b) add(1, 2, e.p1b.i); if(e.p2a) add(4, 3, e.p2a.i); if(e.p2b) add(4, 5, e.p2b.i); }
+  else if(p.t === "relay"){ if(e.coil) add(0, 1, e.coil.i); if(e.c1nc) add(3, 2, e.c1nc.i); if(e.c1no) add(3, 4, e.c1no.i); if(e.c2nc) add(6, 5, e.c2nc.i); if(e.c2no) add(6, 7, e.c2no.i); }
+  else if(p.t === "track"){ if(e.lnc) add(1, 0, e.lnc.i); if(e.lno) add(1, 2, e.lno.i); if(e.motor) add(3, 4, e.motor.i); if(e.rnc) add(6, 7, e.rnc.i); if(e.rno) add(6, 5, e.rno.i); }
+  return out;
+};
+/* hit box half-sizes (grid units) at rotation 0 */
+Dr.box = {cell:[1,0.45], battery:[2,0.75], switch:[1,0.5], ptm:[1,0.55], ptb:[1,0.55], micro:[1,1.1], dpdt:[2,1.1], resistor:[1,0.35], pot:[1,1], ldr:[1,0.5],
+  therm:[1,0.45], led:[1,0.6], bulb:[1,0.9], buzzer:[1,0.6], motor:[1,0.6], diode:[1,0.35], npn:[1,1], relay:[3.7,1.1], track:[6.8,2.4]};
+})();

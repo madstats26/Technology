@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Project hub: Leaving Cert Technology 2027</title>
+<meta name="description" content="Countdown, milestones, folio planner tied to the marking scheme, artefact checklist and weekly photo log for the 2027 Leaving Cert Technology project.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tabs a{font:700 .95rem Archivo,sans-serif;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:4px;text-decoration:none}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.view{display:none}.view.on{display:block}
+.count{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.count .box{text-align:center}
+.count .n{font:800 2.6rem Archivo,sans-serif;line-height:1;color:var(--acc)}
+.count .box.hot .n{color:var(--bad)}
+.ms{position:relative;margin:8px 0 0;padding-left:26px}
+.ms::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:var(--line)}
+.mi{position:relative;margin:0 0 12px}
+.mi .dot{position:absolute;left:-26px;top:3px;width:21px;height:21px;border-radius:50%;border:3px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font:800 .7rem Archivo,sans-serif}
+.mi.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.mi.late .dot{background:var(--bad);border-color:var(--bad);color:#fff}
+.mi.next .dot{border-color:var(--acc);background:var(--hi)}
+.mi b{font-family:Archivo,sans-serif}
+.mi .st{font:700 .78rem Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-left:6px}
+.mi.done .st{color:var(--ok)}.mi.late .st{color:var(--bad)}.mi.next .st{color:var(--acc)}
+.sec{border:2px solid var(--ink);border-radius:6px;background:var(--card);margin:12px 0;overflow:hidden}
+.sec summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.sec summary::-webkit-details-marker{display:none}
+.sec summary h3{margin:0;font-size:1.05rem}
+.sec summary .mk{font:800 1.05rem Archivo,sans-serif;color:var(--acc);white-space:nowrap}
+.sec summary .pb{grid-column:1 / -1}
+.sec .in{padding:0 14px 14px;border-top:1px solid var(--line)}
+.sec .ms-text{font-size:.9rem;background:var(--bg);border-left:4px solid var(--acc);padding:8px 10px;margin:10px 0}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:7px 0;cursor:pointer}.ck input{margin-top:4px;width:18px;height:18px;flex:none}
+.ck.done span{color:var(--mute);text-decoration:line-through}
+.self{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px}
+.self b{font-family:Archivo,sans-serif;margin-right:4px}
+.self button{font:600 .85rem "Public Sans",sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:5px 11px;cursor:pointer}
+.self button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.big36{border:2px solid var(--hi);box-shadow:4px 4px 0 var(--hi)}
+.flag{display:inline-block;font:800 .7rem Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;background:var(--hi);color:#14283c;padding:2px 7px;border-radius:3px;margin-left:6px}
+.est{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.est .box b{display:block;font:800 1.9rem Archivo,sans-serif;color:var(--acc);line-height:1.1}
+ol.next li{margin:6px 0}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ph{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card)}
+.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#ddd}
+.ph div{padding:6px 8px;font-size:.8rem}
+.ph .row{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.ph button,.ph a{font-size:.75rem}
+.upl{display:grid;gap:8px;grid-template-columns:1fr;max-width:560px}
+.upl input[type=text]{width:100%}
+.wk{margin:18px 0 6px;font:700 1rem Archivo,sans-serif}
+.linkbtn{background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="senior.html">Leaving Cert revise</a><span class="gt">&rsaquo;</span>Project hub</p>
+<h1>Project <span>hub</span></h1>
+<p class="lead">2027 Higher Level · <b>ageing society</b> brief. Folio 100 marks, artefact 100 marks: half your Leaving Cert grade. Use this hub every week.</p>
+
+<nav class="tabs" aria-label="Project hub sections">
+<a href="#overview">Overview</a><a href="#folio">Folio planner</a><a href="#artefact">Artefact</a><a href="#photos">Photo log</a><a href="#rules">Rules and sign-offs</a>
+</nav>
+
+<!-- OVERVIEW -->
+<section class="view" id="overview">
+<div class="count" id="count"></div>
+<div class="panel">
+<h2>Milestones</h2>
+<p class="tag" style="margin-top:0">A milestone turns green when every checklist item it needs is ticked. Red means the date has passed and something is still missing.</p>
+<div class="ms" id="ms"></div>
+</div>
+<div class="panel">
+<h2>Your estimated project mark</h2>
+<p class="tag" style="margin-top:0">From your own self-marks in the folio planner and artefact checklist. It's only an estimate: your teacher and the SEC decide the real mark.</p>
+<div class="est" id="est"></div>
+<h3>Your next steps</h3>
+<ol class="next" id="next"></ol>
+</div>
+</section>
+
+<!-- FOLIO -->
+<section class="view" id="folio">
+<div class="panel flat">
+<p style="margin-top:0"><b>How to use this:</b> open each section, tick each item when it's really done, then mark yourself honestly. Your teacher's feedback always comes first. Ticks are shared with the Project tab on the Revise page.</p>
+<p class="tag" style="margin:0">Sections 5 and 6 are worth <b>36 marks</b> between them, more than a third of the folio. The exemplar folio for the rising kitchen shelf shows sections 1 to 3: <a href="project/2027-exemplar-folio-sections-1-3.docx">download it (Word)</a>.</p>
+</div>
+<div id="fsecs"></div>
+</section>
+
+<!-- ARTEFACT -->
+<section class="view" id="artefact">
+<div class="panel flat"><p style="margin:0"><b>Production skills (30) and functionality (20) are half the artefact marks.</b> A working, well-made electro-mechanical model beats a clever idea that doesn't work. Remember: under 500 mm, low voltage, visible operating features.</p></div>
+<div id="asecs"></div>
+</section>
+
+<!-- PHOTOS -->
+<section class="view" id="photos">
+<div class="panel">
+<h2>Weekly photo log</h2>
+<p>Take at least one photo of your artefact every week. These become your <b>photographic record</b> for folio section 8 (product realisation), and they show your work is your own.</p>
+<div class="upl">
+<input type="file" id="pfile" accept="image/*" capture="environment" aria-label="Choose or take a photo">
+<input type="text" id="pnote" placeholder="What did you do this lesson? (e.g. laser cut the side panels, fixed the gear mesh)" maxlength="160">
+<button class="btn cta" id="padd">Add to my photo log</button>
+</div>
+<p class="tag">Photos are shrunk and saved on this device only for now. Sign-in, coming later, will back them up. Download any photo to put it in your folio.</p>
+<div id="pstat"></div>
+<div id="plist"></div>
+</div>
+</section>
+
+<!-- RULES -->
+<section class="view" id="rules">
+<div id="rsecs"></div>
+<div class="panel flat"><p style="margin:0">The full brief: <a href="papers/2027-technology-coursework-brief.pdf" target="_blank" rel="noopener">2027 coursework brief (PDF)</a>. More guidance, project ideas and the exemplar folio are on the <a href="senior.html#project">Revise page, Project tab</a>.</p></div>
+</section>
+</div>
+
+<script src="assets/site.js"></script>
+<script src="data/dates.js"></script>
+<script src="data/lc-project.js"></script>
+<script>
+(function(){
+"use strict";
+var T=TECH,$=T.$,esc=T.esc;
+var ST=T.ld("lcp",{}), SELF=T.ld("lc-hub-self",{});
+var LEVELS=[["Not started",0],["Started",0.35],["Good",0.7],["Excellent",0.92]];
+function save(){T.sv("lcp",ST);T.sv("lc-hub-self",SELF)}
+function sec(code){var g=code[0]==="f"?1:2,i=+code.slice(1)-1;return {g:g,i:i,s:LC_PLAN[g][1][i]}}
+function secDone(code){var x=sec(code),n=x.s[3].length,d=0;for(var k=0;k<n;k++)if(ST[x.g+"-"+x.i+"-"+k])d++;return [d,n]}
+function daysTo(d){var a=new Date();a.setHours(0,0,0,0);return Math.round((new Date(d+"T12:00:00")-a)/864e5)}
+
+/* ---------------- overview ---------------- */
+function overview(){
+ var dl=daysTo(LC_DEADLINE),weeks=Math.max(0,Math.floor(dl/7)),tot=0,done=0;
+ for(var g=1;g<=2;g++)LC_PLAN[g][1].forEach(function(s,i){s[3].forEach(function(_,k){tot++;if(ST[g+"-"+i+"-"+k])done++})});
+ $("count").innerHTML='<div class="box'+(dl<=21?' hot':'')+'"><div class="n">'+Math.max(0,dl)+'</div>days to 19 March</div><div class="box'+(dl<=21?' hot':'')+'"><div class="n">'+weeks+'</div>school weeks at most<br><span class="tag">holidays and mocks take some</span></div><div class="box"><div class="n">'+Math.round(done/tot*100)+'%</div>of the checklist ticked<div class="pb" style="margin-top:8px"><i style="width:'+(done/tot*100)+'%"></i></div></div>';
+ var nextFound=false;
+ $("ms").innerHTML=LC_MILESTONES.map(function(m){
+  var need=m.needs.map(secDone),complete=need.every(function(x){return x[0]===x[1]}),past=daysTo(m.date)<0,d=daysTo(m.date);
+  var cls=need.length&&complete?"done":(past&&need.length?"late":(!past&&!nextFound?(nextFound=true,"next"):""));
+  var st=cls==="done"?"done":cls==="late"?"behind":cls==="next"?"next up":"";
+  var dt=new Date(m.date+"T12:00:00").toLocaleDateString("en-IE",{weekday:"short",day:"numeric",month:"short"});
+  var miss=m.needs.filter(function(c){var x=secDone(c);return x[0]<x[1]}).map(function(c){var x=sec(c);return '<a href="#'+(c[0]==="f"?"folio":"artefact")+'" data-open="'+c+'">'+esc(x.s[0])+'</a>'});
+  return '<div class="mi '+cls+'"><span class="dot">'+(cls==="done"?"✓":cls==="late"?"!":"")+'</span><b>'+esc(m.title)+'</b><span class="st">'+st+'</span><div class="tag">'+dt+(d>=0?' · in '+d+' day'+(d===1?'':'s'):'')+(m.note?' · '+esc(m.note):'')+'</div>'+(miss.length&&cls!=="done"?'<div class="tag">Still to tick: '+miss.join(", ")+'</div>':'')+'</div>'}).join("");
+ bindOpen($("ms"));
+ /* estimate */
+ function est(g){var t=0,mx=0;LC_PLAN[g][1].forEach(function(s,i){var c=(g===1?"f":"a")+(i+1),l=SELF[c]||0;t+=s[1]*LEVELS[l][1];mx+=s[1]});return [Math.round(t),mx]}
+ var f=est(1),a=est(2),pct=Math.round((f[0]+a[0])/2);
+ $("est").innerHTML='<div class="box">Folio<b>'+f[0]+' / 100</b></div><div class="box">Artefact<b>'+a[0]+' / 100</b></div><div class="box">Project<b>'+pct+'%</b><span class="tag">worth 50% of your grade</span></div>';
+ /* next steps: biggest marks still to gain, earliest milestone first */
+ var gaps=[];
+ for(var g2=1;g2<=2;g2++)LC_PLAN[g2][1].forEach(function(s,i){var c=(g2===1?"f":"a")+(i+1),l=SELF[c]||0,gain=s[1]*(LEVELS[3][1]-LEVELS[l][1]),x=secDone(c);
+  var miss=s[3].filter(function(_,k){return !ST[g2+"-"+i+"-"+k]});
+  if(gain>0.5||miss.length)gaps.push({c:c,s:s,gain:gain,miss:miss,ms:LC_MILESTONES.filter(function(m){return m.needs.indexOf(c)>=0}).map(function(m){return m.date})[0]||"9999"})});
+ gaps.sort(function(p,q){return p.ms<q.ms?-1:p.ms>q.ms?1:q.gain-p.gain});
+ $("next").innerHTML=gaps.length?gaps.slice(0,5).map(function(x){return '<li><a href="#'+(x.c[0]==="f"?"folio":"artefact")+'" data-open="'+x.c+'"><b>'+esc(x.s[0])+'</b></a> ('+x.s[1]+' marks)'+(x.miss.length?': '+esc(x.miss[0])+(x.miss.length>1?' <span class="tag">+'+(x.miss.length-1)+' more</span>':''):': review it against the marking scheme to push it to excellent')+'</li>'}).join(""):'<li>Everything is ticked and marked excellent. Show your teacher!</li>';
+ bindOpen($("next"));
+}
+function bindOpen(el){[].forEach.call(el.querySelectorAll("[data-open]"),function(a){a.onclick=function(){setTimeout(function(){var d=document.getElementById("s-"+a.dataset.open);if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}},50)}})}
+
+/* ---------------- folio and artefact planners ---------------- */
+function planner(g,box){
+ var pre=g===1?"f":"a";
+ box.innerHTML=LC_PLAN[g][1].map(function(s,i){var c=pre+(i+1),x=secDone(c),l=SELF[c]||0;
+  return '<details class="sec'+(g===1&&(i===4||i===5)?' big36':'')+'" id="s-'+c+'"><summary><h3>'+esc(s[0])+(g===1&&(i===4||i===5)?'<span class="flag">big marks</span>':'')+'</h3><span class="mk">'+Math.round(s[1]*LEVELS[l][1])+' / '+s[1]+'</span><div class="pb"><i style="width:'+(x[0]/x[1]*100)+'%"></i></div></summary><div class="in">'+
+  (s[2]?'<div class="ms-text">'+esc(s[2])+'</div>':'')+
+  s[3].map(function(t,k){var key=g+"-"+i+"-"+k;return '<label class="ck'+(ST[key]?' done':'')+'"><input type="checkbox" data-k="'+key+'"'+(ST[key]?' checked':'')+'><span>'+esc(t)+'</span></label>'}).join("")+
+  (s[4]?'<p class="tag">💡 '+esc(s[4])+'</p>':'')+
+  (g===1&&LC_EXEMPLAR.sections.indexOf(i+1)>=0?'<p class="tag">📄 See section '+(i+1)+' in the <a href="'+LC_EXEMPLAR.doc+'">exemplar folio</a>'+(i===1?' and its <a href="'+LC_EXEMPLAR.gantt+'" target="_blank" rel="noopener">Gantt chart</a>':'')+'.</p>':'')+
+  '<div class="self" role="group" aria-label="Mark yourself"><b>Mark yourself:</b>'+LEVELS.map(function(L,j){return '<button data-c="'+c+'" data-l="'+j+'" aria-pressed="'+(l===j)+'">'+L[0]+'</button>'}).join("")+'</div>'+
+  '<p class="tag" style="margin:2px 0 0">'+(x[0]<x[1]?'Not everything is ticked yet. "Excellent" means every item is done well, with evidence on the page.':'All ticked. Be honest about the quality, then ask your teacher.')+'</p></div></details>'}).join("");
+ [].forEach.call(box.querySelectorAll("input[data-k]"),function(c){c.onchange=function(){if(c.checked)ST[c.dataset.k]=1;else delete ST[c.dataset.k];save();c.closest(".ck").classList.toggle("done",c.checked);refreshHead(c.closest("details"),g)}});
+ [].forEach.call(box.querySelectorAll(".self button"),function(b){b.onclick=function(){SELF[b.dataset.c]=+b.dataset.l;save();[].forEach.call(b.parentNode.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b)});refreshHead(b.closest("details"),g)}});
+}
+function refreshHead(d,g){var c=d.id.slice(2),x=secDone(c),s=sec(c).s,l=SELF[c]||0;d.querySelector(".mk").textContent=Math.round(s[1]*LEVELS[l][1])+" / "+s[1];d.querySelector("summary .pb i").style.width=(x[0]/x[1]*100)+"%"}
+function rules(){
+ var parts=[[0,"Before you start"],[3,"Teacher sign-off checkpoints"]];
+ $("rsecs").innerHTML=parts.map(function(p){var g=p[0];return '<div class="panel"><h2>'+p[1]+'</h2>'+LC_PLAN[g][1].map(function(s,i){return '<h3>'+esc(s[0])+'</h3>'+(s[2]?'<p class="tag">'+esc(s[2])+'</p>':'')+s[3].map(function(t,k){var key=g+"-"+i+"-"+k;return '<label class="ck'+(ST[key]?' done':'')+'"><input type="checkbox" data-k="'+key+'"'+(ST[key]?' checked':'')+'><span>'+esc(t)+'</span></label>'}).join("")}).join("")+'</div>'}).join("");
+ [].forEach.call($("rsecs").querySelectorAll("input[data-k]"),function(c){c.onchange=function(){if(c.checked)ST[c.dataset.k]=1;else delete ST[c.dataset.k];save();c.closest(".ck").classList.toggle("done",c.checked)}});
+}
+
+/* ---------------- photo log (IndexedDB on this device) ---------------- */
+var DB=null;
+function db(){return new Promise(function(res,rej){if(DB)return res(DB);if(!window.indexedDB)return rej(new Error("no db"));var r=indexedDB.open("tech-lc-photos",1);r.onupgradeneeded=function(){r.result.createObjectStore("p",{keyPath:"id",autoIncrement:true})};r.onsuccess=function(){DB=r.result;res(DB)};r.onerror=function(){rej(r.error)}})}
+function tx(mode,fn){return db().then(function(d){return new Promise(function(res,rej){var t=d.transaction("p",mode),s=t.objectStore("p"),out=fn(s);t.oncomplete=function(){res(out&&out.result!==undefined?out.result:out)};t.onerror=function(){rej(t.error)}})})}
+function shrink(file){return new Promise(function(res,rej){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=1400,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,m/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej(new Error("toBlob"))},"image/jpeg",0.8)};img.onerror=function(){rej(new Error("not an image"))};img.src=u})}
+var urls=[];
+function photos(){
+ urls.forEach(URL.revokeObjectURL);urls=[];
+ tx("readonly",function(s){return s.getAll()}).then(function(all){
+  all=all||[];all.sort(function(a,b){return b.t-a.t});
+  var today=new Date();today.setHours(0,0,0,0);
+  var lastWeek=all.length?Math.floor((today-new Date(all[0].t))/864e5):null;
+  $("pstat").innerHTML='<p><b>'+all.length+'</b> photo'+(all.length===1?'':'s')+' saved.'+(lastWeek===null?' Add your first one today.':lastWeek>7?' <span class="badc">Your last photo was '+lastWeek+' days ago. Add one this lesson!</span>':' Nice: you\'re keeping it up.')+'</p>';
+  var groups={},order=[];
+  all.forEach(function(p){var d=new Date(p.t),mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));var k=mon.toLocaleDateString("en-IE",{day:"numeric",month:"long",year:"numeric"});if(!groups[k]){groups[k]=[];order.push(k)}groups[k].push(p)});
+  $("plist").innerHTML=order.map(function(k){return '<div class="wk">Week of '+k+'</div><div class="photos">'+groups[k].map(function(p){var u=URL.createObjectURL(p.b);urls.push(u);var d=new Date(p.t);
+   return '<div class="ph"><a href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="'+esc(p.n||"Project photo")+'"></a><div><div class="row"><b>'+d.toLocaleDateString("en-IE",{weekday:"short",day:"numeric",month:"short"})+'</b><span><a href="'+u+'" download="project-'+d.toISOString().slice(0,10)+'-'+p.id+'.jpg">Download</a> · <button class="linkbtn" data-del="'+p.id+'">Delete</button></span></div>'+(p.n?'<div>'+esc(p.n)+'</div>':'')+'</div></div>'}).join("")+'</div>'}).join("");
+  [].forEach.call($("plist").querySelectorAll("[data-del]"),function(b){b.onclick=function(){if(!confirm("Delete this photo from this device? It cannot be undone."))return;tx("readwrite",function(s){return s.delete(+b.dataset.del)}).then(photos)}});
+ }).catch(function(){$("pstat").innerHTML='<p class="badc">This browser can\'t save photos (private browsing may block it). Your ticks and self-marks still save.</p>'});
+}
+$("padd").onclick=function(){
+ var f=$("pfile").files[0];if(!f){T.toast("Choose or take a photo first.");return}
+ $("padd").disabled=true;
+ shrink(f).then(function(b){return tx("readwrite",function(s){return s.add({t:Date.now(),n:$("pnote").value.trim(),b:b})})}).then(function(){$("pfile").value="";$("pnote").value="";T.toast("📸 Added to your photo log.");T.record("lc-photos",{score:1});photos()})
+ .catch(function(){T.toast("Sorry, that photo couldn't be saved.")}).then(function(){$("padd").disabled=false});
+};
+
+/* ---------------- router ---------------- */
+var VIEWS=["overview","folio","artefact","photos","rules"],built={};
+function route(){var id=location.hash.slice(1);if(VIEWS.indexOf(id)<0)id="overview";
+ VIEWS.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ if(id==="overview")overview();
+ if(id==="folio")planner(1,$("fsecs"));
+ if(id==="artefact")planner(2,$("asecs"));
+ if(id==="photos")photos();
+ if(id==="rules")rules();
+}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>

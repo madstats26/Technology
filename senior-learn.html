@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Leaving Cert Technology: Learn</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
 <style>
@@ -118,7 +119,7 @@ h4{font:700 1rem Archivo,sans-serif;margin:18px 0 4px}
 
 <section id="options">
 <h2>Option notes</h2>
-<p class="lead" style="margin-top:0">There are five options and each class studies two. Your scheme includes Materials Technology and Applied Control Systems. Ask your teacher which options your exam class is taking.</p>
+<p class="lead" style="margin-top:0">There are five options and each class studies two. Your class is studying <b>Information and Communications Technology</b> and <b>Electronics and Control</b>. Full notes for both are being added. The notes below cover two of the other options.</p>
 <div class="chips" id="optchips"></div>
 <div id="optbody"></div>
 </section>
@@ -171,8 +172,8 @@ function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catc
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var tabs=[["plan","Year plan"],["map","Course map"],["core","Core notes"],["options","Option notes"],["formulas","Formulas"],["skills","Exam skills"]];
 function show(id){tabs.forEach(function(t){$(t[0]).classList.toggle("on",t[0]===id);$("t-"+t[0]).setAttribute("aria-selected",t[0]===id)})}
-tabs.forEach(function(t){var b=document.createElement("button");b.id="t-"+t[0];b.textContent=t[1];b.setAttribute("role","tab");b.onclick=function(){show(t[0])};$("tabs").appendChild(b)});
-show("plan");
+tabs.forEach(function(t){var b=document.createElement("button");b.id="t-"+t[0];b.textContent=t[1];b.setAttribute("role","tab");b.onclick=function(){show(t[0]);try{history.replaceState(null,"","#"+t[0])}catch(e){}};$("tabs").appendChild(b)});
+show((tabs.filter(function(t){return "#"+t[0]===location.hash})[0]||tabs[0])[0]);window.addEventListener("hashchange",function(){var t=tabs.filter(function(t){return "#"+t[0]===location.hash})[0];if(t)show(t[0])});
 /* year plan */
 var yr=5,pdone=ld("lc-plan",{});
 function plan(){var rows=yr===5?D.y5:D.y6,h='<tr><th></th><th>Weeks</th><th>Topic</th><th>Content</th></tr>',n=0;

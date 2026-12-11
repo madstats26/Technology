@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Circuit lab: Junior Cycle</title>
+<meta name="description" content="Build circuits, watch the current flow, read schematics and fix faults. Levels for 1st and 2nd year Applied Technology, plus a free sandbox.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ---------- layout ---------- */
+.labgrid{display:grid;gap:14px;grid-template-columns:300px minmax(0,1fr) 250px;align-items:start}
+@media (max-width:1180px){.labgrid{grid-template-columns:minmax(0,1fr) 250px}#linfo{grid-column:1 / -1}}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+#linfo,.lside .panel{margin:0}
+.lside{display:flex;flex-direction:column;gap:12px}
+.lmain{min-width:0}
+.tbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.tbar .grp{display:flex;gap:4px;flex-wrap:wrap;padding-right:6px;border-right:1px solid var(--line)}
+.tbar .grp:last-child{border-right:0}
+.tbar .btn{padding:7px 10px;font-size:.85rem}
+.boards{display:grid;gap:10px}
+@media (min-width:1500px){.boards.v-both{grid-template-columns:1fr 1fr}}
+.bwrap{border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff;position:relative}
+.bwrap .vt{position:absolute;top:6px;left:8px;font:800 .7rem Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b6b7a;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:3px;pointer-events:none}
+.bwrap svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;max-height:78vh}
+.envbox{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+label.env{display:flex;gap:8px;align-items:center;font-size:.95rem}
+label.env input{flex:1}
+label.env b{min-width:92px;font-family:Archivo,sans-serif}
+#lrepl{margin-top:8px}
+/* panels */
+.ph{font:700 1.05rem Archivo,sans-serif;margin-bottom:4px}
+.tip{font-size:.88rem;color:var(--mute);margin:4px 0 8px}
+.brow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.fld{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:.9rem;flex-wrap:wrap}
+.fld select,.fld input{flex:1;min-width:120px}
+table.rd{font-size:.88rem;margin-top:6px}table.rd td{padding:4px 6px}
+td.warn{color:var(--bad);font-weight:700}
+.meter .mread{font:800 2rem ui-monospace,Menlo,Consolas,monospace;background:#0d1a12;color:#7dff9a;padding:8px 12px;border-radius:6px;text-align:right;letter-spacing:.04em;border:3px solid #3a3f46}
+#lpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;max-height:520px;overflow:auto}
+.pbtn{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);background:var(--card);border-radius:6px;padding:4px;cursor:pointer;font:600 .75rem "Public Sans",sans-serif;color:var(--ink)}
+.pbtn:hover{border-color:var(--acc)}
+.pbtn svg{width:100%;height:44px;background:#fbfaf6;border-radius:4px}
+.pbtn i{font-style:normal;color:var(--mute)}
+/* level panel */
+.lhead h2{margin:4px 0 6px}
+.lk{font:800 .7rem Archivo,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--acc)}
+.lintro p{margin:6px 0}
+ul.goals{list-style:none;padding:0;margin:6px 0}
+ul.goals li{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border:1px solid var(--line);border-radius:4px;margin:4px 0;font-size:.92rem;background:var(--bg)}
+ul.goals li span{font-weight:800;color:var(--mute);width:16px}
+ul.goals li.ok{border-color:var(--ok);background:rgba(29,122,74,.1)}ul.goals li.ok span{color:var(--ok)}
+.target svg{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+details.hint{margin:10px 0;border:1px solid var(--line);border-radius:4px;background:var(--bg)}details.hint summary{cursor:pointer;padding:8px 10px;font-weight:700}details.hint p{margin:0;padding:0 10px 10px;font-size:.92rem}
+.donebox{border:2px solid var(--ok);background:rgba(29,122,74,.1);border-radius:6px;padding:12px;margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.donebox .star{font-size:2rem}.donebox p{margin:2px 0;font-size:.9rem}
+.q{border-top:1px solid var(--line);padding-top:6px;margin-top:8px}.q p{margin:4px 0}.q .opt{padding:7px 10px;font-size:.9rem}
+.numin{width:120px}
+.qfb p{margin:4px 0;font-size:.9rem}
+.good{color:var(--ok)}.badc{color:var(--bad)}
+.chooser p{margin:4px 0 8px;font-size:.92rem}
+.chgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:8px}
+.chbtn{display:flex;flex-direction:column;align-items:center;border:2px solid var(--line);background:#fff;border-radius:6px;padding:4px;cursor:pointer;font:600 .75rem "Public Sans",sans-serif;color:#14283c}
+.chbtn svg{width:100%;height:46px}
+.card.lvl.done{border-color:var(--ok);box-shadow:4px 4px 0 var(--ok)}
+.card .lk{margin-bottom:2px}
+
+/* ---------- SVG: shared ---------- */
+.board.real{fill:#f4efe2}
+.board.sch{fill:#ffffff}
+.gdot{fill:rgba(20,40,60,.22)}
+.hit{fill:transparent;stroke:none}
+.pt{cursor:grab}.plock{cursor:pointer}
+[data-tool="wire"] svg{cursor:crosshair}[data-tool="del"] .pt,[data-tool="del"] [data-wire]{cursor:not-allowed}[data-tool="meter"] svg{cursor:cell}
+.selbox{fill:none;stroke:#0b6e99;stroke-width:2;stroke-dasharray:6 4}
+.loose{fill:rgba(224,40,29,.12);stroke:#e0281d;stroke-width:2.5;animation:lp 1.4s ease-in-out infinite}
+@keyframes lp{50%{stroke-opacity:.35}}
+.jdot{fill:#111}
+.cdot{fill:#6b737b}
+.pend{fill:rgba(11,110,153,.22);stroke:#0b6e99;stroke-width:2}
+.preview{fill:none;stroke:#0b6e99;stroke-width:4;stroke-dasharray:8 6;stroke-linecap:round}
+.whit{stroke:transparent;stroke-width:16;stroke-linecap:round}
+.edot{fill:#ffd400;stroke:#7a5c00;stroke-width:1;pointer-events:none}
+.edot.electron{fill:#38a8ff;stroke:#0b4f8a}
+.probe{stroke:#fff;stroke-width:2.5}.pred{fill:#e0281d}.pblack{fill:#111}
+.ptxt{font:800 10px Archivo,sans-serif;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.plabel{font:700 12.5px Archivo,sans-serif;fill:#14283c;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.pin{font:700 9.5px Archivo,sans-serif;fill:#3d4a57;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none}
+/* real view */
+.realv .lead{stroke:#a7afb7;stroke-width:3.2;stroke-linecap:round}
+.realv .wire-r{stroke:#d0231c;stroke-width:5;stroke-linecap:round;fill:none}
+.realv .wire-b{stroke:#1b1f24;stroke-width:5;stroke-linecap:round;fill:none}
+.wo{stroke:rgba(0,0,0,.45);stroke-width:9;stroke-linecap:round}
+.wi{stroke-width:6;stroke-linecap:round}
+.wo.wsel{stroke:#f5c400;stroke-width:13}
+.realv text{font-family:Archivo,sans-serif;pointer-events:none}
+.rtxt{font-size:9px;font-weight:700;fill:#2a2f35}.rtxt.light{fill:#fff}.rtxt.dim{fill:#9aa3ab}.rtxt.tiny{font-size:9px}
+.ontxt{fill:#1f9a3d}.offtxt{fill:#b3261e}
+.rbig{font-size:15px;font-weight:800;fill:#fff}.rbig.light{fill:#fff}
+.rsign,.rsign2{font-size:13px;font-weight:800;fill:#2a2f35}.rsign2{fill:#14283c}
+.glow{pointer-events:none}
+.smoke circle{fill:rgba(90,90,90,.45);animation:sm 1.6s ease-out infinite}
+.smoke circle:nth-child(2){animation-delay:.4s}.smoke circle:nth-child(3){animation-delay:.8s}
+@keyframes sm{from{opacity:.8;transform:translateY(4px)}to{opacity:0;transform:translateY(-14px)}}
+.waves{animation:wv .35s ease-in-out infinite alternate}
+@keyframes wv{from{opacity:.25}to{opacity:1}}
+/* schematic view */
+.schv{color:#111}
+.schv .pt line,.schv .pt path,.schv .pt rect,.schv .pt circle,.schv .pt polyline{stroke:#111;stroke-width:2.4;fill:none;stroke-linecap:round}
+.schv .pt circle{fill:#111}
+.schv .pt circle.hollowc,.schv .pt circle.nofill,.schv .pt rect.nofill,.schv .pt path.nofill{fill:#fff}
+.schv .pt .fillc{fill:#111}
+.schv .pt .thick{stroke-width:3.5}.schv .pt .heavy{stroke-width:6}
+.schv .pt rect.hit{stroke:none;fill:transparent}
+.schv .pt rect.selbox{stroke:#0b6e99;stroke-width:2;fill:none}
+.schv .pt text{fill:#111;stroke:none;font-family:Archivo,sans-serif}
+.stxt{font-size:14px;font-weight:700}.stxt.tiny{font-size:10px;font-weight:700}.stxt.big{font-size:18px;font-weight:800}
+.schv .sw{stroke:#111;stroke-width:2.5;stroke-linecap:round}
+.schv .sw.wsel{stroke:#e8a400;stroke-width:5}
+.schv .slead{stroke:#111;stroke-width:2.4}
+.schv .pt rect.qbox{fill:#fff3c4;stroke:#b38600;stroke-width:2;stroke-dasharray:5 3}
+.schv .pt text.qmark{font:800 26px Archivo,sans-serif;fill:#b38600}
+.schv .plabel{fill:#111}
+.realv .pt rect.hit{stroke:none}
+</style>
+</head>
+<body>
+<div class="wrap wide">
+<div class="brand"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Applied Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="junior.html">Junior Cycle</a><span class="gt">&rsaquo;</span><a href="#levels">Circuit lab</a><span id="crumbx"></span></p>
+<h1>Circuit <span>lab</span></h1>
+<p class="lead">Build real circuits, watch the current flow, read schematics and fix faults. Work through the levels or build anything in the sandbox.</p>
+
+<div id="lscreen"></div>
+
+<div id="lwork" hidden>
+<div class="labgrid">
+ <section class="panel" id="linfo" aria-label="Level"></section>
+ <div class="lmain">
+  <div class="tbar">
+   <div class="grp" id="ltools" role="group" aria-label="Tool">
+    <button class="btn" data-tool="move" title="Move and use parts (M)">✋ Move</button>
+    <button class="btn" data-tool="wire" title="Draw wires (W)">〰 Wire</button>
+    <button class="btn" data-tool="del" title="Delete parts and wires">🗑 Delete</button>
+    <button class="btn" data-tool="meter" title="Measure voltage and current">🔎 Meter</button>
+   </div>
+   <div class="grp" id="lviews" role="group" aria-label="View">
+    <button class="btn" data-view="real">Real parts</button>
+    <button class="btn" data-view="sch">Schematic</button>
+    <button class="btn" data-view="both">Both</button>
+   </div>
+   <div class="grp">
+    <button class="btn" id="lflow" title="Show the current flowing">⚡ Current</button>
+    <button class="btn" id="lelec" title="Show electrons instead of conventional current">e⁻ flow</button>
+    <button class="btn" id="lsound" title="Buzzer sound on or off">🔊</button>
+   </div>
+   <div class="grp">
+    <button class="btn" id="lundo" title="Undo (Ctrl+Z)">↶</button>
+    <button class="btn" id="lredo" title="Redo">↷</button>
+    <button class="btn" id="lzout" title="Zoom out">−</button>
+    <button class="btn" id="lzin" title="Zoom in">+</button>
+    <button class="btn" id="lzfit" title="Fit the board">⤢</button>
+   </div>
+  </div>
+  <div class="boards" id="lboards">
+   <div class="bwrap" id="wrapReal"><span class="vt">Real parts</span><svg id="svReal" class="realv" role="img" aria-label="Circuit board, real parts view"></svg></div>
+   <div class="bwrap" id="wrapSch"><span class="vt">Schematic</span><svg id="svSch" class="schv" role="img" aria-label="Circuit board, schematic view"></svg></div>
+  </div>
+  <button class="btn" id="lrepl" hidden>🔧 Replace blown parts</button>
+  <div class="panel flat envbox" id="lenv" hidden></div>
+  <p class="tag">Drag from a part's end to draw a wire. Tap a switch to flip it; press and hold a push button. Red rings are loose ends. Yellow dots show conventional current flowing from + to −. Keys: W wire, M move, R rotate, Delete, Ctrl+Z undo.</p>
+ </div>
+ <div class="lside">
+  <section class="panel" aria-label="Selected part"><div id="lprops"></div></section>
+  <section class="panel" aria-label="Parts box"><h2 class="mini">Parts box</h2><div id="lpal"></div></section>
+ </div>
+</div>
+</div>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/circuit-engine.js"></script>
+<script src="assets/circuit-draw.js"></script>
+<script src="data/circuit-levels.js"></script>
+<script src="assets/circuit-lab.js"></script>
+<script>CircuitLab.init();</script>
+</body>
+</html>

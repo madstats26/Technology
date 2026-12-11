@@ -1,0 +1,195 @@
+/* Circuit lab levels and sandbox examples.
+   parts: [type, x, y, rotation (0-3), props, state]   wires: lists of grid points joined by wires ({d:[a,b]} = a straight diagonal wire)
+   kind: build, s2b (schematic to build), b2s (build to schematic), fault (spot the fault), explore */
+(function(){
+var H = function(){ return window.CircuitLab.H; };
+function ledsOn(c){ return c.parts.filter(function(p){ return p.t === "led" && p.r && p.r.on; }); }
+function safeLit(c){ var on = ledsOn(c); return on.length > 0 && on.every(function(p){ return p.r.i >= 0.005 && p.r.i <= 0.025; }) && !c.parts.some(function(p){ return p.t === "led" && p.s.blown; }); }
+function sim(setup, secs){ return H().sim(setup, secs); }
+function setAll(t, k, v){ return function(c){ c.parts.forEach(function(p){ if(p.t === t) p.s[k] = v; }); }; }
+function lightIs(L){ return function(c, env){ env.light = L; }; }
+function tempIs(t){ return function(c, env){ env.temp = t; }; }
+function has(c, t){ return c.parts.some(function(p){ return p.t === t; }); }
+function motorSpeed(c){ var m = c.parts.filter(function(p){ return p.t === "motor"; })[0]; return m && m.r ? m.r.speed : 0; }
+function track(c){ return c.parts.filter(function(p){ return p.t === "track"; })[0]; }
+function relay(c){ return c.parts.filter(function(p){ return p.t === "relay"; })[0]; }
+
+/* ---------- shared circuits ---------- */
+var SWITCHED_LED = {parts:[["battery",3,6,1,{v:9}],["switch",6,3,0,{},{closed:false}],["resistor",10,3,0,{r:470}],["led",13,6,1,{c:"red"}]],
+  wires:[[[3,4],[3,3],[5,3]],[[7,3],[9,3]],[[11,3],[13,3],[13,5]],[[13,7],[13,9],[3,9],[3,8]]], board:[16,11]};
+var NIGHT = {parts:[["battery",2,6,1,{v:9}],["pot",6,3,1,{r:100000},{knob:0.5}],["ldr",6,8,1],["resistor",9,6,0,{r:1000}],["npn",12,6,0],["led",12,4,1,{c:"yellow"}],["resistor",12,2,1,{r:470}]],
+  wires:[[[2,4],[2,1],[6,1],[12,1]],[[6,1],[6,2]],[[5,3],[5,4],[6,4]],[[6,4],[6,6],[6,7]],[[6,6],[8,6]],[[10,6],[11,6]],[[2,8],[2,10],[6,10],[12,10]],[[6,9],[6,10]],[[12,7],[12,10]]], board:[15,11]};
+var NIGHT_BACK = {parts:[["battery",2,6,1,{v:9,lock:true}],["ldr",6,3,1],["pot",6,8,1,{r:100000},{knob:0.5}],["resistor",9,6,0,{r:1000}],["npn",12,6,0],["led",12,4,1,{c:"yellow"}],["resistor",12,2,1,{r:470}]],
+  wires:[[[2,4],[2,1],[6,1],[12,1]],[[6,1],[6,2]],[[6,4],[6,6],[6,7]],[[5,8],[5,9],[6,9]],[[6,6],[8,6]],[[10,6],[11,6]],[[2,8],[2,10],[6,10],[12,10]],[[6,9],[6,10]],[[12,7],[12,10]]], board:[15,11]};
+var HEAT = {parts:[["battery",2,6,1,{v:9}],["therm",6,3,1],["pot",6,8,1,{r:1000},{knob:0.5}],["resistor",9,6,0,{r:1000}],["npn",12,6,0],["buzzer",12,3,1]],
+  wires:[[[2,4],[2,1],[6,1],[12,1]],[[6,1],[6,2]],[[12,1],[12,2]],[[12,4],[12,5]],[[6,4],[6,6],[6,7]],[[5,8],[5,9],[6,9]],[[6,6],[8,6]],[[10,6],[11,6]],[[2,8],[2,10],[6,10],[12,10]],[[6,9],[6,10]],[[12,7],[12,10]]], board:[15,11]};
+var REVERSE = {parts:[["battery",2,5,1,{v:6}],["dpdt",8,5,0],["motor",15,5,1]],
+  wires:[[[2,3],[2,2],[6,2],[6,4]],[[6,2],[11,2],[11,6],[10,6]],[[2,7],[2,8],[6,8],[6,6]],[[10,4],[10,3],[12,3],[12,8],[6,8]],[[8,4],[8,1],[15,1],[15,4]],[[8,6],[8,9],[15,9],[15,6]]], board:[18,11]};
+var LIMITS = {parts:[["battery",1,11,1,{v:6}],["dpdt",6,11,0],["track",15,6,0,{},{x:0.5}],["diode",11,11,0],["diode",19,12,0]],
+  wires:[[[1,9],[4,9],[4,10]],[[1,13],[4,13],[4,12]],{d:[[4,10],[8,12]]},{d:[[4,12],[8,10]]},[[6,10],[6,9],[10,9],[10,8]],[[9,8],[9,10],[14,10],[14,8]],[[10,11],[10,9]],[[12,11],[12,10]],
+    [[16,8],[16,10],[20,10],[20,8]],[[21,8],[22,8],[22,14],[6,14],[6,12]],[[18,12],[18,14]],[[20,12],[20,10]]], board:[23,15]};
+var LATCH = {parts:[["battery",2,7,1,{v:9}],["ptb",5,2,0],["ptm",7,4,1],["relay",12,6,0],["buzzer",15,9,1],["resistor",19,7,0,{r:470}],["led",20,9,1,{c:"red"}]],
+  wires:[[[2,5],[2,2],[4,2]],[[6,2],[7,2],[13,2]],[[7,2],[7,3]],[[7,5],[9,5]],[[15,5],[15,4],[9,4],[9,5]],[[13,2],[13,5]],[[13,5],[13,7]],[[9,7],[9,12]],
+    [[2,9],[2,12],[9,12],[15,12],[20,12]],[[15,7],[15,8]],[[15,10],[15,12]],[[15,7],[18,7]],[[20,7],[20,8]],[[20,10],[20,12]]], board:[22,13]};
+
+var LV = [
+/* ===================== 1st YEAR ===================== */
+{id:"y1-led", year:1, kind:"build", title:"Light an LED safely", blurb:"Wire an LED to a battery without blowing it.", board:[16,11],
+ intro:"<p>The battery and LED are on the board. Add a <b>resistor</b> from the parts box and wire up the circuit so the LED lights.</p><p>The resistor in the parts box is only <b>47 Ω</b>. Try it and see what happens! Then choose a better value (tap the resistor to change it).</p><p class='tag'>Drag from the end of a part to draw a wire. The red rings show ends that are not connected yet.</p>",
+ start:{parts:[["battery",3,6,1,{v:9}],["led",12,6,1,{c:"red"}]]}, palette:{resistor:1}, defaults:{resistor:{r:47}},
+ goals:[{t:"The LED lights up", f:function(c,h){ return h.lit(c); }},
+        {t:"The LED current is safe: between 5 mA and 25 mA", f:function(c){ return safeLit(c); }}],
+ hint:"An LED needs about 2 V and 15 mA. The resistor must drop the rest: 9 V − 2 V = 7 V. R = V ÷ I = 7 ÷ 0.015 ≈ 470 Ω. Any value from 330 Ω to 1 kΩ works. If the LED blows, tap <b>Replace blown parts</b>.",
+ well:"The resistor limits the current, so the LED is bright but safe."},
+
+{id:"y1-switch", year:1, kind:"s2b", title:"Add a switch", blurb:"Build a circuit from its schematic.", board:[16,11],
+ intro:"<p>Build the circuit shown in the <b>target schematic</b>. Use the parts box. Then tap the switch to test it.</p>",
+ target:SWITCHED_LED, palette:{battery:1, switch:1, resistor:1, led:1}, defaults:{resistor:{r:470}},
+ goals:[{t:"The LED lights when the switch is on", f:function(c){ return has(c,"switch") && safeLit(sim(setAll("switch","closed",true))); }},
+        {t:"The LED is off when the switch is off", f:function(c,h){ return has(c,"switch") && safeLit(sim(setAll("switch","closed",true))) && !h.lit(sim(setAll("switch","closed",false))); }}],
+ hint:"Everything is in one loop (series): battery + → switch → resistor → LED + → LED − → back to battery −. Remember the LED's + (long leg) must face the battery's +.",
+ well:"A switch opens and closes the loop. No complete loop, no current."},
+
+{id:"y1-read", year:1, kind:"b2s", title:"Name that symbol", blurb:"Match real parts to their circuit symbols.", board:[17,12], view:"both", lockAll:true,
+ intro:"<p>Here is a real circuit. Its schematic has some <b>?</b> boxes. Tap each <b>?</b> and choose the right symbol.</p><p>Try the switch and the push button too!</p>",
+ start:{parts:[["battery",2,6,1,{v:9}],["switch",6,2,0,{hide:true},{closed:true}],["resistor",10,2,0,{r:470,hide:true}],["led",14,4,1,{c:"green",hide:true}],["ptm",6,6,0,{hide:true}],["buzzer",10,6,0,{hide:true}]],
+   wires:[[[2,4],[2,2],[3,2],[5,2]],[[7,2],[9,2]],[[11,2],[14,2],[14,3]],[[14,5],[14,10],[12,10],[2,10],[2,8]],[[3,2],[3,6],[5,6]],[[7,6],[9,6]],[[11,6],[12,6],[12,10]]]},
+ choices:["switch","ptm","ptb","resistor","led","bulb","buzzer","motor","diode","ldr"],
+ goals:[], well:"You can read a circuit diagram. Every symbol stands for a real part."},
+
+{id:"y1-bulbs", year:1, kind:"build", title:"Series or parallel?", blurb:"Light two bulbs two different ways.", board:[16,11],
+ intro:"<p>Use the 6 V battery and two bulbs.</p><p>1. Wire both bulbs in <b>series</b> (one after the other, in one loop).<br>2. Then rewire them in <b>parallel</b> (each bulb on its own path back to the battery).</p><p>Watch how bright they are each time. Tap a bulb to see its current and voltage.</p>",
+ start:{parts:[["battery",3,6,1,{v:6}]]}, palette:{bulb:2},
+ goals:[{t:"Both bulbs lit in series", sticky:true, f:function(c){ var b = c.parts.filter(function(p){ return p.t==="bulb"; }); return b.length===2 && b.every(function(p){ return p.r && p.r.on; }) && Math.abs(b[0].r.i - b[1].r.i) < 0.002 && Math.abs(b[0].r.v) < 4.2; }},
+        {t:"Both bulbs lit in parallel", sticky:true, f:function(c){ var b = c.parts.filter(function(p){ return p.t==="bulb"; }); return b.length===2 && b.every(function(p){ return p.r && p.r.on && Math.abs(p.r.v) > 4.8; }); }}],
+ questions:[{q:"Which way were the bulbs brighter?", o:["In series","In parallel","The same both ways"], a:1, e:"In parallel each bulb gets the full 6 V, so more current flows through each one. In series the two bulbs share the 6 V."},
+            {q:"In series, what happens if one bulb blows?", o:["The other bulb goes out too","The other bulb gets brighter","Nothing changes"], a:0, e:"Series has only one path. A break anywhere stops the current everywhere."}],
+ hint:"Series: battery + → bulb 1 → bulb 2 → battery −. Parallel: join one end of both bulbs to battery +, and the other end of both bulbs to battery −.",
+ well:"Parallel circuits are used in houses so every light gets the full voltage and one blown bulb doesn't switch off the rest."},
+
+{id:"y1-bell", year:1, kind:"build", title:"Make a doorbell", blurb:"A buzzer that only sounds while you press.", board:[16,11],
+ intro:"<p>Make a doorbell: the buzzer should sound only <b>while the button is held down</b>.</p><p>Press and hold the push button to test it. Turn on 🔊 sound if you like.</p><p class='tag'>Extra: add an LED and resistor that light while the bell rings.</p>",
+ start:{parts:[["battery",3,6,1,{v:9}]]}, palette:{ptm:1, buzzer:1, led:1, resistor:1}, defaults:{resistor:{r:470}},
+ goals:[{t:"The buzzer sounds while the button is pressed", f:function(c,h){ return has(c,"ptm") && h.buzz(sim(setAll("ptm","pressed",true))); }},
+        {t:"It is silent when the button is not pressed", f:function(c,h){ return has(c,"ptm") && h.buzz(sim(setAll("ptm","pressed",true))) && !h.buzz(sim(setAll("ptm","pressed",false))); }}],
+ hint:"Put the push-to-make switch and the buzzer in series with the battery. The buzzer's + must face the battery's +.",
+ well:"A push-to-make switch only completes the circuit while it is pressed: perfect for a doorbell."},
+
+{id:"y1-fault-led", year:1, kind:"fault", title:"Fault: the LED won't light", blurb:"Find out why nothing lights up.", board:[16,11],
+ intro:"<p>The switch is on, but the LED will not light. Find the fault and fix it.</p><p class='tag'>Tip: tap the LED to see its readings.</p>",
+ start:{parts:[["battery",3,6,1,{v:9,lock:true}],["switch",6,3,0,{},{closed:true}],["resistor",10,3,0,{r:470}],["led",13,6,1,{c:"red",f:true}]], wires:SWITCHED_LED.wires}, palette:{},
+ goals:[{t:"The LED lights when the switch is on", f:function(c){ return safeLit(sim(setAll("switch","closed",true))); }},
+        {t:"The LED is off when the switch is off", f:function(c,h){ return safeLit(sim(setAll("switch","closed",true))) && !h.lit(sim(setAll("switch","closed",false))); }}],
+ hint:"The LED is the wrong way round. Tap it and press <b>Flip</b>.", well:"LEDs only work one way round: + (anode) towards the battery's +."},
+
+{id:"y1-fault-blow", year:1, kind:"fault", title:"Fault: the LED keeps blowing", blurb:"Why does it blow every time?", board:[16,11],
+ intro:"<p>This LED blew the moment the circuit was switched on. Work out why, fix the circuit, then press <b>Replace blown parts</b> to fit a new LED.</p>",
+ start:{parts:[["battery",3,6,1,{v:9,lock:true}],["switch",6,3,0,{},{closed:true}],["led",13,6,1,{c:"blue"},{blown:true}]], wires:[[[3,4],[3,3],[5,3]],[[7,3],[13,3],[13,5]],[[13,7],[13,9],[3,9],[3,8]]]},
+ palette:{resistor:1}, defaults:{resistor:{r:470}},
+ goals:[{t:"The LED lights", f:function(c,h){ return h.lit(c); }},{t:"The current is safe (5 to 25 mA)", f:function(c){ return safeLit(c); }}],
+ hint:"There is no resistor! Delete a wire (🗑 tool), add a resistor in its place and wire it in series with the LED.", well:"Without a resistor, an LED lets through far too much current and burns out."},
+
+{id:"y1-fault-gap", year:1, kind:"fault", title:"Fault: nothing works", blurb:"Find the breaks in the circuit.", board:[16,11],
+ intro:"<p>This circuit has <b>two</b> faults. Nothing happens when the switch is on. Fix it.</p><p class='tag'>Look carefully at every connection.</p>",
+ start:{parts:[["battery",3,6,1,{v:9,lock:true}],["switch",6,3,0,{},{closed:true}],["resistor",10,3,0,{r:470}],["led",13,6,1,{c:"green"}]],
+   wires:[[[3,4],[3,3],[5,3]],[[7,3],[9,3]],[[11,3],[12,3]],[[13,3],[13,5]],[[13,7],[13,9],[3,9]]]}, palette:{},
+ goals:[{t:"The LED lights when the switch is on", f:function(c){ return safeLit(sim(setAll("switch","closed",true))); }},
+        {t:"No loose ends: every connection is joined", f:function(c){ var u = window.CircuitEngine.terminalUse(c); return Object.keys(u).every(function(k){ return u[k] >= 2; }); }}],
+ hint:"The red rings show loose ends. Use the wire tool to join (12,3) to (13,3), and the end of the bottom wire to the battery's − terminal.",
+ well:"A complete circuit needs every connection joined. A tiny gap stops all the current."},
+
+{id:"y1-diode", year:1, kind:"build", title:"One-way protection", blurb:"Use a diode to protect a circuit.", board:[16,11],
+ intro:"<p>A diode only lets current flow <b>one way</b>. Some gadgets use one so they don't get damaged if the batteries go in backwards.</p><p>Add the diode so the motor turns, but <b>won't</b> turn if the battery is put in backwards. Test it: tap the battery and press <b>Flip</b>.</p>",
+ start:{parts:[["battery",3,6,1,{v:9}],["motor",12,6,1]]}, palette:{diode:1},
+ goals:[{t:"The motor turns", f:function(c){ return has(c,"diode") && Math.abs(motorSpeed(c)) > 0; }},
+        {t:"It won't turn with the battery backwards", f:function(c){ return has(c,"diode") && Math.abs(motorSpeed(c)) > 0 && motorSpeed(sim(function(k){ k.parts.forEach(function(p){ if(p.t==="battery") p.f = !p.f; }); })) === 0; }}],
+ hint:"Put the diode in series with the motor. Current flows from the anode to the cathode (the end with the band), so the band should face the battery's − side. If the motor stops, flip the diode.",
+ well:"The diode blocks current the wrong way, protecting the circuit."},
+
+{id:"y1-night", year:1, kind:"explore", title:"How does a night light work?", blurb:"Explore a real sensing circuit.", board:[15,11], lockAll:true, light:0.85,
+ intro:"<p>This is a night light. Use the <b>light slider</b> (or <b>Cover the LDR</b>) and watch what happens. Tap the parts to see their readings. Then answer the questions.</p>",
+ start:NIGHT,
+ goals:[{t:"Make it dark enough for the LED to come on", sticky:true, f:function(c,h){ return h.lit(c) && h.env().light < 0.55; }}],
+ questions:[{q:"When it gets dark, what does the LED do?", o:["It turns on","It turns off","Nothing changes"], a:0, e:"That's what a night light does: it comes on in the dark."},
+            {q:"Which part senses the light?", o:["The LDR","The transistor","The potentiometer","The LED"], a:0, e:"LDR stands for light-dependent resistor."},
+            {q:"When it gets dark, the LDR's resistance…", o:["goes up","goes down","stays the same"], a:0, e:"Tap the LDR in bright and dark light and compare its resistance."},
+            {q:"What is the potentiometer for?", o:["Setting how dark it must be before the LED comes on","Making the LED brighter","Stopping the battery going flat"], a:0, e:"Turn its knob and the switching point changes. You'll build one in 2nd year."}],
+ well:"Sensor → process → output: the LDR senses, the transistor switches, the LED lights."},
+
+/* ===================== 2nd YEAR ===================== */
+{id:"y2-ohm", year:2, kind:"explore", title:"Ohm's law with a meter", blurb:"Measure, then calculate a mystery resistor.", board:[14,10], lockAll:true, tool:"meter",
+ init:function(){ var r = [680,1000,1500,2200,3300,4700][Math.floor(Math.random()*6)]; this.start.parts[1][4].r = r; },
+ intro:"<p>The resistor's value is hidden. Use the <b>🔎 meter</b> to measure, then use Ohm's law to work it out.</p><p class='tag'>Voltage: tap the top end of the resistor (red probe), then the bottom end (black probe). Current: tap the resistor itself.</p>",
+ start:{parts:[["battery",3,5,1,{v:9}],["resistor",10,5,1,{r:1000,label:"R = ?"}]], wires:[[[3,3],[3,2],[10,2],[10,4]],[[10,6],[10,8],[3,8],[3,7]]]},
+ goals:[],
+ questions:[{q:"What voltage did you measure across the resistor?", num:function(c){ var p = c.parts.filter(function(x){ return x.t==="resistor"; })[0]; return Math.abs(p.r.v); }, unit:"V", tol:0.04, ok:"Correct."},
+            {q:"What current flows through it?", num:function(c){ var p = c.parts.filter(function(x){ return x.t==="resistor"; })[0]; return Math.abs(p.r.i) * 1000; }, unit:"mA", tol:0.06, ok:"Correct."},
+            {q:"Use R = V ÷ I to work out the resistance. (Change mA to A first: divide by 1000.)", num:function(c){ return c.parts.filter(function(x){ return x.t==="resistor"; })[0].p.r; }, unit:"Ω", tol:0.07, ok:"Correct! Now switch to Real parts and check it against the colour bands."}],
+ well:"V = I × R lets you work out any one of the three if you know the other two."},
+
+{id:"y2-dark", year:2, kind:"s2b", title:"Build a night light", blurb:"LDR, potentiometer and transistor.", board:[15,11],
+ intro:"<p>Build the night light from the target schematic. It should come on when it's <b>dark</b> and go off when it's <b>bright</b>.</p><p>Use the <b>light slider</b> to test it, and turn the potentiometer to adjust when it switches.</p>",
+ target:NIGHT, palette:{battery:1, pot:1, ldr:1, resistor:2, npn:1, led:1}, defaults:{pot:{r:100000}, resistor:{r:1000}, led:{c:"yellow"}},
+ goals:[{t:"The LED comes on when it's dark", f:function(c,h){ return has(c,"ldr") && h.lit(sim(lightIs(0.1))); }},
+        {t:"The LED goes off when it's bright", f:function(c,h){ return has(c,"ldr") && h.lit(sim(lightIs(0.1))) && !h.lit(sim(lightIs(0.92))); }},
+        {t:"The LED current is safe", f:function(c){ return safeLit(sim(lightIs(0.1))); }}],
+ hint:"The potentiometer and LDR make a voltage divider: pot on top (to +), LDR on the bottom (to −). The middle goes through a 1 kΩ resistor to the transistor's base. The LED and a 470 Ω resistor go between + and the collector. The emitter goes to −.",
+ well:"In the dark the LDR's resistance rises, the base voltage rises, and the transistor switches the LED on."},
+
+{id:"y2-heat", year:2, kind:"s2b", title:"Design a heat alarm", blurb:"A buzzer that sounds when it gets hot.", board:[15,11], targetHidden:true,
+ intro:"<p>Design a heat alarm: the buzzer should sound when it gets <b>hot</b> (70 °C) and stay silent at room temperature (20 °C).</p><p>It works like the night light, but with a thermistor. Think: where should the thermistor go? Try it yourself first. The schematic is there if you need it.</p>",
+ target:HEAT, palette:{battery:1, therm:1, pot:1, resistor:1, npn:1, buzzer:1}, defaults:{pot:{r:1000}, resistor:{r:1000}},
+ goals:[{t:"The buzzer sounds at 70 °C", f:function(c,h){ return has(c,"therm") && h.buzz(sim(tempIs(70))); }},
+        {t:"It is silent at 20 °C", f:function(c,h){ return has(c,"therm") && h.buzz(sim(tempIs(70))) && !h.buzz(sim(tempIs(20))); }}],
+ hint:"A thermistor's resistance falls as it heats up. Put it on the <b>top</b> of the divider (to +) and the potentiometer on the bottom, so the base voltage rises when it gets hot.",
+ well:"Swapping the sensor's position in the divider swaps when the output comes on."},
+
+{id:"y2-fault-dark", year:2, kind:"fault", title:"Fault: the night light is backwards", blurb:"It comes on in the light. Fix it.", board:[15,11], light:0.85,
+ intro:"<p>This 'night light' comes on when it's bright and goes off in the dark. Fix it so it works properly.</p>",
+ start:NIGHT_BACK, palette:{},
+ goals:[{t:"The LED comes on when it's dark", f:function(c,h){ return h.lit(sim(lightIs(0.1))); }},
+        {t:"The LED goes off when it's bright", f:function(c,h){ return h.lit(sim(lightIs(0.1))) && !h.lit(sim(lightIs(0.92))); }}],
+ hint:"The LDR and the potentiometer are in each other's places. Swap them: the potentiometer goes on top (to +) and the LDR on the bottom (to −).",
+ well:"The order of the parts in a voltage divider decides whether the output comes on in the light or the dark."},
+
+{id:"y2-motor", year:2, kind:"s2b", title:"Forwards and backwards", blurb:"Reverse a motor with a DPDT switch.", board:[18,11],
+ intro:"<p>Build the motor reversing circuit from the target schematic. Tap the DPDT switch to flip between A and B: the motor should change direction.</p><p class='tag'>The two crossed wires are the clever bit. They swap + and − over.</p>",
+ target:REVERSE, palette:{battery:1, dpdt:1, motor:1}, defaults:{battery:{v:6}},
+ goals:[{t:"The motor turns with the switch at A", f:function(c){ return has(c,"dpdt") && motorSpeed(sim(setAll("dpdt","pos",0))) !== 0; }},
+        {t:"It turns the other way at B", f:function(c){ var a = motorSpeed(sim(setAll("dpdt","pos",0))), b = motorSpeed(sim(setAll("dpdt","pos",1))); return has(c,"dpdt") && a !== 0 && b !== 0 && (a > 0) !== (b > 0); }}],
+ hint:"Join the battery to A1 and A2. Cross-connect A1 to B2 and A2 to B1. The motor goes between P1 and P2 (the middle pins).",
+ well:"Reversing the current through a DC motor reverses its direction."},
+
+{id:"y2-limit", year:2, kind:"explore", title:"Stop at the ends", blurb:"Limit switches and diodes on a motor drive.", board:[23,15], lockAll:true,
+ intro:"<p>This motor drive moves a carriage along a rail. A <b>limit switch</b> at each end stops the motor when the carriage gets there. Flip the DPDT switch to drive it back and forth, and watch the current flow.</p>",
+ start:LIMITS,
+ goals:[{t:"Drive the carriage to the right end", sticky:true, f:function(c){ var t = track(c); return t && t.s.x >= 0.995; }},
+        {t:"Drive it back to the left end", sticky:true, f:function(c){ var t = track(c); return t && t.s.x <= 0.005; }}],
+ questions:[{q:"What happens when the carriage reaches an end?", o:["It stops","It bounces back","It keeps pushing and the motor stalls"], a:0, e:"The carriage presses the limit switch. Its NC contact opens and breaks the circuit to the motor."},
+            {q:"After it stops, what happens when you flip the DPDT switch?", o:["It moves back the other way","Nothing, it stays stopped","The diode blows"], a:0, e:"The diode across the pressed limit switch lets current flow the other way, so the motor can reverse away from the end."},
+            {q:"What is the job of each diode?", o:["To let the motor reverse away from a pressed limit switch","To make the motor faster","To stop the battery going flat"], a:0},
+            {q:"Where could you use a circuit like this?", o:["A sliding gate or a garage door","A torch","A doorbell"], a:0}],
+ well:"Limit switches are used wherever a motor must stop at a set position."},
+
+{id:"y2-latch", year:2, kind:"explore", title:"A latching alarm", blurb:"A relay that holds itself on.", board:[22,13], lockAll:true,
+ init:function(){ LV._latchOn = false; },
+ intro:"<p>This is a burglar alarm built with a <b>relay</b>. Press and release the push-to-make button (the 'door sensor'). Then try the push-to-break button. Watch the relay's contacts and the current.</p>",
+ start:LATCH,
+ goals:[{t:"Set the alarm off", sticky:true, f:function(c){ var r = relay(c); return r && r.s.on; }},
+        {t:"Reset it", sticky:true, f:function(c){ var r = relay(c); if(r && r.s.on) LV._latchOn = true; return LV._latchOn && r && !r.s.on; }}],
+ questions:[{q:"You press and let go of the push-to-make button. What happens?", o:["The alarm stays on","The alarm stops as soon as you let go","Nothing happens"], a:0, e:"It latches: it stays on after the button is released."},
+            {q:"Why does it stay on?", o:["The relay's own contact keeps the coil switched on","The battery is stuck","The buzzer holds it on"], a:0, e:"Contact COM1 → NO1 takes over from the button and keeps current flowing to the coil."},
+            {q:"How do you turn it off?", o:["Press the push-to-break button","Press the push-to-make button again","Wait for it to stop"], a:0, e:"Breaking the circuit drops the relay out, and it stays off until the next press."},
+            {q:"Why is this useful for a burglar alarm?", o:["It keeps ringing even after the door is closed again","It saves battery","It is quieter"], a:0}],
+ well:"A relay lets a small current switch a bigger one, and it can be wired to latch on."}
+];
+window.CIRCUIT_LEVELS = LV;
+window.CIRCUIT_EXAMPLES = [
+ {name:"Switched LED", c:SWITCHED_LED},
+ {name:"Night light (LDR and transistor)", c:NIGHT},
+ {name:"Heat alarm (thermistor)", c:HEAT},
+ {name:"Motor reversing (DPDT)", c:REVERSE},
+ {name:"Motor drive with limit switches", c:LIMITS, board:[23,15]},
+ {name:"Latching alarm (relay)", c:LATCH, board:[22,13]}
+];
+})();

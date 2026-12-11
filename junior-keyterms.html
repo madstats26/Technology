@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Key terms games: Junior Cycle</title>
+<meta name="description" content="Flip cards, a match-up race and fill the gap for Junior Cycle Applied Technology key terms.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.modes button{font:700 1rem Archivo,sans-serif;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:12px 8px;border-radius:4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.modes button span{font-size:1.5rem}
+.modes button small{font:600 .75rem "Public Sans",sans-serif;color:var(--mute)}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.modes button[aria-pressed="true"] small{color:var(--line)}
+.filters summary{font:700 .95rem Archivo,sans-serif;cursor:pointer;padding:6px 0}
+.filters .chips{margin:6px 0}
+.filters{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 4px;padding:2px 0}
+/* flip card */
+.flipwrap{perspective:1200px;margin:14px auto;max-width:560px}
+.flipcard{position:relative;height:250px;transform-style:preserve-3d;transition:transform .45s;cursor:pointer}
+.flipcard.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:2px solid var(--ink);border-radius:8px;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face .term{font:800 clamp(1.6rem,6vw,2.3rem) Archivo,sans-serif;line-height:1.1}
+.face .def{font-size:1.08rem;max-width:44ch}
+.face .tp{position:absolute;top:10px;left:12px;font:700 .72rem Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.face .hint{position:absolute;bottom:10px;font-size:.8rem;color:var(--mute)}
+.answer{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.answer .btn{min-width:150px;justify-content:center}
+.btn.learn{border-color:var(--warn);color:var(--warn)}
+.btn.got{border-color:var(--ok);color:var(--ok)}
+.dots{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.g{background:var(--ok)}.dots i.l{background:var(--warn)}.dots i.c{background:var(--ink)}
+/* match */
+.mgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px}
+@media (max-width:620px){.mgrid{grid-template-columns:1fr}.mterms{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:3;background:var(--card);padding:6px 0 2px;border-bottom:2px solid var(--line)}.mterms .tile{flex:1 1 40%;margin:0}}
+.tile{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:10px 12px;margin:0 0 8px;cursor:pointer;line-height:1.35;transition:opacity .3s,transform .15s}
+.tile.t{font:700 1rem Archivo,sans-serif}
+.tile.d{font-size:.9rem}
+.tile.sel{background:var(--hi);color:#14283c;border-color:#14283c;transform:scale(1.02)}
+.tile.ok{border-color:var(--ok);background:rgba(29,122,74,.14);opacity:.45;cursor:default}
+.tile.no{border-color:var(--bad);background:rgba(179,38,30,.12)}
+/* gap */
+.gapq{font-size:1.15rem;background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:18px;margin:10px 0}
+.gapq .blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--acc);margin:0 4px}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:520px){.gopts{grid-template-columns:1fr}}
+.gopts .opt{margin:0;font:700 1rem Archivo,sans-serif;text-align:center;padding:14px 8px}
+.timer{font:800 1.4rem Archivo,sans-serif}
+.result{text-align:center;padding:16px 6px}
+.result .big{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Applied Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="junior.html">Junior Cycle</a><span class="gt">&rsaquo;</span>Key terms games</p>
+<h1>Key terms <span>games</span></h1>
+<p class="lead">Learn the words you need for class, your projects and the exam. Pick a game and a topic.</p>
+
+<div class="modes" role="group" aria-label="Game">
+<button data-m="flip" aria-pressed="false"><span aria-hidden="true">🃏</span>Flip cards<small>Learn them</small></button>
+<button data-m="match" aria-pressed="false"><span aria-hidden="true">⚡</span>Match-up race<small>Beat the clock</small></button>
+<button data-m="gap" aria-pressed="false"><span aria-hidden="true">🎯</span>Fill the gap<small>Test yourself</small></button>
+</div>
+
+<details class="filters" id="filters" open>
+<summary>Choose topics and year <span class="tag" id="fcount"></span></summary>
+<div class="chips" id="ftopics" role="group" aria-label="Topics"></div>
+<div class="chips" id="fyear" role="group" aria-label="Year"></div>
+</details>
+
+<div class="panel" id="stage"></div>
+<p class="tag">Want to read the full list? See <a href="junior.html#terms">Key terms</a>. Your scores are saved on this device.</p>
+</div>
+<script src="assets/site.js"></script>
+<script src="data/jc-terms.js"></script>
+<script>
+(function(){
+"use strict";
+var T=TECH,$=T.$,TOPICS=["Design","Electronics","Control","Mechanisms","Materials","Structures","Energy","Society","Safety"];
+var sel=T.ld("tech-terms-filter",{topics:[],year:T.year()});
+if(["1","2","3"].indexOf(String(sel.year))<0)sel.year=null;
+var BOX=T.ld("tech-terms-box",{});            /* term -> level 0..5 for flip cards */
+var mode="flip", timers=[];
+function clearTimers(){timers.forEach(clearInterval);timers=[]}
+function pool(){return JC_TERMS.filter(function(t){
+  return (!sel.topics.length||sel.topics.indexOf(t[2])>=0)&&(!sel.year||t[3].indexOf(+sel.year)>=0)})}
+function renderFilters(){
+ $("ftopics").innerHTML='<button class="chip" data-t="" aria-pressed="'+(!sel.topics.length)+'">All topics</button>'+TOPICS.map(function(t){return '<button class="chip" data-t="'+t+'" aria-pressed="'+(sel.topics.indexOf(t)>=0)+'">'+t+'</button>'}).join("");
+ $("fyear").innerHTML=[["1","1st year"],["2","2nd year"],["3","3rd year"],["","All years"]].map(function(o){return '<button class="chip" data-y="'+o[0]+'" aria-pressed="'+((sel.year||"")===o[0])+'">'+o[1]+'</button>'}).join("");
+ [].forEach.call($("ftopics").children,function(b){b.onclick=function(){var t=b.dataset.t;if(!t)sel.topics=[];else{var i=sel.topics.indexOf(t);if(i>=0)sel.topics.splice(i,1);else sel.topics.push(t)}save()}});
+ [].forEach.call($("fyear").children,function(b){b.onclick=function(){sel.year=b.dataset.y||null;save()}});
+ $("fcount").textContent="("+pool().length+" terms)"}
+function save(){T.sv("tech-terms-filter",sel);renderFilters();start(mode)}
+function setMode(m){mode=m;[].forEach.call(document.querySelectorAll(".modes button"),function(b){b.setAttribute("aria-pressed",b.dataset.m===m)});
+ try{history.replaceState(null,"","#"+m)}catch(e){}start(m)}
+[].forEach.call(document.querySelectorAll(".modes button"),function(b){b.onclick=function(){setMode(b.dataset.m)}});
+function start(m){clearTimers();document.onkeydown=null;var p=pool();
+ if(p.length<4){$("stage").innerHTML='<p>There are only '+p.length+' terms in this choice. Pick more topics or "All years".</p>';return}
+ if(m==="flip")flip(p);else if(m==="match")match(p);else gap(p)}
+
+/* ================= FLIP CARDS ================= */
+function flip(p){
+ var reverse=T.ld("tech-terms-rev",false),size=Math.min(p.length,12);
+ var deck=T.shuffle(p).sort(function(a,b){return (BOX[a[0]]||0)-(BOX[b[0]]||0)}).slice(0,size);
+ var queue=deck.slice(),got=0,learning={},seen=0,status={};
+ function draw(){
+  if(!queue.length)return done();
+  var c=queue[0],front=reverse?'<div class="def">'+T.esc(c[1])+'</div>':'<div class="term">'+T.esc(c[0])+'</div>',back=reverse?'<div class="term">'+T.esc(c[0])+'</div>':'<div class="def">'+T.esc(c[1])+'</div>';
+  $("stage").innerHTML='<div class="gamebar"><div class="hud"><span>Cards left <b>'+queue.length+'</b></span><span>Got it <b>'+got+'</b></span></div>'+
+   '<label class="sw"><input type="checkbox" id="rev" '+(reverse?"checked":"")+'> Show the definition first</label></div>'+
+   '<div class="dots">'+deck.map(function(d){var s=status[d[0]];return '<i class="'+(s==="g"?"g":s==="l"?"l":d===c?"c":"")+'"></i>'}).join("")+'</div>'+
+   '<div class="flipwrap"><div class="flipcard" id="fc" tabindex="0" role="button" aria-label="Flip the card"><div class="face front"><span class="tp">'+c[2]+'</span>'+front+'<span class="hint">Tap to flip</span></div><div class="face back"><span class="tp">'+c[2]+'</span>'+back+'</div></div></div>'+
+   '<div class="answer" id="ans" style="visibility:hidden"><button class="btn learn" id="bl">↺ Still learning</button><button class="btn got" id="bg">✓ Got it</button></div>'+
+   '<p class="tag center">Say the answer in your head first, then flip. Keys: space to flip, 1 still learning, 2 got it.</p>';
+  var fc=$("fc");function fl(){fc.classList.toggle("flipped");$("ans").style.visibility="visible"}
+  fc.onclick=fl;
+  $("rev").onchange=function(){reverse=this.checked;T.sv("tech-terms-rev",reverse);draw()};
+  $("bl").onclick=function(){status[c[0]]="l";learning[c[0]]=1;BOX[c[0]]=0;T.sv("tech-terms-box",BOX);queue.shift();queue.splice(Math.min(3,queue.length),0,c);draw()};
+  $("bg").onclick=function(){if(status[c[0]]!=="l")got++;status[c[0]]="g";BOX[c[0]]=Math.min(5,(BOX[c[0]]||0)+1);T.sv("tech-terms-box",BOX);queue.shift();draw()};
+  document.onkeydown=function(e){if(e.target.tagName==="INPUT")return;if(e.key===" "){e.preventDefault();fl()}else if(e.key==="1"&&$("ans").style.visibility==="visible")$("bl").click();else if(e.key==="2"&&$("ans").style.visibility==="visible")$("bg").click()}}
+ function done(){document.onkeydown=null;
+  var n=Object.keys(learning).length;T.record("terms-flip",{score:got});T.award("terms-first");
+  var known=Object.keys(BOX).filter(function(k){return BOX[k]>=1}).length;if(known>=40)T.award("terms-master");
+  $("stage").innerHTML='<div class="result"><div class="big">'+got+' / '+deck.length+'</div><p>right first time.'+(n?' You practised <b>'+n+'</b> card'+(n>1?'s':'')+' until you got '+(n>1?'them':'it')+'.':' Perfect round!')+'</p>'+
+   '<p class="tag">You have marked '+known+' of '+JC_TERMS.length+' key terms as known. Cards you find hard come up first next time.</p>'+
+   '<p><button class="btn cta" id="again">Next 12 cards</button> <button class="btn" id="tomatch">Try the match-up race</button></p></div>';
+  $("again").onclick=function(){flip(pool())};$("tomatch").onclick=function(){setMode("match")}}
+ draw()}
+
+/* ================= MATCH-UP RACE ================= */
+function match(p){
+ if(p.length<6){$("stage").innerHTML="<p>Match-up needs at least 6 terms. Pick more topics.</p>";return}
+ var set=T.shuffle(p).slice(0,6),terms=T.shuffle(set),defs=T.shuffle(set),pick=null,matched=0,pen=0,t0=null,best=T.game("terms-match").best;
+ $("stage").innerHTML='<div class="gamebar"><div class="hud"><span>Time <b class="timer" id="tm">0.0</b>s</span><span>Matched <b id="mc">0</b>/6</span>'+(best!==undefined?'<span>Best <b>'+best+'</b>s</span>':'')+'</div><span class="tag">Wrong match: +5 seconds</span></div>'+
+  '<p class="tag" style="margin-top:0">Tap a term, then tap its definition. The clock starts on your first tap.</p>'+
+  '<div class="mgrid"><div class="mterms">'+terms.map(function(t,i){return '<button class="tile t" data-k="'+i+'">'+T.esc(t[0])+'</button>'}).join("")+'</div>'+
+  '<div class="mdefs">'+defs.map(function(t){return '<button class="tile d" data-k="'+terms.indexOf(t)+'">'+T.esc(t[1])+'</button>'}).join("")+'</div></div>';
+ function tick(){$("tm").textContent=((Date.now()-t0)/1000+pen).toFixed(1)}
+ function startClock(){if(t0)return;t0=Date.now();timers.push(setInterval(tick,100))}
+ [].forEach.call($("stage").querySelectorAll(".tile"),function(b){b.onclick=function(){
+  if(b.classList.contains("ok"))return;startClock();
+  if(!pick||pick.classList.contains(b.classList.contains("t")?"t":"d")){if(pick)pick.classList.remove("sel");pick=b;b.classList.add("sel");return}
+  if(pick.dataset.k===b.dataset.k){[pick,b].forEach(function(x){x.classList.remove("sel");x.classList.add("ok");x.disabled=true});pick=null;matched++;$("mc").textContent=matched;if(matched===6)finish()}
+  else{var a=pick;pen+=5;[a,b].forEach(function(x){x.classList.add("no","shake")});setTimeout(function(){[a,b].forEach(function(x){x.classList.remove("no","shake","sel")})},450);pick=null;tick()}}});
+ function finish(){clearTimers();var t=+(((Date.now()-t0)/1000)+pen).toFixed(1),g=T.record("terms-match",{score:t,best:"low",unit:"s"});if(t<30)T.award("match-fast");
+  setTimeout(function(){$("stage").innerHTML='<div class="result"><div class="big">'+t+' s</div><p>'+(g.newBest?'🎉 New personal best!':'Your best is '+g.best+' s.')+(pen?' Including '+pen+' s of penalties.':' No wrong matches!')+'</p>'+
+   '<h3>The six you matched</h3><div style="text-align:left">'+set.map(function(s){return '<p style="margin:6px 0"><b>'+T.esc(s[0])+'</b>: '+T.esc(s[1])+'</p>'}).join("")+'</div>'+
+   '<p><button class="btn cta" id="again">Race again</button></p></div>';$("again").onclick=function(){match(pool())}},500)}}
+
+/* ================= FILL THE GAP ================= */
+function gap(p){
+ var n=10,qs=T.shuffle(p).slice(0,Math.min(n,p.length)),i=0,right=0,streak=0,beststreak=0,review=[];
+ function mask(def,term){var re=new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");return T.esc(def).replace(re,'<span class="blank"></span>')}
+ function q(){
+  if(i>=qs.length)return done();
+  var c=qs[i],same=JC_TERMS.filter(function(t){return t!==c&&t[2]===c[2]}),other=JC_TERMS.filter(function(t){return t!==c&&t[2]!==c[2]});
+  var wrong=T.shuffle(same).slice(0,3);if(wrong.length<3)wrong=wrong.concat(T.shuffle(other).slice(0,3-wrong.length));
+  var opts=T.shuffle(wrong.concat([c]));
+  $("stage").innerHTML='<div class="gamebar"><div class="hud"><span>Question <b>'+(i+1)+'</b>/'+qs.length+'</span><span>Score <b>'+right+'</b></span><span>Streak <b>'+streak+'</b>'+(streak>=3?' 🔥':'')+'</span></div><span class="tag">'+c[2]+'</span></div>'+
+   '<div class="gapq"><span class="blank"></span>: '+mask(c[1],c[0])+'</div><p class="tag" style="margin:0 0 8px">Which key term fills the gap?</p>'+
+   '<div class="gopts">'+opts.map(function(o,j){return '<button class="opt" data-j="'+j+'">'+T.esc(o[0])+'</button>'}).join("")+'</div><div id="fb"></div>';
+  [].forEach.call($("stage").querySelectorAll(".gopts .opt"),function(b){b.onclick=function(){
+   var pickd=opts[+b.dataset.j],ok=pickd===c;
+   [].forEach.call($("stage").querySelectorAll(".gopts .opt"),function(x){x.disabled=true;if(opts[+x.dataset.j]===c)x.classList.add("right")});
+   if(ok){right++;streak++;beststreak=Math.max(beststreak,streak);if(streak>=10)T.award("gap-streak")}else{b.classList.add("wrong","shake");streak=0;review.push(c)}
+   $("fb").innerHTML='<p class="'+(ok?'good':'badc')+'"><b>'+(ok?'Correct!':'Not quite.')+'</b> '+(ok?'':'It was <b>'+T.esc(c[0])+'</b>. ')+(ok?'':'<br><span class="tag">'+T.esc(pickd[0])+': '+T.esc(pickd[1])+'</span>')+'</p><button class="btn cta" id="nx">'+(i+1<qs.length?'Next':'See my score')+'</button>';
+   $("nx").focus();$("nx").onclick=function(){i++;q()}}});
+  document.onkeydown=function(e){var k=+e.key;if(k>=1&&k<=4){var b=$("stage").querySelectorAll(".gopts .opt")[k-1];if(b&&!b.disabled)b.click()}}}
+ function done(){document.onkeydown=null;var g=T.record("terms-gap",{score:right,unit:"/"+qs.length});
+  $("stage").innerHTML='<div class="result"><div class="big">'+right+' / '+qs.length+'</div><p>Best streak this round: <b>'+beststreak+'</b>'+(g.newBest&&g.plays>1?' · 🎉 New best score!':'')+'</p>'+
+   (review.length?'<h3>Learn these ones</h3><div style="text-align:left">'+review.map(function(s){return '<p style="margin:6px 0"><b>'+T.esc(s[0])+'</b>: '+T.esc(s[1])+'</p>'}).join("")+'</div>':'<p>Full marks. Brilliant!</p>')+
+   '<p><button class="btn cta" id="again">Another 10</button></p></div>';$("again").onclick=function(){gap(pool())}}
+ q()}
+
+renderFilters();
+var h=location.hash.slice(1);setMode(["flip","match","gap"].indexOf(h)>=0?h:"flip");
+if(window.innerWidth<620)$("filters").open=false;
+})();
+</script>
+</body>
+</html>
