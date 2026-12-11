@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Logic gates lab: Junior Cycle</title>
+<meta name="description" content="Explore AND, OR, NOT, NAND and NOR gates, crack mystery gates, solve real-life control puzzles and build logic circuits.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lg svg{display:block;width:100%;height:auto;max-height:430px;user-select:none;-webkit-user-select:none}
+.w0{stroke:#a3acb5;stroke-width:5;fill:none;stroke-linecap:round}
+.w1{stroke:#e0281d;stroke-width:6;fill:none;stroke-linecap:round;stroke-dasharray:10 8;animation:flow .6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.gbody{fill:#fff;stroke:#14283c;stroke-width:3.5;stroke-linejoin:round}
+.gtxt{font:800 15px Archivo,sans-serif;fill:#14283c}
+.mbox{fill:#14283c;stroke:#14283c;stroke-width:3}
+.mq{font:800 40px Archivo,sans-serif;fill:#f5c400}
+.inbtn{cursor:pointer}
+.inbtn rect{stroke:#14283c;stroke-width:3}
+.inbtn.on rect{fill:#e0281d}.inbtn.off rect{fill:#e6eaee}
+.inbtn text{font:800 22px Archivo,sans-serif;pointer-events:none}
+.inbtn.on text{fill:#fff}.inbtn.off text{fill:#14283c}
+.inlbl{font:700 13px Archivo,sans-serif;fill:#14283c}
+.lamp{stroke:#14283c;stroke-width:3}
+.lamp.on{fill:#ffd400}.lamp.off{fill:#e6eaee}
+.halo{fill:#ffd400;opacity:.35}
+.tt{border-collapse:collapse;font:700 1.05rem Archivo,sans-serif;text-align:center;width:auto;min-width:220px}
+.tt th,.tt td{border:2px solid var(--ink);padding:6px 14px;text-align:center}
+.tt tr.cur td{background:rgba(245,196,0,.35)}
+.tt td.q{color:var(--mute)}
+.tt td.one{color:var(--bad)}
+.tt td.ok{background:rgba(29,122,74,.15)}.tt td.bad{background:rgba(179,38,30,.15)}
+.gpick{display:flex;flex-wrap:wrap;gap:6px}
+.slotbox{fill:#fff8d6;stroke:#b38600;stroke-width:3;stroke-dasharray:8 5;cursor:pointer}
+.slotbox.filled{fill:#fff;stroke:#14283c;stroke-dasharray:none}
+.slotq{font:800 14px Archivo,sans-serif;fill:#b38600;pointer-events:none}
+.pz{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:8px 0}
+.pz button{font:700 .85rem Archivo,sans-serif;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:8px;cursor:pointer}
+.pz button[aria-pressed="true"]{border-color:var(--ink);background:var(--bg)}
+.pz button.done::after{content:" ✓";color:var(--ok)}
+.story{font-size:1.05rem}
+.sbx{border:2px solid var(--ink);border-radius:8px;background:#fbfaf6;overflow:hidden}
+.sbx svg{touch-action:none;max-height:560px}
+.blk rect.b{fill:#fff;stroke:#14283c;stroke-width:2.5}
+.blk.sel rect.b{stroke:#0b6e99;stroke-width:4}
+.blk text{font:700 12px Archivo,sans-serif;fill:#14283c;pointer-events:none}
+.port{fill:#fff;stroke:#14283c;stroke-width:2.5;cursor:crosshair}
+.port.v1{fill:#e0281d}
+.port.armed{fill:#0b6e99}
+.bwire{fill:none;stroke-width:5;stroke-linecap:round;cursor:pointer}
+.bwire.v0{stroke:#a3acb5}.bwire.v1{stroke:#e0281d;stroke-dasharray:10 8;animation:flow .6s linear infinite}
+.bwire.sel{stroke:#0b6e99}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.spin{animation:sp 1s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Applied Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="junior.html">Junior Cycle</a><span class="gt">&rsaquo;</span><a href="junior-logic.html">Logic gates</a><span class="gt">&rsaquo;</span>Lab</p>
+<h1>Logic gates <span>lab</span></h1>
+<p class="lead">A logic gate makes a decision from its inputs. 1 means on (yes), 0 means off (no). Red wires are carrying a 1.</p>
+<nav class="tabs" aria-label="Logic lab sections">
+<a href="#explore">Gate explorer</a><a href="#mystery">Mystery gate</a><a href="#puzzles">Real-life puzzles</a><a href="#sandbox">Sandbox</a>
+</nav>
+
+<section class="view" id="explore">
+<div class="panel">
+<div class="gpick chips" id="egates" role="group" aria-label="Choose a gate"></div>
+<div class="two-col lg">
+<div><svg id="esvg" viewBox="0 0 560 260" role="img" aria-label="Logic gate with inputs and output lamp"></svg>
+<p class="tag center">Tap A and B to switch them between 0 and 1.</p></div>
+<div><h3 style="margin-top:0">Truth table</h3><div id="ett"></div><p id="erule"></p><p class="tag" id="eex"></p></div>
+</div>
+</div>
+</section>
+
+<section class="view" id="mystery">
+<div class="panel">
+<div class="gamebar"><div class="hud"><span>Found <b id="mfound">0</b></span><span>Streak <b id="mstreak">0</b></span></div><span class="tag">Test every combination, then name the gate</span></div>
+<div class="two-col lg">
+<div><svg id="msvg" viewBox="0 0 560 260" role="img" aria-label="Mystery gate"></svg></div>
+<div><h3 style="margin-top:0">Your truth table</h3><div id="mtt"></div>
+<p><b>Which gate is hiding in the box?</b></p><div class="gpick" id="mopts"></div><div class="fbk" id="mfb" aria-live="polite"></div></div>
+</div>
+</div>
+</section>
+
+<section class="view" id="puzzles">
+<div class="panel">
+<p style="margin-top:0">Each puzzle is a real control system. Put the right gate in each <b>?</b> box, test it with the inputs, then press <b>Check my design</b>.</p>
+<div class="pz" id="plist"></div>
+</div>
+<div class="panel" id="pbox"></div>
+</section>
+
+<section class="view" id="sandbox">
+<div class="panel">
+<p style="margin-top:0">Build your own logic system. Add blocks, then connect them: tap an <b>output</b> dot (right side), then an <b>input</b> dot (left side). Tap inputs to switch them on and off. Drag blocks to move them.</p>
+<div class="pal" id="spal"></div>
+<div class="brow" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="btn small" id="sdel">🗑 Delete selected</button><button class="btn small" id="sclear">Clear all</button><button class="btn small" id="sex">Load an example</button></div>
+<div class="sbx"><svg id="ssvg" viewBox="0 0 960 520" class="lab-svg" role="img" aria-label="Logic sandbox"></svg></div>
+<p class="tag">Your design is saved on this device.</p>
+</div>
+</section>
+</div>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+"use strict";
+var T=TECH,$=T.$,esc=T.esc,NS="http://www.w3.org/2000/svg";
+var GATES={AND:{f:function(a,b){return a&&b},d:"The output is 1 only when A AND B are both 1.",x:"Example: a machine that only runs when both safety buttons are pressed."},
+ OR:{f:function(a,b){return a||b},d:"The output is 1 when A OR B (or both) is 1.",x:"Example: a doorbell that rings from the front door or the back door."},
+ NOT:{f:function(a){return !a},one:true,d:"The output is the opposite of the input. 1 gives 0, and 0 gives 1.",x:"Example: a fridge light that is on when the door is NOT closed."},
+ NAND:{f:function(a,b){return !(a&&b)},d:"NOT AND: the output is 0 only when both inputs are 1. Otherwise it is 1.",x:"Example: a warning light that is on unless both tanks are full."},
+ NOR:{f:function(a,b){return !(a||b)},d:"NOT OR: the output is 1 only when neither input is 1.",x:"Example: a fan that runs only when neither window is open."},
+ XOR:{f:function(a,b){return a!==b},d:"Exclusive OR: the output is 1 when the inputs are different.",x:"Example: a landing light with a switch upstairs and downstairs."}};
+var ORDER=["AND","OR","NOT","NAND","NOR"];
+var PG=T.ld("tech-logic",{tables:{},found:0,puzzles:{}});
+function save(){T.sv("tech-logic",PG)}
+
+/* ---------- gate symbol (ANSI) in a 110 x 80 box; inputs at y 20/60 (or 40), output at (110,40) ---------- */
+function gateBody(name){
+ var bub=function(x){return '<circle cx="'+x+'" cy="40" r="7" class="gbody"/>'};
+ switch(name){
+  case "AND":return '<path class="gbody" d="M20 6 H55 A34 34 0 0 1 55 74 H20 Z"/>';
+  case "NAND":return '<path class="gbody" d="M20 6 H50 A34 34 0 0 1 50 74 H20 Z"/>'+bub(91);
+  case "OR":return '<path class="gbody" d="M14 6 Q58 6 92 40 Q58 74 14 74 Q34 40 14 6 Z"/>';
+  case "NOR":return '<path class="gbody" d="M10 6 Q52 6 84 40 Q52 74 10 74 Q30 40 10 6 Z"/>'+bub(91);
+  case "XOR":return '<path class="gbody" d="M20 6 Q60 6 92 40 Q60 74 20 74 Q40 40 20 6 Z"/><path d="M10 6 Q30 40 10 74" fill="none" stroke="#14283c" stroke-width="3.5"/>';
+  case "NOT":return '<path class="gbody" d="M22 10 L80 40 L22 70 Z"/>'+bub(88);
+  case "BUF":return '<path d="M0 40 H110" class="gbody" style="fill:none"/>';
+ }
+ return "";
+}
+function wire(d,v){return '<path d="'+d+'" class="'+(v?"w1":"w0")+'"/>'}
+function inBtn(x,y,v,label,id){return '<g class="inbtn '+(v?"on":"off")+'" data-in="'+id+'" transform="translate('+x+','+y+')" role="button" tabindex="0" aria-label="Input '+label+' is '+(v?1:0)+'"><rect x="-26" y="-22" width="52" height="44" rx="8"/><text y="8" text-anchor="middle">'+(v?1:0)+'</text></g><text x="'+x+'" y="'+(y-30)+'" text-anchor="middle" class="inlbl">'+label+'</text>'}
+function lamp(x,y,v,label){return (v?'<circle cx="'+x+'" cy="'+y+'" r="40" class="halo"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="24" class="lamp '+(v?"on":"off")+'"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" class="gtxt">'+(v?1:0)+'</text><text x="'+x+'" y="'+(y-34)+'" text-anchor="middle" class="inlbl">'+label+'</text>'}
+function oneGateSvg(name,a,b,mystery){
+ var one=name&&GATES[name]&&GATES[name].one,out=name?(GATES[name].f(a,b)?1:0):0,s='';
+ var gx=230,gy=90,sc=1.3,inA=one?gy+40*sc:gy+20*sc,inB=gy+60*sc,outY=gy+40*sc,outX=gx+110*sc;
+ s+=wire("M100 "+(one?inA:80)+" H160 V"+inA+" H"+(gx+16),a);
+ if(!one)s+=wire("M100 180 H160 V"+inB+" H"+(gx+16),b);
+ s+=wire("M"+(outX-4)+" "+outY+" H450",out);
+ s+=inBtn(70,one?inA:80,a,"A","a");if(!one)s+=inBtn(70,180,b,"B","b");
+ if(mystery)s+='<rect class="mbox" x="'+(gx+10)+'" y="'+gy+'" width="'+(100*sc)+'" height="'+(80*sc)+'" rx="10"/><text x="'+(gx+10+50*sc)+'" y="'+(gy+40*sc+14)+'" text-anchor="middle" class="mq">?</text>';
+ else s+='<g transform="translate('+gx+','+gy+') scale('+sc+')">'+gateBody(name)+'</g><text x="'+(gx+55*sc)+'" y="'+(gy-12)+'" text-anchor="middle" class="gtxt">'+name+'</text>';
+ s+=lamp(490,outY,out,"Output");
+ return s;
+}
+function bindInputs(svg,cb){[].forEach.call(svg.querySelectorAll("[data-in]"),function(g){var go=function(){cb(g.dataset.in)};g.onclick=go;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}})}
+function truthTable(one,seen,cur,extra){
+ var rows=one?[[0]]:[[0,0],[0,1],[1,0],[1,1]];if(one)rows=[[0],[1]];
+ return '<table class="tt"><tr>'+(one?'<th>A</th>':'<th>A</th><th>B</th>')+'<th>Output</th>'+(extra?'<th></th>':'')+'</tr>'+rows.map(function(r){var k=r.join(""),v=seen[k];
+  return '<tr class="'+(k===cur?"cur":"")+'">'+r.map(function(x){return '<td>'+x+'</td>'}).join("")+'<td class="'+(v===undefined?"q":v?"one":"")+(extra&&extra[k]!==undefined?(extra[k]?" ok":" bad"):"")+'">'+(v===undefined?"?":v)+'</td>'+(extra?'<td>'+(extra[k]===undefined?'':extra[k]?'✓':'✗')+'</td>':'')+'</tr>'}).join("")+'</table>'}
+
+/* ================= EXPLORER ================= */
+var ex={g:"AND",a:0,b:0,seen:{}};
+function explore(){
+ $("egates").innerHTML=ORDER.concat(["XOR"]).map(function(g){return '<button class="chip" data-g="'+g+'" aria-pressed="'+(g===ex.g)+'">'+g+(g==="XOR"?' <span class="tag">extra</span>':'')+(PG.tables[g]?' ✓':'')+'</button>'}).join("");
+ [].forEach.call($("egates").children,function(b){b.onclick=function(){ex={g:b.dataset.g,a:0,b:0,seen:{}};explore()}});
+ var one=GATES[ex.g].one,k=one?String(ex.a):ex.a+""+ex.b,out=GATES[ex.g].f(ex.a,ex.b)?1:0;ex.seen[k]=out;
+ $("esvg").innerHTML=oneGateSvg(ex.g,ex.a,ex.b,false);
+ bindInputs($("esvg"),function(w){if(w==="a")ex.a=1-ex.a;else ex.b=1-ex.b;explore()});
+ $("ett").innerHTML=truthTable(one,ex.seen,k);
+ var full=Object.keys(ex.seen).length===(one?2:4);
+ $("erule").innerHTML=full?'<b class="good">✓ Table complete.</b> '+GATES[ex.g].d:'<span class="tag">Try every combination of inputs to fill the table.</span>';
+ $("eex").textContent=full?GATES[ex.g].x:"";
+ if(full&&!PG.tables[ex.g]){PG.tables[ex.g]=1;save();T.record("logic-explore",{score:Object.keys(PG.tables).length,unit:" gates"});if(ORDER.every(function(g){return PG.tables[g]}))T.award("logic-tables");setTimeout(function(){[].forEach.call($("egates").children,function(b){if(b.dataset.g===ex.g&&b.innerHTML.indexOf("✓")<0)b.innerHTML+=" ✓"})},0)}
+}
+
+/* ================= MYSTERY ================= */
+var my=null,streak=0;
+function newMystery(){var pool=["AND","OR","NAND","NOR","AND","OR","NOT"].concat(PG.found>=4?["XOR"]:[]);my={g:T.pick(pool),a:0,b:0,seen:{},done:false};mystery()}
+function mystery(){
+ var one=GATES[my.g].one,k=one?String(my.a):my.a+""+my.b;my.seen[k]=GATES[my.g].f(my.a,my.b)?1:0;
+ var svg=$("msvg");svg.innerHTML=oneGateSvg(my.g,my.a,my.b,!my.done).replace(/<g transform="translate\(230,90\) scale\(1.3\)">[\s\S]*?<\/g><text[^>]*>[A-Z]+<\/text>/,function(m){return my.done?m:""});
+ bindInputs(svg,function(w){if(w==="a")my.a=1-my.a;else my.b=1-my.b;mystery()});
+ $("mtt").innerHTML=truthTable(one,my.seen,k);
+ var full=Object.keys(my.seen).length===(one?2:4);
+ var opts=["AND","OR","NOT","NAND","NOR"].concat(PG.found>=4?["XOR"]:[]);
+ $("mopts").innerHTML=opts.map(function(g){return '<button class="chip" data-g="'+g+'"'+(my.done?' disabled':'')+'>'+g+'</button>'}).join("");
+ $("mfound").textContent=PG.found;$("mstreak").textContent=streak;
+ if(!my.done)$("mfb").innerHTML=full?'Table complete. Which gate gives this table?':'<span class="tag">'+(one?'This gate has only one input. Try A = 0 and A = 1.':'Test all four combinations first.')+'</span>';
+ [].forEach.call($("mopts").children,function(b){b.onclick=function(){
+  if(!full){$("mfb").innerHTML='<span class="badc">Fill in the whole table first. Test every combination!</span>';return}
+  my.done=true;var ok=b.dataset.g===my.g;
+  if(ok){streak++;PG.found++;save();if(PG.found>=10)T.award("logic-detective");T.record("logic-mystery",{score:streak,unit:" in a row"})}else streak=0;
+  mystery();
+  $("mfb").innerHTML=(ok?'<span class="good">✓ Correct, it was '+my.g+'.</span> ':'<span class="badc">✗ It was '+my.g+'.</span> ')+'<span class="tag">'+GATES[my.g].d+'</span><br><button class="btn cta small" id="mnext" style="margin-top:8px">Next mystery gate →</button>';
+  $("mnext").onclick=newMystery;}});
+}
+
+/* ================= PUZZLES ================= */
+var PZ=[
+ {t:"Two-hand safety guillotine",tpl:"T1",in:["Left-hand button","Right-hand button"],out:"Blade moves",ic:["✋","✋","✂️"],story:"A paper guillotine must only cut when the operator presses <b>both</b> buttons, so both hands are well away from the blade.",want:function(a,b){return a&&b},ex:"AND: both buttons must be pressed."},
+ {t:"Front or back doorbell",tpl:"T1",in:["Front door button","Back door button"],out:"Bell rings",ic:["🚪","🚪","🔔"],story:"One bell should ring if someone presses the button at <b>either</b> door.",want:function(a,b){return a||b},ex:"OR: either button rings the bell."},
+ {t:"Security light",tpl:"T1",in:["It is dark (light sensor)","Movement (PIR sensor)"],out:"Light on",ic:["🌙","🚶","💡"],story:"A garden security light should come on only when it is dark <b>and</b> something moves.",want:function(a,b){return a&&b},ex:"AND: dark and movement."},
+ {t:"Phone unlock",tpl:"T1",in:["Correct PIN entered","Fingerprint matches"],out:"Phone unlocks",ic:["🔢","👆","📱"],story:"A phone unlocks with the correct PIN <b>or</b> a matching fingerprint. (A logic circuit like this came up in the 2026 Leaving Cert paper.)",want:function(a,b){return a||b},ex:"OR: either way of proving it's you unlocks the phone."},
+ {t:"Fridge light",tpl:"T1n",in:["Door closed (switch)"],out:"Light on",ic:["🚪","💡"],story:"The switch in a fridge door gives 1 when the door is closed. The light must be on when the door is <b>not</b> closed.",want:function(a){return !a},ex:"NOT: the light is the opposite of the door switch."},
+ {t:"Seatbelt warning",tpl:"T2",in:["Engine on","Seatbelt fastened"],out:"Warning beep",ic:["🔑","🔒","🔔"],story:"A car beeps when the engine is on <b>and</b> the seatbelt is <b>not</b> fastened.",want:function(a,b){return a&&!b},ex:"NOT on the seatbelt sensor, then AND with the engine."},
+ {t:"Lift motor",tpl:"T2",in:["Call button pressed","Door open"],out:"Lift motor runs",ic:["🛗","🚪","⚙️"],story:"A lift must only move when someone presses the call button <b>and</b> the door is <b>not</b> open.",want:function(a,b){return a&&!b},ex:"NOT on the door sensor, AND with the call button."},
+ {t:"Greenhouse roof vent",tpl:"T2",in:["It is hot","It is raining"],out:"Vent opens",ic:["🌡️","🌧️","🪟"],story:"An automatic roof vent opens when it is hot, but <b>not</b> if it is raining.",want:function(a,b){return a&&!b},ex:"AND(hot, NOT raining)."},
+ {t:"Low water warning",tpl:"T1",in:["Tank 1 full","Tank 2 full"],out:"Warning light",ic:["🛢️","🛢️","⚠️"],story:"A farm warning light stays on <b>unless both</b> water tanks are full.",want:function(a,b){return !(a&&b)},ex:"NAND: the output is 0 only when both inputs are 1."},
+ {t:"Classroom air fan",tpl:"T1",in:["Window 1 open","Window 2 open"],out:"Fan runs",ic:["🪟","🪟","🌀"],story:"To save energy, the air fan runs only when <b>neither</b> window is open.",want:function(a,b){return !(a||b)},ex:"NOR: the output is 1 only when both inputs are 0."},
+ {t:"Burglar alarm",tpl:"T3",in:["Door opened","Window opened","Alarm set"],out:"Siren",ic:["🚪","🪟","🔐","🚨"],story:"The siren sounds if the door <b>or</b> the window is opened, but only <b>when the alarm is set</b>.",want:function(a,b,c){return (a||b)&&c},ex:"OR the two sensors, then AND with 'alarm set'."},
+ {t:"Fire alarm",tpl:"T3",in:["Smoke detected","Heat detected","Break-glass pressed"],out:"Fire bell",ic:["💨","🔥","🔴","🔔"],story:"The school fire bell rings if smoke <b>or</b> heat is detected <b>or</b> someone presses the break-glass button.",want:function(a,b,c){return a||b||c},ex:"OR, then OR again: any one of the three rings the bell."}
+];
+var pz={i:0,slots:[],inp:[0,0,0],res:null};
+function pzList(){$("plist").innerHTML=PZ.map(function(p,i){return '<button data-i="'+i+'" aria-pressed="'+(i===pz.i)+'" class="'+(PG.puzzles[i]?"done":"")+'">'+(i+1)+'. '+esc(p.t)+'</button>'}).join("");
+ [].forEach.call($("plist").children,function(b){b.onclick=function(){openPz(+b.dataset.i)}})}
+function openPz(i){pz={i:i,slots:[null,null],inp:[0,0,0],res:null};pzList();pzDraw()}
+function evalPz(p,s,a,b,c){
+ var g1=s[0],g2=s[1];
+ function ap(g,x,y,one){if(!g)return 0;if(g==="BUF")return x;return GATES[g].f(x,y)?1:0}
+ if(p.tpl==="T1")return ap(g1,a,b);
+ if(p.tpl==="T1n")return ap(g1,a);
+ if(p.tpl==="T2"){var n=ap(g1,b);return ap(g2,a,n)}
+ if(p.tpl==="T3"){var m=ap(g1,a,b);return ap(g2,m,c)}
+}
+function pzDraw(){
+ var p=PZ[pz.i],a=pz.inp[0],b=pz.inp[1],c=pz.inp[2],s=pz.slots,out=evalPz(p,s,a,b,c),h='',W=760;
+ function slot(k,x,y,one,inVals){var g=s[k],live=g&&g!=="BUF";
+  var r='<g data-slot="'+k+'" transform="translate('+x+','+y+')" style="cursor:pointer">';
+  if(!g)r+='<rect class="slotbox" x="0" y="0" width="110" height="80" rx="10"/><text class="slotq" x="55" y="46" text-anchor="middle">tap: '+(one?"1 input":"2 inputs")+'</text>';
+  else if(g==="BUF")r+='<rect class="slotbox filled" x="0" y="0" width="110" height="80" rx="10" style="fill:transparent;stroke:#c9d3db"/><path d="M0 40 H110" class="'+(inVals[0]?"w1":"w0")+'"/>';
+  else r+='<rect x="0" y="0" width="110" height="80" fill="transparent"/>'+gateBody(g)+'<text x="55" y="-6" text-anchor="middle" class="gtxt">'+g+'</text>';
+  return r+'</g>'}
+ if(p.tpl==="T1"||p.tpl==="T1n"){
+  var one=p.tpl==="T1n";
+  h+=wire("M140 "+(one?160:110)+" H"+(one?250:200)+(one?"":" V140 H316"),a);
+  if(one)h+=wire("M250 160 H316",a);
+  if(!one)h+=wire("M140 220 H200 V180 H316",b);
+  h+=slot(0,300,120,one,[a,b]);
+  h+=wire("M410 160 H560",out);
+  h+=inBtn(100,one?160:110,a,p.in[0],"a");if(!one)h+=inBtn(100,220,b,p.in[1],"b");
+ } else if(p.tpl==="T2"){
+  var nb=evalPz({tpl:"T1n"},[s[0]],b);
+  h+=wire("M140 90 H240 V140 H456",a);
+  h+=wire("M140 230 H236",b);h+=slot(0,220,190,true,[b]);
+  h+=wire("M330 230 H400 V180 H456",nb);
+  h+=slot(1,440,120,false,[a,nb]);
+  h+=wire("M550 160 H600",out);
+  h+=inBtn(100,90,a,p.in[0],"a");h+=inBtn(100,230,b,p.in[1],"b");
+ } else {
+  var m=evalPz({tpl:"T1"},[s[0]],a,b);
+  h+=wire("M140 70 H200 V100 H236",a);h+=wire("M140 170 H200 V140 H236",b);
+  h+=slot(0,220,80,false,[a,b]);
+  h+=wire("M330 120 H400 V140 H456",m);h+=wire("M140 260 H400 V180 H456",c);
+  h+=slot(1,440,120,false,[m,c]);
+  h+=wire("M550 160 H600",out);
+  h+=inBtn(100,70,a,p.in[0],"a");h+=inBtn(100,170,b,p.in[1],"b");h+=inBtn(100,260,c,p.in[2],"c");
+ }
+ h+=lamp(650,160,out,p.out);
+ h+='<text x="650" y="230" text-anchor="middle" style="font-size:30px">'+p.ic[p.ic.length-1]+'</text>';
+ var nIn=p.in.length,rows=[];for(var r=0;r<(1<<nIn);r++){var bits=[];for(var q=nIn-1;q>=0;q--)bits.push((r>>q)&1);rows.push(bits)}
+ var opts1=["NOT","BUF"],opts2=["AND","OR","NAND","NOR","XOR"];
+ $("pbox").innerHTML='<h2>'+(pz.i+1)+'. '+esc(p.t)+'</h2><p class="story">'+p.story+'</p>'+
+  '<div class="lg"><svg id="psvg" viewBox="0 0 '+W+' 300" role="img" aria-label="Puzzle circuit"></svg></div>'+
+  '<div id="pchoose"></div><div class="brow" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn cta" id="pcheck">Check my design</button>'+(pz.i<PZ.length-1?'<button class="btn" id="pnext">Next puzzle →</button>':'')+'</div><div id="pres"></div>';
+ $("psvg").innerHTML=h;
+ bindInputs($("psvg"),function(w){var k={a:0,b:1,c:2}[w];pz.inp[k]=1-pz.inp[k];pzDraw()});
+ [].forEach.call($("psvg").querySelectorAll("[data-slot]"),function(g){g.onclick=function(){var k=+g.dataset.slot,one=(p.tpl==="T1n")||(p.tpl==="T2"&&k===0);
+  var o=one?opts1:opts2;$("pchoose").innerHTML='<p><b>Choose a gate for this box:</b></p><div class="gpick">'+o.map(function(x){return '<button class="chip" data-x="'+x+'">'+(x==="BUF"?"Just a wire":x)+'</button>'}).join("")+'</div>';
+  [].forEach.call($("pchoose").querySelectorAll("[data-x]"),function(bb){bb.onclick=function(){pz.slots[k]=bb.dataset.x;pz.res=null;pzDraw()}})}});
+ if(pz.res)$("pres").innerHTML=pz.res;
+ $("pcheck").onclick=function(){
+  var need=p.tpl==="T1"||p.tpl==="T1n"?1:2;if(s.slice(0,need).some(function(x){return !x})){$("pres").innerHTML='<p class="badc">Fill every ? box first.</p>';return}
+  var res={},allOk=true,seen={};
+  rows.forEach(function(bits){var got=evalPz(p,s,bits[0],bits[1],bits[2]),want=p.want(bits[0],bits[1],bits[2])?1:0,k=bits.join("");seen[k]=got;res[k]=got===want;if(got!==want)allOk=false});
+  var tbl='<table class="tt"><tr>'+p.in.map(function(n,i){return '<th title="'+esc(n)+'">'+"ABC"[i]+'</th>'}).join("")+'<th>Yours</th><th>Should be</th><th></th></tr>'+rows.map(function(bits){var k=bits.join(""),want=p.want(bits[0],bits[1],bits[2])?1:0;return '<tr>'+bits.map(function(x){return '<td>'+x+'</td>'}).join("")+'<td class="'+(seen[k]?"one":"")+(res[k]?" ok":" bad")+'">'+seen[k]+'</td><td>'+want+'</td><td>'+(res[k]?'✓':'✗')+'</td></tr>'}).join("")+'</table>';
+  var key=p.in.map(function(n,i){return '<b>'+"ABC"[i]+'</b> = '+esc(n)}).join(" · ");
+  pz.res=(allOk?'<p class="good"><b>✓ It works for every combination!</b> '+p.ex+'</p>':'<p class="badc"><b>Not quite.</b> Look at the ✗ rows: your output is wrong for those inputs.</p>')+'<p class="tag">'+key+'</p>'+tbl;
+  if(allOk&&!PG.puzzles[pz.i]){PG.puzzles[pz.i]=1;save();T.record("logic-puzzles",{score:Object.keys(PG.puzzles).length,unit:"/"+PZ.length});if(Object.keys(PG.puzzles).length===PZ.length)T.award("logic-solver");pzList()}
+  $("pres").innerHTML=pz.res};
+ if($("pnext"))$("pnext").onclick=function(){openPz(pz.i+1)};
+}
+
+/* ================= SANDBOX ================= */
+var BT={sw:{n:"Switch",in:0,out:1,e:"🔘",inp:true},push:{n:"Push button",in:0,out:1,e:"🔴",inp:true,push:true},light:{n:"Light sensor",in:0,out:1,e:"☀️",inp:true,lbl:["Dark","Light"]},heat:{n:"Heat sensor",in:0,out:1,e:"🌡️",inp:true,lbl:["Cold","Hot"]},
+ AND:{n:"AND",in:2,out:1},OR:{n:"OR",in:2,out:1},NOT:{n:"NOT",in:1,out:1},NAND:{n:"NAND",in:2,out:1},NOR:{n:"NOR",in:2,out:1},XOR:{n:"XOR",in:2,out:1},
+ led:{n:"LED",in:1,out:0,e:"💡"},buzz:{n:"Buzzer",in:1,out:0,e:"🔊"},motor:{n:"Motor",in:1,out:0,e:"⚙️"}};
+var SB=T.ld("tech-logic-sandbox",{b:[],w:[]}),sel=null,selW=null,armed=null,drag=null;
+function sbSave(){T.sv("tech-logic-sandbox",SB)}
+function sbEval(){var v={};SB.b.forEach(function(b){v[b.id]=BT[b.t].inp?(b.on?1:0):0});
+ for(var it=0;it<25;it++){var ch=false;SB.b.forEach(function(b){var t=BT[b.t];if(t.inp)return;var ins=[0,1].map(function(k){var w=SB.w.filter(function(w){return w.to===b.id&&w.port===k})[0];return w?(v[w.from]||0):0});
+  var o=GATES[b.t]?(GATES[b.t].f(ins[0],ins[1])?1:0):ins[0];if(v[b.id]!==o){v[b.id]=o;ch=true}});if(!ch)break}
+ return v}
+function bpos(b){return {w:110,h:70}}
+function inPort(b,k){var n=BT[b.t].in;return [b.x,b.y+(n===1?35:(k===0?20:50))]}
+function outPort(b){return [b.x+110,b.y+35]}
+function sbDraw(){
+ var v=sbEval(),s='<rect x="0" y="0" width="960" height="520" fill="transparent" data-bg="1"/>';
+ SB.w.forEach(function(w,i){var f=SB.b.filter(function(b){return b.id===w.from})[0],t=SB.b.filter(function(b){return b.id===w.to})[0];if(!f||!t)return;
+  var p=outPort(f),q=inPort(t,w.port),mx=(p[0]+q[0])/2;
+  s+='<path d="M'+p[0]+' '+p[1]+' C'+(p[0]+60)+' '+p[1]+' '+(q[0]-60)+' '+q[1]+' '+q[0]+' '+q[1]+'" class="bwire '+(v[w.from]?"v1":"v0")+(selW===i?" sel":"")+'" data-w="'+i+'"/>'});
+ SB.b.forEach(function(b){var t=BT[b.t],val=v[b.id];
+  s+='<g class="blk'+(sel===b.id?" sel":"")+'" data-b="'+b.id+'" transform="translate('+b.x+','+b.y+')"><rect class="b" width="110" height="70" rx="10"/>';
+  if(GATES[b.t])s+='<text x="55" y="15" text-anchor="middle">'+b.t+'</text><g transform="translate(21,19) scale(0.6)">'+gateBody(b.t)+'</g>';
+  else if(t.inp)s+='<text x="55" y="22" text-anchor="middle">'+t.n+'</text><rect x="30" y="30" width="50" height="30" rx="6" fill="'+(b.on?"#e0281d":"#e6eaee")+'" stroke="#14283c" stroke-width="2"/><text x="55" y="51" text-anchor="middle" style="fill:'+(b.on?"#fff":"#14283c")+';font-size:13px">'+(t.lbl?t.lbl[b.on?1:0]:(b.on?"ON":"OFF"))+'</text>';
+  else s+='<text x="55" y="22" text-anchor="middle">'+t.n+'</text><text x="55" y="56" text-anchor="middle" style="font-size:26px;'+(val?"":"opacity:.25")+'" class="'+(val&&b.t==="motor"?"spin":"")+'">'+t.e+'</text>'+(val&&b.t==="led"?'<circle cx="55" cy="47" r="22" fill="#ffd400" opacity=".35"/>':'');
+  for(var k=0;k<t.in;k++){var ip=inPort(b,k);s+='<circle class="port" cx="0" cy="'+(ip[1]-b.y)+'" r="8" data-port="in" data-k="'+k+'"/>'}
+  if(t.out)s+='<circle class="port '+(val?"v1":"")+(armed===b.id?" armed":"")+'" cx="110" cy="35" r="8" data-port="out"/>';
+  s+='</g>'});
+ if(!SB.b.length)s+='<text x="480" y="260" text-anchor="middle" style="font:700 18px Archivo,sans-serif;fill:#9aa3ab">Add blocks from the buttons above</text>';
+ $("ssvg").innerHTML=s}
+function sbPoint(ev){var svg=$("ssvg"),pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;var q=pt.matrixTransform(svg.getScreenCTM().inverse());return [q.x,q.y]}
+function sbInit(){
+ $("spal").innerHTML=Object.keys(BT).map(function(k){var t=BT[k];return '<button class="btn small" data-t="'+k+'">'+(t.e?t.e+' ':'')+t.n+'</button>'}).join("");
+ [].forEach.call($("spal").children,function(b){b.onclick=function(){var n=SB.b.length,t=b.dataset.t,col=BT[t].inp?0:BT[t].out?1:2;
+  SB.b.push({id:"b"+Date.now().toString(36)+n,t:t,x:40+col*330+(n%3)*20,y:30+((n*90)%420),on:0});sbSave();sbDraw()}});
+ var svg=$("ssvg");
+ svg.addEventListener("pointerdown",function(ev){var p=sbPoint(ev),g=ev.target.closest("[data-b]"),port=ev.target.getAttribute("data-port"),wEl=ev.target.getAttribute("data-w");
+  if(wEl!==null){selW=+wEl;sel=null;sbDraw();return}
+  if(g){var id=g.getAttribute("data-b"),b=SB.b.filter(function(x){return x.id===id})[0];
+   if(port==="out"){armed=armed===id?null:id;sbDraw();return}
+   if(port==="in"){if(armed&&armed!==id){var k=+ev.target.getAttribute("data-k");SB.w=SB.w.filter(function(w){return !(w.to===id&&w.port===k)});SB.w.push({from:armed,to:id,port:k});armed=null;sbSave();sbDraw()}return}
+   sel=id;selW=null;drag={b:b,dx:p[0]-b.x,dy:p[1]-b.y,moved:false,sx:p[0],sy:p[1]};
+   if(BT[b.t].push){b.on=1;sbDraw()}
+   svg.setPointerCapture(ev.pointerId);sbDraw();return}
+  sel=null;selW=null;armed=null;sbDraw()});
+ svg.addEventListener("pointermove",function(ev){if(!drag)return;var p=sbPoint(ev);if(!drag.moved&&Math.hypot(p[0]-drag.sx,p[1]-drag.sy)<6)return;drag.moved=true;
+  drag.b.x=Math.max(10,Math.min(840,Math.round((p[0]-drag.dx)/10)*10));drag.b.y=Math.max(10,Math.min(440,Math.round((p[1]-drag.dy)/10)*10));sbDraw()});
+ svg.addEventListener("pointerup",function(){if(!drag)return;var b=drag.b;if(BT[b.t].push)b.on=0;else if(!drag.moved&&BT[b.t].inp)b.on=b.on?0:1;drag=null;sbSave();sbDraw()});
+ $("sdel").onclick=function(){if(sel){SB.b=SB.b.filter(function(b){return b.id!==sel});SB.w=SB.w.filter(function(w){return w.from!==sel&&w.to!==sel});sel=null}else if(selW!==null){SB.w.splice(selW,1);selW=null}sbSave();sbDraw()};
+ $("sclear").onclick=function(){if(SB.b.length&&!confirm("Clear the whole sandbox?"))return;SB={b:[],w:[]};sbSave();sbDraw()};
+ $("sex").onclick=function(){SB={b:[{id:"x1",t:"light",x:40,y:60,on:0},{id:"x2",t:"sw",x:40,y:220,on:1},{id:"x3",t:"NOT",x:260,y:60},{id:"x4",t:"AND",x:470,y:140},{id:"x5",t:"led",x:720,y:140}],
+  w:[{from:"x1",to:"x3",port:0},{from:"x3",to:"x4",port:0},{from:"x2",to:"x4",port:1},{from:"x4",to:"x5",port:0}]};sbSave();sbDraw();T.toast("Example: a garden light that comes on when it's dark (NOT light) AND the switch is on.")};
+ sbDraw()}
+
+/* ---------- router ---------- */
+var V=["explore","mystery","puzzles","sandbox"],inited={};
+function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="explore";
+ V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ if(!inited[id]){inited[id]=1;if(id==="explore")explore();if(id==="mystery")newMystery();if(id==="puzzles"){pzList();openPz(0)}if(id==="sandbox")sbInit()}}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>

@@ -309,7 +309,8 @@ var CARDS=[
  ["Play","Games and labs to learn as you play",[
   {t:"Key terms games",d:"Flip cards, a match-up race and fill the gap",u:"junior-keyterms.html",y:[1,2,3],e:"🃏",nw:1},
   {t:"Circuit lab",d:"Build circuits, watch the current flow, fix faults",u:"junior-circuit-lab.html",y:[1,2],e:"💡",nw:1},
-  {t:"Resistor colour code",d:"Read and make resistors against the clock",u:"junior-resistors.html",y:[1,2],e:"🌈",nw:1}]],
+  {t:"Resistor colour code",d:"Read and make resistors against the clock",u:"junior-resistors.html",y:[1,2],e:"🌈",nw:1},
+  {t:"Logic gates lab",d:"Gate explorer, mystery gates, real-life puzzles and a sandbox",u:"junior-logic-lab.html",y:[2,3],e:"🔀",nw:1}]],
  ["Learn","Topics, notes and key terms",[
   {t:"Electronics",d:"Components, Ohm's law, series and parallel",u:"junior-electronics.html",y:[1,2],e:"🔋"},
   {t:"Mechanisms",d:"Motion, levers, gears, pulleys and cams",u:"junior-mechanisms.html",y:[1,2,3],e:"⚙️"},
@@ -350,7 +351,7 @@ function renderDue(){var all=window.DATES||[];var list=year?T.upcoming(all,year,
 function loCount(){var d=T.ld("jc-at-lo",{});return Object.keys(d).length}
 function renderMini(){var p=T.progress(),nb=Object.keys(p.badges).length,ng=Object.keys(p.games).reduce(function(s,k){return s+(p.games[k].plays||0)},0);
  $("mini").innerHTML='<div class="ministats"><div><b>'+T.streak(p)+'</b>day streak</div><div><b>'+nb+'</b>badges</div><div><b>'+ng+'</b>games played</div><div><b>'+loCount()+'/32</b>outcomes ticked</div></div>'}
-var GNAMES={"terms-flip":"Key terms: flip cards","terms-match":"Key terms: match-up race","terms-gap":"Key terms: fill the gap","res-read":"Resistor code: read it","res-make":"Resistor code: make it","circuit":"Circuit lab levels"};
+var GNAMES={"logic-explore":"Logic: truth tables","logic-mystery":"Logic: mystery gate streak","logic-puzzles":"Logic: puzzles solved","terms-flip":"Key terms: flip cards","terms-match":"Key terms: match-up race","terms-gap":"Key terms: fill the gap","res-read":"Resistor code: read it","res-make":"Resistor code: make it","circuit":"Circuit lab levels"};
 function renderProgress(){var p=T.progress();
  $("pstats").innerHTML=$("mini").querySelector(".ministats").innerHTML;
  $("pbadges").innerHTML=Object.keys(T.BADGES).map(function(k){var b=T.BADGES[k],got=p.badges[k];return '<span class="bdg'+(got?'':' locked')+'" title="'+T.esc(b.d)+'"><span class="e">'+b.e+'</span>'+T.esc(b.n)+'</span>'}).join("");
