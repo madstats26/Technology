@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Resources library and printables</title>
+<meta name="description" content="Every page, game, download and past paper on the site in one place, plus printable formula sheets, symbol sheets, key terms, grid paper and posters.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lib{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.lcard{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--ink);border-radius:10px;background:var(--card);padding:10px 12px;color:var(--ink);text-decoration:none}
+.lcard:hover{box-shadow:4px 4px 0 var(--ink)}
+.lcard .e{font-size:1.6rem;line-height:1}
+.lcard b{display:block;font-family:Archivo,sans-serif}
+.lcard .d{display:block;font-size:.86rem;color:var(--mute)}
+.lcard .k{display:inline-block;font:700 .7rem Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:1px 5px;margin-top:4px}
+.fil{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.fil input{font:inherit;padding:8px 10px;border:2px solid var(--ink);border-radius:6px;min-width:240px;background:var(--card);color:var(--ink)}
+.plist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.pbtn{border:2px solid var(--ink);border-radius:10px;background:var(--card);padding:12px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.pbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.pbtn b{display:block;font-family:Archivo,sans-serif}
+.sheetwrap{background:#fff;color:#14283c;border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:12px;overflow-x:auto}
+.sheet{max-width:720px;margin:auto;font-size:.95rem}
+.sheet h2{font-size:1.35rem}.sheet h3{margin:12px 0 4px}
+.sheet table{width:100%;border-collapse:collapse}.sheet th,.sheet td{border:1px solid #9aa3ab;padding:5px 7px;vertical-align:top;text-align:left}
+.sheet .ph{display:flex;gap:14px;align-items:center;border-bottom:2px solid #14283c;padding-bottom:8px;margin-bottom:10px}
+.sheet .ph img{height:62px}
+.sym{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
+.sym figure{margin:0;border:1px solid #c9d3db;border-radius:6px;padding:6px;text-align:center;font-size:.82rem}
+.sym svg{width:100%;height:56px}
+.fm{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.fm div{border:1px solid #c9d3db;border-radius:6px;padding:6px 8px}
+.fm code{font:700 .95rem ui-monospace,Menlo,Consolas,monospace;display:block;margin:2px 0}
+.stages{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stages div{border:2px solid #14283c;border-radius:8px;padding:8px}.stages b{font:800 1.2rem Archivo,sans-serif;display:block}
+.popt{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.popt select,.popt label{font:inherit}
+.grid svg{width:100%;height:auto;display:block}
+@media print{
+ @page{size:A4;margin:10mm}
+ body{background:#fff!important;background-image:none!important}
+ .wrap>*:not(#print),#print>.panel>*:not(.sheetwrap),.no-print,#toasts{display:none!important}
+ #print{display:block!important}#print>.panel{border:0;padding:0;box-shadow:none;background:none}
+ .sheetwrap{border:0;padding:0;margin:0;overflow:visible}.sheet{max-width:none;font-size:10.5pt}
+ .wrap{max-width:none;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Applied Technology and Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span>Resources</p>
+<h1>Resources <span>library</span></h1>
+<p class="lead">Everything on the site in one place: games and labs, notes, downloads and past papers. You can also print a formula sheet, symbols, key terms, grid paper or a poster.</p>
+<nav class="tabs" aria-label="Resources sections"><a href="#library">Library</a><a href="#print">Printables</a></nav>
+
+<section class="view" id="library"><div class="panel">
+<div class="fil"><input id="lq" type="search" placeholder="Search, e.g. gears, safety, template…" aria-label="Search the library"></div>
+<div class="chips" id="lcyc" role="group" aria-label="Cycle"></div>
+<div class="chips" id="lkind" role="group" aria-label="Type"></div>
+<p class="tag" id="lcount"></p>
+<div class="lib" id="llist"></div>
+<p class="tag">Junior Cycle past papers and marking schemes are on the <a href="https://www.examinations.ie/exammaterialarchive/" target="_blank" rel="noopener">SEC exam material archive</a>.</p>
+</div></section>
+
+<section class="view" id="print"><div class="panel">
+<h2 class="no-print">Printables</h2>
+<p class="no-print" style="margin-top:0">Choose a sheet, set the options, then print it. Each sheet prints on A4 with the school crest.</p>
+<div class="plist no-print" id="plist"></div>
+<div class="popt no-print" id="popts"></div>
+<div class="no-print"><button class="btn cta" id="pprint">🖨 Print this sheet</button></div>
+<div class="sheetwrap"><div class="sheet" id="sheet"></div></div>
+</div></section>
+</div>
+<script src="assets/site.js"></script>
+<script src="data/library.js"></script>
+<script src="data/jc-terms.js"></script>
+<script src="data/design-briefs.js"></script>
+<script>
+(function(){
+"use strict";
+var T=TECH,$=T.$,esc=T.esc;
+/* ===== LIBRARY ===== */
+var LF={cyc:"all",kind:"All",q:""},PRINTS=[];
+function items(){var out=[];
+ LIBRARY.pages.forEach(function(p){out.push({u:p.u,t:p.t,d:p.d,k:p.k,c:p.c,e:p.e})});
+ LIBRARY.downloads.forEach(function(d){out.push({u:d.u,t:d.t,d:"From "+d.pt+" · "+d.x,k:"Downloads",c:d.c,e:d.x==="PDF"?"📕":d.x==="DOCX"?"📝":"📊",dl:1})});
+ LIBRARY.papers.forEach(function(p){out.push({u:p.u,t:(p.y?p.y+" ":"")+p.t,d:"PDF",k:"Past papers",c:p.c,e:"📄",dl:1})});
+ PRINTS.forEach(function(p){out.push({u:"#print",t:p.n+" (printable)",d:p.d,k:"Printables",c:p.c||"all",e:"🖨",pr:p.id})});return out}
+function libInit(){var C=[["all","Everything"],["junior","Junior Cycle"],["senior","Leaving Cert"]],K=["All","Games and labs","Notes","Projects","Downloads","Past papers","Printables","Hubs"];
+ $("lcyc").innerHTML=C.map(function(c){return '<button class="chip" data-c="'+c[0]+'" aria-pressed="'+(LF.cyc===c[0])+'">'+c[1]+'</button>'}).join("");
+ $("lkind").innerHTML=K.map(function(k){return '<button class="chip" data-k="'+k+'" aria-pressed="'+(LF.kind===k)+'">'+k+'</button>'}).join("");
+ [].forEach.call($("lcyc").children,function(b){b.onclick=function(){LF.cyc=b.dataset.c;libInit()}});
+ [].forEach.call($("lkind").children,function(b){b.onclick=function(){LF.kind=b.dataset.k;libInit()}});
+ $("lq").oninput=function(){LF.q=$("lq").value.toLowerCase();libList()};libList()}
+function libList(){var words=LF.q.split(/\s+/).filter(Boolean),list=items().filter(function(it){if(LF.cyc!=="all"&&it.c!==LF.cyc&&it.c!=="all")return false;if(LF.kind!=="All"&&it.k!==LF.kind)return false;var hay=(it.t+" "+it.d+" "+it.k).toLowerCase();return words.every(function(w){return hay.indexOf(w)>=0})});
+ $("lcount").textContent=list.length+" result"+(list.length===1?"":"s");
+ $("llist").innerHTML=list.map(function(it){return '<a class="lcard" href="'+esc(it.u)+'"'+(it.dl?' target="_blank" rel="noopener"':'')+(it.pr?' data-pr="'+it.pr+'"':'')+'><span class="e" aria-hidden="true">'+it.e+'</span><span><b>'+esc(it.t)+'</b><span class="d">'+esc(it.d)+'</span><span class="k">'+esc(it.k)+(it.c!=="all"?' · '+(it.c==="junior"?"Junior Cycle":"Leaving Cert"):'')+'</span></span></a>'}).join("")||'<p>Nothing found. Try another word.</p>';
+ [].forEach.call($("llist").querySelectorAll("[data-pr]"),function(a){a.onclick=function(){PSEL=a.dataset.pr}})}
+
+/* ===== PRINTABLES ===== */
+function head(t,sub){return '<div class="ph"><img src="assets/crest-large.png" alt=""><div><b>St. Joseph\'s College</b><br>'+(sub||"Applied Technology")+' &middot; Mr Madden<br><b style="font-size:1.3rem">'+t+'</b></div></div>'}
+var K="#14283c";
+function S(inner,vb){return '<svg viewBox="'+(vb||"0 0 120 60")+'" fill="none" stroke="'+K+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>'}
+var SYM=[
+ ["Cell",S('<path d="M10 30H52M68 30H110M52 14V46"/><path d="M68 22V38" stroke-width="5"/>')],
+ ["Battery",S('<path d="M6 30H34M86 30H114M34 14V46M58 14V46"/><path d="M46 22V38M70 22V38" stroke-width="5"/><path d="M62 30H66M74 30H78" stroke-dasharray="2 3"/>')],
+ ["Switch (on/off)",S('<path d="M10 30H40M80 30H110M42 30L78 14"/><circle cx="40" cy="30" r="2.5" fill="'+K+'"/><circle cx="80" cy="30" r="2.5" fill="'+K+'"/>')],
+ ["Push-to-make switch",S('<path d="M10 40H40M80 40H110M38 30H82M60 30V12M50 12H70"/><circle cx="40" cy="40" r="2.5" fill="'+K+'"/><circle cx="80" cy="40" r="2.5" fill="'+K+'"/>')],
+ ["Resistor",S('<path d="M10 30H36M84 30H110"/><rect x="36" y="20" width="48" height="20"/>')],
+ ["Variable resistor",S('<path d="M10 30H36M84 30H110"/><rect x="36" y="20" width="48" height="20"/><path d="M40 50L82 10M82 10L72 12M82 10L80 20"/>')],
+ ["Potentiometer",S('<path d="M10 30H36M84 30H110"/><rect x="36" y="20" width="48" height="20"/><path d="M60 54V44M60 42L55 50M60 42L65 50"/>')],
+ ["LDR",S('<circle cx="60" cy="30" r="22"/><path d="M8 30H38M82 30H112"/><rect x="40" y="23" width="40" height="14"/><path d="M28 6L44 18M44 18L36 17M44 18L42 10M40 2L56 14M56 14L48 13M56 14L54 6"/>')],
+ ["Thermistor",S('<path d="M10 30H36M84 30H110"/><rect x="36" y="20" width="48" height="20"/><path d="M30 50H40L80 10"/>')+''],
+ ["Diode",S('<path d="M10 30H48M72 30H110M48 16V44L72 30Z"/><path d="M72 16V44"/>')],
+ ["LED",S('<path d="M10 30H48M72 30H110M48 16V44L72 30Z"/><path d="M72 16V44M62 12L72 2M72 2L64 4M72 2L70 10M74 16L84 6M84 6L76 8M84 6L82 14"/>')],
+ ["Lamp (bulb)",S('<path d="M10 30H42M78 30H110"/><circle cx="60" cy="30" r="18"/><path d="M47 17L73 43M73 17L47 43"/>')],
+ ["Motor",S('<path d="M10 30H42M78 30H110"/><circle cx="60" cy="30" r="18"/><text x="60" y="37" text-anchor="middle" stroke="none" fill="'+K+'" style="font:800 20px Archivo,sans-serif">M</text>')],
+ ["Buzzer",S('<path d="M10 44H48V30M72 30V44H110M44 30H76"/><path d="M48 30A12 12 0 0 1 72 30"/>')],
+ ["Fuse",S('<path d="M10 30H110"/><rect x="38" y="22" width="44" height="16"/>')],
+ ["NPN transistor",S('<circle cx="64" cy="30" r="24"/><path d="M14 30H54M54 14V46M54 22L76 10V2M54 38L76 50V58M76 50L66 48M76 50L72 41"/>','0 0 120 60')]
+];
+function gate(type){var s='<svg viewBox="0 0 160 70" fill="none" stroke="'+K+'" stroke-width="2.6" stroke-linejoin="round">',bub=type==="NAND"||type==="NOR"||type==="NOT";
+ if(type==="AND"||type==="NAND")s+='<path d="M50 10H80A25 25 0 0 1 80 60H50Z"/>';
+ if(type==="OR"||type==="NOR")s+='<path d="M46 10Q70 10 105 35Q70 60 46 60Q60 35 46 10Z"/>';
+ if(type==="NOT")s+='<path d="M50 10L100 35L50 60Z"/>';
+ var out=type==="NOT"?100:type==="OR"||type==="NOR"?105:105;if(bub){s+='<circle cx="'+(out+5)+'" cy="35" r="5"/>';out+=10}
+ s+=type==="NOT"?'<path d="M10 35H50"/>':'<path d="M10 22H'+(type==="OR"||type==="NOR"?54:50)+'M10 48H'+(type==="OR"||type==="NOR"?54:50)+'"/>';
+ return s+'<path d="M'+out+' 35H150"/></svg>'}
+var GT={AND:[0,0,0,1],OR:[0,1,1,1],NAND:[1,1,1,0],NOR:[1,0,0,0]};
+var PSEL="formulas",POPT={};
+PRINTS=[
+ {id:"formulas",n:"Formula sheet",d:"Gears, worm, rack, lead screw, pulleys, levers, Ohm's law and power.",c:"junior",draw:function(){
+  var F=[["Gears","Driven speed = driver speed × (driver teeth ÷ driven teeth)","Gear ratio (VR) = driven teeth ÷ driver teeth"],["Compound gears","VR = VR₁ × VR₂","Output speed = input speed ÷ VR"],["Worm and wheel","Wheel speed = worm speed ÷ teeth on wheel","(single-start worm: one tooth per turn)"],["Rack and pinion","Distance per turn = pinion teeth × tooth pitch","Rack speed = distance per turn × RPM"],["Lead screw","Distance per turn = pitch of the thread","Speed = pitch × RPM"],["Pulleys","Driven speed = driver speed × (driver Ø ÷ driven Ø)","Belt: no lubrication, quiet, can slip"],["Levers and moments","Moment = force × distance from pivot","Balanced: clockwise moments = anticlockwise moments"],["Ohm's law","V = I × R","I = V ÷ R · R = V ÷ I"],["Power","P = V × I","I = P ÷ V"],["Resistors","Series: R = R₁ + R₂","LED resistor: R = (V supply − V LED) ÷ I"],["Speed and time","Time = distance ÷ speed","mm/min ÷ 60 = mm/s"],["Units","Distance mm · speed RPM, mm/s","Voltage V · current A · resistance Ω · power W"]];
+  return head("Formula sheet")+'<div class="fm">'+F.map(function(f){return '<div><b>'+f[0]+'</b><code>'+f[1]+'</code><span>'+f[2]+'</span></div>'}).join("")+'</div><p style="font-size:.85rem;margin-top:10px">Always show your working: write the formula, put in the numbers, give the answer with its unit.</p>'}},
+ {id:"symbols",n:"Circuit symbols",d:"Sixteen symbols: cells, switches, resistors, sensors, LEDs, motor, transistor.",c:"junior",draw:function(){
+  return head("Circuit symbols")+'<div class="sym">'+SYM.map(function(s){return '<figure>'+s[1]+'<figcaption>'+s[0]+'</figcaption></figure>'}).join("")+'</div>'}},
+ {id:"gates",n:"Logic gates",d:"Symbols and truth tables for AND, OR, NOT, NAND and NOR.",c:"junior",draw:function(){
+  var t2=function(g){return '<table><tr><th>A</th><th>B</th><th>Out</th></tr>'+[[0,0],[0,1],[1,0],[1,1]].map(function(r,i){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><b>'+GT[g][i]+'</b></td></tr>'}).join("")+'</table>'};
+  var D={AND:"Output 1 only when both inputs are 1.",OR:"Output 1 when either input (or both) is 1.",NOT:"The output is the opposite of the input.",NAND:"NOT AND: output 0 only when both inputs are 1.",NOR:"NOT OR: output 1 only when both inputs are 0."};
+  return head("Logic gates")+'<div class="fm">'+["AND","OR","NOT","NAND","NOR"].map(function(g){return '<div><b>'+g+'</b>'+gate(g)+'<p style="margin:2px 0 6px;font-size:.85rem">'+D[g]+'</p>'+(g==="NOT"?'<table><tr><th>In</th><th>Out</th></tr><tr><td>0</td><td><b>1</b></td></tr><tr><td>1</td><td><b>0</b></td></tr></table>':t2(g))+'</div>'}).join("")+'</div>'}},
+ {id:"colour",n:"Resistor colour code",d:"The colour chart with worked examples.",c:"junior",draw:function(){
+  return head("Resistor colour code")+'<table><tr><th>Colour</th><th>Band 1 and 2 (digit)</th><th>Band 3 (number of zeros)</th></tr>'+T.RCOL.map(function(c,i){return '<tr><td><span style="display:inline-block;width:16px;height:16px;border:1px solid #999;vertical-align:middle;background:'+c[1]+'"></span> '+c[0][0].toUpperCase()+c[0].slice(1)+'</td><td>'+i+'</td><td>'+(i?i+' ('+"×1"+"0".repeat(i)+')':'none (×1)')+'</td></tr>'}).join("")+'</table>'+
+  '<h3>Examples</h3>'+[220,4700,10000].map(function(v){var b=T.resBands(v);return '<div style="display:flex;gap:10px;align-items:center"><div style="width:180px">'+T.resistorSVG(b)+'</div><span>'+T.RCOL[b[0]][0]+', '+T.RCOL[b[1]][0]+', '+T.RCOL[b[2]][0]+' = '+b[0]+b[1]+' + '+b[2]+' zero'+(b[2]===1?'':'s')+' = <b>'+T.ohms(v)+'</b></span></div>'}).join("")+'<p style="font-size:.85rem">A gold fourth band means ±5% tolerance. Read the bands from the end furthest from the gold band.</p>'}},
+ {id:"terms",n:"Key terms",d:"A glossary by topic, or a self-test with blank lines.",c:"junior",opts:function(){var tp=["All"];JC_TERMS.forEach(function(t){if(tp.indexOf(t[2])<0)tp.push(t[2])});return '<label>Topic <select id="ot">'+tp.map(function(t){return '<option'+(POPT.t===t?' selected':'')+'>'+t+'</option>'}).join("")+'</select></label><label>Year <select id="oy"><option value="0">All years</option><option value="1"'+(POPT.y==1?' selected':'')+'>1st</option><option value="2"'+(POPT.y==2?' selected':'')+'>2nd</option><option value="3"'+(POPT.y==3?' selected':'')+'>3rd</option></select></label><label><input type="checkbox" id="ob"'+(POPT.b?' checked':'')+'> Self-test (hide the definitions)</label>'},
+  read:function(){POPT.t=$("ot").value;POPT.y=+$("oy").value;POPT.b=$("ob").checked},draw:function(){var tp=POPT.t||"All",y=POPT.y||0,list=JC_TERMS.filter(function(t){return (tp==="All"||t[2]===tp)&&(!y||t[3].indexOf(y)>=0)});
+  return head("Key terms: "+esc(tp==="All"?"all topics":tp)+(y?" ("+["","1st","2nd","3rd"][y]+" year)":""))+(POPT.b?'<p>Name: ____________________ &nbsp; Score: ____ / '+list.length+'</p>':'')+'<table><tr><th style="width:28%">Term</th><th>'+(POPT.b?'What does it mean?':'Definition')+'</th></tr>'+list.map(function(t){return '<tr><td><b>'+esc(t[0])+'</b></td><td>'+(POPT.b?'<div style="height:30px"></div>':esc(t[1]))+'</td></tr>'}).join("")+'</table>'}},
+ {id:"grid",n:"Grid paper",d:"Isometric, square or dot grid, A4.",c:"all",opts:function(){return '<label>Type <select id="og"><option value="iso"'+(POPT.g==="iso"?' selected':'')+'>Isometric</option><option value="sq"'+(POPT.g==="sq"?' selected':'')+'>Square (5 mm)</option><option value="dot"'+(POPT.g==="dot"?' selected':'')+'>Dot (5 mm)</option></select></label>'},
+  read:function(){POPT.g=$("og").value},draw:function(){var g=POPT.g||"iso",W=190,H=250,s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%" stroke="#9fb3c4" stroke-width=".25" fill="none"><rect width="'+W+'" height="'+H+'" stroke="#14283c" stroke-width=".4"/>';
+  if(g==="sq"){for(var x=0;x<=W;x+=5)s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+H+'"'+(x%10?'':' stroke-width=".45"')+'/>';for(var y=0;y<=H;y+=5)s+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'"'+(y%10?'':' stroke-width=".45"')+'/>'}
+  if(g==="dot"){s+='<g fill="#7d93a6" stroke="none">';for(var x2=5;x2<W;x2+=5)for(var y2=5;y2<H;y2+=5)s+='<circle cx="'+x2+'" cy="'+y2+'" r=".45"/>';s+='</g>'}
+  if(g==="iso"){var dx=10*Math.cos(Math.PI/6),t=Math.tan(Math.PI/6);s+='<defs><clipPath id="cp"><rect width="'+W+'" height="'+H+'"/></clipPath></defs><g clip-path="url(#cp)">';for(var xv=0;xv<=W;xv+=dx)s+='<line x1="'+xv.toFixed(2)+'" y1="0" x2="'+xv.toFixed(2)+'" y2="'+H+'"/>';for(var c=-W;c<=H+W;c+=10){s+='<line x1="0" y1="'+c+'" x2="'+W+'" y2="'+(c+W*t).toFixed(2)+'"/><line x1="0" y1="'+c+'" x2="'+W+'" y2="'+(c-W*t).toFixed(2)+'"/>'}s+='</g>'}
+  return '<div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px"><span>St. Joseph\'s College · Applied Technology</span><span>Name: ______________________</span></div><div class="grid">'+s+'</svg></div>'}},
+ {id:"design",n:"Design process poster",d:"The seven stages and what to record at each one.",c:"junior",draw:function(){
+  return head("The design process")+'<div class="stages">'+STAGES.map(function(s,i){return '<div><b>'+(i+1)+'. '+esc(s[0])+'</b><span style="font-size:.85rem">'+esc(s[2])+'</span></div>'}).join("")+'</div><p style="margin-top:10px"><b>Design is iterative:</b> go back to an earlier stage whenever testing shows a problem.</p>'}},
+ {id:"spec",n:"Specification writing frame",d:"A frame for writing a testable specification.",c:"junior",draw:function(){var rows=["Function: what must it do?","User: who is it for, and what do they need?","Size: maximum dimensions (mm)","Materials","Power and control","Safety","Cost","Appearance"];
+  return head("Specification writing frame")+'<p>Project: ________________________________ &nbsp; Name: ____________________</p><table><tr><th style="width:30%">Heading</th><th>My specification point (it must be clear and testable)</th><th style="width:16%">How I will test it</th></tr>'+rows.map(function(r){return '<tr><td>'+r+'</td><td><div style="height:38px"></div></td><td></td></tr>'}).join("")+'</table><p style="font-size:.85rem">Vague: "It must look nice." Testable: "It must be no taller than 300 mm."</p>'}}
+];
+function printInit(){$("plist").innerHTML=PRINTS.map(function(p){return '<button class="pbtn" data-p="'+p.id+'" aria-pressed="'+(p.id===PSEL)+'"><b>🖨 '+esc(p.n)+'</b><span class="tag">'+esc(p.d)+'</span></button>'}).join("");
+ [].forEach.call($("plist").children,function(b){b.onclick=function(){PSEL=b.dataset.p;printInit()}});var p=PRINTS.filter(function(x){return x.id===PSEL})[0]||PRINTS[0];
+ $("popts").innerHTML=p.opts?p.opts():"";[].forEach.call($("popts").querySelectorAll("select,input"),function(e){e.onchange=function(){p.read();$("sheet").innerHTML=p.draw()}});
+ $("sheet").innerHTML=p.draw();$("pprint").onclick=function(){T.record("printables",{score:1,unit:" printed"});window.print()}}
+
+/* ===== ROUTER ===== */
+var V=["library","print"];
+function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="library";V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ if(id==="library")libInit();if(id==="print")printInit();window.scrollTo(0,0)}
+var qp=new URLSearchParams(location.search);if(qp.get("p"))PSEL=qp.get("p");
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>

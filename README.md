@@ -33,6 +33,9 @@ Exam papers and marking schemes are copyright of the State Examinations Commissi
 3. Leave `solutions:""` until you want to release the solutions; students will see "Coming soon".
 
 ## Added December 2026
+- **Design process lab** (`junior-design-lab.html`): 16 client briefs in `data/design-briefs.js` for key words, specification sorting, best idea, test and improve, plus the stages, research and evaluation games and a printable brief roulette.
+- **3D views and drawing lab** (`junior-views-lab.html`): 22 block models with live elevation, end view and plan; which view, find the model, build from views, cube nets and drawing rules.
+- **Resources library and printables** (`resources.html`): built from `data/library.js`. **Run `python3 tools/build-library.py` after adding a page or file.** Printables: formula sheet, circuit symbols, logic gates, colour code, key terms (with a self-test version), grid paper, design process poster, specification frame.
 
 - **Workshop safety** (`junior-safety.html`): spot the hazards, kit them out, safety signs, name that tool, a risk assessment builder and a printable safety passport. Content is in `data/safety.js`.
 - **Structures lab** (`junior-structures-lab.html`): name the force, bridge builder with a truss solver, struts and ties, bridge types, beam shapes, folding, stability and a tower challenge.

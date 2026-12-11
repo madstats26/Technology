@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>3D views and drawing lab: Junior Cycle</title>
+<meta name="description" content="Turn 3D models and see their elevation, end view and plan. Match views, build models from views, fold cube nets and learn drawing conventions.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.m3d{background:#eef3f6;border:2px solid var(--ink);border-radius:10px}
+.m3d svg{display:block;width:100%;height:auto}
+.vgrid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;font:700 .85rem Archivo,sans-serif;color:#14283c}
+.vcard svg{display:block;width:100%;height:110px}
+.ex{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:780px){.ex{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.ctrls{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.opts4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.opts4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.opt{border:2px dashed var(--ink);border-radius:8px;background:#fff;padding:6px;cursor:pointer;color:#14283c;font:700 .85rem Archivo,sans-serif}
+.opt svg{display:block;width:100%;height:120px}
+.opt.right{border-style:solid;border-color:var(--ok);box-shadow:3px 3px 0 var(--ok)}.opt.wrong{border-style:solid;border-color:var(--bad)}
+.qrow{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:780px){.qrow{grid-template-columns:320px minmax(0,1fr)}}
+.bgrid{display:inline-grid;gap:4px;margin:6px 0}
+.bgrid button{width:52px;height:52px;border:2px solid var(--ink);border-radius:6px;background:#fff;font:800 1.2rem Archivo,sans-serif;color:#14283c;cursor:pointer}
+.bgrid button[data-h="1"]{background:#d9f2e3}.bgrid button[data-h="2"]{background:#9fd9b5}.bgrid button[data-h="3"]{background:#5fbf86;color:#fff}
+.cmp{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cmp .vcard.ok{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.net svg{display:block;width:100%;max-width:360px;height:auto;margin:auto}
+.lsample svg{display:block;width:100%;max-width:360px;height:auto;margin:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Applied Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="junior.html">Junior Cycle</a><span class="gt">&rsaquo;</span>3D views and drawing</p>
+<h1>3D views and <span>drawing</span></h1>
+<p class="lead">Turn a model in 3D and watch its three views appear. Then match views, build models from their views, fold nets and learn the drawing rules.</p>
+<nav class="tabs" aria-label="Views lab sections">
+<a href="#explore">Explore</a><a href="#which">Which view?</a><a href="#find">Find the model</a><a href="#build">Build it</a><a href="#nets">Cube nets</a><a href="#lines">Drawing rules</a>
+</nav>
+
+<section class="view" id="explore"><div class="panel">
+<h2>Explore the views</h2>
+<p style="margin-top:0">The <b>elevation</b> is the view from the front, looking in the direction of arrow <b>A</b>. The <b>end view</b> is from the side, arrow <b>B</b>. The <b>plan</b> is the view from above. Turn the model and snap to each view.</p>
+<div class="chips" id="xm" role="group" aria-label="Model"></div>
+<div class="ex"><div><div class="m3d"><svg id="x3d" viewBox="0 0 320 260" role="img" aria-label="3D model"></svg></div>
+<div class="ctrls"><button class="btn small" data-v="iso">3D (isometric)</button><button class="btn small" data-v="front">Elevation (A)</button><button class="btn small" data-v="side">End view (B)</button><button class="btn small" data-v="top">Plan</button></div>
+<div class="slider"><label for="xth">Turn</label><input type="range" id="xth" min="-180" max="180" value="45"><output id="xtho">45°</output></div>
+<div class="slider"><label for="xph">Tilt</label><input type="range" id="xph" min="0" max="90" value="35"><output id="xpho">35°</output></div></div>
+<div><div class="vgrid" id="xviews"></div><p class="tag">Each line is an edge where the surface changes: the edge of the shape, or a step to a different depth.</p></div></div>
+</div></section>
+
+<section class="view" id="which"><div class="panel">
+<h2>Which view is it?</h2>
+<div class="gamebar"><div class="hud"><span>Question <b id="wi">1</b>/10</span><span>Score <b id="ws">0</b></span></div></div>
+<div class="qrow"><div class="m3d"><svg id="w3d" viewBox="0 0 320 260" role="img" aria-label="3D model"></svg></div><div><p class="qtitle" id="wq" style="text-align:left"></p><div class="opts4" id="wopts"></div><div class="fbk" id="wfb"></div></div></div>
+</div></section>
+
+<section class="view" id="find"><div class="panel">
+<h2>Find the model</h2>
+<p style="margin-top:0">Here are the three views of a model. Which 3D model do they belong to?</p>
+<div class="gamebar"><div class="hud"><span>Question <b id="fi">1</b>/8</span><span>Score <b id="fs">0</b></span></div></div>
+<div class="vgrid" id="fviews"></div><h3>Which model?</h3><div class="opts4" id="fopts"></div><div class="fbk" id="ffb"></div>
+</div></section>
+
+<section class="view" id="build">
+<div class="panel"><h2>Build it from the views</h2>
+<p style="margin-top:0">Build the model that matches these three views. The grid is the plan, looking from above, with the front at the bottom. Tap a square to stack cubes on it: 0, 1, 2, 3, then back to 0.</p>
+<div class="chips" id="bch" role="group" aria-label="Challenge"></div>
+<h3>Target views</h3><div class="cmp" id="btarget"></div>
+<div class="ex" style="margin-top:12px"><div><h3>Your plan grid</h3><div class="bgrid" id="bgrid"></div><p class="tag">Front of the model ↓</p></div>
+<div><h3>Your model</h3><div class="m3d"><svg id="b3d" viewBox="0 0 320 260" role="img" aria-label="Your model"></svg></div></div></div>
+<h3>Your views</h3><div class="cmp" id="bmine"></div><div class="fbk" id="bfb"></div>
+</div></section>
+
+<section class="view" id="nets"><div class="panel">
+<h2>Will it fold into a cube?</h2>
+<p style="margin-top:0">A <b>net</b> (development) is the flat shape that folds up into a solid. Will this one fold into a cube with no gaps or overlaps?</p>
+<div class="gamebar"><div class="hud"><span>Streak <b id="nstreak">0</b></span><span>Score <b id="ns">0</b>/<b id="nt">0</b></span></div></div>
+<div class="stage"><div class="net" id="nsvg"></div><div class="bins" id="nopts"><button class="bin" data-a="1">✓ Yes, it folds into a cube</button><button class="bin" data-a="0">✗ No, it won't</button></div><div class="fbk" id="nfb"></div></div>
+<p class="tag">There are exactly 11 different nets that fold into a cube.</p>
+</div></section>
+
+<section class="view" id="lines"><div class="panel">
+<h2>Drawing rules</h2>
+<div class="chips" id="lmode" role="group" aria-label="Quiz"></div>
+<div class="gamebar"><div class="hud"><span>Question <b id="li">1</b>/8</span><span>Score <b id="ls">0</b></span></div></div>
+<div class="stage"><div class="lsample" id="lsvg"></div><p class="qtitle" id="lq"></p><div class="bins" id="lopts"></div><div class="fbk" id="lfb"></div></div>
+</div></section>
+</div>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+"use strict";
+var T=TECH,$=T.$,esc=T.esc,PG=T.ld("tech-views",{built:{}});
+function save(){T.sv("tech-views",PG)}
+
+/* ===== MODELS: layers from the ground up; rows from back (y=0) to front; '#' = cube ===== */
+var MODELS=[
+ ["Steps",["###/###","##./##.","#../#.."]],["L-block",["###/###","#../#..","#../#.."]],["T-block",[".#./.#.","###/###"]],
+ ["Corner",["##/#.","#./.."]],["U-channel",["###/###","#.#/#.#"]],["Bridge",["#.#/#.#","###/###"]],
+ ["Tower",["###/###/###",".../.#./...",".../.#./..."]],["Wedge steps",["###/###/###","###/###/...","###/.../..."]],
+ ["Plus",[".#./###/.#."]],["Chair",["#.#/#.#","###/###","###/..."]],["Zig-zag",["##./##.",".##/.##"]],
+ ["Pyramid",["###/###/###",".../.#./..."]],["Bookend",["###/###/###","#../#../#..","#../#../#.."]],["Notched block",["###/###","#.#/###"]],
+ ["Frame",["###/#.#/###"]],["Offset stack",["##../##..",".##./.##.","..##/..##"]],["Shelf",["#../#..","#../#..","###/###"]],
+ ["Diagonal steps",["###/###/###","##./##./...","#../.../..."]],["Arch tower",["#.#/#.#","###/###",".#./.#."]],["Step block",["####/####","##../##.."]],
+ ["Side step",["###/###/###","#../#../..."]],["Gate",["#..#/#..#","####/####"]]
+];
+function parse(m){var L=m[1],v=[],X=0,Y=0;L.forEach(function(layer,z){layer.split("/").forEach(function(row,y){Y=Math.max(Y,y+1);row.split("").forEach(function(c,x){X=Math.max(X,x+1);if(c==="#")v.push([x,y,z])})})});
+ var Z=0;v.forEach(function(p){Z=Math.max(Z,p[2]+1)});return {name:m[0],v:v,X:X,Y:Y,Z:Z}}
+var MS=MODELS.map(parse);
+function isHeight(m){var ok=true,cols={};m.v.forEach(function(p){var k=p[0]+","+p[1];(cols[k]=cols[k]||[]).push(p[2])});Object.keys(cols).forEach(function(k){var zs=cols[k].sort();zs.forEach(function(z,i){if(z!==i)ok=false})});return ok}
+
+/* ===== 3D RENDER ===== */
+var FN=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+var FC={"1,0,0":"#b9c0c8","-1,0,0":"#c9ced4","0,1,0":"#d9dde2","0,-1,0":"#a9b0b8","0,0,1":"#f2f4f6","0,0,-1":"#8c939b"};
+function faceCorners(p,n){var x=p[0],y=p[1],z=p[2];
+ if(n[0])return n[0]>0?[[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]]:[[x,y,z],[x,y+1,z],[x,y+1,z+1],[x,y,z+1]];
+ if(n[1])return n[1]>0?[[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]]:[[x,y,z],[x+1,y,z],[x+1,y,z+1],[x,y,z+1]];
+ return n[2]>0?[[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]]:[[x,y,z],[x+1,y,z],[x+1,y+1,z],[x,y+1,z]]}
+function render3D(m,th,ph,o){o=o||{};var W=o.W||320,H=o.H||260,t=th*Math.PI/180,f=ph*Math.PI/180,ct=Math.cos(t),st=Math.sin(t),cf=Math.cos(f),sf=Math.sin(f),cx=m.X/2,cy=m.Y/2,cz=m.Z/2,set={};
+ m.v.forEach(function(p){set[p.join(",")]=1});
+ function pr(p){var x=p[0]-cx,y=p[1]-cy,z=p[2]-cz,x1=x*ct-y*st,y1=x*st+y*ct;return [x1,-z*cf+y1*sf,y1*cf+z*sf]}
+ function nd(n){var x1=n[0]*ct-n[1]*st,y1=n[0]*st+n[1]*ct;return y1*cf+n[2]*sf}
+ var cubes=m.v.map(function(p){return {p:p,d:pr([p[0]+.5,p[1]+.5,p[2]+.5])[2]}}).sort(function(a,b){return a.d-b.d});
+ var polys=[],mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+ function grow(q){mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);mny=Math.min(mny,q[1]);mxy=Math.max(mxy,q[1])}
+ var arrows=[];if(o.arrows){arrows=[["A",[m.X/2,m.Y+1.7,.4],[m.X/2,m.Y+.25,.4]],["B",[m.X+1.7,m.Y/2,.4],[m.X+.25,m.Y/2,.4]]].map(function(a){var p0=pr(a[1]),p1=pr(a[2]);grow(p0);grow(p1);return [a[0],p0,p1]})}
+ cubes.forEach(function(c){FN.forEach(function(n){var nb=[c.p[0]+n[0],c.p[1]+n[1],c.p[2]+n[2]].join(",");if(set[nb])return;if(nd(n)<=1e-6)return;var pts=faceCorners(c.p,n).map(pr);pts.forEach(grow);polys.push([pts,FC[n.join(",")]])})});
+ var sc=Math.min((W-30)/(mxx-mnx||1),(H-30)/(mxy-mny||1)),ox=W/2-(mnx+mxx)/2*sc,oy=H/2-(mny+mxy)/2*sc,s='';
+ function P(q){return (ox+q[0]*sc).toFixed(1)+","+(oy+q[1]*sc).toFixed(1)}
+ polys.forEach(function(pl){s+='<polygon points="'+pl[0].map(P).join(" ")+'" fill="'+(o.tint&&pl[1]==="#f2f4f6"?o.tint:pl[1])+'" stroke="#14283c" stroke-width="1.6" stroke-linejoin="round"/>'});
+ arrows.forEach(function(a){var p0=P(a[1]).split(","),p1=P(a[2]).split(",");s+='<line x1="'+p0[0]+'" y1="'+p0[1]+'" x2="'+p1[0]+'" y2="'+p1[1]+'" stroke="#d0231c" stroke-width="3" marker-end="url(#ah)"/><text x="'+p0[0]+'" y="'+(+p0[1]+16)+'" text-anchor="middle" style="font:800 15px Archivo,sans-serif;fill:#d0231c">'+a[0]+'</text>'});
+ return '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#d0231c"/></marker></defs><rect width="'+W+'" height="'+H+'" fill="#eef3f6"/>'+s}
+function svg3D(m,th,ph,o){o=o||{};return '<svg viewBox="0 0 '+(o.W||320)+' '+(o.H||260)+'" role="img" aria-label="3D model">'+render3D(m,th,ph,o)+'</svg>'}
+
+/* ===== ORTHOGRAPHIC VIEWS ===== */
+function depthGrid(m,kind){var W,H,g=[],u,v,d;if(kind==="front"){W=m.X;H=m.Z}else if(kind==="side"){W=m.Y;H=m.Z}else{W=m.X;H=m.Y}
+ for(var i=0;i<H;i++){g.push([]);for(var j=0;j<W;j++)g[i].push(-1)}
+ m.v.forEach(function(p){if(kind==="front"){u=p[0];v=m.Z-1-p[2];d=p[1]}else if(kind==="side"){u=m.Y-1-p[1];v=m.Z-1-p[2];d=p[0]}else{u=p[0];v=p[1];d=p[2]}if(d>g[v][u])g[v][u]=d});return g}
+function crop(g){var r0=g.length,r1=-1,c0=1e9,c1=-1;g.forEach(function(r,i){r.forEach(function(x,j){if(x>=0){r0=Math.min(r0,i);r1=Math.max(r1,i);c0=Math.min(c0,j);c1=Math.max(c1,j)}})});if(r1<0)return [[]];return g.slice(r0,r1+1).map(function(r){return r.slice(c0,c1+1)})}
+function edges(g){var H=g.length,W=g[0].length,e=[],at=function(i,j){return i<0||j<0||i>=H||j>=W?-1:g[i][j]};
+ for(var i=0;i<H;i++)for(var j=0;j<=W;j++){var a=at(i,j-1),b=at(i,j);if(a!==b&&(a>=0||b>=0))e.push("v"+i+"_"+j)}
+ for(var j2=0;j2<W;j2++)for(var i2=0;i2<=H;i2++){var c=at(i2-1,j2),d=at(i2,j2);if(c!==d&&(c>=0||d>=0))e.push("h"+i2+"_"+j2)}return e}
+function sig(g){g=crop(g);return g.length+"x"+(g[0]||[]).length+":"+edges(g).sort().join(",")}
+function flip(g){return g.map(function(r){return r.slice().reverse()})}
+function viewSvg(g,h){g=crop(g);var H=g.length,W=(g[0]||[]).length,c=24,pad=8,s='<svg viewBox="0 0 '+(W*c+pad*2)+' '+(H*c+pad*2)+'" style="height:'+(h||110)+'px">';
+ g.forEach(function(r,i){r.forEach(function(x,j){if(x>=0)s+='<rect x="'+(pad+j*c)+'" y="'+(pad+i*c)+'" width="'+c+'" height="'+c+'" fill="#eef7fd"/>'})});
+ edges(g).forEach(function(e){var t=e[0],p=e.slice(1).split("_").map(Number);if(t==="v")s+='<line x1="'+(pad+p[1]*c)+'" y1="'+(pad+p[0]*c)+'" x2="'+(pad+p[1]*c)+'" y2="'+(pad+(p[0]+1)*c)+'" stroke="#14283c" stroke-width="2.6" stroke-linecap="round"/>';else s+='<line x1="'+(pad+p[1]*c)+'" y1="'+(pad+p[0]*c)+'" x2="'+(pad+(p[1]+1)*c)+'" y2="'+(pad+p[0]*c)+'" stroke="#14283c" stroke-width="2.6" stroke-linecap="round"/>'});
+ return s+'</svg>'}
+var VN={front:"Elevation (A)",side:"End view (B)",top:"Plan"};
+function threeViews(m,cls){return ["front","side","top"].map(function(k){return '<div class="vcard'+(cls?" "+cls:"")+'">'+viewSvg(depthGrid(m,k))+VN[k]+'</div>'}).join("")}
+
+/* ===== EXPLORE ===== */
+var XM=MS[0],XA={th:45,ph:35},anim=null;
+function exploreInit(){$("xm").innerHTML=MS.map(function(m,i){return '<button class="chip" data-i="'+i+'" aria-pressed="'+(m===XM)+'">'+esc(m.name)+'</button>'}).join("");
+ [].forEach.call($("xm").children,function(b){b.onclick=function(){XM=MS[+b.dataset.i];exploreInit()}});
+ $("xth").oninput=function(){XA.th=+$("xth").value;xdraw()};$("xph").oninput=function(){XA.ph=+$("xph").value;xdraw()};
+ [].forEach.call(document.querySelectorAll("#explore [data-v]"),function(b){b.onclick=function(){var t={iso:[45,35],front:[0,0],side:[90,0],top:[0,90]}[b.dataset.v];tween(t[0],t[1])}});
+ $("xviews").innerHTML=threeViews(XM);xdraw()}
+function tween(th,ph){var a0=XA.th,b0=XA.ph,t0=null;if(anim)cancelAnimationFrame(anim);function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/600),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;XA.th=a0+(th-a0)*e;XA.ph=b0+(ph-b0)*e;xdraw();if(k<1)anim=requestAnimationFrame(step)}anim=requestAnimationFrame(step)}
+function xdraw(){$("xth").value=Math.round(XA.th);$("xph").value=Math.round(XA.ph);$("xtho").textContent=Math.round(XA.th)+"°";$("xpho").textContent=Math.round(XA.ph)+"°";$("x3d").innerHTML=render3D(XM,XA.th,XA.ph,{arrows:true})}
+
+/* ===== WHICH VIEW ===== */
+var WQ=null;
+function whichInit(){WQ={i:0,s:0};whichQ()}
+function whichQ(){if(WQ.i>=10){T.record("views-which",{score:WQ.s,unit:"/10"});$("wq").textContent=WQ.s+" / 10";$("wopts").innerHTML="";$("wfb").innerHTML='<button class="btn cta" id="wagain">Play again</button>';$("wagain").onclick=whichInit;return}
+ var m,kind,opts;for(var tries=0;tries<200;tries++){m=T.pick(MS);kind=T.pick(["front","side","top"]);var cg=depthGrid(m,kind),cand=[[cg,1]];["front","side","top"].forEach(function(k){if(k!==kind)cand.push([depthGrid(m,k),0])});cand.push([flip(cg),0]);T.shuffle(MS).slice(0,4).forEach(function(o){if(o!==m)cand.push([depthGrid(o,kind),0])});
+  var seen={},uniq=[];cand.forEach(function(c){var s=sig(c[0]);if(seen[s]){if(c[1])uniq.forEach(function(u){if(sig(u[0])===s)u[1]=1});return}seen[s]=1;uniq.push(c)});
+  if(uniq.filter(function(u){return u[1]}).length!==1)continue;var right=uniq.filter(function(u){return u[1]})[0],wrong=uniq.filter(function(u){return !u[1]});if(wrong.length<3)continue;
+  if(sig(right[0])===sig(depthGrid(m,kind==="front"?"side":"front"))&&kind!=="top")continue;
+  opts=T.shuffle([right].concat(wrong.slice(0,3)));break}
+ $("wi").textContent=WQ.i+1;$("ws").textContent=WQ.s;$("w3d").innerHTML=render3D(m,45,35,{arrows:true});$("wfb").innerHTML="";
+ $("wq").innerHTML="Which drawing is the <b>"+(kind==="front"?"elevation (looking in direction A)":kind==="side"?"end view (looking in direction B)":"plan (looking down from above)")+"</b>?";
+ $("wopts").innerHTML=opts.map(function(o,i){return '<button class="opt" data-r="'+o[1]+'">'+viewSvg(o[0],120)+'</button>'}).join("");
+ [].forEach.call($("wopts").children,function(b){b.onclick=function(){var ok=b.dataset.r==="1";[].forEach.call($("wopts").children,function(x){x.disabled=true;if(x.dataset.r==="1")x.classList.add("right")});if(!ok)b.classList.add("wrong");if(ok)WQ.s++;$("ws").textContent=WQ.s;
+  $("wfb").innerHTML=(ok?'<span class="good">✓ Correct.</span>':'<span class="badc">✗ Not that one.</span>')+' <span class="tag">'+(kind==="top"?"From above you see the top of every column. Lines show where the height changes.":"Imagine standing at the arrow. Lines show the outline and where the depth changes.")+'</span> <button class="btn small" id="wnext">Next</button>';$("wnext").onclick=function(){WQ.i++;whichQ()}}})}
+
+/* ===== FIND THE MODEL ===== */
+var FQ=null;
+function fullSig(m){return ["front","side","top"].map(function(k){return sig(depthGrid(m,k))}).join("|")}
+function findInit(){FQ={i:0,s:0,qs:T.shuffle(MS).slice(0,8)};findQ()}
+function findQ(){if(FQ.i>=FQ.qs.length){T.record("views-find",{score:FQ.s,unit:"/8"});$("fviews").innerHTML='<div class="big" style="color:var(--acc)">'+FQ.s+' / 8</div>';$("fopts").innerHTML="";$("ffb").innerHTML='<button class="btn cta" id="fagain">Play again</button>';$("fagain").onclick=findInit;return}
+ var m=FQ.qs[FQ.i],ts=fullSig(m),others=T.shuffle(MS.filter(function(o){return o!==m&&fullSig(o)!==ts})).slice(0,3),opts=T.shuffle([m].concat(others));
+ $("fi").textContent=FQ.i+1;$("fs").textContent=FQ.s;$("ffb").innerHTML="";$("fviews").innerHTML=threeViews(m);
+ $("fopts").innerHTML=opts.map(function(o){return '<button class="opt" data-r="'+(o===m?1:0)+'">'+svg3D(o,45,35,{W:220,H:180})+'</button>'}).join("");
+ [].forEach.call($("fopts").children,function(b){b.onclick=function(){var ok=b.dataset.r==="1";[].forEach.call($("fopts").children,function(x){x.disabled=true;if(x.dataset.r==="1")x.classList.add("right")});if(!ok)b.classList.add("wrong");if(ok)FQ.s++;$("fs").textContent=FQ.s;
+  $("ffb").innerHTML=(ok?'<span class="good">✓ Correct: '+esc(m.name)+'.</span>':'<span class="badc">✗ It\'s the '+esc(m.name)+'.</span>')+' <span class="tag">Check one view at a time: the plan usually rules out most models.</span> <button class="btn small" id="fnext">Next</button>';$("fnext").onclick=function(){FQ.i++;findQ()}}})}
+
+/* ===== BUILD IT ===== */
+var BT=MS.filter(function(m){return isHeight(m)&&m.X<=4&&m.Y<=3&&m.Z<=3}),BC=null,BH=null;
+function buildInit(){$("bch").innerHTML=BT.map(function(m,i){return '<button class="chip" data-i="'+i+'" aria-pressed="'+(m===BC)+'">'+(i+1)+(PG.built[m.name]?' ✓':'')+'</button>'}).join("");
+ [].forEach.call($("bch").children,function(b){b.onclick=function(){BC=BT[+b.dataset.i];BH=null;buildInit()}});if(!BC){BC=BT[0];return buildInit()}
+ if(!BH)BH=[[0,0,0,0],[0,0,0,0],[0,0,0,0]];$("btarget").innerHTML=threeViews(BC);
+ $("bgrid").style.gridTemplateColumns="repeat(4,52px)";$("bgrid").innerHTML=BH.map(function(r,y){return r.map(function(h,x){return '<button data-x="'+x+'" data-y="'+y+'" data-h="'+h+'" aria-label="Column '+(x+1)+', row '+(y+1)+': '+h+' cubes">'+(h||"")+'</button>'}).join("")}).join("");
+ [].forEach.call($("bgrid").children,function(b){b.onclick=function(){var x=+b.dataset.x,y=+b.dataset.y;BH[y][x]=(BH[y][x]+1)%4;b.dataset.h=BH[y][x];b.textContent=BH[y][x]||"";bupdate()}});bupdate()}
+function hmModel(){var v=[];BH.forEach(function(r,y){r.forEach(function(h,x){for(var z=0;z<h;z++)v.push([x,y,z])})});return {name:"yours",v:v,X:4,Y:3,Z:3}}
+function bupdate(){var m=hmModel();if(!m.v.length){$("b3d").innerHTML='<rect width="320" height="260" fill="#eef3f6"/><text x="160" y="135" text-anchor="middle" style="font:600 14px Archivo,sans-serif;fill:#5b6b7a">Tap the grid to add cubes</text>';$("bmine").innerHTML="";$("bfb").innerHTML="";return}
+ $("b3d").innerHTML=render3D(m,45,35);var all=true;$("bmine").innerHTML=["front","side","top"].map(function(k){var ok=sig(depthGrid(m,k))===sig(depthGrid(BC,k));if(!ok)all=false;return '<div class="vcard'+(ok?" ok":"")+'">'+viewSvg(depthGrid(m,k))+VN[k]+(ok?" ✓":"")+'</div>'}).join("");
+ if(all){$("bfb").innerHTML='<span class="good">✓ All three views match. You built it!</span>';if(!PG.built[BC.name]){PG.built[BC.name]=1;save();T.record("views-build",{score:Object.keys(PG.built).length,unit:" built"});if(Object.keys(PG.built).length>=5)T.award("views-builder");setTimeout(buildInit,50)}}
+ else $("bfb").innerHTML='<span class="tag">Views with a green border already match.</span>'}
+
+/* ===== CUBE NETS ===== */
+var NQ={s:0,t:0,streak:0},NC=null;
+function roll(st,dir){var n=Object.assign({},st);if(dir==="E"){n.D=st.E;n.E=st.U;n.U=st.W;n.W=st.D}if(dir==="W"){n.D=st.W;n.W=st.U;n.U=st.E;n.E=st.D}if(dir==="S"){n.D=st.S;n.S=st.U;n.U=st.N;n.N=st.D}if(dir==="N"){n.D=st.N;n.N=st.U;n.U=st.S;n.S=st.D}return n}
+function foldFaces(cells){var key=function(c){return c[0]+","+c[1]},set={},face={};cells.forEach(function(c){set[key(c)]=1});var q=[[cells[0],{D:1,U:2,N:3,S:4,E:5,W:6}]],seen={};seen[key(cells[0])]=1;face[key(cells[0])]=1;
+ while(q.length){var cur=q.shift(),c=cur[0],st=cur[1];[["E",1,0],["W",-1,0],["S",0,1],["N",0,-1]].forEach(function(d){var nc=[c[0]+d[1],c[1]+d[2]],k=key(nc);if(!set[k]||seen[k])return;seen[k]=1;var ns=roll(st,d[0]);face[k]=ns.D;q.push([nc,ns])})}return face}
+function foldable(cells){var f=foldFaces(cells),v=Object.keys(f).map(function(k){return f[k]});return v.length===6&&new Set(v).size===6}
+function randNet(){var cells=[[0,0]],has={"0,0":1};while(cells.length<6){var c=T.pick(cells),d=T.pick([[1,0],[-1,0],[0,1],[0,-1]]),n=[c[0]+d[0],c[1]+d[1]],k=n.join(",");if(!has[k]){has[k]=1;cells.push(n)}}return cells}
+function netsNew(){var want=Math.random()<0.5,cells;for(var i=0;i<500;i++){cells=randNet();if(foldable(cells)===want)break}NC={cells:cells,ans:foldable(cells)};$("nfb").innerHTML="";[].forEach.call($("nopts").children,function(b){b.disabled=false;b.className="bin"});netDraw(false)}
+function netDraw(show){var xs=NC.cells.map(function(c){return c[0]}),ys=NC.cells.map(function(c){return c[1]}),x0=Math.min.apply(0,xs),y0=Math.min.apply(0,ys),W=Math.max.apply(0,xs)-x0+1,H=Math.max.apply(0,ys)-y0+1,c=50,f=show?foldFaces(NC.cells):null,cnt={};
+ if(f)Object.keys(f).forEach(function(k){cnt[f[k]]=(cnt[f[k]]||0)+1});var L={1:"Bottom",2:"Top",3:"Back",4:"Front",5:"Right",6:"Left"};
+ var s='<svg viewBox="0 0 '+(W*c+20)+' '+(H*c+20)+'">';NC.cells.forEach(function(p){var k=p.join(","),dup=f&&cnt[f[k]]>1;s+='<rect x="'+(10+(p[0]-x0)*c)+'" y="'+(10+(p[1]-y0)*c)+'" width="'+c+'" height="'+c+'" fill="'+(dup?"#fde0de":"#eef7fd")+'" stroke="#14283c" stroke-width="2.5"/>';if(f)s+='<text x="'+(10+(p[0]-x0)*c+c/2)+'" y="'+(10+(p[1]-y0)*c+c/2+4)+'" text-anchor="middle" style="font:700 10px Archivo,sans-serif;fill:#14283c">'+L[f[k]]+'</text>'});
+ $("nsvg").innerHTML=s+'</svg>'}
+function netsAnswer(a){if(!NC||NC.done)return;NC.done=true;var ok=(a===1)===NC.ans;NQ.t++;if(ok){NQ.s++;NQ.streak++;if(NQ.streak>=10)T.award("net-folder")}else NQ.streak=0;$("ns").textContent=NQ.s;$("nt").textContent=NQ.t;$("nstreak").textContent=NQ.streak;
+ [].forEach.call($("nopts").children,function(b){b.disabled=true;if((b.dataset.a==="1")===NC.ans)b.classList.add("right");else if(+b.dataset.a===a)b.classList.add("wrong")});netDraw(true);T.record("views-nets",{score:NQ.streak,unit:" streak"});
+ $("nfb").innerHTML=(ok?'<span class="good">✓ Correct.</span> ':'<span class="badc">✗ Not quite.</span> ')+(NC.ans?'Each square lands on a different face of the cube.':'Two squares (pink) would land on the same face, so it can\'t close up.')+' <button class="btn small" id="nnext">Next net</button>';$("nnext").onclick=netsNew}
+
+/* ===== DRAWING RULES ===== */
+function lineSvg(k){var y=20,s='<svg viewBox="0 0 360 40">';
+ if(k==="outline")s+='<line x1="20" y1="20" x2="340" y2="20" stroke="#14283c" stroke-width="4"/>';
+ if(k==="hidden")s+='<line x1="20" y1="20" x2="340" y2="20" stroke="#14283c" stroke-width="2" stroke-dasharray="12 6"/>';
+ if(k==="centre")s+='<line x1="20" y1="20" x2="340" y2="20" stroke="#14283c" stroke-width="1.4" stroke-dasharray="24 5 3 5"/>';
+ if(k==="dim")s+='<defs><marker id="da" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#14283c"/></marker></defs><line x1="30" y1="26" x2="330" y2="26" stroke="#14283c" stroke-width="1.4" marker-start="url(#da)" marker-end="url(#da)"/><line x1="30" y1="8" x2="30" y2="36" stroke="#14283c" stroke-width="1"/><line x1="330" y1="8" x2="330" y2="36" stroke="#14283c" stroke-width="1"/><text x="180" y="20" text-anchor="middle" style="font:600 12px Archivo,sans-serif;fill:#14283c">120</text>';
+ if(k==="construct")s+='<line x1="20" y1="20" x2="340" y2="20" stroke="#9aa3ab" stroke-width="1"/>';
+ return s+'</svg>'}
+function styleSvg(k){var s='<svg viewBox="0 0 360 150"><g stroke="#14283c" stroke-width="2" fill="#eef7fd" stroke-linejoin="round">';
+ if(k==="iso"){var c=Math.cos(Math.PI/6)*50,d=25;s+='<polygon points="180,25 '+(180+c)+','+(25+d)+' 180,'+(25+2*d)+' '+(180-c)+','+(25+d)+'"/><polygon points="'+(180-c)+','+(25+d)+' 180,'+(25+2*d)+' 180,'+(75+2*d)+' '+(180-c)+','+(75+d)+'" fill="#d9dde2"/><polygon points="180,'+(25+2*d)+' '+(180+c)+','+(25+d)+' '+(180+c)+','+(75+d)+' 180,'+(75+2*d)+'" fill="#b9c0c8"/>'}
+ if(k==="oblique"){s+='<polygon points="140,60 190,60 190,110 140,110" fill="#d9dde2"/><polygon points="140,60 165,35 215,35 190,60"/><polygon points="190,60 215,35 215,85 190,110" fill="#b9c0c8"/>'}
+ if(k==="persp"){s+='<polygon points="180,30 240,48 240,112 180,130" fill="#b9c0c8"/><polygon points="180,30 120,48 120,112 180,130" fill="#d9dde2"/><polygon points="180,30 240,48 190,58 120,48" fill="#eef7fd"/><line x1="240" y1="48" x2="340" y2="80" stroke-dasharray="4 4" stroke-width="1"/><line x1="120" y1="48" x2="20" y2="80" stroke-dasharray="4 4" stroke-width="1"/><line x1="240" y1="112" x2="340" y2="80" stroke-dasharray="4 4" stroke-width="1"/><line x1="120" y1="112" x2="20" y2="80" stroke-dasharray="4 4" stroke-width="1"/>'}
+ if(k==="ortho"){s+='<rect x="90" y="20" width="70" height="50"/><rect x="180" y="20" width="50" height="50"/><rect x="90" y="85" width="70" height="50"/>'}
+ return s+'</g></svg>'}
+var LQ={lines:{n:"Line types",items:[["outline","What is this line used for?","Outlines and visible edges"],["hidden","What is this line used for?","Hidden detail"],["centre","What is this line used for?","Centre lines (and bend lines on developments)"],["dim","What is this line used for?","Dimensions (sizes)"],["construct","What is this line used for?","Construction (faint guide lines)"]],opts:["Outlines and visible edges","Hidden detail","Centre lines (and bend lines on developments)","Dimensions (sizes)","Construction (faint guide lines)"],draw:lineSvg},
+ styles:{n:"Drawing styles",items:[["iso","What type of drawing is this?","Isometric"],["oblique","What type of drawing is this?","Oblique"],["persp","What type of drawing is this?","Perspective"],["ortho","What type of drawing is this?","Orthographic"]],opts:["Isometric","Oblique","Perspective","Orthographic"],draw:styleSvg},
+ facts:{n:"Quick facts",items:[["","In an isometric drawing, horizontal edges are drawn at…","30° to the horizontal"],["","In an oblique drawing, the front face is drawn…","True shape, with depth lines at 45°"],["","The view from the front is called the…","Elevation"],["","The view from above is called the…","Plan"],["","The view from the side is called the…","End view"],["","Sizes on a technical drawing are given in…","Millimetres"],["","In a perspective drawing, lines meet at…","Vanishing points"],["","A development (net) shows…","The shape flat, before folding"]],opts:null,draw:function(){return ""}}};
+var LF={"In an isometric drawing, horizontal edges are drawn at…":["30° to the horizontal","45° to the horizontal","90° to the horizontal","60° to the horizontal"],"In an oblique drawing, the front face is drawn…":["True shape, with depth lines at 45°","At 30°, with depth lines at 30°","In perspective","As a plan"],"The view from the front is called the…":["Elevation","Plan","End view","Section"],"The view from above is called the…":["Plan","Elevation","End view","Isometric"],"The view from the side is called the…":["End view","Plan","Elevation","Oblique"],"Sizes on a technical drawing are given in…":["Millimetres","Centimetres","Metres","Inches"],"In a perspective drawing, lines meet at…":["Vanishing points","The centre line","The plan","45°"],"A development (net) shows…":["The shape flat, before folding","The view from above","The hidden detail","The shape in perspective"]};
+var lm="lines",LS=null;
+function linesInit(){$("lmode").innerHTML=Object.keys(LQ).map(function(k){return '<button class="chip" data-k="'+k+'" aria-pressed="'+(k===lm)+'">'+LQ[k].n+'</button>'}).join("");
+ [].forEach.call($("lmode").children,function(b){b.onclick=function(){lm=b.dataset.k;linesInit()}});var Q=LQ[lm];LS={qs:T.shuffle(Q.items).slice(0,8),i:0,s:0};lineQ()}
+function lineQ(){var Q=LQ[lm];if(LS.i>=LS.qs.length){T.record("views-rules",{score:LS.s,unit:"/"+LS.qs.length});$("lsvg").innerHTML="";$("lq").innerHTML=LS.s+" / "+LS.qs.length;$("lopts").innerHTML="";$("lfb").innerHTML='<button class="btn cta" id="lagain">Play again</button>';$("lagain").onclick=linesInit;return}
+ var it=LS.qs[LS.i],opts=Q.opts?T.shuffle(Q.opts.slice()):T.shuffle(LF[it[1]].slice());$("li").textContent=LS.i+1;$("ls").textContent=LS.s;$("lsvg").innerHTML=Q.draw(it[0]);$("lq").textContent=it[1];$("lfb").innerHTML="";
+ $("lopts").innerHTML=opts.map(function(o){return '<button class="bin" data-o="'+esc(o)+'">'+esc(o)+'</button>'}).join("");
+ [].forEach.call($("lopts").children,function(b){b.onclick=function(){var ok=b.dataset.o===it[2];[].forEach.call($("lopts").children,function(x){x.disabled=true;if(x.dataset.o===it[2])x.classList.add("right")});if(!ok)b.classList.add("wrong");if(ok)LS.s++;$("ls").textContent=LS.s;
+  $("lfb").innerHTML=(ok?'<span class="good">✓ Correct.</span>':'<span class="badc">✗ It\'s: '+esc(it[2])+'.</span>')+' <button class="btn small" id="lnext">Next</button>';$("lnext").onclick=function(){LS.i++;lineQ()}}})}
+
+/* ===== ROUTER ===== */
+var V=["explore","which","find","build","nets","lines"],inited={};
+function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="explore";
+ V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ if(!inited[id]){if(id==="explore")exploreInit();if(id==="which")whichInit();if(id==="find")findInit();if(id==="build")buildInit();
+  if(id==="nets"){[].forEach.call($("nopts").children,function(b){b.onclick=function(){netsAnswer(+b.dataset.a)}});netsNew()}if(id==="lines")linesInit()}
+ inited[id]=1;window.scrollTo(0,0)}
+window.ViewsTest={MS:MS,BT:BT,foldable:foldable,sig:sig,depthGrid:depthGrid,setBuild:function(m){BH=[[0,0,0,0],[0,0,0,0],[0,0,0,0]];m.v.forEach(function(p){BH[p[1]][p[0]]=Math.max(BH[p[1]][p[0]],p[2]+1)});bupdate()},target:function(){return BC}};
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>

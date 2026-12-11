@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Design process lab: Junior Cycle</title>
+<meta name="description" content="Practise the design process with 16 real clients: find the key words, sort the specification, research, pick the best idea, fix test problems, evaluate, and generate new briefs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.seq{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.seq button{font:700 .95rem Archivo,sans-serif;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;padding:10px 12px;cursor:pointer}
+.seq button[disabled]{opacity:.35}
+.built{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:52px;border:2px dashed var(--line);border-radius:8px;padding:8px}
+.built span{background:var(--ink);color:var(--bg);font:700 .9rem Archivo,sans-serif;border-radius:6px;padding:8px 10px}
+.built span.ok{background:var(--ok)}.built span.bad{background:var(--bad)}
+.client{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:12px;margin:8px 0}
+.client .av{font-size:2.4rem;line-height:1}
+.client p{margin:2px 0}
+.bw{font-size:1.15rem;line-height:2.1;max-width:62ch}
+.bw button{font:inherit;border:0;background:none;color:inherit;padding:2px 3px;border-radius:4px;cursor:pointer;border-bottom:2px dotted var(--line)}
+.bw button[aria-pressed="true"]{background:var(--hi);color:#14283c;border-bottom-color:transparent}
+.bw button.hit{background:var(--ok);color:#fff}.bw button.miss{outline:2px solid var(--ok);outline-offset:1px}.bw button.extra{background:rgba(179,38,30,.18)}
+.ideas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.idea{border:2px solid var(--ink);border-radius:10px;background:var(--card);padding:12px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.idea b{display:block;font:800 1rem Archivo,sans-serif;margin-bottom:4px}
+.idea.right{border-color:var(--ok);box-shadow:4px 4px 0 var(--ok)}.idea.wrong{border-color:var(--bad)}
+.idea .why{display:block;font-size:.88rem;margin-top:6px;color:var(--mute)}
+.speclist{margin:6px 0 0 18px;padding:0}
+.sheet{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:14px}
+.sheet .line{border-bottom:1px solid var(--line);height:30px}
+.rbrief{font-size:1.15rem;font-weight:600;max-width:62ch}
+#printArea{display:none}
+@media print{body.printing .wrap,body.printing #toasts{display:none!important}body.printing #printArea{display:block!important;color:#000;font:11pt/1.4 "Public Sans",Arial,sans-serif}body.printing{background:#fff!important;background-image:none!important}}
+#printArea .ph{display:flex;gap:14px;align-items:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px}
+#printArea .ph img{height:64px}
+#printArea .bx{border:1px solid #000;padding:6px 8px;margin:6px 0}
+#printArea .ln{border-bottom:1px solid #777;height:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Applied Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="junior.html">Junior Cycle</a><span class="gt">&rsaquo;</span><a href="junior-design.html">Design process</a><span class="gt">&rsaquo;</span>Lab</p>
+<h1>Design process <span>lab</span></h1>
+<p class="lead">Sixteen real clients with real problems. Practise every stage of the design process, then spin up a brand new brief of your own.</p>
+<nav class="tabs" aria-label="Design lab sections">
+<a href="#stages">The stages</a><a href="#brief">Brief detective</a><a href="#research">Research</a><a href="#ideas">Best idea</a><a href="#improve">Test and improve</a><a href="#evaluate">Evaluate</a><a href="#roulette">Brief roulette</a>
+</nav>
+
+<section class="view" id="stages"><div class="panel">
+<h2>The seven stages</h2>
+<p style="margin-top:0">Tap the stages in the right order, from the brief to the finished product.</p>
+<div class="seq" id="sq"></div><div class="built" id="sbuilt" aria-live="polite"></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button class="btn cta" id="schk">Check</button><button class="btn" id="sreset">Start again</button></div><div class="fbk" id="sfb"></div>
+<h3>What goes where?</h3>
+<p style="margin-top:0">Which stage does each job belong to?</p>
+<div class="gamebar"><div class="hud"><span>Card <b id="wi">1</b>/10</span><span>Score <b id="ws">0</b></span></div></div>
+<div class="stage"><p class="qtitle" id="wq"></p><div class="bins" id="wopts"></div><div class="fbk" id="wfb"></div></div>
+</div></section>
+
+<section class="view" id="brief"><div class="panel">
+<h2>Brief detective</h2>
+<p style="margin-top:0"><b>Step 1:</b> tap the key words in the brief. <b>Step 2:</b> sort the specification points. A good specification point is clear and can be tested.</p>
+<div class="chips" id="bpick" role="group" aria-label="Client"></div>
+<div id="bbody"></div>
+</div></section>
+
+<section class="view" id="research"><div class="panel">
+<h2>Primary or secondary research?</h2>
+<p style="margin-top:0"><b>Primary research</b> is what you find out yourself: surveys, interviews, measuring and testing. <b>Secondary research</b> is what someone else found out: books, websites, videos and AI tools.</p>
+<div class="gamebar"><div class="hud"><span>Item <b id="ri">1</b>/10</span><span>Score <b id="rs">0</b></span></div></div>
+<div class="stage"><p class="qtitle" id="rq"></p><div class="bins" id="ropts"></div><div class="fbk" id="rfb"></div></div>
+</div></section>
+
+<section class="view" id="ideas"><div class="panel">
+<h2>Pick the best idea</h2>
+<p style="margin-top:0">Read the client's brief and specification, then choose the idea that meets them best. Read why the other ideas fall short: you'll use the same reasoning to justify your own design.</p>
+<div class="gamebar"><div class="hud"><span>Brief <b id="ii">1</b>/8</span><span>Score <b id="is">0</b></span></div></div>
+<div id="ibody"></div>
+</div></section>
+
+<section class="view" id="improve"><div class="panel">
+<h2>Test and improve</h2>
+<p style="margin-top:0">Testing found a problem. Choose the change that fixes it. Good designers change one thing at a time and test again.</p>
+<div class="gamebar"><div class="hud"><span>Test <b id="mi">1</b>/8</span><span>Score <b id="ms">0</b></span></div></div>
+<div id="mbody"></div>
+</div></section>
+
+<section class="view" id="evaluate"><div class="panel">
+<h2>Evaluate</h2>
+<p style="margin-top:0">Your folio evaluation uses four headings: <b>Successes</b>, <b>Challenges</b>, <b>Skills</b> and <b>Other learning</b>. Sort each statement under the right heading.</p>
+<div class="gamebar"><div class="hud"><span>Statement <b id="ei">1</b>/10</span><span>Score <b id="es">0</b></span></div></div>
+<div class="stage"><p class="qtitle" id="eq"></p><div class="bins" id="eopts"></div><div class="fbk" id="efb"></div></div>
+</div></section>
+
+<section class="view" id="roulette"><div class="panel">
+<h2>Brief roulette</h2>
+<p style="margin-top:0">Spin for a brand new design brief, then practise the first stages on it: key words, the client, a specification and three ideas. Print the sheet to work on in class.</p>
+<button class="btn cta" id="rspin">🎲 Spin a new brief</button>
+<div id="rbody"></div>
+</div></section>
+</div>
+<div id="printArea"></div>
+<script src="assets/site.js"></script>
+<script src="data/design-briefs.js"></script>
+<script>
+(function(){
+"use strict";
+var T=TECH,$=T.$,esc=T.esc,PG=T.ld("tech-design",{best:{},keys:{}});
+function save(){T.sv("tech-design",PG)}
+var AV={pills:"👵",cat:"🐈",bike:"🚲",plants:"🪴",toddler:"🧸",bin:"🗑️",desk:"✏️",door:"🚪",score:"🏐",bird:"🐦",night:"🌙",parcel:"📦",fan:"🌀",shop:"🎄",rain:"🌧️",keys:"🔑"};
+function clientBox(b){return '<div class="client"><span class="av" aria-hidden="true">'+(AV[b.id]||"👤")+'</span><div><p><b>Client:</b> '+esc(b.client)+'</p><p><b>Product:</b> '+esc(b.product)+'</p></div></div>'}
+function quiz(cfg){var st={qs:T.shuffle(cfg.items).slice(0,cfg.n||10),i:0,s:0};
+ function q(){if(st.i>=st.qs.length){T.record(cfg.rec,{score:st.s,unit:"/"+st.qs.length});$(cfg.q).innerHTML=st.s+' / '+st.qs.length+(st.s===st.qs.length?' 🎉':'');$(cfg.o).innerHTML="";$(cfg.f).innerHTML='<button class="btn cta" id="'+cfg.q+'again">Play again</button>';$(cfg.q+"again").onclick=function(){quiz(cfg)};return}
+  var it=st.qs[st.i];$(cfg.i).textContent=st.i+1;$(cfg.s).textContent=st.s;$(cfg.q).textContent=it[0];$(cfg.f).innerHTML="";
+  $(cfg.o).innerHTML=cfg.opts.map(function(o,k){return '<button class="bin" data-k="'+k+'">'+esc(o)+'</button>'}).join("");
+  [].forEach.call($(cfg.o).children,function(b){b.onclick=function(){var ans=cfg.ans(it),ok=+b.dataset.k===ans;[].forEach.call($(cfg.o).children,function(x){x.disabled=true;if(+x.dataset.k===ans)x.classList.add("right")});if(!ok)b.classList.add("wrong");if(ok)st.s++;$(cfg.s).textContent=st.s;
+   $(cfg.f).innerHTML=(ok?'<span class="good">✓ Correct.</span>':'<span class="badc">✗ It\'s '+esc(cfg.opts[ans])+'.</span>')+(cfg.why?' <span class="tag">'+esc(cfg.why(it))+'</span>':'')+' <button class="btn small" id="'+cfg.q+'next">Next</button>';$(cfg.q+"next").onclick=function(){st.i++;q()}}})}
+ q()}
+
+/* ===== STAGES ===== */
+var SO=null;
+function stagesInit(){SO=[];var sh=T.shuffle(STAGES.map(function(s,i){return i}));$("sq").innerHTML=sh.map(function(i){return '<button data-i="'+i+'">'+esc(STAGES[i][1])+'</button>'}).join("");$("sbuilt").innerHTML='<span class="tag" style="background:none;color:var(--mute)">Tap the stages in order…</span>';$("sfb").innerHTML="";
+ [].forEach.call($("sq").children,function(b){b.onclick=function(){if(!SO.length)$("sbuilt").innerHTML="";SO.push(+b.dataset.i);b.disabled=true;$("sbuilt").insertAdjacentHTML("beforeend",'<span>'+(SO.length)+'. '+esc(STAGES[+b.dataset.i][0])+'</span>')}})}
+function stagesCheck(){if(SO.length<STAGES.length){$("sfb").innerHTML='<span class="badc">Place all seven stages first.</span>';return}var right=0;[].forEach.call($("sbuilt").children,function(s,k){var ok=SO[k]===k;s.className=ok?"ok":"bad";if(ok)right++});
+ T.record("design-stages",{score:right,unit:"/7"});$("sfb").innerHTML=right===7?'<span class="good">✓ Perfect order!</span> Remember: design is <b>iterative</b>. You go back to earlier stages when testing shows a problem.':'<span class="badc">'+right+' of 7 in the right place.</span> The order is: '+STAGES.map(function(s,i){return (i+1)+'. '+s[0]}).join(", ")}
+
+/* ===== BRIEF DETECTIVE ===== */
+var BD=null;
+function briefPick(){$("bpick").innerHTML=BRIEFS.map(function(b){return '<button class="chip" data-b="'+b.id+'" aria-pressed="'+(BD&&BD.b===b)+'">'+(AV[b.id]||"")+' '+esc(b.product)+(PG.keys[b.id]?' ✓':'')+'</button>'}).join("");
+ [].forEach.call($("bpick").children,function(c){c.onclick=function(){briefLoad(BRIEFS.filter(function(b){return b.id===c.dataset.b})[0])}})}
+function tokens(s){return s.split(/(\s+)/).map(function(t){return {t:t,w:t.toLowerCase().replace(/[^a-z0-9]/g,"")}})}
+function briefLoad(b){BD={b:b,step:1};briefPick();var tk=tokens(b.brief);
+ $("bbody").innerHTML=clientBox(b)+'<h3>Step 1: tap the key words</h3><p class="bw" id="bw">'+tk.map(function(t,i){return /^\s+$/.test(t.t)?t.t:'<button data-w="'+esc(t.w)+'" aria-pressed="false">'+esc(t.t)+'</button>'}).join("")+'</p><button class="btn cta" id="bk">Check my key words</button><div class="fbk" id="bkfb"></div><div id="bspec"></div>';
+ [].forEach.call($("bw").querySelectorAll("button"),function(x){x.onclick=function(){if(BD.step>1)return;x.setAttribute("aria-pressed",x.getAttribute("aria-pressed")==="true"?"false":"true")}});
+ $("bk").onclick=briefKeys}
+function briefKeys(){if(BD.step>1)return;var keys=BD.b.keys,found={},extra=0;[].forEach.call($("bw").querySelectorAll("button"),function(x){var on=x.getAttribute("aria-pressed")==="true",isK=keys.indexOf(x.dataset.w)>=0;if(on&&isK){x.className="hit";found[x.dataset.w]=1}else if(on&&!isK){x.className="extra";extra++}else if(isK)x.className="miss"});
+ var n=Object.keys(found).length,tot=keys.filter(function(k,i){return keys.indexOf(k)===i}).length;BD.step=2;
+ $("bkfb").innerHTML='You found <b>'+n+' of '+tot+'</b> key words.'+(extra?' <span class="tag">'+extra+' of your words (pink) are less important. Key words tell you what the product must do, who it\'s for and the limits.</span>':'')+(n<tot?' <span class="tag">The ones you missed have a green outline.</span>':'');
+ if(n===tot&&!extra){PG.keys[BD.b.id]=1;save();briefPick()}T.record("design-keys",{score:Math.round(n/tot*100),unit:"%"});specSort()}
+function specSort(){var b=BD.b,items=T.shuffle([].concat(b.spec.good.map(function(s){return [s,0]}),b.spec.vague.map(function(s){return [s,1]}),b.spec.off.map(function(s){return [s,2]}))),i=0,sc=0,C=["Good specification point","Too vague to test","Not relevant to this brief"];
+ function q(){if(i>=items.length){$("bspec").innerHTML='<h3>Step 2: sort the specification</h3><p><b>'+sc+' / '+items.length+'</b>'+(sc===items.length?' 🎉':'')+'</p><p>A good specification for this brief:</p><ul class="speclist">'+b.spec.good.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ul><p><button class="btn cta" id="bnext">Next client</button></p>';T.record("design-spec",{score:sc,unit:"/"+items.length});
+   $("bnext").onclick=function(){var rest=BRIEFS.filter(function(x){return x!==b});briefLoad(T.pick(rest))};return}
+  var it=items[i];$("bspec").innerHTML='<h3>Step 2: sort the specification ('+(i+1)+'/'+items.length+')</h3><div class="stage"><p class="qtitle">"'+esc(it[0])+'"</p><div class="bins" id="bso">'+C.map(function(c,k){return '<button class="bin" data-k="'+k+'">'+c+'</button>'}).join("")+'</div><div class="fbk" id="bsf"></div></div>';
+  [].forEach.call($("bso").children,function(x){x.onclick=function(){var ok=+x.dataset.k===it[1];[].forEach.call($("bso").children,function(y){y.disabled=true;if(+y.dataset.k===it[1])y.classList.add("right")});if(!ok)x.classList.add("wrong");if(ok)sc++;
+   $("bsf").innerHTML=(ok?'<span class="good">✓</span> ':'<span class="badc">✗ '+C[it[1]]+'.</span> ')+'<span class="tag">'+(it[1]===0?'Clear, relevant and you could test it.':it[1]===1?'How would you test that? Make it measurable.':'It has nothing to do with this brief.')+'</span> <button class="btn small" id="bsn">Next</button>';$("bsn").onclick=function(){i++;q()}}})}
+ q()}
+
+/* ===== BEST IDEA ===== */
+var ID=null;
+function ideasInit(){ID={qs:T.shuffle(BRIEFS).slice(0,8),i:0,s:0};ideaQ()}
+function ideaQ(){if(ID.i>=ID.qs.length){T.record("design-ideas",{score:ID.s,unit:"/8"});$("ibody").innerHTML='<div class="big" style="color:var(--acc)">'+ID.s+' / 8</div><button class="btn cta" id="iagain">Play again</button>';$("iagain").onclick=ideasInit;return}
+ var b=ID.qs[ID.i],order=T.shuffle([0,1,2]);$("ii").textContent=ID.i+1;$("is").textContent=ID.s;
+ $("ibody").innerHTML=clientBox(b)+'<p class="rbrief">'+esc(b.brief)+'</p><p style="margin-bottom:0"><b>Specification:</b></p><ul class="speclist">'+b.spec.good.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ul><h3>Which idea meets the brief best?</h3><div class="ideas" id="iopts">'+order.map(function(k,n){return '<button class="idea" data-k="'+k+'"><b>Idea '+"ABC"[n]+'</b>'+esc(b.ideas[k].n)+'<span class="why" hidden>'+esc(b.ideas[k].why)+'</span></button>'}).join("")+'</div><div class="fbk" id="ifb"></div>';
+ [].forEach.call($("iopts").children,function(x){x.onclick=function(){if(ID.lock)return;ID.lock=true;var ok=+x.dataset.k===b.best;[].forEach.call($("iopts").children,function(y){y.querySelector(".why").hidden=false;if(+y.dataset.k===b.best)y.classList.add("right");else y.classList.add("wrong")});if(ok){ID.s++;PG.best[b.id]=1;save();if(Object.keys(PG.best).length>=10)T.award("design-detective")}$("is").textContent=ID.s;
+  $("ifb").innerHTML=(ok?'<span class="good">✓ That\'s the one.</span>':'<span class="badc">✗ Not the best match.</span>')+' <span class="tag">Justify a choice by linking it to the key words and the specification.</span> <button class="btn small" id="inext">Next brief</button>';$("inext").onclick=function(){ID.lock=false;ID.i++;ideaQ()}}})}
+
+/* ===== TEST AND IMPROVE ===== */
+var IM=null;
+function improveInit(){IM={qs:T.shuffle(BRIEFS).slice(0,8),i:0,s:0};impQ()}
+function impQ(){if(IM.i>=IM.qs.length){T.record("design-improve",{score:IM.s,unit:"/8"});$("mbody").innerHTML='<div class="big" style="color:var(--acc)">'+IM.s+' / 8</div><button class="btn cta" id="magain">Play again</button>';$("magain").onclick=improveInit;return}
+ var b=IM.qs[IM.i],f=b.fix,ord=T.shuffle(f.o.map(function(o,i){return i}));$("mi").textContent=IM.i+1;$("ms").textContent=IM.s;
+ $("mbody").innerHTML=clientBox(b)+'<div class="stage"><p class="qtitle">🧪 '+esc(f.p)+'</p><div class="bins" id="mopts">'+ord.map(function(k){return '<button class="bin" data-k="'+k+'">'+esc(f.o[k])+'</button>'}).join("")+'</div><div class="fbk" id="mfb"></div></div>';
+ [].forEach.call($("mopts").children,function(x){x.onclick=function(){var ok=+x.dataset.k===f.a;[].forEach.call($("mopts").children,function(y){y.disabled=true;if(+y.dataset.k===f.a)y.classList.add("right")});if(!ok)x.classList.add("wrong");if(ok)IM.s++;$("ms").textContent=IM.s;
+  $("mfb").innerHTML=(ok?'<span class="good">✓ That fixes the cause of the problem.</span>':'<span class="badc">✗ That wouldn\'t fix it.</span>')+' <span class="tag">In your folio: say what went wrong, what you changed, why, and show before and after photos.</span> <button class="btn small" id="mnext">Next</button>';$("mnext").onclick=function(){IM.i++;impQ()}}})}
+
+/* ===== ROULETTE ===== */
+var RB=null;
+function spin(){var R=ROULETTE,who=T.pick(R.who),what=T.pick(R.what),need=T.pick(R.need),tech=T.pick(R.tech),rule=T.pick(R.rule);
+ RB={text:"Design and make "+what+" for "+who+" "+need+". Your solution should use "+tech+". "+rule};
+ $("rbody").innerHTML='<div class="sheet" style="margin-top:12px"><p class="tag" style="margin:0">Your brief</p><p class="rbrief">'+esc(RB.text)+'</p>'+
+ '<h3>1. Key words</h3><p class="tag" style="margin-top:0">List the key words and say what each one means for your design.</p><div class="line"></div><div class="line"></div>'+
+ '<h3>2. Who is it for, and where will it be used?</h3><div class="line"></div><div class="line"></div>'+
+ '<h3>3. Specification</h3><p class="tag" style="margin-top:0">Four clear points you could test, for example "must be no taller than 300 mm".</p><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>'+
+ '<h3>4. Research you would do</h3><p class="tag" style="margin-top:0">One primary and one secondary.</p><div class="line"></div><div class="line"></div>'+
+ '<h3>5. Three quick ideas</h3><p class="tag" style="margin-top:0">Sketch three different ideas in your copy, annotated with materials, how it moves and how it\'s controlled.</p>'+
+ '<p style="margin-top:12px"><button class="btn" id="rprint">🖨 Print this sheet</button></p></div>';
+ $("rprint").onclick=function(){var h='<div class="ph"><img src="assets/crest-large.png" alt=""><div><b>St. Joseph\'s College</b><br>Applied Technology &middot; Mr Madden<br><b style="font-size:15pt">Analyse the brief</b></div></div><p>Name: ____________________ &nbsp; Class: ______ &nbsp; Date: __________</p><div class="bx"><b>Brief:</b> '+esc(RB.text)+'</div>'+
+  [["1. Key words, and what each one means for your design",4],["2. Who it is for, and where it will be used",2],["3. Specification: four points you could test",4],["4. Research: one primary and one secondary",2],["5. Three ideas (sketch on the back, annotated)",0]].map(function(s){var l='';for(var i=0;i<s[1];i++)l+='<div class="ln"></div>';return '<h3 style="margin:10px 0 2px">'+s[0]+'</h3>'+l}).join("");
+  $("printArea").innerHTML=h;document.body.classList.add("printing");var done=function(){document.body.classList.remove("printing");window.removeEventListener("afterprint",done)};window.addEventListener("afterprint",done);setTimeout(function(){window.print()},150)};
+ T.record("design-roulette",{score:1,unit:" spun"})}
+
+/* ===== ROUTER ===== */
+var V=["stages","brief","research","ideas","improve","evaluate","roulette"],inited={};
+function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="stages";
+ V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ if(!inited[id]){
+  if(id==="stages"){stagesInit();$("schk").onclick=stagesCheck;$("sreset").onclick=stagesInit;
+   quiz({items:STAGE_CARDS,opts:STAGES.map(function(s){return s[0]}),ans:function(it){return it[1]},why:function(it){return STAGES[it[1]][2]},q:"wq",o:"wopts",f:"wfb",i:"wi",s:"ws",rec:"design-where"})}
+  if(id==="brief"){briefPick();briefLoad(T.pick(BRIEFS))}
+  if(id==="research")quiz({items:RESEARCH,opts:["Primary","Secondary"],ans:function(it){return it[1]==="Primary"?0:1},why:function(it){return it[1]==="Primary"?"You found it out yourself, first-hand.":"Someone else found this out; you're reading or watching it."},q:"rq",o:"ropts",f:"rfb",i:"ri",s:"rs",rec:"design-research"});
+  if(id==="ideas")ideasInit();if(id==="improve")improveInit();
+  if(id==="evaluate")quiz({items:EVAL_SORT,opts:["Successes","Challenges","Skills","Other learning"],ans:function(it){return ["Successes","Challenges","Skills","Other learning"].indexOf(it[1])},q:"eq",o:"eopts",f:"efb",i:"ei",s:"es",rec:"design-evaluate"});
+  if(id==="roulette"){$("rspin").onclick=spin;spin()}}
+ inited[id]=1;window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
