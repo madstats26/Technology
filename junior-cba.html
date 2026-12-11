@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>CBA helpers: Junior Cycle Applied Technology</title>
+<meta name="description" content="Two-week plans, a learning log, a system diagram builder, a skills tracker and self-checks for CBA 1 (controlled systems in a local context) and CBA 2 (student self-analysis and evaluation).">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.plan{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.pday{border:2px solid var(--ink);border-radius:10px;background:var(--card);padding:10px 12px}
+.pday h3{margin:0 0 2px}.pday .tag{display:block;margin-bottom:6px}
+.pday label{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:.93rem}
+.pday.done{border-color:var(--ok);box-shadow:4px 4px 0 var(--ok)}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0 12px}.meter i{display:block;height:100%;background:var(--ok)}
+.ideas{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.icard{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:10px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.icard b{display:block;font-family:Archivo,sans-serif}.icard[aria-pressed="true"]{border:2px solid var(--acc);box-shadow:3px 3px 0 var(--acc)}
+.fld{margin:10px 0}.fld label{display:block;font-weight:700;margin-bottom:4px}.fld .tag{display:block;margin:-2px 0 4px}
+.fld textarea,.fld input,.fld select{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink)}
+.fld textarea{min-height:80px}
+.area{border:2px solid var(--ink);border-radius:10px;background:var(--card);padding:12px 14px;margin:14px 0}
+.area>h3{margin-top:0}
+.saved{font-size:.8rem;color:var(--ok)}
+.dg{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dg .col{border:1px dashed var(--line);border-radius:8px;padding:8px}
+.dg .chips{margin:4px 0}
+.dsvg svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+.sk{width:100%}.sk td,.sk th{padding:6px;text-align:center;vertical-align:middle}.sk td:first-child,.sk th:first-child{text-align:left}
+.sk select{font:inherit;padding:4px}.sk input{font:inherit;padding:4px 6px;width:100%;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
+.bars svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+.foq{display:grid;gap:8px}
+.foq .row{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card)}
+.foq .opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.foq button{font:600 .85rem "Public Sans",sans-serif;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:6px;padding:6px 8px;cursor:pointer;text-align:left;max-width:260px}
+.foq button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+#printArea{display:none}
+@media print{body.printing .wrap,body.printing #toasts{display:none!important}body.printing #printArea{display:block!important;color:#000;font:10.5pt/1.4 "Public Sans",Arial,sans-serif}body.printing{background:#fff!important;background-image:none!important}}
+#printArea .ph{display:flex;gap:14px;align-items:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px}
+#printArea .ph img{height:60px}#printArea h3{margin:10px 0 2px;font-size:12pt}#printArea p{margin:2px 0 6px;white-space:pre-wrap}
+#printArea table{border-collapse:collapse;width:100%}#printArea td,#printArea th{border:1px solid #000;padding:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Applied Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="junior.html">Junior Cycle</a><span class="gt">&rsaquo;</span>CBA helpers</p>
+<h1>CBA <span>helpers</span></h1>
+<p class="lead">Two-week plans and a learning log for both Classroom-Based Assessments. Your work saves as you type, and you can print it at any time.</p>
+<nav class="tabs" aria-label="CBA sections"><a href="#cba1">CBA 1: plan</a><a href="#log1">CBA 1: learning log</a><a href="#cba2">CBA 2: plan</a><a href="#log2">CBA 2: self-analysis</a></nav>
+
+<section class="view" id="cba1"><div class="panel">
+<h2>CBA 1: Exploring the application of controlled systems in a local context</h2>
+<p style="margin-top:0"><b>2nd year · two weeks.</b> You investigate a controlled system in your local area (your school, home or community), explain how it works, evaluate it and present what you found. You can research with classmates, but your finished piece must be your own.</p>
+<div class="note">There are four areas to cover: <b>research and analysis</b>, <b>function</b>, <b>evaluation</b> and <b>communication</b>. Keep everything in your learning log as you go.</div>
+<h3>Your two-week plan</h3><div class="meter" aria-hidden="true"><i id="m1"></i></div><div class="plan" id="plan1"></div>
+<h3>Ideas: controlled systems near you</h3><p style="margin-top:0">Tap one to use it in your learning log, or choose your own.</p><div class="ideas" id="ideas1"></div>
+</div></section>
+
+<section class="view" id="log1"><div class="panel">
+<h2>CBA 1 learning log</h2>
+<p style="margin-top:0">Fill this in as you go. It saves on this device automatically. <span class="saved" id="sv1"></span></p>
+<div class="area"><h3>My system</h3>
+<div class="fld"><label for="f_sys">The controlled system I'm investigating</label><input id="f_sys" data-f="sys"></div>
+<div class="fld"><label for="f_where">Where it is</label><input id="f_where" data-f="where"></div></div>
+<div class="area"><h3>1. Research and analysis</h3>
+<div class="fld"><label for="f_keys">Key words</label><span class="tag">Brainstorm the words linked to your system.</span><textarea id="f_keys" data-f="keys"></textarea></div>
+<div class="fld"><label for="f_qs">My research questions</label><textarea id="f_qs" data-f="qs"></textarea></div>
+<div class="fld"><label for="f_prim">Primary research: what I saw, measured, photographed or was told</label><textarea id="f_prim" data-f="prim"></textarea></div>
+<div class="fld"><label for="f_sec">Secondary research: my sources and what each one told me</label><span class="tag">One source per line: website, video, book or person, then what you learned.</span><textarea id="f_sec" data-f="sec"></textarea></div>
+<div class="fld"><label for="f_cmp">Comparing my sources: where they agree, and where they don't</label><textarea id="f_cmp" data-f="cmp"></textarea></div></div>
+<div class="area"><h3>2. Function: how it works</h3>
+<div class="fld"><label for="f_func">What is the system for? What is its function?</label><textarea id="f_func" data-f="func"></textarea></div>
+<p style="margin:6px 0"><b>System diagram</b> <span class="tag">Tap or type the inputs, process and outputs.</span></p>
+<div class="dg"><div class="col"><b>Inputs (sensors)</b><div class="chips" id="din"></div><input id="dinx" placeholder="Add your own input, then Enter" style="width:100%;font:inherit;padding:4px 6px"></div>
+<div class="col"><b>Process (control)</b><div class="chips" id="dpr"></div><input id="dprx" placeholder="Add your own, then Enter" style="width:100%;font:inherit;padding:4px 6px"></div>
+<div class="col"><b>Outputs</b><div class="chips" id="dout"></div><input id="doutx" placeholder="Add your own output, then Enter" style="width:100%;font:inherit;padding:4px 6px"></div></div>
+<div class="fld"><label for="f_loop">Open loop or closed loop?</label><select id="f_loop" data-f="loop"><option value="">Choose…</option><option>Open loop: it does not check its own result</option><option>Closed loop: feedback lets it check and correct itself</option></select></div>
+<div class="dsvg" id="dsvg"></div>
+<div class="fld"><label for="f_how">How it works, step by step</label><textarea id="f_how" data-f="how"></textarea></div></div>
+<div class="area"><h3>3. Evaluation</h3>
+<div class="fld"><label for="f_good">What works well</label><textarea id="f_good" data-f="good"></textarea></div>
+<div class="fld"><label for="f_imp">Problems, and how it could be improved</label><textarea id="f_imp" data-f="imp"></textarea></div>
+<div class="fld"><label for="f_op">My opinion of the system</label><textarea id="f_op" data-f="op"></textarea></div>
+<div class="fld"><label for="f_ref">What I learned, and how my research went</label><textarea id="f_ref" data-f="ref"></textarea></div></div>
+<div class="area"><h3>4. Communication</h3>
+<div class="fld"><label for="f_fmt">How I'll present it</label><select id="f_fmt" data-f="fmt"><option value="">Choose…</option><option>Slides with a voice-over</option><option>A poster</option><option>A short video</option><option>A podcast</option><option>A written report</option><option>A website or blog</option><option>A model with a talk</option></select></div>
+<div class="fld"><label for="f_plan">My presentation plan</label><textarea id="f_plan" data-f="plan"></textarea></div></div>
+<div class="area"><h3>Check yourself against the Features of Quality</h3><p style="margin-top:0" class="tag">Be honest. Pick the description that best fits your work for each area.</p><div class="foq" id="foq1"></div></div>
+<button class="btn cta" id="print1">🖨 Print my learning log</button>
+</div></section>
+
+<section class="view" id="cba2"><div class="panel">
+<h2>CBA 2: Student self-analysis and evaluation</h2>
+<p style="margin-top:0"><b>3rd year · two weeks.</b> You look back at the projects you made in 1st and 2nd year and analyse how your skills have grown: your strengths, what to improve, and how this will shape your 3rd year project. You don't need the physical projects: photos, folio pages and feedback are enough.</p>
+<div class="note">There are three areas: <b>self-analysis</b> of your coursework skills, <b>making judgements</b> about strengths and improvements, and <b>communicating</b> it in a format you choose.</div>
+<h3>Your two-week plan</h3><div class="meter" aria-hidden="true"><i id="m2"></i></div><div class="plan" id="plan2"></div>
+<h3>Evidence checklist</h3><div class="plan" id="ev2"></div>
+</div></section>
+
+<section class="view" id="log2"><div class="panel">
+<h2>CBA 2: my self-analysis</h2>
+<p style="margin-top:0">Rate each skill from 1 (just starting) to 5 (very confident), for 1st year and for now, and note your evidence. <span class="saved" id="sv2"></span></p>
+<div class="scroll"><table class="sk" id="sk"></table></div>
+<h3>My progress</h3><div class="bars" id="bars"></div>
+<div class="area"><h3>Making judgements</h3><div id="sugg" class="tag"></div>
+<div class="fld"><label for="g_str">My biggest strengths, and the evidence</label><textarea id="g_str" data-g="str" placeholder="My strongest skill is… I know this because…"></textarea></div>
+<div class="fld"><label for="g_imp">What I need to improve, and why</label><textarea id="g_imp" data-g="imp" placeholder="I need to improve… because…"></textarea></div>
+<div class="fld"><label for="g_help">What helped me improve so far</label><textarea id="g_help" data-g="help"></textarea></div>
+<div class="fld"><label for="g_next">How this will shape my 3rd year project: specific actions</label><textarea id="g_next" data-g="next" placeholder="In my 3rd year project I will…"></textarea></div></div>
+<div class="area"><h3>Communication</h3>
+<div class="fld"><label for="g_fmt">How I'll present it</label><select id="g_fmt" data-g="fmt"><option value="">Choose…</option><option>A poster</option><option>Slides with a voice-over</option><option>A short video</option><option>A podcast</option><option>A written report</option><option>A blog</option></select></div>
+<div class="fld"><label for="g_plan">My plan</label><textarea id="g_plan" data-g="plan"></textarea></div></div>
+<div class="area"><h3>Check yourself against the Features of Quality</h3><div class="foq" id="foq2"></div></div>
+<button class="btn cta" id="print2">🖨 Print my self-analysis</button>
+</div></section>
+</div>
+<div id="printArea"></div>
+<script src="assets/site.js"></script>
+<script src="data/cba.js"></script>
+<script>
+(function(){
+"use strict";
+var T=TECH,$=T.$,esc=T.esc;
+var C1=T.ld("tech-cba1",{f:{},t:{},d:{in:[],pr:[],out:[]},q:{}}),C2=T.ld("tech-cba2",{t:{},ev:{},sk:{},g:{},q:{}});
+var tmr={};function save(k){var o=k===1?C1:C2;clearTimeout(tmr[k]);tmr[k]=setTimeout(function(){T.sv(k===1?"tech-cba1":"tech-cba2",o);var el=$("sv"+k);if(el){el.textContent="✓ Saved";setTimeout(function(){el.textContent=""},1500)}},300)}
+function plan(el,P,store,k,meter){var tot=0,done=0;$(el).innerHTML=P.map(function(d,i){var all=true;var items=d[3].map(function(t,j){var key=i+"_"+j,on=!!store[key];tot++;if(on)done++;else all=false;return '<label><input type="checkbox" data-k="'+key+'"'+(on?' checked':'')+'> '+esc(t)+'</label>'}).join("");return '<div class="pday'+(all?' done':'')+'"><span class="tag">'+d[0]+' · '+d[1]+'</span><h3>'+esc(d[2])+'</h3>'+items+'</div>'}).join("");
+ $(meter).style.width=(tot?done/tot*100:0)+"%";[].forEach.call($(el).querySelectorAll("input"),function(c){c.onchange=function(){store[c.dataset.k]=c.checked;save(k);plan(el,P,store,k,meter);T.record("cba"+k+"-plan",{score:Math.round(done/tot*100),unit:"%"})}})}
+function foq(el,F,store,k){$(el).innerHTML=F.areas.map(function(a,i){var lv=store[i];var tip=lv===undefined?"":lv>0?'<p class="tag" style="margin:6px 0 0">To move up: '+esc(F.levels[lv-1][1][i])+'.</p>':'<p class="good" style="margin:6px 0 0">Top level. Make sure your evidence shows it clearly.</p>';
+ return '<div class="row"><b>'+esc(a)+'</b><div class="opts">'+F.levels.map(function(L,j){return '<button data-a="'+i+'" data-l="'+j+'" aria-pressed="'+(lv===j)+'"><b>'+esc(L[0])+'</b><br>'+esc(L[1][i])+'</button>'}).join("")+'</div>'+tip+'</div>'}).join("");
+ [].forEach.call($(el).querySelectorAll("button"),function(b){b.onclick=function(){store[+b.dataset.a]=+b.dataset.l;save(k);foq(el,F,store,k)}})}
+function head(t){return '<div class="ph"><img src="assets/crest-large.png" alt=""><div><b>St. Joseph\'s College</b><br>Applied Technology &middot; Mr Madden<br><b style="font-size:14pt">'+t+'</b></div></div>'}
+function printIt(h){$("printArea").innerHTML=h;document.body.classList.add("printing");var done=function(){document.body.classList.remove("printing");window.removeEventListener("afterprint",done)};window.addEventListener("afterprint",done);setTimeout(function(){window.print()},200)}
+
+/* ===== CBA 1 ===== */
+function cba1Init(){plan("plan1",CBA1_PLAN,C1.t,1,"m1");
+ $("ideas1").innerHTML=CBA1_IDEAS.map(function(x,i){return '<button class="icard" data-i="'+i+'" aria-pressed="'+(C1.f.sys===x[0])+'"><b>'+esc(x[0])+'</b><span class="tag">'+esc(x[1])+'</span><span class="tag">Research question: '+esc(x[6])+'</span></button>'}).join("");
+ [].forEach.call($("ideas1").children,function(b){b.onclick=function(){var x=CBA1_IDEAS[+b.dataset.i];if(C1.f.sys&&C1.f.sys!==x[0]&&!confirmSwap())return;C1.f.sys=x[0];C1.f.where=C1.f.where||x[1];C1.idea=+b.dataset.i;save(1);cba1Init();T.toast("Added to your learning log: "+esc(x[0]))}})}
+function confirmSwap(){T.toast("Your log already has a system. Clear 'My system' in the log first if you want to change it.");return false}
+function sugg(i){return i===undefined||i===null?{in:["Push button","Light sensor (LDR)","Temperature sensor (thermistor)","Motion sensor (PIR)","Timer","Microswitch","Keypad","Infrared sensor"],pr:["Microcontroller","Timer circuit","Control panel","Thermostat","Computer program"],out:["Motor","Lights / LEDs","Buzzer or siren","Display","Valve (solenoid)","Heater","Fan"]}:
+ {in:CBA1_IDEAS[i][2].split(/,\s*/),pr:[CBA1_IDEAS[i][3]],out:CBA1_IDEAS[i][4].split(/,\s*/)}}
+function log1Init(){[].forEach.call(document.querySelectorAll("#log1 [data-f]"),function(e){e.value=C1.f[e.dataset.f]||"";e.oninput=e.onchange=function(){C1.f[e.dataset.f]=e.value;save(1);if(e.dataset.f==="loop")diag()}});
+ var S=sugg(C1.idea);[["din","in"],["dpr","pr"],["dout","out"]].forEach(function(p){var all=S[p[1]].concat(C1.d[p[1]].filter(function(x){return S[p[1]].indexOf(x)<0}));
+  $(p[0]).innerHTML=all.map(function(x){return '<button class="chip" aria-pressed="'+(C1.d[p[1]].indexOf(x)>=0)+'">'+esc(x)+'</button>'}).join("");
+  [].forEach.call($(p[0]).children,function(b){b.onclick=function(){var arr=C1.d[p[1]],t=b.textContent,i=arr.indexOf(t);if(i>=0)arr.splice(i,1);else arr.push(t);save(1);log1Init()}});
+  $(p[0]+"x").onkeydown=function(e){if(e.key==="Enter"&&this.value.trim()){C1.d[p[1]].push(this.value.trim());this.value="";save(1);log1Init()}}});
+ diag();foq("foq1",FOQ.cba1,C1.q,1)}
+function diag(){var d=C1.d,closed=/^Closed/.test(C1.f.loop||""),col=function(x,arr,t){var h=Math.max(1,arr.length)*24+30;var s='<rect x="'+x+'" y="20" width="160" height="'+h+'" rx="8" fill="#eef7fd" stroke="#14283c" stroke-width="2"/><text x="'+(x+80)+'" y="40" text-anchor="middle" style="font:800 13px Archivo,sans-serif;fill:#14283c">'+t+'</text>';arr.forEach(function(a,i){s+='<text x="'+(x+80)+'" y="'+(64+i*24)+'" text-anchor="middle" style="font:500 12px Public Sans,sans-serif;fill:#14283c">'+esc(a.length>24?a.slice(0,23)+"…":a)+'</text>'});return [s,h]};
+ var a=col(10,d.in,"INPUT"),b=col(250,d.pr,"PROCESS"),c=col(490,d.out,"OUTPUT"),H=Math.max(a[1],b[1],c[1])+(closed?80:40);
+ var s='<svg viewBox="0 0 660 '+H+'"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#14283c"/></marker></defs>'+a[0]+b[0]+c[0]+'<path d="M172 50H246M412 50H486" stroke="#14283c" stroke-width="2.5" marker-end="url(#ar)"/>';
+ if(closed){var y=H-20;s+='<path d="M570 '+(c[1]+20)+'V'+y+'H90V'+(a[1]+24)+'" fill="none" stroke="#d0231c" stroke-width="2.5" marker-end="url(#ar)"/><text x="330" y="'+(y-6)+'" text-anchor="middle" style="font:700 12px Archivo,sans-serif;fill:#d0231c">FEEDBACK</text>'}
+ $("dsvg").innerHTML=s+'</svg>'}
+function print1(){var f=C1.f,d=C1.d,sec=function(t,v){return '<h3>'+t+'</h3><p>'+esc(v||"")+'</p>'};
+ printIt(head("CBA 1 learning log: "+esc(f.sys||"my controlled system"))+'<p><b>Where:</b> '+esc(f.where||"")+'</p>'+'<h2 style="font-size:13pt">1. Research and analysis</h2>'+sec("Key words",f.keys)+sec("Research questions",f.qs)+sec("Primary research",f.prim)+sec("Secondary research and sources",f.sec)+sec("Comparing sources",f.cmp)+
+ '<h2 style="font-size:13pt">2. Function</h2>'+sec("Function",f.func)+'<table><tr><th>Inputs</th><th>Process</th><th>Outputs</th></tr><tr><td>'+d.in.map(esc).join("<br>")+'</td><td>'+d.pr.map(esc).join("<br>")+'</td><td>'+d.out.map(esc).join("<br>")+'</td></tr></table><p>'+esc(f.loop||"")+'</p>'+sec("How it works",f.how)+
+ '<h2 style="font-size:13pt">3. Evaluation</h2>'+sec("What works well",f.good)+sec("Problems and improvements",f.imp)+sec("My opinion",f.op)+sec("What I learned",f.ref)+'<h2 style="font-size:13pt">4. Communication</h2>'+sec("Format",f.fmt)+sec("Plan",f.plan))}
+
+/* ===== CBA 2 ===== */
+var EV=["Photos of my 1st year project","Photos of my 2nd year project","Folio pages or portfolio","Teacher feedback or comments","Research I did","Sketches and CAD work","Photos of me making things"];
+function cba2Init(){plan("plan2",CBA2_PLAN,C2.t,2,"m2");$("ev2").innerHTML='<div class="pday">'+EV.map(function(e,i){return '<label><input type="checkbox" data-e="'+i+'"'+(C2.ev[i]?' checked':'')+'> '+esc(e)+'</label>'}).join("")+'</div>';
+ [].forEach.call($("ev2").querySelectorAll("input"),function(c){c.onchange=function(){C2.ev[c.dataset.e]=c.checked;save(2)}})}
+function log2Init(){var opt=function(v){return '<option value="">–</option>'+[1,2,3,4,5].map(function(n){return '<option'+(+v===n?' selected':'')+'>'+n+'</option>'}).join("")};
+ $("sk").innerHTML='<thead><tr><th>Skill</th><th>1st year</th><th>Now</th><th style="width:45%">Evidence</th></tr></thead><tbody>'+CBA2_SKILLS.map(function(s,i){var r=C2.sk[i]||{};return '<tr><td>'+esc(s)+'</td><td><select data-i="'+i+'" data-k="a" aria-label="'+esc(s)+' in 1st year">'+opt(r.a)+'</select></td><td><select data-i="'+i+'" data-k="b" aria-label="'+esc(s)+' now">'+opt(r.b)+'</select></td><td><input data-i="'+i+'" data-k="e" value="'+esc(r.e||"")+'" aria-label="Evidence for '+esc(s)+'" placeholder="e.g. photo of my lamp wiring"></td></tr>'}).join("")+'</tbody>';
+ [].forEach.call($("sk").querySelectorAll("[data-i]"),function(e){e.oninput=e.onchange=function(){var r=C2.sk[e.dataset.i]=C2.sk[e.dataset.i]||{};r[e.dataset.k]=e.dataset.k==="e"?e.value:+e.value||0;save(2);if(e.dataset.k!=="e")bars()}});
+ [].forEach.call(document.querySelectorAll("#log2 [data-g]"),function(e){e.value=C2.g[e.dataset.g]||"";e.oninput=e.onchange=function(){C2.g[e.dataset.g]=e.value;save(2)}});
+ bars();foq("foq2",FOQ.cba2,C2.q,2)}
+function bars(){var rows=CBA2_SKILLS.map(function(s,i){var r=C2.sk[i]||{};return [s,r.a||0,r.b||0]}).filter(function(r){return r[1]||r[2]});
+ if(!rows.length){$("bars").innerHTML='<p class="tag">Rate some skills to see your progress chart.</p>';$("sugg").textContent="";return}
+ var h=rows.length*28+40,s='<svg viewBox="0 0 640 '+h+'"><text x="210" y="18" style="font:700 11px Archivo,sans-serif;fill:#9aa3ab">■ 1st year</text><text x="290" y="18" style="font:700 11px Archivo,sans-serif;fill:#1d7a4a">■ Now</text>';
+ rows.forEach(function(r,i){var y=30+i*28;s+='<text x="200" y="'+(y+14)+'" text-anchor="end" style="font:500 12px Public Sans,sans-serif;fill:#14283c">'+esc(r[0])+'</text><rect x="210" y="'+y+'" width="'+(r[1]*80)+'" height="10" fill="#c9cdd2"/><rect x="210" y="'+(y+11)+'" width="'+(r[2]*80)+'" height="10" fill="#1d7a4a"/>'});
+ $("bars").innerHTML=s+'</svg>';var now=rows.filter(function(r){return r[2]}).sort(function(a,b){return b[2]-a[2]}),grow=rows.filter(function(r){return r[1]&&r[2]}).sort(function(a,b){return (b[2]-b[1])-(a[2]-a[1])});
+ $("sugg").innerHTML=(now.length?'From your ratings, your strongest skills are <b>'+now.slice(0,2).map(function(r){return esc(r[0])}).join("</b> and <b>")+'</b>, and the ones to work on are <b>'+now.slice(-2).reverse().map(function(r){return esc(r[0])}).join("</b> and <b>")+'</b>. ':'')+(grow.length&&grow[0][2]>grow[0][1]?'You improved most in <b>'+esc(grow[0][0])+'</b>. ':'');T.record("cba2-skills",{score:rows.length,unit:" skills"})}
+function print2(){var g=C2.g;printIt(head("CBA 2: my self-analysis and evaluation")+'<table><tr><th>Skill</th><th>1st year</th><th>Now</th><th>Evidence</th></tr>'+CBA2_SKILLS.map(function(s,i){var r=C2.sk[i]||{};return '<tr><td>'+esc(s)+'</td><td>'+(r.a||"")+'</td><td>'+(r.b||"")+'</td><td>'+esc(r.e||"")+'</td></tr>'}).join("")+'</table>'+
+ [["My biggest strengths",g.str],["What I need to improve",g.imp],["What helped me improve",g.help],["How this will shape my 3rd year project",g.next],["Format",g.fmt],["Plan",g.plan]].map(function(x){return '<h3>'+x[0]+'</h3><p>'+esc(x[1]||"")+'</p>'}).join(""))}
+
+/* ===== ROUTER ===== */
+var V=["cba1","log1","cba2","log2"];
+function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="cba1";V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ if(id==="cba1")cba1Init();if(id==="log1")log1Init();if(id==="cba2")cba2Init();if(id==="log2")log2Init();window.scrollTo(0,0)}
+$("print1").onclick=print1;$("print2").onclick=print2;
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>

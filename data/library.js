@@ -10,6 +10,14 @@ var LIBRARY={
 "e": "🏠"
 },
 {
+"u": "junior-cba.html",
+"t": "CBA helpers",
+"d": "Two-week plans, a learning log, a system diagram builder, a skills tracker and self-checks for CBA 1 (controlled systems in a local context) and CBA 2 (student self-analysis and ev",
+"k": "Notes",
+"c": "junior",
+"e": "🏫"
+},
+{
 "u": "junior-circuit-lab.html",
 "t": "Circuit lab",
 "d": "Build circuits, watch the current flow, read schematics and fix faults. Levels for 1st and 2nd year Applied Technology, plus a free sandbox.",
