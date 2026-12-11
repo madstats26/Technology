@@ -196,7 +196,8 @@ dl{margin:0}dt{font:700 1rem Archivo,sans-serif;margin-top:12px}dd{margin:2px 0 
 
 <section id="papers">
 <h2>Past papers</h2>
-<div class="note">No Applied Technology papers have been added to this site yet. Your teacher will add them here. Meanwhile, the State Examinations Commission publishes papers at <a href="https://www.examinations.ie" target="_blank" rel="noopener">examinations.ie</a>.</div>
+<p>The real Junior Cycle Applied Technology papers (2022 onwards) and their marking schemes are free on the <a href="https://www.examinations.ie/exammaterialarchive/" target="_blank" rel="noopener">SEC exam material archive</a>. Choose <i>Exam Papers</i> or <i>Marking Schemes</i>, then the year, <i>Junior Cycle</i> and <i>Applied Technology</i>.</p>
+<p class="linkrow"><a href="junior-exam.html">Exam practice: what comes up each year, exam-style questions, wiring, sketches and a timed mock &rarr;</a></p>
 </section>
 
 <section id="mocks">
@@ -336,6 +337,7 @@ var CARDS=[
   {t:"How you are assessed",d:"The project, the exam and the CBAs",u:"#assess",y:[1,2,3],e:"⚖️"},
   {t:"CBA planners",d:"Step checklists for CBA 1 and CBA 2",u:"#jproj",y:[2,3],e:"📋"}]],
  ["Exam","Practise for the 3rd year exam",[
+  {t:"Exam practice",d:"What comes up, exam-style questions, wiring, sketches and a timed mock",u:"junior-exam.html",y:[2,3],e:"🎓",nw:1},
   {t:"Practice quiz",d:"Questions on every strand, with explanations",u:"#practice",y:[1,2,3],e:"❓"},
   {t:"Past papers",d:"State exam papers",u:"#papers",y:[3],e:"📄"},
   {t:"Mock papers",d:"Practice papers and solutions",u:"#mocks",y:[3],e:"⏱️"}]]
@@ -355,7 +357,7 @@ function renderDue(){var all=window.DATES||[];var list=year?T.upcoming(all,year,
 function loCount(){var d=T.ld("jc-at-lo",{});return Object.keys(d).length}
 function renderMini(){var p=T.progress(),nb=Object.keys(p.badges).length,ng=Object.keys(p.games).reduce(function(s,k){return s+(p.games[k].plays||0)},0);
  $("mini").innerHTML='<div class="ministats"><div><b>'+T.streak(p)+'</b>day streak</div><div><b>'+nb+'</b>badges</div><div><b>'+ng+'</b>games played</div><div><b>'+loCount()+'/32</b>outcomes ticked</div></div>'}
-var GNAMES={"safety-hazards":"Safety: spot the hazards","safety-ppe":"Safety: kit them out","safety-signs":"Safety: signs","safety-tools":"Safety: name that tool","safety-risk":"Safety: risk assessment","safety-pass":"Safety: passport test","struct-forces":"Structures: name the force","struct-bridge":"Structures: bridge builder","struct-struts":"Structures: struts and ties","struct-tower":"Structures: tower challenge","struct-tip":"Structures: tip it over","struct-shell":"Structures: frame or shell","struct-load":"Structures: static or dynamic","mat-match":"Materials: property match","mat-sort":"Materials: sort it","mat-mystery":"Materials: mystery (fewest tests)","mat-pick":"Materials: pick the material","mat-which":"Materials: which property","mat-trumps":"Materials: top trumps","mech-motion":"Mechanisms: motion sorter","mech-lever":"Mechanisms: levers balanced","mech-gears":"Mechanisms: gear challenges","mech-calc":"Mechanisms: calculation streak","logic-explore":"Logic: truth tables","logic-mystery":"Logic: mystery gate streak","logic-puzzles":"Logic: puzzles solved","terms-flip":"Key terms: flip cards","terms-match":"Key terms: match-up race","terms-gap":"Key terms: fill the gap","res-read":"Resistor code: read it","res-make":"Resistor code: make it","circuit":"Circuit lab levels"};
+var GNAMES={"exam-practice":"Exam: practice question (best %)","exam-calc":"Exam: calculation streak","exam-wire":"Exam: circuits wired","exam-sketch":"Exam: sketch questions","exam-mock":"Exam: mock exam (%)","safety-hazards":"Safety: spot the hazards","safety-ppe":"Safety: kit them out","safety-signs":"Safety: signs","safety-tools":"Safety: name that tool","safety-risk":"Safety: risk assessment","safety-pass":"Safety: passport test","struct-forces":"Structures: name the force","struct-bridge":"Structures: bridge builder","struct-struts":"Structures: struts and ties","struct-tower":"Structures: tower challenge","struct-tip":"Structures: tip it over","struct-shell":"Structures: frame or shell","struct-load":"Structures: static or dynamic","mat-match":"Materials: property match","mat-sort":"Materials: sort it","mat-mystery":"Materials: mystery (fewest tests)","mat-pick":"Materials: pick the material","mat-which":"Materials: which property","mat-trumps":"Materials: top trumps","mech-motion":"Mechanisms: motion sorter","mech-lever":"Mechanisms: levers balanced","mech-gears":"Mechanisms: gear challenges","mech-calc":"Mechanisms: calculation streak","logic-explore":"Logic: truth tables","logic-mystery":"Logic: mystery gate streak","logic-puzzles":"Logic: puzzles solved","terms-flip":"Key terms: flip cards","terms-match":"Key terms: match-up race","terms-gap":"Key terms: fill the gap","res-read":"Resistor code: read it","res-make":"Resistor code: make it","circuit":"Circuit lab levels"};
 function renderProgress(){var p=T.progress();
  $("pstats").innerHTML=$("mini").querySelector(".ministats").innerHTML;
  $("pbadges").innerHTML=Object.keys(T.BADGES).map(function(k){var b=T.BADGES[k],got=p.badges[k];return '<span class="bdg'+(got?'':' locked')+'" title="'+T.esc(b.d)+'"><span class="e">'+b.e+'</span>'+T.esc(b.n)+'</span>'}).join("");

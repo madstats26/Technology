@@ -33,6 +33,11 @@ Exam papers and marking schemes are copyright of the State Examinations Commissi
 3. Leave `solutions:""` until you want to release the solutions; students will see "Coming soon".
 
 ## Added December 2026
+
+- **Workshop safety** (`junior-safety.html`): spot the hazards, kit them out, safety signs, name that tool, a risk assessment builder and a printable safety passport. Content is in `data/safety.js`.
+- **Structures lab** (`junior-structures-lab.html`): name the force, bridge builder with a truss solver, struts and ties, bridge types, beam shapes, folding, stability and a tower challenge.
+- **Exam practice** (`junior-exam.html`): what came up in the 2022 to 2026 papers, original exam-style questions with marking, calculations, wiring, sketch questions and a timed mock. Questions are in `data/jc-exam.js`. The real SEC papers are linked from the SEC archive, not copied here.
+- **School crest** on every page (`assets/crest.png`, `assets/crest-large.png` for printouts).
 - `junior.html` now opens on a card home screen: year filter, search, "What's due", My progress and badges. Sections open from links such as `junior.html#terms`.
 - `junior-keyterms.html`: key terms games (flip cards, match-up race, fill the gap). Terms live in `data/jc-terms.js`: add a line there and it appears in the list and all three games.
 - `junior-circuit-lab.html`: the circuit lab (levels for 1st and 2nd year, plus a sandbox). Code in `assets/circuit-engine.js` (solver), `assets/circuit-draw.js` (parts), `assets/circuit-lab.js` (the lab); levels in `data/circuit-levels.js`.

@@ -55,6 +55,10 @@ T.BADGES = {
   "tower":          {e:"🗼", n:"Sky high",          d:"Built a tower that survived the wind and shake test"},
   "hazard-hunter":  {e:"⚠️", n:"Hazard hunter",     d:"Found every hazard in a workshop scene"},
   "safety-passport":{e:"🦺", n:"Safety passport",   d:"Finished every workshop safety section"},
+  "exam-mock":      {e:"📝", n:"Mock done",         d:"Finished a timed Applied Technology mock exam"},
+  "exam-calc":      {e:"🧮", n:"Number cruncher",   d:"10 exam calculations right in a row"},
+  "exam-wire":      {e:"🔌", n:"Wired up",          d:"Wired every exam-style circuit correctly"},
+  "exam-ace":       {e:"🎓", n:"Exam ace",          d:"Full marks on a practice question"},
   "streak-3":       {e:"📅", n:"Three in a row",    d:"Practised on 3 days in a row"},
   "streak-7":       {e:"🏆", n:"Week warrior",      d:"Practised on 7 days in a row"}
 };

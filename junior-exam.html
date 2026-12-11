@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Exam practice: Junior Cycle Applied Technology</title>
+<meta name="description" content="What comes up in the Junior Cycle Applied Technology exam, exam-style practice questions with marking, calculations, wiring, sketch questions and a timed mock.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.facts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0 16px}
+.facts .box{text-align:center}.facts b{display:block;font:800 1.5rem Archivo,sans-serif;color:var(--acc)}
+.heat td,.heat th{text-align:center;padding:6px 4px}.heat td:first-child,.heat th:first-child{text-align:left}
+.heat .y{background:var(--acc);color:#fff;font-weight:800;border-radius:3px}
+.heat .n{color:var(--line)}
+.heat .tip{display:block;color:var(--mute);font-size:.82rem}
+.tips li{margin:6px 0}
+.sc{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.scard{border:2px solid var(--ink);border-radius:10px;background:var(--card);padding:12px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.scard h3{margin:0 0 4px}.scard .tag{display:block}
+.scard .bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}.scard .bar i{display:block;height:100%;background:var(--ok)}
+.qbox{border:2px solid var(--ink);border-radius:10px;background:var(--card);padding:14px 16px;margin:12px 0}
+.ctx{background:rgba(245,196,0,.12);border-left:5px solid var(--hi);padding:8px 12px;margin:8px 0 12px}
+.part{border-top:1px solid var(--line);padding:12px 0}
+.part .pq{font-weight:600;margin:0 0 8px}
+.part .pq .mk{float:right;font:700 .8rem Archivo,sans-serif;color:var(--mute);margin-left:10px}
+.part label.o{display:block;padding:6px 8px;border:1px solid var(--line);border-radius:6px;margin:4px 0;cursor:pointer}
+.part label.o.right,.part tr.right td{background:rgba(29,122,74,.14)}.part label.o.wrong,.part tr.wrong td{background:rgba(179,38,30,.12)}
+.part table{max-width:560px}.part td,.part th{padding:6px 8px}
+.part input[type=text],.part input[type=number],.part textarea,.part select{font:inherit;padding:6px 8px;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink)}
+.part textarea{width:100%;min-height:70px}
+.part input.ok,.part select.ok{border-color:var(--ok);background:rgba(29,122,74,.12)}.part input.bad,.part select.bad{border-color:var(--bad);background:rgba(179,38,30,.1)}
+.acr{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.acr label{display:flex;gap:6px;align-items:center;font:800 1.1rem Archivo,sans-serif}.acr input{width:140px}
+.ord{display:grid;gap:6px;max-width:640px}.ord label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.ord select{min-width:64px}
+.res{margin-top:8px;font-size:.93rem}
+.scheme{border-left:5px solid var(--acc);background:rgba(11,110,153,.07);padding:8px 12px;margin-top:8px;font-size:.92rem}
+.scheme ul{margin:4px 0 6px 18px;padding:0}
+.selfm{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.selfm button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.fig{margin:6px 0 10px}.fig svg{display:block;width:100%;max-width:520px;height:auto;background:#fbfaf6;border:1px solid var(--line);border-radius:8px}
+.tot{position:sticky;bottom:8px;z-index:5;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;margin-top:12px}
+.tot b{font:800 1.3rem Archivo,sans-serif}
+.tot .btn{background:var(--hi);color:#14283c;border-color:var(--hi)}
+.calcq{font-size:1.15rem;font-weight:600;max-width:60ch}
+.work{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-top:8px;white-space:pre-wrap}
+.wbox{border:2px solid var(--ink);border-radius:10px;overflow-x:auto;background:#1e5a3a}
+.wbox svg{display:block;min-width:560px;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.term{cursor:pointer}
+.dgrid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.dgrid{grid-template-columns:1fr 1fr}}
+.dgrid svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+.chk{display:grid;gap:6px;margin:8px 0}.chk label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--card)}
+.timer{font:800 1.4rem Archivo,sans-serif}
+.timer.low{color:#ff8a80}
+.hist td,.hist th{padding:6px 8px}
+@media print{.tot{position:static}}
+@media(max-width:600px){.tot{position:static;padding:8px 10px}.tot b{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Applied Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="junior.html">Junior Cycle</a><span class="gt">&rsaquo;</span>Exam practice</p>
+<h1>Exam <span>practice</span></h1>
+<p class="lead">Get ready for the Junior Cycle Applied Technology written exam: what comes up, exam-style questions that mark themselves, and a timed mock.</p>
+<nav class="tabs" aria-label="Exam practice sections">
+<a href="#exam">The exam</a><a href="#practice">Practice questions</a><a href="#calc">Calculations</a><a href="#wire">Wire it up</a><a href="#draw">Sketch questions</a><a href="#mock">Mock exam</a>
+</nav>
+
+<section class="view" id="exam"><div class="panel">
+<h2>The written exam</h2>
+<div class="facts"><div class="box">Time<b>1½ hours</b></div><div class="box">Marks<b>120</b></div><div class="box">Weighting<b>30%</b></div><div class="box">Level<b>Common</b></div><div class="box">When<b>Mid-June</b></div></div>
+<p>The written exam is worth <b>30%</b> of your Applied Technology grade. Your project (the artefact and your My Design Journey folio) is the other <b>70%</b>. You answer every question in the booklet. That's 120 marks in 90 minutes, so allow about <b>45 seconds a mark</b>: a 2-mark part takes about a minute and a half.</p>
+<div class="note"><b>Past papers and marking schemes:</b> get the real papers free from the <a href="https://www.examinations.ie/exammaterialarchive/" target="_blank" rel="noopener">SEC exam material archive</a>. Choose <i>Exam Papers</i> or <i>Marking Schemes</i>, then the year, <i>Junior Cycle</i>, and <i>Applied Technology</i>. Practise on the real paper, then mark it with the marking scheme. The questions on this page are new ones, written to match the style of 2022 to 2026.</div>
+<h3>What comes up</h3>
+<p style="margin-top:0">Every topic in the 2022 to 2026 papers, and the years it appeared. The ones at the top came up every year.</p>
+<div class="scroll"><table class="heat" id="heat"></table></div>
+<h3>How to pick up marks</h3>
+<ol class="tips">
+<li><b>"Name" or "state"</b> needs a word or a short phrase. <b>"Explain" or "describe"</b> needs a reason. Most 2-mark parts want one point, explained in full.</li>
+<li><b>Calculations:</b> write the numbers you use, the answer and the unit. There's a mark for a reasonable attempt, and in 2023 a wrong answer from an earlier part was allowed to carry forward. So always show your working.</li>
+<li><b>Be specific.</b> Name the real thing: oak, MDF, a coping saw, a hacksaw. In 2023 chipboard got no marks for a toy panel, and "nail" on its own got none for joining plastic to wood.</li>
+<li><b>Don't repeat the question.</b> When the question said a cover was transparent, "because it's transparent" scored 0 as a reason for choosing the material.</li>
+<li><b>Sketch questions</b> get a mark for each feature: the outline, every bend line, holes and slots, the right view and good proportion. Use pencil and label your sketch.</li>
+<li><b>"Describe the process" questions</b> usually want sketches, named tools and the steps: mark out, cut, drill, finish.</li>
+<li><b>Safety answers</b> must fit the machine: clamp the work, wear goggles, tie back hair. "Be careful" gets nothing.</li>
+<li><b>Wiring questions</b> tell you how many wires to draw. Count them, and check the switch is in the loop and the + and − are the right way round.</li>
+</ol>
+<h3>Your exam practice</h3><div id="mysum"></div>
+</div></section>
+
+<section class="view" id="practice"><div class="panel">
+<h2>Practice questions</h2>
+<p style="margin-top:0">Exam-style questions, in the same style as the real papers. Answers you can mark automatically are marked for you. For written answers, you check yours against the marking points and give yourself the marks, like an examiner.</p>
+<div class="chips" id="ptopics" role="group" aria-label="Topic"></div>
+<div class="sc" id="plist"></div>
+<div id="pq"></div>
+</div></section>
+
+<section class="view" id="calc"><div class="panel">
+<h2>Calculations</h2>
+<p style="margin-top:0">A calculation comes up every year: gears, worms, racks, lead screws, pulleys, pumps and power. These have new numbers every time. Show your working on paper first.</p>
+<div class="chips" id="ctypes" role="group" aria-label="Calculation type"></div>
+<div class="gamebar"><div class="hud"><span>Streak <b id="cstreak">0</b></span><span>Best <b id="cbest">0</b></span><span>Right <b id="cright">0</b></span></div></div>
+<div class="stage" style="text-align:left"><div class="fig" id="cfig"></div><p class="calcq" id="cq"></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="ca" type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer" style="font:inherit;font-size:1.1rem;padding:8px 10px;border:2px solid var(--ink);border-radius:6px;width:160px;background:var(--card);color:var(--ink)"><b id="cunit"></b><button class="btn cta" id="ccheck">Check</button><button class="btn" id="cshow">Show working</button></div>
+<div class="fbk" id="cfb"></div></div>
+</div></section>
+
+<section class="view" id="wire"><div class="panel">
+<h2>Wire it up</h2>
+<p style="margin-top:0">Every paper asks you to draw in the wires for a circuit. Tap a terminal, then another, to add a wire. Tap a wire to remove it. Flip the switches on the board to try your circuit, then press Check.</p>
+<div class="chips" id="wsc" role="group" aria-label="Circuit"></div>
+<p id="wbrief" class="ctx"></p>
+<div class="wbox"><svg id="wsvg" viewBox="0 0 640 360" role="img" aria-label="Circuit board with components to wire"></svg></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn cta" id="wchk">Check my wiring</button><button class="btn" id="wundo">↶ Undo</button><button class="btn" id="wclr">Clear wires</button><button class="btn" id="wsol">Show a correct answer</button></div>
+<div class="fbk" id="wfb"></div>
+</div></section>
+
+<section class="view" id="draw"><div class="panel">
+<h2>Sketch questions</h2>
+<p style="margin-top:0">Developments, elevations and 3D sketches come up every year. Draw your answer on paper or in your copy, then show the model answer and tick off the marking points.</p>
+<div class="chips" id="dlist" role="group" aria-label="Sketch question"></div>
+<div id="dbody"></div>
+</div></section>
+
+<section class="view" id="mock"><div class="panel">
+<h2>Mock exam</h2>
+<p style="margin-top:0">Three questions picked at random, timed at 45 seconds a mark, just like the real exam. Answer everything, press Finish, then mark your written answers against the scheme.</p>
+<div id="mstart"><button class="btn cta" id="mgo">Start a mock</button><h3>Your mocks</h3><div id="mhist"></div></div>
+<div id="mbody"></div>
+</div></section>
+</div>
+<script src="assets/site.js"></script>
+<script src="data/jc-exam.js"></script>
+<script>
+(function(){
+"use strict";
+var T=TECH,$=T.$,esc=T.esc,PG=T.ld("tech-exam",{sc:{},mocks:[],cbest:0,wire:{}});
+function save(){T.sv("tech-exam",PG)}
+function grade(p){for(var i=0;i<JC_GRADES.length;i++)if(p>=JC_GRADES[i][0])return JC_GRADES[i][1];return ""}
+function norm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
+function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i]}for(j=0;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+function wordOk(got,want){got=norm(got);want=norm(want);if(!got)return false;if(got===want)return true;if(want==="fibreboard"&&got==="fiberboard")return true;return want.length>=5&&lev(got,want)<=1}
+function num(s){s=String(s||"").replace(/,/g,"").replace(/[^0-9.\-]/g,"");return s===""?NaN:parseFloat(s)}
+
+/* ================= FIGURES ================= */
+var FIG={
+ blind:function(){return '<svg viewBox="0 0 520 220"><rect x="20" y="70" width="70" height="60" rx="6" fill="#5e7d6a"/><text x="55" y="105" text-anchor="middle" style="font:700 12px Archivo;fill:#fff">MOTOR</text><rect x="90" y="94" width="20" height="12" fill="#9aa3ab"/>'+
+  '<rect x="110" y="90" width="90" height="20" rx="4" fill="#9aa3ab"/>'+[0,1,2,3,4,5,6,7].map(function(i){return '<line x1="'+(116+i*11)+'" y1="90" x2="'+(122+i*11)+'" y2="110" stroke="#5b6b7a" stroke-width="2"/>'}).join("")+'<text x="155" y="130" text-anchor="middle" style="font:700 11px Archivo;fill:#14283c">Worm</text>'+
+  '<circle cx="155" cy="56" r="34" fill="#c9cdd2" stroke="#5b6b7a" stroke-width="3"/><circle cx="155" cy="56" r="5" fill="#5b6b7a"/><text x="210" y="40" style="font:700 11px Archivo;fill:#14283c">Worm wheel (40 teeth)</text>'+
+  '<line x1="155" y1="56" x2="300" y2="56" stroke="#5b6b7a" stroke-width="5"/><circle cx="300" cy="150" r="26" fill="#d9a441" stroke="#7a5020" stroke-width="3"/><line x1="300" y1="56" x2="300" y2="150" stroke="#5b6b7a" stroke-width="5" stroke-dasharray="6 4"/><text x="336" y="140" style="font:700 11px Archivo;fill:#14283c">Pinion (12 teeth)</text>'+
+  '<rect x="150" y="176" width="340" height="16" fill="#b07a3f"/>'+Array.apply(null,{length:28}).map(function(_,i){return '<rect x="'+(152+i*12)+'" y="170" width="6" height="7" fill="#7a5020"/>'}).join("")+'<text x="320" y="210" text-anchor="middle" style="font:700 11px Archivo;fill:#14283c">Rack: teeth 4 mm apart</text></svg>'},
+ compound:function(){var g=function(x,y,r,t,c){var s='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#14283c" stroke-width="2" stroke-dasharray="3 2"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#14283c"/>';return s+'<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" style="font:800 12px Archivo;fill:#14283c" dy="'+(r>30?-12:0)+'">'+t+'</text>'};
+  return '<svg viewBox="0 0 520 200">'+g(80,100,22,"12","#f5c400")+g(150,100,54,"36","#bfe6f7")+g(150,100,18,"10","#f5c400")+g(206,100,62,"","#d9f2e3")+'<text x="236" y="104" style="font:800 12px Archivo;fill:#14283c">40</text>'+
+  '<text x="80" y="140" text-anchor="middle" style="font:600 11px Archivo;fill:#14283c">Driver</text><text x="150" y="176" text-anchor="middle" style="font:600 11px Archivo;fill:#14283c">36 and 10 on one shaft</text><text x="300" y="60" style="font:600 11px Archivo;fill:#14283c">Final gear</text><path d="M296 64 L262 84" stroke="#14283c"/></svg>'},
+ logic3:function(){var bx=function(x,y,t){return '<rect x="'+x+'" y="'+y+'" width="74" height="40" rx="6" fill="#fff" stroke="#14283c" stroke-width="2"/><text x="'+(x+37)+'" y="'+(y+25)+'" text-anchor="middle" style="font:800 12px Archivo;fill:#14283c">'+t+'</text>'};
+  return '<svg viewBox="0 0 520 200"><text x="10" y="40" style="font:600 11px Archivo;fill:#14283c">Master switch</text><text x="10" y="80" style="font:600 11px Archivo;fill:#14283c">Temperature (hot = 1)</text><text x="10" y="160" style="font:600 11px Archivo;fill:#14283c">Microswitch (pressed = 1)</text>'+
+  '<path d="M120 36 H190 V48 H200 M150 76 H190 V64 H200 M168 156 H230" stroke="#14283c" stroke-width="2" fill="none"/>'+bx(200,36,"Gate A")+bx(230,136,"Gate B")+'<path d="M274 56 H330 V90 H350 M304 156 H330 V110 H350" stroke="#14283c" stroke-width="2" fill="none"/>'+bx(350,80,"Gate C")+'<path d="M424 100 H460" stroke="#14283c" stroke-width="2"/><text x="464" y="104" style="font:700 11px Archivo;fill:#14283c">Motor</text></svg>'},
+ res:function(v){return '<div style="max-width:320px">'+T.resistorSVG(T.resBands(+v),{label:"Resistor"})+'</div>'}
+};
+function fig(k){if(!k)return "";var p=k.split(":");return '<div class="fig">'+(p[0]==="res"?FIG.res(p[1]):FIG[p[0]]())+'</div>'}
+
+/* ================= PART RENDERING AND MARKING ================= */
+function pmax(p){if(p.type==="tick")return p.rows.length;if(p.type==="acr")return p.a.length;if(p.type==="order")return p.steps.length-1;if(p.type==="gates")return Object.keys(p.g).length;if(p.type==="truth")return 3;return p.m||1}
+var TT={AND:[1,0,0,0],OR:[1,1,1,0]},ROWS=[[1,1],[1,0],[0,1],[0,0]];
+function partHTML(p,id){var h='<div class="part" id="'+id+'"><p class="pq">'+esc(p.q)+'<span class="mk">'+pmax(p)+' mark'+(pmax(p)>1?'s':'')+'</span></p>'+fig(p.fig);
+ if(p.type==="tick")h+='<div class="scroll"><table><thead><tr><th></th>'+p.cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join("")+'</tr></thead><tbody>'+p.rows.map(function(r,i){return '<tr data-r="'+i+'"><td>'+esc(r[0])+'</td>'+p.cols.map(function(c,j){return '<td><input type="radio" name="'+id+'r'+i+'" value="'+j+'" aria-label="'+esc(r[0]+": "+c)+'"></td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>';
+ else if(p.type==="mcq"){p._o=p._o||T.shuffle(p.o.map(function(o,i){return i}));h+=p._o.map(function(i){return '<label class="o" data-i="'+i+'"><input type="radio" name="'+id+'" value="'+i+'"> '+esc(p.o[i])+'</label>'}).join("")}
+ else if(p.type==="num")h+='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>Answer</span><input type="text" inputmode="decimal" autocomplete="off" aria-label="Answer" style="width:140px"> <b>'+esc(p.unit||"")+'</b></div><textarea placeholder="Your working (optional)" aria-label="Your working" style="margin-top:6px;min-height:46px"></textarea>';
+ else if(p.type==="acr")h+='<div class="acr">'+p.a.map(function(w,i){return '<label>'+w.charAt(0)+'<input type="text" data-w="'+i+'" aria-label="Word starting with '+w.charAt(0)+'" autocomplete="off"></label>'}).join("")+'</div>';
+ else if(p.type==="order"){p._s=p._s||T.shuffle(p.steps.map(function(s,i){return i}));h+='<div class="ord">'+p._s.map(function(i){return '<label data-i="'+i+'">'+(i===0?'<b style="min-width:64px;text-align:center">1</b>':'<select aria-label="Step number"><option value="">–</option>'+p.steps.map(function(s,k){return k?'<option>'+(k+1)+'</option>':''}).join("")+'</select>')+'<span>'+esc(p.steps[i])+'</span></label>'}).join("")+'</div>'}
+ else if(p.type==="gates")h+='<div class="acr">'+Object.keys(p.g).map(function(k){return '<label>'+k+' <select data-g="'+k+'"><option value="">–</option><option>AND</option><option>OR</option><option>NOT</option><option>NAND</option><option>NOR</option></select></label>'}).join("")+'</div>';
+ else if(p.type==="truth")h+='<table style="max-width:300px"><thead><tr><th>Input 1</th><th>Input 2</th><th>Output</th></tr></thead><tbody>'+ROWS.map(function(r,i){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+(i===p.given?'<b>'+TT[p.gate][i]+'</b>':'<select data-t="'+i+'" aria-label="Output"><option value="">–</option><option>1</option><option>0</option></select>')+'</td></tr>'}).join("")+'</tbody></table>';
+ else if(p.type==="self")h+='<textarea placeholder="Write your answer here, then check it against the marking scheme" aria-label="Your answer"></textarea>';
+ return h+'<div class="res"></div></div>'}
+/* returns {got, max, pending} and shows feedback */
+function markPart(p,el){var mx=pmax(p),got=0,res=el.querySelector(".res"),note="";
+ if(p.type==="tick"){p.rows.forEach(function(r,i){var c=el.querySelector('input[name="'+el.id+'r'+i+'"]:checked'),tr=el.querySelector('tr[data-r="'+i+'"]');var ok=c&&+c.value===r[1];tr.className=ok?"right":"wrong";if(ok)got++;if(!ok)note+='<br>'+esc(r[0])+': <b>'+esc(p.cols[r[1]])+'</b>'})}
+ else if(p.type==="mcq"){var c=el.querySelector('input:checked');[].forEach.call(el.querySelectorAll("label.o"),function(l){if(+l.dataset.i===p.a)l.classList.add("right");else if(c&&l.contains(c))l.classList.add("wrong")});if(c&&+c.value===p.a)got=mx}
+ else if(p.type==="num"){var inp=el.querySelector("input"),v=num(inp.value),tol=p.tol!==undefined?p.tol:Math.max(0.01,Math.abs(p.a)*0.01);var ok=!isNaN(v)&&Math.abs(v-p.a)<=tol;inp.className=ok?"ok":"bad";if(ok)got=mx;note='<div class="work">'+esc(p.work)+'</div>'}
+ else if(p.type==="acr"){p.a.forEach(function(w,i){var inp=el.querySelector('[data-w="'+i+'"]'),ok=wordOk(inp.value,w);inp.className=ok?"ok":"bad";if(ok)got++});note='Answer: <b>'+p.a.map(esc).join(" ")+'</b>'}
+ else if(p.type==="order"){[].forEach.call(el.querySelectorAll(".ord label"),function(l){var i=+l.dataset.i,s=l.querySelector("select");if(!s)return;var ok=+s.value===i+1;s.className=ok?"ok":"bad";if(ok)got++});note='Correct order:<ol style="margin:4px 0 0 18px;padding:0">'+p.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ol>'}
+ else if(p.type==="gates"){Object.keys(p.g).forEach(function(k){var s=el.querySelector('[data-g="'+k+'"]'),ok=s.value===p.g[k];s.className=ok?"ok":"bad";if(ok)got++});note=Object.keys(p.g).map(function(k){return k+' = <b>'+p.g[k]+'</b>'}).join(", ")}
+ else if(p.type==="truth"){ROWS.forEach(function(r,i){var s=el.querySelector('[data-t="'+i+'"]');if(!s)return;var ok=s.value!==""&&+s.value===TT[p.gate][i];s.className=ok?"ok":"bad";if(ok)got++});note=p.gate==="AND"?"AND: the output is 1 only when both inputs are 1.":"OR: the output is 1 when either input (or both) is 1."}
+ else if(p.type==="self"){if(!el._shown){el._shown=true;res.innerHTML='<div class="scheme"><b>Marking scheme</b><ul>'+p.pts.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul><span class="tag">'+esc(p.rule||"")+'</span><div class="selfm">Your mark: '+Array.apply(null,{length:mx+1}).map(function(_,i){return '<button class="btn small" data-m="'+i+'" aria-pressed="false">'+i+'</button>'}).join("")+'</div></div>';
+   [].forEach.call(res.querySelectorAll("[data-m]"),function(b){b.onclick=function(){el._self=+b.dataset.m;[].forEach.call(res.querySelectorAll("[data-m]"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});if(el._onself)el._onself()}})}
+  return {got:el._self===undefined?0:el._self,max:mx,pending:el._self===undefined}}
+ res.innerHTML=(got===mx?'<span class="good">✓ '+got+'/'+mx+'</span>':'<span class="badc">'+got+'/'+mx+'</span>')+(p.why?' <span class="tag">'+esc(p.why)+'</span>':'')+(note?'<div>'+note+'</div>':'');
+ [].forEach.call(el.querySelectorAll("input,select"),function(x){x.disabled=true});
+ return {got:got,max:mx,pending:false}}
+
+/* ================= THE EXAM TAB ================= */
+function examInit(){var rows=EXAM_TOPICS.slice().sort(function(a,b){return b[1].length-a[1].length});
+ $("heat").innerHTML='<thead><tr><th>Topic</th>'+EXAM_YEARS.map(function(y){return '<th>'+y+'</th>'}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b><span class="tip">'+esc(r[2])+'</span></td>'+EXAM_YEARS.map(function(y){var on=r[1].indexOf(y)>=0;return '<td>'+(on?'<span class="y" title="'+y+'">✓</span>':'<span class="n">·</span>')+'</td>'}).join("")+'</tr>'}).join("")+'</tbody>';
+ var done=Object.keys(PG.sc).length,ms=PG.mocks.length,last=ms?PG.mocks[ms-1]:null;
+ $("mysum").innerHTML='<div class="facts"><div class="box">Questions tried<b>'+done+' / '+EXAM_QS.length+'</b></div><div class="box">Mocks done<b>'+ms+'</b></div><div class="box">Last mock<b>'+(last?Math.round(last.got/last.max*100)+'%':'–')+'</b></div><div class="box">Best calc streak<b>'+(PG.cbest||0)+'</b></div></div>'}
+
+/* ================= PRACTICE TAB ================= */
+var ptopic="All";
+function practiceInit(){var tps=["All"];EXAM_QS.forEach(function(q){q.topics.forEach(function(t){if(tps.indexOf(t)<0)tps.push(t)})});
+ $("ptopics").innerHTML=tps.map(function(t){return '<button class="chip" data-t="'+esc(t)+'" aria-pressed="'+(t===ptopic)+'">'+esc(t)+'</button>'}).join("");
+ [].forEach.call($("ptopics").children,function(b){b.onclick=function(){ptopic=b.dataset.t;practiceInit()}});
+ $("plist").innerHTML=EXAM_QS.filter(function(q){return ptopic==="All"||q.topics.indexOf(ptopic)>=0}).map(function(q){var mx=q.parts.reduce(function(s,p){return s+pmax(p)},0),b=PG.sc[q.id];
+  return '<button class="scard" data-q="'+q.id+'"><h3>'+esc(q.t)+'</h3><span class="tag">'+mx+' marks · '+q.parts.length+' parts · like '+esc(q.like)+'</span><span class="tag">'+q.topics.map(esc).join(", ")+'</span><div class="bar"><i style="width:'+(b?Math.round(b.best/b.max*100):0)+'%"></i></div><span class="tag">'+(b?'Best: '+b.best+' / '+b.max:'Not tried yet')+'</span></button>'}).join("");
+ [].forEach.call($("plist").children,function(b){b.onclick=function(){practiceQ(b.dataset.q)}})}
+function practiceQ(id){var q=EXAM_QS.filter(function(x){return x.id===id})[0];q.parts.forEach(function(p){delete p._o;delete p._s});var mx=q.parts.reduce(function(s,p){return s+pmax(p)},0);
+ $("pq").innerHTML='<div class="qbox" id="pqb"><h2 tabindex="-1" id="pqh">'+esc(q.t)+'</h2><span class="tag">Like '+esc(q.like)+' · '+mx+' marks</span><div class="ctx">'+esc(q.ctx)+'</div>'+fig(q.fig)+q.parts.map(function(p,i){return partHTML(p,"pp"+i).replace('<p class="pq">','<p class="pq">('+String.fromCharCode(97+i)+') ')}).join("")+
+ '<div class="tot"><span>Score <b id="ptot">0</b> / '+mx+' <span id="ppend"></span></span><span><button class="btn" id="pmark">Mark my answers</button> <button class="btn" id="pback">All questions</button></span></div></div>';
+ $("pqh").focus();$("pqh").scrollIntoView({behavior:"smooth",block:"start"});
+ var marked=false;function total(){var g=0,pend=0;q.parts.forEach(function(p,i){var el=$("pp"+i);var r=markPart(p,el);g+=r.got;if(r.pending)pend++});$("ptot").textContent=g;$("ppend").textContent=pend?"("+pend+" written answer"+(pend>1?"s":"")+" to self-mark)":"";
+  if(!pend){var b=PG.sc[q.id]||{best:0,max:mx};if(g>=b.best){b.best=g;b.max=mx}PG.sc[q.id]=b;save();T.record("exam-practice",{score:Math.round(g/mx*100),unit:"%"});if(g===mx)T.award("exam-ace")}}
+ q.parts.forEach(function(p,i){$("pp"+i)._onself=function(){if(marked)total()}});
+ $("pmark").onclick=function(){marked=true;total();$("pmark").textContent="Re-total"};
+ $("pback").onclick=function(){$("pq").innerHTML="";practiceInit();$("ptopics").scrollIntoView({behavior:"smooth"})}}
+
+/* ================= CALCULATIONS ================= */
+var R=function(a){return T.pick(a)};
+var CG={
+ gear:{n:"Simple gears",f:function(){var t1=R([10,12,15,20]),k=R([2,3,4,5]),t2=t1*k,n1=k*R([20,30,40,60,100,150]);return {q:"A "+t1+"-tooth driver gear turns at "+n1+" RPM. It meshes with a "+t2+"-tooth driven gear. Calculate the speed of the driven gear.",a:n1/k,u:"RPM",w:"Speed of driven = speed of driver × (driver teeth ÷ driven teeth)\n= "+n1+" × ("+t1+" ÷ "+t2+")\n= "+(n1/k)+" RPM"}}},
+ compound:{n:"Compound gears",f:function(){var a=R([10,12,15]),r1=R([2,3,4,5]),c=R([10,12,20]),r2=R([2,3,4,5]),vr=r1*r2,n=vr*R([10,20,25,30,50]);return {q:"A compound gear train: a "+a+"-tooth driver turns a "+(a*r1)+"-tooth gear. On the same shaft, a "+c+"-tooth gear turns a "+(c*r2)+"-tooth final gear. The motor turns at "+n+" RPM. Calculate the speed of the final gear.",a:n/vr,u:"RPM",w:"VR = ("+(a*r1)+" ÷ "+a+") × ("+(c*r2)+" ÷ "+c+") = "+r1+" × "+r2+" = "+vr+"\nFinal speed = "+n+" ÷ "+vr+" = "+(n/vr)+" RPM"}}},
+ worm:{n:"Worm and wheel",f:function(){var w=R([20,25,30,40,50,60]),n=w*R([10,20,30,40,50,60]);return {q:"A motor turning at "+n+" RPM drives a single-start worm. The worm wheel has "+w+" teeth. Calculate the speed of the worm wheel.",a:n/w,u:"RPM",w:"One turn of the worm moves the wheel one tooth.\nWheel speed = "+n+" ÷ "+w+" = "+(n/w)+" RPM"}}},
+ rack:{n:"Rack and pinion",f:function(){var t=R([10,12,15,16,18,20]),p=R([2,3,4,5]),r=R([5,10,12,15,20,30]),d=t*p,mm=d*r;if(mm%60===0)return {q:"A pinion with "+t+" teeth turns at "+r+" RPM on a rack with teeth "+p+" mm apart. Calculate the speed of the rack in mm per second.",a:mm/60,u:"mm/s",w:"Distance for one turn = "+t+" × "+p+" = "+d+" mm\nPer minute = "+d+" × "+r+" = "+mm+" mm/min\nPer second = "+mm+" ÷ 60 = "+(mm/60)+" mm/s"};
+  return {q:"A pinion with "+t+" teeth turns at "+r+" RPM on a rack with teeth "+p+" mm apart. Calculate the speed of the rack in mm per minute.",a:mm,u:"mm/min",w:"Distance for one turn = "+t+" × "+p+" = "+d+" mm\nSpeed = "+d+" × "+r+" = "+mm+" mm/min"}}},
+ racktime:{n:"Time to move",f:function(){var t=R([10,12,15,20]),r=R([2,3,4,5,6]),p=R([2,4,5]),tpm=t*r,teeth=R([10,15,20,30,40,60]);var secs=teeth/tpm*60;if(secs!==Math.round(secs*10)/10)return CG.racktime.f();return {q:"A "+t+"-tooth gear turning at "+r+" RPM rolls along a rack with teeth "+p+" mm apart. How many seconds will it take to travel "+(teeth*p)+" mm?",a:secs,u:"s",w:"Teeth per minute = "+t+" × "+r+" = "+tpm+"\nTeeth needed = "+(teeth*p)+" ÷ "+p+" = "+teeth+"\nTime = "+teeth+" ÷ "+tpm+" × 60 = "+secs+" s"}}},
+ lead:{n:"Lead screw",f:function(){var p=R([2,4,5,6,8]),r=R([15,30,45,60,90]);var mm=p*r;if(mm%60)return CG.lead.f();return {q:"Each turn of a lead screw moves the nut "+p+" mm. The screw turns at "+r+" RPM. Calculate the speed of the nut in mm per second.",a:mm/60,u:"mm/s",w:"Per minute = "+p+" × "+r+" = "+mm+" mm/min\nPer second = "+mm+" ÷ 60 = "+(mm/60)+" mm/s"}}},
+ leadtime:{n:"Lead screw time",f:function(){var p=R([4,5,8,10]),n=R([5,6,8,10,12]),s=R([1.5,2,3,4]);return {q:"Each turn of a screw thread raises a lift "+p+" mm, and each turn takes "+s+" seconds. How long will it take to raise the lift "+(p*n)+" mm?",a:n*s,u:"s",w:"Turns needed = "+(p*n)+" ÷ "+p+" = "+n+"\nTime = "+n+" × "+s+" = "+(n*s)+" s"}}},
+ pulley:{n:"Pulleys",f:function(){var d1=R([20,25,30,40]),k=R([2,3,4]),n1=k*R([6,8,10,12,15,24]);return {q:"A driver pulley "+d1+" mm in diameter turns at "+n1+" RPM. It drives a pulley "+(d1*k)+" mm in diameter. Calculate the speed of the driven pulley.",a:n1/k,u:"RPM",w:"Driven speed = driver speed × (driver diameter ÷ driven diameter)\n= "+n1+" × ("+d1+" ÷ "+(d1*k)+")\n= "+(n1/k)+" RPM"}}},
+ gripper:{n:"Teeth and time",f:function(){var t=R([8,10,12,15]),r=R([6,10,12,15,20]),n=R([5,6,9,10,12,15]);var secs=n/(t*r)*60;if(Math.round(secs*10)!==secs*10)return CG.gripper.f();return {q:"A driver gear with "+t+" teeth turns at "+r+" RPM. To close a gripper, "+n+" teeth must pass. How many seconds does it take?",a:secs,u:"s",w:"Teeth per minute = "+t+" × "+r+" = "+(t*r)+"\nTeeth per second = "+(t*r)+" ÷ 60 = "+(t*r/60)+"\nTime = "+n+" ÷ "+(t*r/60)+" = "+secs+" s"}}},
+ power:{n:"Power and current",f:function(){var v=R([6,9,12]),i=R([0.25,0.5,1,1.5,2]);if(Math.random()<0.5)return {q:"A "+v+" V motor uses "+(v*i)+" W of power. Calculate the current. (Power = Voltage × Current)",a:i,u:"A",w:"Current = Power ÷ Voltage = "+(v*i)+" ÷ "+v+" = "+i+" A"};return {q:"A "+v+" V pump draws a current of "+i+" A. Calculate its power. (Power = Voltage × Current)",a:v*i,u:"W",w:"Power = "+v+" × "+i+" = "+(v*i)+" W"}}},
+ pump:{n:"Pump volume",f:function(){var l=R([4,5,6,8,10,12]),m=R([15,20,30,45,60]);if(Math.random()<0.5)return {q:"A pump moves "+l+" litres per minute. How many litres will it pump in "+m+" minutes?",a:l*m,u:"litres",w:l+" × "+m+" = "+(l*m)+" litres"};var v=l*m;return {q:"A pump moves "+l+" litres per minute. How many minutes will it take to fill a "+v+" litre tank?",a:m,u:"minutes",w:v+" ÷ "+l+" = "+m+" minutes"}}},
+ gearbox:{n:"Gearbox ratio",f:function(){var r=R([30,48,50,100,120,150]),k=R([20,25,30,40,60]),n=r*k;return {q:"A motor turns at "+n+" RPM through a "+r+":1 gearbox. Calculate the output speed.",a:k,u:"RPM",w:"A "+r+":1 gearbox makes the output "+r+" times slower.\n"+n+" ÷ "+r+" = "+k+" RPM"}}}
+};
+var ct="all",CQ=null,CS={streak:0,right:0};
+function calcInit(){var ks=["all"].concat(Object.keys(CG));$("ctypes").innerHTML=ks.map(function(k){return '<button class="chip" data-k="'+k+'" aria-pressed="'+(k===ct)+'">'+(k==="all"?"Mixed":CG[k].n)+'</button>'}).join("");
+ [].forEach.call($("ctypes").children,function(b){b.onclick=function(){ct=b.dataset.k;calcInit()}});$("cbest").textContent=PG.cbest||0;calcNew()}
+function calcNew(){var k=ct==="all"?T.pick(Object.keys(CG)):ct;CQ=CG[k].f();CQ.done=false;$("cq").textContent=CQ.q;$("cunit").textContent=CQ.u;$("ca").value="";$("ca").className="";$("cfb").innerHTML="";$("ccheck").textContent="Check";$("ca").focus()}
+function calcCheck(){if(CQ.done){calcNew();return}var v=num($("ca").value);if(isNaN(v)){$("cfb").innerHTML='<span class="badc">Type a number first.</span>';return}
+ var ok=Math.abs(v-CQ.a)<=Math.max(0.01,Math.abs(CQ.a)*0.01);CQ.done=true;$("ccheck").textContent="Next question";
+ if(ok){CS.streak++;CS.right++;if(CS.streak>(PG.cbest||0)){PG.cbest=CS.streak;save()}if(CS.streak>=10)T.award("exam-calc");T.record("exam-calc",{score:CS.streak,unit:" streak"})}else CS.streak=0;
+ $("cstreak").textContent=CS.streak;$("cright").textContent=CS.right;$("cbest").textContent=PG.cbest||0;
+ $("cfb").innerHTML=(ok?'<span class="good">✓ Correct: '+CQ.a+' '+esc(CQ.u)+'</span>':'<span class="badc">✗ The answer is '+CQ.a+' '+esc(CQ.u)+'</span>')+'<div class="work">'+esc(CQ.w)+'</div>'}
+
+/* ================= WIRE IT UP ================= */
+var WS=[
+ {id:"motor",n:"Motor and switch",like:"2022 Q1(e), 2024 Q1(e), 2025 Q1(e)",brief:"Wire the battery, the on/off switch and the motor so the motor runs when the switch is on. (3 wires)",
+  comps:[{id:"B",t:"bat",x:90,y:180},{id:"S",t:"sw",x:300,y:90},{id:"M",t:"motor",x:500,y:200}],
+  want:function(st,r){return st.S?(r.M?null:"With the switch ON the motor should run."):(r.M?"With the switch OFF the motor should stop.":null)},
+  sol:[["B.+","S.1"],["S.2","M.1"],["M.2","B.-"]]},
+ {id:"dpdt",n:"Forward, off, reverse (DPDT)",like:"2023 Q2(e), 2025 Q2(c)",brief:"Wire a DPDT slide switch so it drives the motor forwards in one position, stops it in the centre, and reverses it in the other position. (6 wires)",
+  comps:[{id:"B",t:"bat",x:90,y:180},{id:"D",t:"dpdt",x:310,y:170},{id:"M",t:"motor",x:520,y:180}],
+  want:function(st,r,ctx){if(st.D==="off")return r.M?"In the centre position the motor should stop.":null;if(!r.M)return "In position "+st.D+" the motor should run.";ctx[st.D]=r.M;if(ctx.A&&ctx.B&&ctx.A===ctx.B)return "The motor turns the same way in both positions. One position must reverse it: cross the wires between the two ends of the switch.";return null},
+  sol:[["B.+","D.C1"],["B.-","D.C2"],["D.A1","M.1"],["D.A2","M.2"],["D.A1","D.B2"],["D.A2","D.B1"]]},
+ {id:"leds",n:"Two LEDs in parallel",like:"2025 Q2(d), 2026 Q1(c)",brief:"Wire two LEDs in parallel with the switch, so both light when the switch is on. Watch which leg is the anode (long leg, +). (5 wires)",
+  comps:[{id:"B",t:"bat",x:90,y:180},{id:"S",t:"sw",x:260,y:80},{id:"L1",t:"led",x:430,y:120},{id:"L2",t:"led",x:540,y:120}],
+  want:function(st,r){if(!st.S)return (r.L1||r.L2)?"With the switch OFF the LEDs should be off.":null;if(r.L1rev||r.L2rev)return "An LED is in backwards. The anode (long leg) must go to the + side.";if(!(r.L1&&r.L2))return "With the switch ON both LEDs should light. In parallel, each LED connects across the supply on its own.";return null},
+  sol:[["B.+","S.1"],["S.2","L1.a"],["S.2","L2.a"],["L1.k","B.-"],["L2.k","B.-"]]},
+ {id:"limit",n:"Motor with a limit switch",like:"2022 Q2(b), 2024 Q1(c), 2026 Q2(d)",brief:"Wire the on/off switch, a lever microswitch and the motor so the motor runs when switched on, and stops when the microswitch lever is pressed. Use COM and the right one of NO or NC. (4 wires)",
+  comps:[{id:"B",t:"bat",x:90,y:180},{id:"S",t:"sw",x:260,y:80},{id:"U",t:"micro",x:420,y:90},{id:"M",t:"motor",x:520,y:250}],
+  want:function(st,r){var should=st.S&&!st.U;if(should&&!r.M)return "Switch ON and lever NOT pressed: the motor should run.";if(!should&&r.M)return st.S?"When the lever is pressed the motor should stop. Use the NC (normally closed) terminal.":"With the switch OFF the motor should stop.";return null},
+  sol:[["B.+","S.1"],["S.2","U.COM"],["U.NC","M.1"],["M.2","B.-"]]}
+];
+var TERM={bat:[["+",60,-40],["-",60,40]],sw:[["1",-34,0],["2",34,0]],motor:[["1",-44,-14],["2",-44,14]],led:[["a",-10,60],["k",10,60]],micro:[["COM",-30,40],["NO",0,40],["NC",30,40]],dpdt:[["A1",-22,-40],["A2",22,-40],["C1",-22,0],["C2",22,0],["B1",-22,40],["B2",22,40]]};
+var W=null;
+function wtPos(c,k){var t=TERM[c.t].filter(function(x){return x[0]===k})[0];return [c.x+t[1],c.y+t[2]]}
+function wireInit(){$("wsc").innerHTML=WS.map(function(s,i){return '<button class="chip" data-i="'+i+'" aria-pressed="'+(W&&W.s===s)+'">'+esc(s.n)+(PG.wire[s.id]?' ✓':'')+'</button>'}).join("");
+ [].forEach.call($("wsc").children,function(b){b.onclick=function(){wireLoad(+b.dataset.i)}});if(!W)wireLoad(0)}
+function wireLoad(i){var s=WS[i],st={};s.comps.forEach(function(c){if(c.t==="sw")st[c.id]=false;if(c.t==="dpdt")st[c.id]="off";if(c.t==="micro")st[c.id]=false});
+ W={s:s,wires:[],hist:[],pend:null,st:st};$("wbrief").innerHTML=esc(s.brief)+' <span class="tag">Like '+esc(s.like)+'</span>';$("wfb").innerHTML="";
+ [].forEach.call($("wsc").children,function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false")});wireDraw()}
+function contacts(c,st){var v=st[c.id];if(c.t==="sw")return v?[["1","2"]]:[];if(c.t==="dpdt")return v==="A"?[["C1","A1"],["C2","A2"]]:v==="B"?[["C1","B1"],["C2","B2"]]:[];if(c.t==="micro")return v?[["COM","NO"]]:[["COM","NC"]];return []}
+function evalW(st){var par={};function f(x){while(par[x]&&par[x]!==x)x=par[x];return x}function u(a,b){a=f(a);b=f(b);if(a!==b)par[a]=b}
+ W.wires.forEach(function(w){u(w[0],w[1])});W.s.comps.forEach(function(c){contacts(c,st).forEach(function(p){u(c.id+"."+p[0],c.id+"."+p[1])})});
+ var P=f("B.+"),N=f("B.-"),r={short:P===N};W.s.comps.forEach(function(c){if(c.t==="motor"){var a=f(c.id+".1"),b=f(c.id+".2");r[c.id]=(a===P&&b===N)?1:(a===N&&b===P)?-1:0}
+  if(c.t==="led"){var an=f(c.id+".a"),k=f(c.id+".k");r[c.id]=an===P&&k===N;r[c.id+"rev"]=an===N&&k===P}});if(r.short)W.s.comps.forEach(function(c){if(c.t==="motor"||c.t==="led")r[c.id]=0});return r}
+function compSvg(c,st,r){var x=c.x,y=c.y,s='';
+ if(c.t==="bat")s='<rect x="'+(x-46)+'" y="'+(y-60)+'" width="80" height="120" rx="8" fill="#1d1d1d" stroke="#555"/><rect x="'+(x-46)+'" y="'+(y-60)+'" width="80" height="30" rx="8" fill="#d0231c"/><text x="'+(x-6)+'" y="'+(y+10)+'" text-anchor="middle" style="font:800 20px Archivo;fill:#fff">9V</text><path d="M'+(x+34)+' '+(y-40)+' H'+(x+60)+'" stroke="#d0231c" stroke-width="5"/><path d="M'+(x+34)+' '+(y+40)+' H'+(x+60)+'" stroke="#111" stroke-width="5"/>';
+ else if(c.t==="sw")s='<rect x="'+(x-30)+'" y="'+(y-22)+'" width="60" height="44" rx="6" fill="#ddd" stroke="#888"/><g class="term" data-tog="'+c.id+'"><rect x="'+(x-14)+'" y="'+(y-14)+'" width="28" height="28" rx="4" fill="#fff" stroke="#555"/><rect x="'+(st[c.id]?x-2:x-12)+'" y="'+(y-10)+'" width="14" height="20" rx="3" fill="'+(st[c.id]?"#1f9a3d":"#c62828")+'"/></g><text x="'+x+'" y="'+(y-30)+'" text-anchor="middle" style="font:700 12px Archivo;fill:#fff">Switch: '+(st[c.id]?"ON":"OFF")+' (tap)</text>';
+ else if(c.t==="motor"){var on=r[c.id];s='<rect x="'+(x-44)+'" y="'+(y-30)+'" width="80" height="60" rx="10" fill="#f5c400" stroke="#7a6200"/><rect x="'+(x+36)+'" y="'+(y-6)+'" width="20" height="12" fill="#9aa3ab"/><text x="'+(x-4)+'" y="'+(y+5)+'" text-anchor="middle" style="font:800 14px Archivo;fill:#14283c">M</text>'+
+  '<g transform="translate('+(x+70)+','+y+')"><g><line x1="-16" y1="0" x2="16" y2="0" stroke="#fff" stroke-width="5"/><line x1="0" y1="-16" x2="0" y2="16" stroke="#fff" stroke-width="5"/>'+(on?'<animateTransform attributeName="transform" type="rotate" from="0" to="'+(on>0?360:-360)+'" dur=".6s" repeatCount="indefinite"/>':'')+'</g></g><text x="'+x+'" y="'+(y+48)+'" text-anchor="middle" style="font:700 12px Archivo;fill:#fff">Motor'+(on?(on>0?" ↻":" ↺"):"")+'</text>'}
+ else if(c.t==="led"){var lit=r[c.id];s=(lit?'<circle cx="'+x+'" cy="'+y+'" r="34" fill="#ff5a4f" opacity=".35"/>':'')+'<path d="M'+(x-16)+' '+(y+8)+' V'+(y-6)+' A16 16 0 0 1 '+(x+16)+' '+(y-6)+' V'+(y+8)+'Z" fill="'+(lit?"#ff3b30":"#a33")+'" stroke="#600"/><rect x="'+(x-19)+'" y="'+(y+8)+'" width="38" height="5" fill="#a33"/><line x1="'+(x-10)+'" y1="'+(y+13)+'" x2="'+(x-10)+'" y2="'+(y+60)+'" stroke="#ccc" stroke-width="3"/><line x1="'+(x+10)+'" y1="'+(y+13)+'" x2="'+(x+10)+'" y2="'+(y+48)+'" stroke="#ccc" stroke-width="3"/><line x1="'+(x+10)+'" y1="'+(y+48)+'" x2="'+(x+10)+'" y2="'+(y+60)+'" stroke="#ccc" stroke-width="3"/><text x="'+x+'" y="'+(y-30)+'" text-anchor="middle" style="font:700 11px Archivo;fill:#fff">'+c.id.replace("L","LED ")+'</text><text x="'+(x-10)+'" y="'+(y+84)+'" text-anchor="middle" style="font:700 10px Archivo;fill:#fff">+</text><text x="'+(x+10)+'" y="'+(y+84)+'" text-anchor="middle" style="font:700 10px Archivo;fill:#fff">−</text>'}
+ else if(c.t==="micro")s='<rect x="'+(x-40)+'" y="'+(y-26)+'" width="80" height="52" rx="4" fill="#333" stroke="#777"/><g class="term" data-tog="'+c.id+'"><path d="M'+(x-30)+' '+(y-26)+' L'+(x+36)+' '+(st[c.id]?y-28:y-46)+'" stroke="#ccc" stroke-width="5"/><circle cx="'+(x+36)+'" cy="'+(st[c.id]?y-28:y-46)+'" r="7" fill="#ccc"/></g><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" style="font:700 11px Archivo;fill:#fff">Lever: '+(st[c.id]?"PRESSED":"not pressed")+'</text>';
+ else if(c.t==="dpdt"){var v=st[c.id];s='<rect x="'+(x-40)+'" y="'+(y-62)+'" width="80" height="124" rx="6" fill="#ddd" stroke="#888"/><g class="term" data-tog="'+c.id+'"><rect x="'+(x-10)+'" y="'+(y-56)+'" width="20" height="112" rx="4" fill="#fff" stroke="#555"/><rect x="'+(x-9)+'" y="'+(v==="A"?y-54:v==="B"?y+20:y-17)+'" width="18" height="34" rx="3" fill="#1d5fd1"/></g><text x="'+x+'" y="'+(y-70)+'" text-anchor="middle" style="font:700 12px Archivo;fill:#fff">DPDT: '+(v==="off"?"centre (off)":"position "+v)+' (tap)</text>'}
+ TERM[c.t].forEach(function(t){var p=wtPos(c,t[0]),k=c.id+"."+t[0];s+='<g class="term" data-k="'+k+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="16" fill="transparent"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="'+(W.pend===k?"#f5c400":"#e8c26a")+'" stroke="#7a5a10" stroke-width="2"/></g>';
+  var lab=c.t==="bat"?(t[0]==="+"?"+":"−"):c.t==="micro"||c.t==="dpdt"?t[0]:"";if(lab)s+='<text x="'+(p[0]+(c.t==="dpdt"?(t[1]<0?-26:26):c.t==="bat"?16:0))+'" y="'+(p[1]+(c.t==="micro"?24:5))+'" text-anchor="middle" style="font:700 11px Archivo;fill:#fff">'+lab+'</text>'});
+ return s}
+function wireDraw(){var r=evalW(W.st),s='<rect width="640" height="360" fill="#1e5a3a"/>';for(var gx=10;gx<640;gx+=20)for(var gy=10;gy<360;gy+=20)s+='<circle cx="'+gx+'" cy="'+gy+'" r="1.2" fill="#2f7a52"/>';
+ W.s.comps.forEach(function(c){s+=compSvg(c,W.st,r)});
+ var cols=["#ff5a4f","#14283c","#4fa3ff","#f5c400","#a0e07a","#e07ad8"];
+ W.wires.forEach(function(w,i){var a=pos(w[0]),b=pos(w[1]),dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,k=Math.min(46,d*0.22)*(i%2?1:-1),mx=(a[0]+b[0])/2-dy/d*k,my=(a[1]+b[1])/2+dx/d*k;s+='<path data-w="'+i+'" d="M'+a[0]+' '+a[1]+' Q'+mx+' '+my+' '+b[0]+' '+b[1]+'" stroke="'+cols[i%cols.length]+'" stroke-width="5" fill="none" stroke-linecap="round" style="cursor:pointer"/>'});
+ if(r.short)s+='<text x="320" y="345" text-anchor="middle" style="font:800 15px Archivo;fill:#ffd54f">⚠ Short circuit! + and − are joined with nothing in between.</text>';
+ $("wsvg").innerHTML=s}
+function pos(k){var p=k.split("."),c=W.s.comps.filter(function(x){return x.id===p[0]})[0];return wtPos(c,p[1])}
+function wireTap(ev){var t=ev.target.closest("[data-k],[data-w],[data-tog]");if(!t)return;
+ if(t.hasAttribute("data-tog")){var id=t.getAttribute("data-tog"),c=W.s.comps.filter(function(x){return x.id===id})[0];if(c.t==="dpdt")W.st[id]=W.st[id]==="off"?"A":W.st[id]==="A"?"B":"off";else W.st[id]=!W.st[id];wireDraw();return}
+ if(t.hasAttribute("data-w")){W.hist.push(JSON.stringify(W.wires));W.wires.splice(+t.getAttribute("data-w"),1);wireDraw();return}
+ var k=t.getAttribute("data-k");if(!W.pend){W.pend=k}else if(W.pend===k){W.pend=null}else{var a=W.pend;if(a.split(".")[0]===k.split(".")[0]&&W.s.comps.filter(function(c){return c.id===a.split(".")[0]})[0].t!=="dpdt"){W.pend=k;wireDraw();return}
+  if(!W.wires.some(function(w){return (w[0]===a&&w[1]===k)||(w[0]===k&&w[1]===a)})){W.hist.push(JSON.stringify(W.wires));W.wires.push([a,k])}W.pend=null}wireDraw()}
+function states(){var keys=Object.keys(W.st),out=[{}];keys.forEach(function(k){var c=W.s.comps.filter(function(x){return x.id===k})[0],vals=c.t==="dpdt"?["A","off","B"]:[false,true],n=[];out.forEach(function(o){vals.forEach(function(v){var x=JSON.parse(JSON.stringify(o));x[k]=v;n.push(x)})});out=n});return out}
+function wireCheck(){var ctx={},err=null,save0=W.st;states().forEach(function(st){if(err)return;W.st=st;var r=evalW(st);if(r.short){err="Short circuit in one switch position: the battery's + and − get joined with nothing in between.";return}err=W.s.want(st,r,ctx)});W.st=save0;wireDraw();
+ if(!err){$("wfb").innerHTML='<span class="good">✓ Correct! It works in every switch position.</span>';PG.wire[W.s.id]=1;save();T.record("exam-wire",{score:Object.keys(PG.wire).length,unit:"/"+WS.length});if(WS.every(function(s){return PG.wire[s.id]}))T.award("exam-wire");wireInit()}
+ else $("wfb").innerHTML='<span class="badc">✗ Not yet.</span> '+esc(err)+' <span class="tag">Tip: flip the switches on the board to test it.</span>'}
+
+/* ================= SKETCH QUESTIONS ================= */
+function iso(p,o){var c=Math.cos(Math.PI/6),s=Math.sin(Math.PI/6),k=o.k||1.6;return [o.x+(p[0]-p[1])*c*k,o.y+((p[0]+p[1])*s-p[2])*k]}
+function poly(pts,o,fill,extra){return '<polygon points="'+pts.map(function(p){var q=iso(p,o);return q[0].toFixed(1)+","+q[1].toFixed(1)}).join(" ")+'" fill="'+fill+'" stroke="#14283c" stroke-width="1.6" stroke-linejoin="round" '+(extra||"")+'/>'}
+function boxF(x0,y0,z0,x1,y1,z1,o){return poly([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],o,"#d9dde2")+poly([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],o,"#b9c0c8")+poly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],o,"#f2f4f6")}
+function circ(cx,cy,cz,r,plane,o,fill){var pts=[];for(var i=0;i<28;i++){var a=i/28*Math.PI*2,u=Math.cos(a)*r,v=Math.sin(a)*r;pts.push(plane==="z"?[cx+u,cy+v,cz]:plane==="y"?[cx+u,cy,cz+v]:[cx,cy+u,cz+v])}return poly(pts,o,fill||"#fff")}
+function arrow(x1,y1,x2,y2,t){return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="#d0231c" stroke-width="3" marker-end="url(#ah)"/><text x="'+x1+'" y="'+(y1-8)+'" style="font:800 14px Archivo;fill:#d0231c">'+t+'</text>'}
+var DEFS='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#d0231c"/></marker></defs>';
+function lbl(x,y,t,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||"middle")+'" style="font:600 12px Archivo;fill:#14283c">'+t+'</text>'}
+var DRAW=[
+ {t:"Development of a phone stand",like:"2022 Q1(b), 2023 Q2(d), 2024 Q2(a), 2026 Q1(b)",q:"The acrylic phone stand is made from one strip 60 mm wide, bent in two places. It has two holes in the base. Sketch the development (flat pattern) showing the bend lines and the holes.",
+  p:function(){var o={x:170,y:70,k:1.3},s='<svg viewBox="0 0 400 260">',L=18,B=80,bx=24,bz=66;
+   s+=poly([[B,0,0],[B+bx,0,bz],[B+bx,60,bz],[B,60,0]],o,"#cfe8f6");s+=poly([[0,0,0],[B,0,0],[B,60,0],[0,60,0]],o,"#e6f3fb");s+=circ(40,15,0,5,"z",o,"#fff")+circ(40,45,0,5,"z",o,"#fff");s+=poly([[0,0,0],[0,0,L],[0,60,L],[0,60,0]],o,"#b8dcef");
+   return s+lbl(200,250,"Lip 18 mm · base 80 mm · back 70 mm · 60 mm wide")+'</svg>'},
+  m:function(){var s='<svg viewBox="0 0 400 200"><rect x="20" y="40" width="352.8" height="126" fill="#eef7fd" stroke="#14283c" stroke-width="2.5"/>';[18,98].forEach(function(d){s+='<line x1="'+(20+d*2.1)+'" y1="34" x2="'+(20+d*2.1)+'" y2="172" stroke="#14283c" stroke-width="1.6" stroke-dasharray="14 4 3 4"/>'});
+   s+='<circle cx="'+(20+58*2.1)+'" cy="'+(40+15*2.1)+'" r="10" fill="#fff" stroke="#14283c" stroke-width="2"/><circle cx="'+(20+58*2.1)+'" cy="'+(40+45*2.1)+'" r="10" fill="#fff" stroke="#14283c" stroke-width="2"/>';
+   return s+lbl(57.8,30,"lip")+lbl(141.8,30,"base")+lbl(290,30,"back")+lbl(200,192,"Bend lines shown as chain lines · holes on the base")+'</svg>'},
+  c:["Flat outline: one long rectangle","Bend line between the lip and the base","Bend line between the base and the back","Two holes on the base, in line across the width","Parts in proportion (lip short, base longest)"]},
+ {t:"Development of a box cover",like:"2023 Q2(d), 2025 Q1(f)",q:"The open box cover is made from one sheet of HIPS. It has a slot for a slide switch in the top and two holes in the front. Sketch its development showing all bend lines, the slot and the holes.",
+  p:function(){var o={x:200,y:60,k:1.5},s='<svg viewBox="0 0 400 260">';s+=boxF(0,0,0,80,50,30,o);s+=poly([[30,21,30],[50,21,30],[50,29,30],[30,29,30]],o,"#14283c");s+=circ(25,50,15,4,"y",o)+circ(55,50,15,4,"y",o);return s+lbl(200,250,"Top 80 × 50 mm · sides 30 mm high · open underneath")+'</svg>'},
+  m:function(){var k=1.6,ox=200-40*k,oy=110-25*k,s='<svg viewBox="0 0 400 230">',r=function(x,y,w,h,f){return '<rect x="'+(ox+x*k)+'" y="'+(oy+y*k)+'" width="'+(w*k)+'" height="'+(h*k)+'" fill="'+(f||"#eef7fd")+'" stroke="#14283c" stroke-width="2.5"/>'};
+   s+=r(0,-30,80,30)+r(0,50,80,30)+r(-30,0,30,50)+r(80,0,30,50)+r(0,0,80,50);s+='<rect x="'+(ox+30*k)+'" y="'+(oy+21*k)+'" width="'+(20*k)+'" height="'+(8*k)+'" fill="#14283c"/>';
+   s+='<circle cx="'+(ox+25*k)+'" cy="'+(oy+65*k)+'" r="'+(4*k)+'" fill="#fff" stroke="#14283c" stroke-width="2"/><circle cx="'+(ox+55*k)+'" cy="'+(oy+65*k)+'" r="'+(4*k)+'" fill="#fff" stroke="#14283c" stroke-width="2"/>';
+   [[0,0,80,0],[0,50,80,50],[0,0,0,50],[80,0,80,50]].forEach(function(l){s+='<line x1="'+(ox+l[0]*k)+'" y1="'+(oy+l[1]*k)+'" x2="'+(ox+l[2]*k)+'" y2="'+(oy+l[3]*k)+'" stroke="#d0231c" stroke-width="2" stroke-dasharray="14 4 3 4"/>'});
+   return s+lbl(200,224,"Five panels · four bend lines (red) · slot in the top · holes in the front panel")+'</svg>'},
+  c:["Five panels: the top with four sides around it","Four bend lines where the sides meet the top","The slot in the middle of the top panel","Two holes on the front panel","Sides the right height compared with the top"]},
+ {t:"Elevation of a block",like:"2023 Q1(c), 2025 Q2(g)",q:"Sketch the elevation of this block, looking in the direction of the arrow.",
+  p:function(){var o={x:150,y:50,k:1.7},s='<svg viewBox="0 0 400 260">'+DEFS;s+=boxF(0,0,0,20,40,50,o);s+=boxF(20,0,0,60,40,20,o);s+=circ(40,40,10,5,"y",o,"#fff");
+   var a=iso([30,90,10],o);return s+arrow(a[0]-40,a[1]+30,a[0]-8,a[1]-2,"A")+lbl(200,250,"Upright 20 × 50 · base 60 long, 20 high · 40 deep · hole Ø10")+'</svg>'},
+  m:function(){var k=3,ox=110,oy=200,s='<svg viewBox="0 0 400 230"><path d="M'+ox+' '+oy+' H'+(ox+60*k)+' V'+(oy-20*k)+' H'+(ox+20*k)+' V'+(oy-50*k)+' H'+ox+'Z" fill="#eef7fd" stroke="#14283c" stroke-width="2.5"/><circle cx="'+(ox+40*k)+'" cy="'+(oy-10*k)+'" r="'+(5*k)+'" fill="#fff" stroke="#14283c" stroke-width="2"/>';
+   return s+lbl(200,222,"Elevation looking in direction A: an L shape with the hole on the front of the base")+'</svg>'},
+  c:["Correct view: looking in the direction of the arrow","L shape: tall upright on the left, low base on the right","Hole shown as a circle on the base","Sizes in proportion"]},
+ {t:"3D sketch from two views",like:"2022 Q3(c), 2026 Q1(c)",q:"The elevation and plan of a stepped block are shown. Make a 3D (pictorial) sketch of it. Shade it to show the form.",
+  p:function(){var k=2.2,s='<svg viewBox="0 0 400 300">',ox=90,oy=120;s+='<path d="M'+ox+' '+oy+' H'+(ox+60*k)+' V'+(oy-15*k)+' H'+(ox+30*k)+' V'+(oy-30*k)+' H'+ox+'Z" fill="#fff" stroke="#14283c" stroke-width="2.2"/>'+lbl(ox+66*k,oy-6,"Elevation","start");
+   var py=oy+30;s+='<rect x="'+ox+'" y="'+py+'" width="'+(60*k)+'" height="'+(40*k)+'" fill="#fff" stroke="#14283c" stroke-width="2.2"/><line x1="'+(ox+30*k)+'" y1="'+py+'" x2="'+(ox+30*k)+'" y2="'+(py+40*k)+'" stroke="#14283c" stroke-width="2"/><circle cx="'+(ox+15*k)+'" cy="'+(py+20*k)+'" r="'+(6*k)+'" fill="#fff" stroke="#14283c" stroke-width="2"/>'+lbl(ox+66*k,py+44,"Plan","start");
+   return s+'</svg>'},
+  m:function(){var o={x:170,y:80,k:2},s='<svg viewBox="0 0 400 260">';s+=boxF(0,0,0,30,40,30,o);s+=circ(15,20,30,6,"z",o,"#7d8791");s+=boxF(30,0,0,60,40,15,o);return s+lbl(200,250,"Light top · mid-tone front · darkest side")+'</svg>'},
+  c:["Height, width and depth all shown in 3D","The higher step on the correct end","Hole on top of the higher step (an ellipse)","Shading: three tones, lightest on top"]},
+ {t:"Joining a column to a base",like:"2025 Q1(d)",q:"Describe, with sketches, a method of joining a wooden column to a wooden base.",
+  p:function(){var o={x:200,y:70,k:1.6},s='<svg viewBox="0 0 400 260">';s+=boxF(0,0,0,70,50,12,o);s+=boxF(25,15,12,45,35,80,o);return s+lbl(200,250,"Column 20 × 20 mm on a 70 × 50 mm base")+'</svg>'},
+  m:function(){var o={x:200,y:56,k:1.5},s='<svg viewBox="0 0 400 260">';s+=boxF(0,0,0,70,50,12,o);s+=circ(30,25,12,3,"z",o,"#7d8791")+circ(40,25,12,3,"z",o,"#7d8791");s+=boxF(25,15,40,45,35,100,o);
+   [[30,25],[40,25]].forEach(function(d){var a=iso([d[0],d[1],18],o),b=iso([d[0],d[1],40],o);s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#c98f4f" stroke-width="5"/>'});
+   return s+lbl(200,238,"Dowel joint: mark out, drill matching holes, glue in dowels, clamp")+lbl(200,254,"Or: countersunk screws up through the base, with glue")+'</svg>'},
+  c:["A clear sketch of the joint","Marking out the hole positions","Drilling matching holes (pillar drill, drill and depth stop)","Gluing and clamping (or screwing from underneath)"]},
+ {t:"Circuit diagram from components",like:"2024 Q3(c), 2026 Q1(d)",q:"Draw the circuit diagram (with symbols) for a battery, an on/off switch, a motor and an LED with a resistor, where the LED shows the motor is on.",
+  p:function(){return '<svg viewBox="0 0 400 180">'+lbl(200,40,"Components: battery · switch · motor · LED · resistor")+lbl(200,70,"The LED and resistor go in parallel with the motor.")+'</svg>'},
+  m:function(){var s='<svg viewBox="0 0 400 220"><g stroke="#14283c" stroke-width="2.5" fill="none">';
+   s+='<path d="M60 60 V90 M60 130 V160 H340 V130 M340 90 V60 H210 M170 60 H60"/><line x1="44" y1="98" x2="76" y2="98"/><line x1="52" y1="108" x2="68" y2="108" stroke-width="4"/><line x1="44" y1="114" x2="76" y2="114"/><line x1="52" y1="124" x2="68" y2="124" stroke-width="4"/><path d="M60 90 V98 M60 124 V130"/>';
+   s+='<circle cx="170" cy="60" r="3" fill="#14283c"/><circle cx="210" cy="60" r="3" fill="#14283c"/><line x1="170" y1="60" x2="206" y2="44"/>';
+   s+='<circle cx="340" cy="110" r="20"/><path d="M240 60 V80 M240 120 V160"/><rect x="232" y="80" width="16" height="20"/><path d="M230 102 H250 L240 118 Z" fill="#14283c"/><line x1="230" y1="118" x2="250" y2="118"/><path d="M252 104 l10 -8 M254 112 l10 -8"/><circle cx="240" cy="60" r="3" fill="#14283c"/><circle cx="240" cy="160" r="3" fill="#14283c"/></g>';
+   return s+'<text x="340" y="115" text-anchor="middle" style="font:800 14px Archivo;fill:#14283c">M</text>'+lbl(34,112,"+")+lbl(110,50,"Switch")+lbl(366,114,"Motor","start")+lbl(200,94,"Resistor","middle")+lbl(214,118,"LED","middle")+lbl(200,200,"Battery, switch in series · motor and LED+resistor in parallel")+'</svg>'},
+  c:["Correct symbols: battery, switch, motor, LED, resistor","The switch in series with the battery","LED and resistor in series with each other","The LED branch in parallel with the motor"]}
+];
+var di=0;
+function drawInit(){$("dlist").innerHTML=DRAW.map(function(d,i){return '<button class="chip" data-i="'+i+'" aria-pressed="'+(i===di)+'">'+esc(d.t)+'</button>'}).join("");
+ [].forEach.call($("dlist").children,function(b){b.onclick=function(){di=+b.dataset.i;drawInit()}});var d=DRAW[di];
+ $("dbody").innerHTML='<div class="qbox"><span class="tag">Like '+esc(d.like)+'</span><p style="font-weight:600">'+esc(d.q)+'</p><div class="dgrid"><div>'+d.p()+'</div><div id="dmodel"><div class="note" style="margin:0">Sketch your answer on paper first. Then show the model answer.</div><button class="btn cta" id="dshow" style="margin-top:8px">Show the model answer</button></div></div></div>';
+ $("dshow").onclick=function(){$("dmodel").innerHTML=d.m()+'<h3>Marking points</h3><p class="tag" style="margin-top:0">Tick each one your sketch has.</p><div class="chk">'+d.c.map(function(c,i){return '<label><input type="checkbox" data-c="'+i+'"> '+esc(c)+'</label>'}).join("")+'</div><div class="fbk" id="dfb"></div>';
+  [].forEach.call($("dmodel").querySelectorAll("input"),function(x){x.onchange=function(){var n=$("dmodel").querySelectorAll("input:checked").length;$("dfb").innerHTML='Your sketch: <b>'+n+' / '+d.c.length+'</b>'+(n===d.c.length?' <span class="good">Full marks!</span>':'');if(n===d.c.length)T.record("exam-sketch",{score:n,unit:"/"+d.c.length})}})}}
+
+/* ================= MOCK EXAM ================= */
+var MK=null;
+function mockInit(){var h=PG.mocks.slice(-8).reverse();$("mhist").innerHTML=h.length?'<table class="hist"><thead><tr><th>Date</th><th>Questions</th><th>Score</th><th>Grade band</th></tr></thead><tbody>'+h.map(function(m){var pc=Math.round(m.got/m.max*100);return '<tr><td>'+esc(m.d)+'</td><td>'+esc(m.qs)+'</td><td>'+m.got+' / '+m.max+' ('+pc+'%)</td><td>'+grade(pc)+'</td></tr>'}).join("")+'</tbody></table>':'<p class="tag">No mocks yet.</p>';
+ $("mgo").onclick=mockStart}
+function mockStart(){var picks=[],used={};T.shuffle(EXAM_QS).forEach(function(q){if(picks.length>=3)return;var t=q.topics[0];if(used[t])return;used[t]=1;picks.push(q)});
+ picks.forEach(function(q){q.parts.forEach(function(p){delete p._o;delete p._s})});
+ var mx=0;picks.forEach(function(q){q.parts.forEach(function(p){mx+=pmax(p)})});
+ MK={qs:picks,max:mx,secs:mx*45,t0:Date.now(),done:false};$("mstart").hidden=true;
+ $("mbody").innerHTML='<p class="tag">'+mx+' marks · '+Math.round(mx*45/60)+' minutes. Answer everything, then press Finish.</p>'+picks.map(function(q,qi){return '<div class="qbox"><h2>Question '+(qi+1)+': '+esc(q.t)+'</h2><div class="ctx">'+esc(q.ctx)+'</div>'+fig(q.fig)+q.parts.map(function(p,i){return partHTML(p,"mq"+qi+"_"+i).replace('<p class="pq">','<p class="pq">('+String.fromCharCode(97+i)+') ')}).join("")+'</div>'}).join("")+
+  '<div class="tot"><span>Time left <span class="timer" id="mtime"></span></span><span id="mscore"></span><button class="btn" id="mfin">Finish and mark</button></div>';
+ $("mfin").onclick=mockFinish;window.scrollTo(0,$("mbody").offsetTop-10);mockTick()}
+function mockTick(){if(!MK||MK.done)return;var left=Math.max(0,MK.secs-Math.round((Date.now()-MK.t0)/1000));var el=$("mtime");if(!el)return;el.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");el.classList.toggle("low",left<120);if(left<=0){T.toast("Time's up! Marking your answers.");mockFinish();return}setTimeout(mockTick,1000)}
+function mockFinish(){if(!MK||MK.done)return;MK.done=true;$("mfin").textContent="Back to start";$("mfin").onclick=function(){MK=null;$("mbody").innerHTML="";$("mstart").hidden=false;mockInit()};
+ function total(final){var g=0,pend=0;MK.qs.forEach(function(q,qi){q.parts.forEach(function(p,i){var r=markPart(p,$("mq"+qi+"_"+i));g+=r.got;if(r.pending)pend++})});
+  var pc=Math.round(g/MK.max*100);$("mscore").innerHTML='Score <b>'+g+' / '+MK.max+'</b> ('+pc+'%)'+(pend?' · '+pend+' written answer'+(pend>1?'s':'')+' to self-mark':' · '+grade(pc));
+  if(!pend&&!MK.saved){MK.saved=true;PG.mocks.push({d:new Date().toLocaleDateString("en-IE"),qs:MK.qs.map(function(q){return q.t}).join(", "),got:g,max:MK.max});save();T.award("exam-mock");T.record("exam-mock",{score:pc,unit:"%"})}
+  else if(!pend&&MK.saved){var last=PG.mocks[PG.mocks.length-1];last.got=g;save()}}
+ MK.qs.forEach(function(q,qi){q.parts.forEach(function(p,i){$("mq"+qi+"_"+i)._onself=function(){total()}})});total();
+ T.toast("Marked. Now give yourself marks for the written answers.")}
+
+/* ================= ROUTER ================= */
+var V=["exam","practice","calc","wire","draw","mock"],inited={};
+function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="exam";
+ V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ if(id==="exam")examInit();
+ if(!inited[id]){if(id==="practice")practiceInit();if(id==="calc"){calcInit();$("ccheck").onclick=calcCheck;$("ca").onkeydown=function(e){if(e.key==="Enter")calcCheck()};$("cshow").onclick=function(){$("cfb").innerHTML='<div class="work">'+esc(CQ.w)+'</div>';CS.streak=0;$("cstreak").textContent=0;CQ.done=true;$("ccheck").textContent="Next question"}}
+  if(id==="wire"){wireInit();$("wsvg").addEventListener("click",wireTap);$("wchk").onclick=wireCheck;$("wundo").onclick=function(){if(W.hist.length){W.wires=JSON.parse(W.hist.pop());wireDraw()}};$("wclr").onclick=function(){W.hist.push(JSON.stringify(W.wires));W.wires=[];W.pend=null;wireDraw();$("wfb").innerHTML=""};$("wsol").onclick=function(){W.hist.push(JSON.stringify(W.wires));W.wires=W.s.sol.map(function(w){return w.slice()});wireDraw();$("wfb").innerHTML='Here is one correct way. <span class="tag">Flip the switches to see it work, then clear it and try another circuit.</span>'}}
+  if(id==="draw")drawInit();if(id==="mock")mockInit()}
+ inited[id]=1;if(id!=="exam"&&id!=="mock")window.scrollTo(0,0)}
+window.ExamTest={WS:WS,load:function(i){wireLoad(i)},sol:function(){W.wires=W.s.sol.map(function(w){return w.slice()});wireDraw()},check:wireCheck,parts:function(){return EXAM_QS}};
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
