@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Sign in: Technology</title>
+<meta name="description" content="Sign in so your progress follows you to any device and into next year, and see the tasks your teacher has set.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.card{border:2px solid var(--ink);border-radius:12px;background:var(--card);padding:16px;margin:12px 0;max-width:640px}
+.ms{display:inline-flex;gap:10px;align-items:center;font:700 1rem "Public Sans",sans-serif;border:1px solid #8c8c8c;background:#fff;color:#5e5e5e;border-radius:4px;padding:10px 14px;cursor:pointer}
+.ms svg{width:20px;height:20px}
+.code{display:flex;gap:8px;flex-wrap:wrap}.code input{font:700 1.1rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;padding:10px;border:2px solid var(--ink);border-radius:6px;min-width:240px;background:var(--card);color:var(--ink)}
+.tl{display:grid;gap:8px}.tl .t{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card)}
+.tl .t.done{opacity:.65}.tl .t a{font-weight:700}.tl .t .tag{display:block}
+.modeb{border-left:5px solid var(--warn);background:rgba(184,110,0,.1);padding:8px 12px;margin:8px 0;max-width:640px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span>Sign in</p>
+<h1>Your <span>account</span></h1>
+<p class="lead">Sign in so your progress follows you to any laptop or phone, and on into next year. You'll also see the tasks Mr Madden has set for your class.</p>
+<div id="mode"></div>
+<div id="body"><p class="tag">Loading…</p></div>
+</div>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+"use strict";
+var T=TECH,$=T.$,esc=T.esc;
+function wait(){return new Promise(function(res){(function t(){if(T.cloud)res(T.cloud);else setTimeout(t,50)})()})}
+var MS='<svg viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>';
+wait().then(function(C){
+ $("mode").innerHTML=C.mode==="demo"?'<div class="modeb"><b>Demo mode.</b> The site isn\'t connected to its database yet, so sign-in and progress stay on this device only. Mr Madden can try the teacher dashboard here before it goes live.</div>':'';
+ function render(){var m=C.me();
+  if(!m){$("body").innerHTML='<div class="card"><h2>Sign in</h2>'+(C.ms?'<p>Use your school Microsoft account (the same one you use for Teams and Outlook).</p><button class="ms" id="bms">'+MS+' Sign in with Microsoft</button><hr style="margin:16px 0;border:0;border-top:1px solid var(--line)">':'')+
+   '<p><b>'+(C.ms?'Or use':'Use')+' your class code</b>. Your teacher gives you a code like <code>BLUE-GEAR-42</code>. Use the same code on any device.</p><div class="code"><input id="code" autocomplete="off" aria-label="Class code" placeholder="BLUE-GEAR-42"><button class="btn cta" id="bcode">Sign in</button></div><div class="fbk" id="fb"></div></div>'+
+   (C.mode==="demo"?'<div class="card"><h2>Teachers</h2><p>Try the teacher dashboard in demo mode: make a class, get student codes, set tasks and run a battle.</p><button class="btn" id="bteach">🧑‍🏫 Try the teacher dashboard (demo)</button></div>':'<div class="card"><h2>Teachers</h2><p>'+(C.ms?'Sign in with Microsoft above, or get':'Get')+' a sign-in link by email:</p><div class="code"><input id="temail" type="email" autocomplete="email" placeholder="you@school.ie" style="text-transform:none;letter-spacing:0;font-family:inherit"><button class="btn" id="bemail">Email me a link</button></div><p class="fbk" id="efb"></p><p class="tag">Then open the <a href="teacher.html">teacher dashboard</a>.</p></div>');
+   if($("bms"))$("bms").onclick=function(){$("bms").disabled=true;C.signInMicrosoft().catch(function(e){$("bms").disabled=false;T.toast(esc(e.message))})};
+   $("bcode").onclick=go;$("code").onkeydown=function(e){if(e.key==="Enter")go()};
+   if($("bemail"))$("bemail").onclick=function(){var e=$("temail").value.trim();if(!/@/.test(e)){$("efb").textContent="Type your email address.";return}$("bemail").disabled=true;C.signInEmail(e).then(function(){$("efb").innerHTML='<span class="good">✓ Check your email for the sign-in link.</span>'}).catch(function(x){$("bemail").disabled=false;$("efb").textContent=x.message})};
+   if($("bteach"))$("bteach").onclick=function(){C.teacherDemo().then(function(){location.href="teacher.html"})};
+   return}
+  if(m.role==="teacher"){$("body").innerHTML='<div class="card"><h2>🧑‍🏫 '+esc(m.name)+'</h2><p>You\'re signed in as a teacher.</p><p><a class="btn cta" href="teacher.html">Open the teacher dashboard</a> <a class="btn" href="battle.html#host">Run a class battle</a></p><button class="btn" id="bout">Sign out</button></div>';$("bout").onclick=out;return}
+  $("body").innerHTML='<div class="card"><h2>👤 '+esc(m.name)+'</h2><p>'+(m.class_name?'Class <b>'+esc(m.class_name)+'</b>':'<span class="tag">Your teacher hasn\'t put you in a class yet.</span>')+'</p><p class="tag" id="sync">Your progress saves to your account automatically.</p><p><button class="btn" id="bsync">⟳ Sync now</button> <a class="btn" href="battle.html">⚔️ Join a class battle</a> <button class="btn" id="bout">Sign out</button></p></div>'+
+   '<div class="card"><h2>My tasks</h2><div class="tl" id="tasks"><p class="tag">Loading…</p></div></div>';
+  $("bout").onclick=out;$("bsync").onclick=function(){$("sync").textContent="Syncing…";C.pull().then(function(){return C.push()}).then(function(){$("sync").textContent="✓ Synced just now."}).catch(function(e){$("sync").textContent="Couldn't sync: "+e.message})};
+  tasks()}
+ function tasks(){C.refreshTasks().then(function(list){var el=$("tasks");if(!el)return;if(!list.length){el.innerHTML='<p class="tag" style="margin:0">No tasks set yet.</p>';return}
+  el.innerHTML=list.map(function(t){var d=t.date?new Date(t.date+"T12:00:00").toLocaleDateString("en-IE",{weekday:"short",day:"numeric",month:"short"}):"";return '<div class="t'+(t.done?' done':'')+'"><input type="checkbox" data-id="'+t.id+'"'+(t.done?' checked':'')+' aria-label="Done"><div style="flex:1">'+(t.url?'<a href="'+esc(t.url)+'">'+esc(t.title)+'</a>':'<b>'+esc(t.title)+'</b>')+'<span class="tag">'+(d?'Due '+d+' · ':'')+(t.done?'done ✓':'to do')+'</span></div></div>'}).join("");
+  [].forEach.call(el.querySelectorAll("input"),function(c){c.onchange=function(){C.markDone(c.dataset.id,c.checked).then(tasks).catch(function(e){T.toast(esc(e.message))})}})}).catch(function(e){var el=$("tasks");if(el)el.innerHTML='<p class="tag">Couldn\'t load tasks: '+esc(e.message)+'</p>'})}
+ function go(){var c=$("code").value.trim();if(!c){$("fb").innerHTML='<span class="badc">Type your code first.</span>';return}$("bcode").disabled=true;$("fb").textContent="Signing in…";
+  sessionStorage.setItem("tech-cloud-new","1");C.signInCode(c).then(adopt).catch(function(e){sessionStorage.removeItem("tech-cloud-new");$("bcode").disabled=false;$("fb").innerHTML='<span class="badc">'+esc(e.message)+'</span>'})}
+ function adopt(){var m=C.me();if(!m||m.role!=="student"){sessionStorage.removeItem("tech-cloud-new");render();return}
+  if(!C.localHas())return C.adopt(false).then(done);
+  $("body").innerHTML='<div class="card"><h2>👤 '+esc(m.name)+'</h2><p>This device already has some progress saved on it (games, ticks or notes).</p><p><b>Is it yours?</b> If someone else used this device before you, choose <i>No</i>.</p><p><button class="btn cta" id="ayes">Yes, add it to my account</button> <button class="btn" id="ano">No, just use my account</button></p></div>';
+  $("ayes").onclick=function(){C.adopt(true).then(done)};$("ano").onclick=function(){C.adopt(false).then(done)}}
+ function done(){T.toast("Signed in. Your progress now saves to your account.");render()}
+ function out(){C.signOutAll().then(function(){T.toast("Signed out. This device has been cleared for the next person.");render()})}
+ var first=C.mode==="cloud"?C.whoami():Promise.resolve();first.then(function(){if(sessionStorage.getItem("tech-cloud-new"))adopt();else render()},function(e){render();T.toast(esc(e.message))});
+});
+})();
+</script>
+</body>
+</html>

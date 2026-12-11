@@ -33,6 +33,8 @@ Exam papers and marking schemes are copyright of the State Examinations Commissi
 3. Leave `solutions:""` until you want to release the solutions; students will see "Coming soon".
 
 ## Added December 2026
+- **CBA helpers** (`junior-cba.html`): two-week plans, a CBA 1 learning log with a system diagram builder, a CBA 2 skills tracker, and Features of Quality self-checks. Content in `data/cba.js`.
+- **Sign-in, saved progress, tasks and battles** (`account.html`, `teacher.html`, `battle.html`, `assets/cloud.js`): runs in demo mode until `assets/config.js` is filled in. **See `SETUP-SIGN-IN.md`** to connect the database (`supabase/schema.sql`), and `PRIVACY-NOTICE-DRAFT.md` for the school's data protection lead.
 - **Design process lab** (`junior-design-lab.html`): 16 client briefs in `data/design-briefs.js` for key words, specification sorting, best idea, test and improve, plus the stages, research and evaluation games and a printable brief roulette.
 - **3D views and drawing lab** (`junior-views-lab.html`): 22 block models with live elevation, end view and plan; which view, find the model, build from views, cube nets and drawing rules.
 - **Resources library and printables** (`resources.html`): built from `data/library.js`. **Run `python3 tools/build-library.py` after adding a page or file.** Printables: formula sheet, circuit symbols, logic gates, colour code, key terms (with a self-test version), grid paper, design process poster, specification frame.

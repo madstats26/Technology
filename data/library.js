@@ -2,6 +2,22 @@
 var LIBRARY={
 "pages": [
 {
+"u": "account.html",
+"t": "Sign in: Technology",
+"d": "Sign in so your progress follows you to any device and into next year, and see the tasks your teacher has set.",
+"k": "Hubs",
+"c": "all",
+"e": "📄"
+},
+{
+"u": "battle.html",
+"t": "Class battle: Technology",
+"d": "A live class quiz: the teacher puts the questions on the board and students answer on their own devices.",
+"k": "Games and labs",
+"c": "all",
+"e": "📄"
+},
+{
 "u": "index.html",
 "t": "Home page",
 "d": "Technology revision for Junior Cycle Applied Technology and Leaving Certificate Technology students.",
@@ -13,7 +29,7 @@ var LIBRARY={
 "u": "junior-cba.html",
 "t": "CBA helpers",
 "d": "Two-week plans, a learning log, a system diagram builder, a skills tracker and self-checks for CBA 1 (controlled systems in a local context) and CBA 2 (student self-analysis and ev",
-"k": "Notes",
+"k": "Games and labs",
 "c": "junior",
 "e": "🏫"
 },

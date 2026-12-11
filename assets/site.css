@@ -156,3 +156,6 @@ h2.mini{font-size:1.1rem;margin:0 0 10px}
 .stage{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:12px;text-align:center}
 .qtitle{font:800 1.3rem Archivo,sans-serif;margin:6px 0}
 .fbk{min-height:26px;font-weight:700;margin:8px 0}
+
+/* sign-in chip */
+.brand .acct{margin-left:auto;color:var(--acc);text-decoration:none}.brand .acct:hover{text-decoration:underline}

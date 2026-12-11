@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Teacher dashboard: Technology</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+.bar label{display:flex;flex-direction:column;font-weight:700;font-size:.85rem}
+.bar select,.bar input,textarea.names{font:inherit;padding:7px 9px;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink)}
+textarea.names{width:100%;min-height:110px}
+.tbl{width:100%}.tbl th,.tbl td{padding:7px 8px;font-size:.92rem}.tbl tr.sel td{background:rgba(11,110,153,.08)}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.code{font:700 .95rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
+.pill{display:inline-block;font:700 .75rem Archivo,sans-serif;border-radius:10px;padding:2px 8px;background:var(--bg);border:1px solid var(--line)}
+.pill.ok{background:rgba(29,122,74,.15);border-color:var(--ok)}.pill.old{background:rgba(179,38,30,.1);border-color:var(--bad)}
+.detail{border:2px solid var(--acc);border-radius:10px;padding:12px;margin:10px 0;background:var(--card)}
+.badges{display:flex;flex-wrap:wrap;gap:6px}.badges span{border:1px solid var(--line);border-radius:6px;padding:3px 7px;font-size:.85rem;background:var(--bg)}
+.modeb{border-left:5px solid var(--warn);background:rgba(184,110,0,.1);padding:8px 12px;margin:8px 0}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+.ccard{border:1px dashed #555;border-radius:8px;padding:10px;text-align:center;font-family:Archivo,sans-serif;color:#14283c;background:#fff}
+.ccard img{height:36px}.ccard b{display:block;font-size:1.05rem;margin:4px 0}.ccard .code{font-size:1.2rem;display:block;margin:4px 0}
+#printArea{display:none}
+@media print{body.printing .wrap,body.printing #toasts{display:none!important}body.printing #printArea{display:block!important}body.printing{background:#fff!important;background-image:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap wide">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Teacher dashboard</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="account.html">Account</a><span class="gt">&rsaquo;</span>Teacher dashboard</p>
+<h1>Teacher <span>dashboard</span></h1>
+<div id="mode"></div>
+<div id="gate"><p class="tag">Loading…</p></div>
+<div id="app" hidden>
+<div class="bar"><label>Class<select id="cls"></select></label><label>New class<input id="ncname" placeholder="e.g. 2A"></label><label>Year<select id="ncyear"><option>1</option><option selected>2</option><option>3</option><option value="ty">TY</option><option>5</option><option>6</option></select></label><button class="btn" id="ncadd">+ Add class</button></div>
+<nav class="tabs" aria-label="Dashboard sections"><a href="#students">Students and codes</a><a href="#progress">Progress</a><a href="#tasks">Tasks</a><a href="#battles">Battles</a></nav>
+<section class="view" id="students"><div class="panel">
+<h2>Students and codes</h2>
+<p style="margin-top:0">Add your class list (one name per line). Each student gets a sign-in code to use on any device. Students who sign in with Microsoft appear under <b>Not in a class yet</b>.</p>
+<textarea class="names" id="names" placeholder="Aoife Byrne&#10;Seán Murphy&#10;…" aria-label="Student names, one per line"></textarea>
+<p><button class="btn cta" id="addst">Add students</button> <button class="btn" id="printcodes">🖨 Print code cards</button></p>
+<div class="scroll"><table class="tbl" id="roster"></table></div>
+<h3>Not in a class yet</h3><div class="scroll"><table class="tbl" id="unassigned"></table></div>
+</div></section>
+<section class="view" id="progress"><div class="panel">
+<h2>Class progress</h2>
+<p style="margin-top:0">Updated each time a student uses the site while signed in. Tap a name for detail. <button class="btn small" id="csv">⬇ Download CSV</button> <button class="btn small" id="reload">⟳ Refresh</button></p>
+<div class="scroll"><table class="tbl" id="ptable"></table></div><div id="pdetail"></div>
+</div></section>
+<section class="view" id="tasks"><div class="panel">
+<h2>Tasks and homework</h2>
+<div class="bar"><label>Task<input id="ttitle" placeholder="e.g. Gear calculations: get 10 in a row" style="min-width:280px"></label><label>Page<select id="turl"></select></label><label>Due<input id="tdue" type="date"></label><label>Note<input id="tnote" placeholder="optional"></label><button class="btn cta" id="tadd">Set task</button></div>
+<div class="scroll"><table class="tbl" id="tlist"></table></div><div id="tdetail"></div>
+</div></section>
+<section class="view" id="battles"><div class="panel">
+<h2>Class battles</h2>
+<p style="margin-top:0">A live quiz on the board: students join on their own devices with a PIN.</p>
+<p><a class="btn cta" id="bstart" href="battle.html#host">⚔️ Start a battle</a></p>
+<h3>Past battles</h3><div id="blist"></div>
+</div></section>
+<p style="margin-top:20px"><button class="btn" id="out">Sign out</button></p>
+</div>
+</div>
+<div id="printArea"></div>
+<script src="assets/site.js"></script>
+<script src="data/library.js"></script>
+<script src="data/game-names.js"></script>
+<script>
+(function(){
+"use strict";
+var T=TECH,$=T.$,esc=T.esc,C=null,CLS=[],cur=null,ST=[],PR={},TK=[],sel=null;
+function wait(){return new Promise(function(res){(function t(){if(T.cloud)res(T.cloud);else setTimeout(t,50)})()})}
+function err(e){T.toast("⚠ "+esc(e&&e.message||e))}
+function dstr(s){if(!s)return "–";var d=new Date(s),days=Math.floor((Date.now()-d)/864e5);return days<=0?"today":days===1?"yesterday":days+" days ago"}
+wait().then(function(c){C=c;$("mode").innerHTML=C.mode==="demo"?'<div class="modeb"><b>Demo mode.</b> Everything here is saved in this browser only, so you can try the dashboard before the database is connected. Codes you make here work for sign-in on this browser.</div>':'';
+ (C.mode==="cloud"?C.whoami():Promise.resolve(C.me())).then(function(m){m=C.me();
+  if(!m||m.role!=="teacher"){$("gate").innerHTML='<div class="panel"><p>This page is for teachers.</p>'+(C.mode==="demo"?'<button class="btn cta" id="demo">Try it in demo mode</button>':'<p><a class="btn cta" href="account.html">Sign in with Microsoft</a></p><p class="tag">If you\'ve signed in but still see this, add yourself as a teacher in Supabase (see SETUP-SIGN-IN.md, step 6).</p>')+'</div>';
+   if($("demo"))$("demo").onclick=function(){C.teacherDemo().then(function(){location.reload()})};return}
+  $("gate").hidden=true;$("app").hidden=false;init()}).catch(err)});
+function init(){$("turl").innerHTML='<option value="">(no link)</option>'+LIBRARY.pages.filter(function(p){return p.k!=="Hubs"}).map(function(p){return '<option value="'+esc(p.u)+'">'+esc(p.t)+(p.c==="senior"?" (LC)":"")+'</option>'}).join("");
+ $("ncadd").onclick=function(){var n=$("ncname").value.trim();if(!n){T.toast("Type a class name");return}C.createClass(n,$("ncyear").value).then(function(c){$("ncname").value="";cur=c.id;loadClasses()}).catch(err)};
+ $("cls").onchange=function(){cur=$("cls").value;T.sv("tech-cloud-tclass",cur);loadClass()};
+ $("addst").onclick=addStudents;$("printcodes").onclick=printCodes;$("tadd").onclick=addTask;$("csv").onclick=csv;$("reload").onclick=loadClass;
+ $("out").onclick=function(){C.signOutAll().then(function(){location.href="account.html"})};
+ window.addEventListener("hashchange",route);route();cur=T.ld("tech-cloud-tclass",null);loadClasses()}
+var V=["students","progress","tasks","battles"];
+function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="students";V.forEach(function(v){$(v).classList.toggle("on",v===id)});[].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")})}
+function loadClasses(){C.classes().then(function(cs){CLS=cs;if(!cs.length){$("cls").innerHTML='<option value="">No classes yet</option>';cur=null;loadClass();return}
+ if(!cur||!cs.some(function(c){return c.id===cur}))cur=cs[0].id;$("cls").innerHTML=cs.map(function(c){return '<option value="'+c.id+'"'+(c.id===cur?' selected':'')+'>'+esc(c.name)+' ('+esc(c.year==="ty"?"TY":c.year+(c.year<4?["","st","nd","rd"][c.year]:"th")+" year")+')</option>'}).join("");loadClass()}).catch(err)}
+function loadClass(){if(!cur){ST=[];renderRoster();$("ptable").innerHTML="";$("tlist").innerHTML="";loadUnassigned();return}
+ $("bstart").href="battle.html?class="+encodeURIComponent(cur)+"#host";
+ C.students(cur).then(function(s){ST=s;return C.progress(s.map(function(x){return x.id}))}).then(function(p){PR={};p.forEach(function(x){PR[x.student_id]=x});renderRoster();renderProgress();return C.tasks(cur)}).then(function(t){TK=t;return C.done(t.map(function(x){return x.id}))}).then(function(d){renderTasks(d)}).catch(err);
+ loadUnassigned();C.results(cur).then(renderResults).catch(function(){})}
+function loadUnassigned(){C.students(null).then(function(u){$("unassigned").innerHTML=u.length?'<thead><tr><th>Name</th><th>Email</th><th></th></tr></thead><tbody>'+u.map(function(s){return '<tr><td>'+esc(s.name)+'</td><td>'+esc(s.email||"")+'</td><td>'+(cur?'<button class="btn small" data-mv="'+s.id+'">Add to this class</button>':'')+'</td></tr>'}).join("")+'</tbody>':'<tr><td class="tag">Nobody waiting.</td></tr>';
+ [].forEach.call($("unassigned").querySelectorAll("[data-mv]"),function(b){b.onclick=function(){C.updateStudent(b.dataset.mv,{class_id:cur}).then(loadClass).catch(err)}})}).catch(function(){})}
+function renderRoster(){if(!ST.length){$("roster").innerHTML='<tr><td class="tag">No students in this class yet.</td></tr>';return}
+ $("roster").innerHTML='<thead><tr><th>Name</th><th>Sign-in code</th><th>Microsoft email</th><th>Last active</th><th>Move to</th><th></th></tr></thead><tbody>'+ST.map(function(s){var p=PR[s.id];return '<tr><td>'+esc(s.name)+'</td><td class="code">'+esc(s.code||"–")+'</td><td>'+esc(s.email||"")+'</td><td>'+dstr(p&&p.updated_at)+'</td><td><select data-mv="'+s.id+'" aria-label="Move '+esc(s.name)+'"><option value="">–</option>'+CLS.filter(function(c){return c.id!==cur}).map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+'</option>'}).join("")+'</select></td><td><button class="btn small" data-rm="'+s.id+'">Remove</button></td></tr>'}).join("")+'</tbody>';
+ [].forEach.call($("roster").querySelectorAll("[data-mv]"),function(s){s.onchange=function(){if(s.value)C.updateStudent(s.dataset.mv,{class_id:s.value}).then(loadClass).catch(err)}});
+ [].forEach.call($("roster").querySelectorAll("[data-rm]"),function(b){b.onclick=function(){if(b.dataset.sure){C.deleteStudent(b.dataset.rm).then(loadClass).catch(err)}else{b.dataset.sure=1;b.textContent="Sure? Tap again";setTimeout(function(){delete b.dataset.sure;b.textContent="Remove"},3000)}}})}
+function addStudents(){if(!cur){T.toast("Add a class first");return}var names=$("names").value.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);if(!names.length){T.toast("Type the names first, one per line");return}
+ C.addStudents(cur,names).then(function(){$("names").value="";T.toast(names.length+" student"+(names.length>1?"s":"")+" added");loadClass()}).catch(err)}
+function printCodes(){if(!ST.length){T.toast("No students to print");return}var cls=CLS.filter(function(c){return c.id===cur})[0],url=location.href.replace(/teacher\.html.*$/,"account.html");
+ $("printArea").innerHTML='<div class="cards">'+ST.filter(function(s){return s.code}).map(function(s){return '<div class="ccard"><img src="assets/crest-large.png" alt=""><b>'+esc(s.name)+'</b><span class="tag">'+esc(cls?cls.name:"")+' · Technology</span><span class="code">'+esc(s.code)+'</span><span style="font-size:.72rem">Sign in at '+esc(url)+'</span></div>'}).join("")+'</div>';
+ document.body.classList.add("printing");var done=function(){document.body.classList.remove("printing");window.removeEventListener("afterprint",done)};window.addEventListener("afterprint",done);setTimeout(function(){window.print()},200)}
+function stats(p){var d=(p&&p.data)||{},g=(d["tech-progress"]||{}),games=g.games||{},plays=0;Object.keys(games).forEach(function(k){plays+=games[k].plays||0});
+ var days=(g.days||[]).slice().sort(),streak=0;if(days.length){var x=new Date();x.setHours(12,0,0,0);var f=function(z){return z.toISOString().slice(0,10)};if(days.indexOf(f(x))<0)x.setDate(x.getDate()-1);while(days.indexOf(f(x))>=0){streak++;x.setDate(x.getDate()-1)}}
+ var ex=d["tech-exam"]||{},m=(ex.mocks||[]).slice(-1)[0],c1=d["tech-cba1"]||{},c2=d["tech-cba2"]||{};
+ var pct=function(o,n){var k=Object.keys(o||{}).filter(function(z){return o[z]}).length;return n?Math.round(k/n*100):0};
+ return {plays:plays,days:days.length,streak:streak,badges:Object.keys(g.badges||{}).length,games:games,bl:g.badges||{},mock:m?Math.round(m.got/m.max*100):null,cba1:pct(c1.t,23),cba2:pct(c2.t,13),d:d}}
+function renderProgress(){if(!ST.length){$("ptable").innerHTML='<tr><td class="tag">No students yet.</td></tr>';return}
+ $("ptable").innerHTML='<thead><tr><th>Name</th><th>Last active</th><th class="n">Days active</th><th class="n">Streak</th><th class="n">Badges</th><th class="n">Games played</th><th class="n">Last mock</th><th class="n">CBA 1 plan</th><th class="n">CBA 2 plan</th></tr></thead><tbody>'+ST.map(function(s){var p=PR[s.id],x=stats(p),days=p?Math.floor((Date.now()-new Date(p.updated_at))/864e5):99;
+  return '<tr data-s="'+s.id+'"'+(sel===s.id?' class="sel"':'')+'><td><a href="#progress" data-s="'+s.id+'">'+esc(s.name)+'</a></td><td><span class="pill'+(days<=7?' ok':days>21?' old':'')+'">'+dstr(p&&p.updated_at)+'</span></td><td class="n">'+x.days+'</td><td class="n">'+x.streak+'</td><td class="n">'+x.badges+'</td><td class="n">'+x.plays+'</td><td class="n">'+(x.mock===null?"–":x.mock+"%")+'</td><td class="n">'+x.cba1+'%</td><td class="n">'+x.cba2+'%</td></tr>'}).join("")+'</tbody>';
+ [].forEach.call($("ptable").querySelectorAll("a[data-s]"),function(a){a.onclick=function(e){e.preventDefault();sel=a.dataset.s;renderProgress();detail(sel)}})}
+function detail(id){var s=ST.filter(function(x){return x.id===id})[0],x=stats(PR[id]),ks=Object.keys(x.games).sort();
+ $("pdetail").innerHTML='<div class="detail"><h3 style="margin-top:0">'+esc(s.name)+'</h3><p><b>Badges</b></p><div class="badges">'+(Object.keys(x.bl).map(function(b){var B=T.BADGES[b];return B?'<span title="'+esc(B.d)+'">'+B.e+' '+esc(B.n)+'</span>':''}).join("")||'<span class="tag">None yet</span>')+'</div>'+
+ '<p><b>Games and labs</b></p>'+(ks.length?'<div class="scroll"><table class="tbl"><thead><tr><th>Activity</th><th class="n">Plays</th><th class="n">Best</th><th>Last played</th></tr></thead><tbody>'+ks.map(function(k){var g=x.games[k];return '<tr><td>'+esc(GAME_NAMES[k]||k)+'</td><td class="n">'+(g.plays||0)+'</td><td class="n">'+(g.best===undefined?"–":g.best+(g.unit||""))+'</td><td>'+esc(g.last||"")+'</td></tr>'}).join("")+'</tbody></table></div>':'<p class="tag">Nothing played yet.</p>')+
+ (x.d["tech-cba1"]&&x.d["tech-cba1"].f&&x.d["tech-cba1"].f.sys?'<p><b>CBA 1 system:</b> '+esc(x.d["tech-cba1"].f.sys)+'</p>':'')+'</div>'}
+function csv(){var rows=[["Name","Last active","Days active","Streak","Badges","Games played","Last mock %","CBA 1 plan %","CBA 2 plan %"]].concat(ST.map(function(s){var p=PR[s.id],x=stats(p);return [s.name,p?p.updated_at.slice(0,10):"",x.days,x.streak,x.badges,x.plays,x.mock===null?"":x.mock,x.cba1,x.cba2]}));
+ var t=rows.map(function(r){return r.map(function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")}).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));var cls=CLS.filter(function(c){return c.id===cur})[0];a.download="progress-"+(cls?cls.name:"class").replace(/[^A-Za-z0-9]+/g,"-")+".csv";document.body.appendChild(a);a.click();a.remove()}
+function addTask(){if(!cur){T.toast("Add a class first");return}var t=$("ttitle").value.trim();if(!t){T.toast("Give the task a title");return}
+ C.createTask({class_id:cur,title:t,url:$("turl").value||null,due:$("tdue").value||null,note:$("tnote").value.trim()||null}).then(function(){$("ttitle").value="";$("tnote").value="";T.toast("Task set");loadClass()}).catch(err)}
+function renderTasks(done){if(!TK.length){$("tlist").innerHTML='<tr><td class="tag">No tasks set for this class.</td></tr>';return}var by={};done.forEach(function(d){(by[d.task_id]=by[d.task_id]||[]).push(d.student_id)});
+ $("tlist").innerHTML='<thead><tr><th>Task</th><th>Due</th><th>Done</th><th></th></tr></thead><tbody>'+TK.map(function(t){var n=(by[t.id]||[]).length;return '<tr><td><b>'+esc(t.title)+'</b>'+(t.url?' <a class="tag" href="'+esc(t.url)+'" target="_blank" rel="noopener">open</a>':'')+(t.note?'<br><span class="tag">'+esc(t.note)+'</span>':'')+'</td><td>'+esc(t.due||"–")+'</td><td><a href="#tasks" data-t="'+t.id+'">'+n+' / '+ST.length+'</a></td><td><button class="btn small" data-del="'+t.id+'">Delete</button></td></tr>'}).join("")+'</tbody>';
+ [].forEach.call($("tlist").querySelectorAll("[data-t]"),function(a){a.onclick=function(e){e.preventDefault();var ids=by[a.dataset.t]||[],t=TK.filter(function(x){return x.id===a.dataset.t})[0];
+  $("tdetail").innerHTML='<div class="detail"><h3 style="margin-top:0">'+esc(t.title)+'</h3><p><b>Done:</b> '+(ST.filter(function(s){return ids.indexOf(s.id)>=0}).map(function(s){return esc(s.name)}).join(", ")||"nobody yet")+'</p><p><b>Not done:</b> '+(ST.filter(function(s){return ids.indexOf(s.id)<0}).map(function(s){return esc(s.name)}).join(", ")||"everyone has done it 🎉")+'</p></div>'}});
+ [].forEach.call($("tlist").querySelectorAll("[data-del]"),function(b){b.onclick=function(){if(b.dataset.sure){C.deleteTask(b.dataset.del).then(loadClass).catch(err)}else{b.dataset.sure=1;b.textContent="Sure?";setTimeout(function(){delete b.dataset.sure;b.textContent="Delete"},3000)}}})}
+function renderResults(rs){$("blist").innerHTML=rs.length?rs.map(function(r){var top=(r.results||[]).slice(0,3);return '<div class="detail"><b>'+esc(r.title||"Battle")+'</b> <span class="tag">'+esc(new Date(r.created_at).toLocaleDateString("en-IE"))+' · '+(r.results||[]).length+' players</span><br>'+top.map(function(p,i){return ["🥇","🥈","🥉"][i]+' '+esc(p.name)+' ('+p.score+')'}).join(" &nbsp; ")+'</div>'}).join(""):'<p class="tag">No battles saved yet for this class.</p>'}
+})();
+</script>
+</body>
+</html>

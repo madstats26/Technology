@@ -3,6 +3,27 @@
 (function(){
 "use strict";
 var T = window.TECH = {};
+/* ---------- sync support: note when saved data changes, and load sign-in (assets/cloud.js) ---------- */
+var SRC = (document.currentScript && document.currentScript.src) || "";
+T.BASE = SRC ? SRC.replace(/assets\/site\.js.*$/, "") : "";
+T.SYNC_RE = /^(tech-|jc-|lc)/; T.SYNC_SKIP = /^tech-(cloud|demo)/;
+try{
+  var rawSet = Storage.prototype.setItem;
+  Storage.prototype.setItem = function(k, v){
+    rawSet.call(this, k, v);
+    try{
+      if(this === window.localStorage && !T._applying && T.SYNC_RE.test(k) && !T.SYNC_SKIP.test(k)){
+        var st = JSON.parse(window.localStorage.getItem("tech-cloud-stamps") || "{}"); st[k] = Date.now();
+        rawSet.call(this, "tech-cloud-stamps", JSON.stringify(st));
+        if(T.cloud && T.cloud.dirty) T.cloud.dirty();
+      }
+    }catch(e){}
+  };
+}catch(e){}
+(function(){
+  function add(src, then){ var s = document.createElement("script"); s.src = T.BASE + src; s.onload = then || null; s.onerror = then || null; (document.head || document.documentElement).appendChild(s); }
+  if(!/[?&]nocloud/.test(location.search)) add("assets/config.js", function(){ add("assets/cloud.js"); });
+})();
 T.$ = function(id){ return document.getElementById(id); };
 T.ld = function(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } };
 T.sv = function(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
@@ -142,7 +163,8 @@ T.search = function(input, results, index){
 /* ---------- key dates ---------- */
 T.upcoming = function(dates, who, n){
   var now = new Date(); now.setHours(0, 0, 0, 0);
-  return (dates || []).filter(function(d){
+  var tasks = (T.ld("tech-cloud-tasks", []) || []).filter(function(t){ return t.date && !t.done; });
+  return (dates || []).concat(tasks).filter(function(d){
     var dt = new Date(d.date + "T12:00:00");
     return dt >= now && (!who || !d.who || d.who.indexOf(who) >= 0 || d.who.indexOf("all") >= 0);
   }).sort(function(a, b){ return a.date < b.date ? -1 : 1; }).slice(0, n || 4).map(function(d){

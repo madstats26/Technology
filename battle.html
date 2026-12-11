@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Class battle: Technology</title>
+<meta name="description" content="A live class quiz: the teacher puts the questions on the board and students answer on their own devices.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.join{max-width:420px;margin:20px auto;text-align:center}
+.join input{font:800 1.6rem Archivo,sans-serif;text-align:center;width:100%;padding:12px;border:3px solid var(--ink);border-radius:10px;margin:6px 0;background:var(--card);color:var(--ink)}
+.pin{font:800 clamp(3rem,12vw,6rem) Archivo,sans-serif;letter-spacing:.1em;color:var(--acc);text-align:center;line-height:1}
+.players{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.players span{background:var(--ink);color:var(--bg);border-radius:20px;padding:6px 12px;font:700 .95rem Archivo,sans-serif}
+.qbig{font:800 clamp(1.4rem,4vw,2.4rem)/1.2 Archivo,sans-serif;text-align:center;margin:14px auto;max-width:900px}
+.ans{display:grid;gap:12px;grid-template-columns:1fr 1fr;max-width:1000px;margin:auto}
+.ans button,.ans div{font:800 clamp(1rem,2.6vw,1.4rem) Archivo,sans-serif;color:#fff;border:0;border-radius:12px;padding:22px 14px;min-height:96px;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center}
+.ans .a0{background:#d0231c}.ans .a1{background:#1d5fd1}.ans .a2{background:#c98a00}.ans .a3{background:#1f9a3d}
+.ans .dim{opacity:.3}.ans .ok{outline:6px solid #fff;outline-offset:-6px;box-shadow:0 0 0 4px var(--ok)}
+.ans .shape{font-size:1.6em}
+.timer{font:800 2.2rem Archivo,sans-serif;text-align:center;color:var(--acc)}
+.hud2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font:700 1rem Archivo,sans-serif}
+.board{max-width:560px;margin:10px auto}.board div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 4px;font:700 1.1rem Archivo,sans-serif}
+.board div:nth-child(1){font-size:1.4rem}
+.res{text-align:center;font:800 2rem Archivo,sans-serif;margin:20px 0}
+.setup{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;justify-content:center}
+.setup label{display:flex;flex-direction:column;font-weight:700;font-size:.85rem}
+.setup select{font:inherit;padding:8px;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink)}
+.modeb{border-left:5px solid var(--warn);background:rgba(184,110,0,.1);padding:8px 12px;margin:8px auto;max-width:720px}
+</style>
+</head>
+<body>
+<div class="wrap wide">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Class battle</span></div>
+<h1 style="text-align:center">Class <span>battle</span></h1>
+<div id="mode"></div>
+<div id="app"><p class="tag" style="text-align:center">Loading…</p></div>
+</div>
+<script src="assets/site.js"></script>
+<script src="data/jc-terms.js"></script>
+<script src="data/jc-exam.js"></script>
+<script>
+(function(){
+"use strict";
+var T=TECH,$=T.$,esc=T.esc,C=null,SH=["▲","◆","●","■"];
+function wait(){return new Promise(function(res){(function t(){if(T.cloud)res(T.cloud);else setTimeout(t,50)})()})}
+var qs=new URLSearchParams(location.search),CLASS=qs.get("class");
+wait().then(function(c){C=c;$("mode").innerHTML=C.mode==="demo"?'<div class="modeb"><b>Demo mode.</b> Until the site is connected, battles only work between tabs in the same browser. Open this page in a second tab to join as a player.</div>':'';
+ if(location.hash==="#host")hostSetup();else joinView()});
+
+/* ===== QUESTIONS ===== */
+function termQs(topic,n){var pool=JC_TERMS.filter(function(t){return topic==="All"||t[2]===topic});return T.shuffle(pool).slice(0,n).map(function(t){var same=JC_TERMS.filter(function(x){return x!==t&&x[2]===t[2]}),dis=T.shuffle(same.length>=3?same:JC_TERMS.filter(function(x){return x!==t})).slice(0,3),opts=T.shuffle([t[0]].concat(dis.map(function(d){return d[0]})));return {text:"Which term means: "+t[1],opts:opts,a:opts.indexOf(t[0])}})}
+function examQs(n){var pool=[];EXAM_QS.forEach(function(q){q.parts.forEach(function(p){if(p.type==="mcq"&&p.o.length<=4)pool.push(p)})});return T.shuffle(pool).slice(0,n).map(function(p){var idx=T.shuffle(p.o.map(function(o,i){return i}));return {text:p.q,opts:idx.map(function(i){return p.o[i]}),a:idx.indexOf(p.a)}})}
+function makeQs(set,n){if(set==="exam")return examQs(n);if(set==="mixed")return T.shuffle(termQs("All",Math.ceil(n/2)).concat(examQs(Math.floor(n/2))));return termQs(set,n)}
+
+/* ===== HOST ===== */
+var H=null;
+function hostSetup(){var m=C.me();if(!m||m.role!=="teacher"){$("app").innerHTML='<div class="join"><p>Only a teacher can host a battle.</p><p><a class="btn cta" href="account.html">Sign in</a> or <a class="btn" href="battle.html">join a battle</a></p></div>';return}
+ var tops=["All"];JC_TERMS.forEach(function(t){if(tops.indexOf(t[2])<0)tops.push(t[2])});
+ $("app").innerHTML='<div class="panel"><h2 style="text-align:center">Set up a battle</h2><div class="setup"><label>Questions<select id="hset"><option value="mixed">Mixed: key terms and exam questions</option><option value="exam">Exam-style questions</option>'+tops.map(function(t){return '<option value="'+esc(t)+'">Key terms: '+esc(t==="All"?"all topics":t)+'</option>'}).join("")+'</select></label><label>How many<select id="hn"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label><label>Seconds each<select id="hs"><option>10</option><option selected>20</option><option>30</option></select></label><button class="btn cta" id="hgo">Create battle</button></div></div>';
+ $("hgo").onclick=function(){var set=$("hset").value,n=+$("hn").value;H={pin:String(1000+Math.floor(Math.random()*9000)),qs:makeQs(set,n),secs:+$("hs").value,i:-1,players:{},answers:{},title:$("hset").selectedOptions[0].textContent,state:"lobby"};
+  C.channel(H.pin,hostMsg).then(function(ch){H.ch=ch;lobby();H.beat=setInterval(function(){if(H.state==="lobby")H.ch.send("lobby",{names:names()})},2000)}).catch(function(e){T.toast(esc(e.message))})}}
+function names(){return Object.keys(H.players).map(function(k){return H.players[k].name})}
+function hostMsg(m){if(!H)return;if(m.t==="join"){if(!H.players[m.id]){var nm=String(m.name||"Player").slice(0,20);H.players[m.id]={name:nm,score:0,streak:0}}H.ch.send("hello",{to:m.id,state:H.state,n:H.qs.length});if(H.state==="lobby")lobby()}
+ if(m.t==="ans"&&H.state==="q"&&m.i===H.i&&H.players[m.id]&&H.answers[m.id]===undefined){H.answers[m.id]={c:m.c,at:Date.now()};var el=$("hcount");if(el)el.textContent=Object.keys(H.answers).length+" / "+Object.keys(H.players).length+" answered";if(Object.keys(H.answers).length>=Object.keys(H.players).length)reveal()}}
+function lobby(){var url=location.href.split("#")[0].split("?")[0];$("app").innerHTML='<div class="panel" style="text-align:center"><p style="margin:0">Go to <b>'+esc(url.replace(/^https?:\/\//,""))+'</b> and enter the PIN</p><div class="pin">'+H.pin+'</div><p class="tag">'+esc(H.title)+' · '+H.qs.length+' questions</p><div class="players" id="hpl">'+(names().map(function(n){return '<span>'+esc(n)+'</span>'}).join("")||'<span style="background:none;color:var(--mute)">Waiting for players…</span>')+'</div><button class="btn cta" id="hstart"'+(names().length?'':' disabled')+'>Start ('+names().length+' player'+(names().length===1?'':'s')+')</button></div>';
+ $("hstart").onclick=function(){next()}}
+function next(){H.i++;H.answers={};if(H.i>=H.qs.length)return finish();var q=H.qs[H.i];H.state="q";H.t0=Date.now();
+ H.ch.send("q",{i:H.i,n:H.qs.length,text:q.text,opts:q.opts,secs:H.secs});
+ $("app").innerHTML='<div class="hud2"><span>Question '+(H.i+1)+' / '+H.qs.length+'</span><span id="hcount">0 / '+Object.keys(H.players).length+' answered</span></div><div class="timer" id="htime">'+H.secs+'</div><p class="qbig">'+esc(q.text)+'</p><div class="ans">'+q.opts.map(function(o,i){return '<div class="a'+i+'"><span class="shape">'+SH[i]+'</span>'+esc(o)+'</div>'}).join("")+'</div><p style="text-align:center"><button class="btn" id="hskip">Show the answer now</button></p>';
+ $("hskip").onclick=reveal;clearInterval(H.tick);H.tick=setInterval(function(){var left=Math.max(0,H.secs-Math.floor((Date.now()-H.t0)/1000));var el=$("htime");if(el)el.textContent=left;if(left<=0)reveal()},250)}
+function reveal(){if(H.state!=="q")return;H.state="reveal";clearInterval(H.tick);var q=H.qs[H.i],scores={},right=0;
+ Object.keys(H.players).forEach(function(id){var p=H.players[id],a=H.answers[id],pts=0;if(a&&a.c===q.a){var frac=Math.max(0,1-(a.at-H.t0)/(H.secs*1000));pts=500+Math.round(500*frac);p.streak++;right++}else p.streak=0;p.score+=pts;scores[id]={got:pts,score:p.score,ok:!!(a&&a.c===q.a)}});
+ var board=lead();H.ch.send("reveal",{i:H.i,a:q.a,scores:scores,board:board.slice(0,5)});
+ var counts=[0,0,0,0];Object.keys(H.answers).forEach(function(id){counts[H.answers[id].c]++});
+ $("app").innerHTML='<div class="hud2"><span>Question '+(H.i+1)+' / '+H.qs.length+'</span><span>'+right+' got it right</span></div><p class="qbig">'+esc(q.text)+'</p><div class="ans">'+q.opts.map(function(o,i){return '<div class="a'+i+(i===q.a?' ok':' dim')+'"><span class="shape">'+SH[i]+'</span>'+esc(o)+' <span style="margin-left:auto">'+counts[i]+'</span></div>'}).join("")+'</div><div class="board">'+board.slice(0,5).map(function(b,i){return '<div><span>'+(i+1)+'. '+esc(b.name)+'</span><span>'+b.score+'</span></div>'}).join("")+'</div><p style="text-align:center"><button class="btn cta" id="hnext">'+(H.i+1<H.qs.length?'Next question':'See the winners')+'</button></p>';$("hnext").onclick=next}
+function lead(){return Object.keys(H.players).map(function(id){return {name:H.players[id].name,score:H.players[id].score}}).sort(function(a,b){return b.score-a.score})}
+function finish(){H.state="end";clearInterval(H.beat);var board=lead();H.ch.send("end",{board:board});
+ $("app").innerHTML='<div class="panel" style="text-align:center"><h2>🏆 Final scores</h2><div class="board">'+board.map(function(b,i){return '<div><span>'+(["🥇","🥈","🥉"][i]||(i+1)+".")+' '+esc(b.name)+'</span><span>'+b.score+'</span></div>'}).join("")+'</div><p>'+(CLASS?'<button class="btn cta" id="hsave">Save results to the class</button> ':'')+'<a class="btn" href="battle.html#host" id="hagain">New battle</a></p><p class="fbk" id="hfb"></p></div>';
+ $("hagain").onclick=function(){setTimeout(function(){location.reload()},50)};
+ if($("hsave"))$("hsave").onclick=function(){$("hsave").disabled=true;C.saveBattle(CLASS,H.title,board).then(function(){$("hfb").innerHTML='<span class="good">✓ Saved to the class.</span>'}).catch(function(e){$("hsave").disabled=false;$("hfb").textContent=e.message})}}
+
+/* ===== PLAYER ===== */
+var Pl=null;
+function joinView(){var m=C.me(),nm=m&&m.role==="student"?m.name:T.ld("tech-battle-name","");
+ $("app").innerHTML='<div class="join panel"><h2>Join a battle</h2><label for="jpin" class="tag">Game PIN</label><input id="jpin" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off"><label for="jname" class="tag">Your name</label><input id="jname" maxlength="20" value="'+esc(nm)+'" placeholder="Your first name"><button class="btn cta" id="jgo" style="width:100%;font-size:1.2rem;padding:12px">Join</button><p class="fbk" id="jfb"></p>'+(m&&m.role==="teacher"?'<p><a href="battle.html#host">Host a battle instead</a></p>':'')+'</div>';
+ $("jgo").onclick=join;$("jpin").onkeydown=$("jname").onkeydown=function(e){if(e.key==="Enter")join()}}
+function join(){var pin=$("jpin").value.trim(),nm=$("jname").value.trim();if(!/^\d{4}$/.test(pin)){$("jfb").innerHTML='<span class="badc">The PIN is 4 numbers.</span>';return}if(!nm){$("jfb").innerHTML='<span class="badc">Type your name.</span>';return}
+ T.sv("tech-battle-name",nm);Pl={pin:pin,name:nm,id:Math.random().toString(36).slice(2,10),score:0,ok:false};$("jfb").textContent="Joining…";
+ C.channel(pin,playerMsg).then(function(ch){Pl.ch=ch;ch.send("join",{id:Pl.id,name:nm});Pl.retry=setInterval(function(){if(!Pl.ok)ch.send("join",{id:Pl.id,name:nm});else clearInterval(Pl.retry)},1500);setTimeout(function(){if(!Pl.ok)$("jfb").innerHTML='<span class="badc">Still looking for that battle. Check the PIN on the board.</span>'},6000)}).catch(function(e){$("jfb").textContent=e.message})}
+function playerMsg(m){if(!Pl)return;
+ if(m.t==="hello"&&m.to===Pl.id&&!Pl.ok){Pl.ok=true;$("app").innerHTML='<div class="join panel"><h2>You\'re in, '+esc(Pl.name)+'!</h2><p>Watch the board. The first question is coming.</p><p class="tag">PIN '+esc(Pl.pin)+'</p></div>'}
+ if(!Pl.ok)return;
+ if(m.t==="q"){Pl.i=m.i;Pl.picked=null;Pl.t0=Date.now();$("app").innerHTML='<div class="hud2"><span>Question '+(m.i+1)+' / '+m.n+'</span><span>Score '+Pl.score+'</span></div><div class="timer" id="ptime">'+m.secs+'</div><p class="qbig" style="font-size:1.2rem">'+esc(m.text)+'</p><div class="ans" id="popts">'+m.opts.map(function(o,i){return '<button class="a'+i+'" data-c="'+i+'"><span class="shape">'+SH[i]+'</span>'+esc(o)+'</button>'}).join("")+'</div>';
+  [].forEach.call($("popts").children,function(b){b.onclick=function(){if(Pl.picked!==null)return;Pl.picked=+b.dataset.c;Pl.ch.send("ans",{id:Pl.id,i:m.i,c:Pl.picked});[].forEach.call($("popts").children,function(x){if(x!==b)x.classList.add("dim")});$("ptime").textContent="Answer sent ✓"}});
+  clearInterval(Pl.tick);Pl.tick=setInterval(function(){var el=$("ptime");if(!el||Pl.picked!==null){clearInterval(Pl.tick);return}el.textContent=Math.max(0,m.secs-Math.floor((Date.now()-Pl.t0)/1000))},250)}
+ if(m.t==="reveal"&&m.i===Pl.i){clearInterval(Pl.tick);var s=m.scores[Pl.id]||{got:0,score:Pl.score,ok:false};Pl.score=s.score;var rank=m.board.map(function(b){return b.name}).indexOf(Pl.name);
+  $("app").innerHTML='<div class="join panel"><div class="res">'+(s.ok?'✓ Correct! +'+s.got:Pl.picked===null?'⏰ Too slow':'✗ Not this time')+'</div><p>Your score: <b>'+Pl.score+'</b>'+(rank>=0?' · you\'re in the top 5 (#'+(rank+1)+')':'')+'</p><p class="tag">Watch the board for the next question.</p></div>'}
+ if(m.t==="end"){var r=m.board.map(function(b){return b.name}).indexOf(Pl.name);$("app").innerHTML='<div class="join panel"><h2>🏁 Finished!</h2><div class="res">'+(r===0?'🥇 You won!':r===1?'🥈 2nd place':r===2?'🥉 3rd place':'Place '+(r+1))+'</div><p>Final score: <b>'+Pl.score+'</b></p><p><a class="btn" href="battle.html">Join another</a></p></div>';T.record("battle",{score:Pl.score});if(r===0)T.toast("🏆 You won the battle!")}}
+})();
+</script>
+</body>
+</html>

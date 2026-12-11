@@ -200,4 +200,5 @@ var h=location.hash.slice(1);show(tabs.some(function(t){return t[0]===h})?h:tabs
 var KEY="jc-projects",tk=ld(KEY,{});
 function tp(){[].forEach.call(document.querySelectorAll(".prog i"),function(bar){var g=bar.dataset.g,all=[].slice.call(document.querySelectorAll('.tick[data-g="'+g+'"]')),d=all.filter(function(c){return c.checked}).length;bar.style.width=(all.length?d/all.length*100:0)+"%";bar.parentNode.title=d+" of "+all.length})}
 [].forEach.call(document.querySelectorAll(".tick"),function(c){var k=c.dataset.g+"|"+c.dataset.i;c.checked=!!tk[k];c.onchange=function(){if(c.checked)tk[k]=1;else delete tk[k];sv(KEY,tk);tp()}});tp();
-</script></body></html>
+</script><script src="assets/site.js"></script>
+</body></html>
