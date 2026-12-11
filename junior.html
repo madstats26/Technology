@@ -180,6 +180,12 @@ dl{margin:0}dt{font:700 1rem Archivo,sans-serif;margin-top:12px}dd{margin:2px 0 
 <p class="tag" id="jpcount"></p>
 </section>
 
+<section id="workbooks">
+<h2>Workbooks</h2>
+<p class="lead" style="margin-top:0">The class workbooks. Download one to look back at a section, or print a page you've lost. Bring your printed copy to every class.</p>
+<div class="wbks" style="margin:0 0 14px"><p style="margin:0 0 6px;font-weight:700"></p><div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><a href="workbooks/1st-year-energy-electronics-workbook.pdf" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;border:2px solid var(--ink,#14283c);border-radius:8px;padding:8px;background:var(--card,#fff)"><img src="workbooks/1st-year-energy-electronics-workbook-cover.jpg" alt="" width="70" height="99" loading="lazy" style="width:70px;height:auto;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.3)"><span><b style="font-family:Archivo,sans-serif">Book 1: Energy and Electronics</b><br><span style="font-size:.85rem;opacity:.75">1st year · 40 pages · PDF</span></span></a><a href="workbooks/2nd-year-systems-control-workbook.pdf" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;border:2px solid var(--ink,#14283c);border-radius:8px;padding:8px;background:var(--card,#fff)"><img src="workbooks/2nd-year-systems-control-workbook-cover.jpg" alt="" width="70" height="99" loading="lazy" style="width:70px;height:auto;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.3)"><span><b style="font-family:Archivo,sans-serif">Book 2: Systems and Control</b><br><span style="font-size:.85rem;opacity:.75">2nd year · 48 pages · PDF</span></span></a><a href="workbooks/mechanisms-workbook.pdf" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;border:2px solid var(--ink,#14283c);border-radius:8px;padding:8px;background:var(--card,#fff)"><img src="workbooks/mechanisms-workbook-cover.jpg" alt="" width="70" height="99" loading="lazy" style="width:70px;height:auto;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.3)"><span><b style="font-family:Archivo,sans-serif">Mechanisms workbook</b><br><span style="font-size:.85rem;opacity:.75">1st, 2nd and 3rd year · 56 pages · PDF</span></span></a></div></div>
+</section>
+
 <section id="jnotes">
 <h2>Notes</h2>
 <p class="lead" style="margin-top:0">Short notes on the three strands. Use them with your class work and learning log.</p>
@@ -306,7 +312,7 @@ mockRender("junior");
 /* ===== Junior Cycle home: cards, year choice, search, what's due, progress ===== */
 (function(){
 var T=window.TECH, Y=["1","2","3"];
-var SECS={course:"The course",outcomes:"Learning outcomes",assess:"How you are assessed",terms:"Key terms",practice:"Practice quiz",ctopics:"Topics",jplan:"Year plan",jnotes:"Notes",jproj:"CBA planners",papers:"Past papers",mocks:"Mock papers",progress:"My progress"};
+var SECS={workbooks:"Workbooks",course:"The course",outcomes:"Learning outcomes",assess:"How you are assessed",terms:"Key terms",practice:"Practice quiz",ctopics:"Topics",jplan:"Year plan",jnotes:"Notes",jproj:"CBA planners",papers:"Past papers",mocks:"Mock papers",progress:"My progress"};
 var CARDS=[
  ["Play","Games and labs to learn as you play",[
   {t:"Class battle",d:"Join the live class quiz with the PIN on the board",u:"battle.html",y:[1,2,3],e:"⚔️",nw:1},
@@ -327,6 +333,7 @@ var CARDS=[
   {t:"Structures and forces",d:"Forces, triangulation, stability and bridges",u:"junior-structures.html",y:[1],e:"🌉"},
   {t:"Logic gates",d:"AND, OR, NOT, truth tables and control",u:"junior-logic.html",y:[2],e:"🔀"},
   {t:"Design process",d:"From brief to evaluation",u:"junior-design.html",y:[1,2,3],e:"✏️"},
+  {t:"Workbooks",d:"Energy and Electronics, Systems and Control, Mechanisms (PDF)",u:"#workbooks",y:[1,2,3],e:"📒",nw:1},
   {t:"Notes",d:"Short notes on the three strands",u:"#jnotes",y:[1,2,3],e:"📝"},
   {t:"Key terms",d:"Every word you need, with definitions",u:"#terms",y:[1,2,3],e:"📖"},
   {t:"Year plan",d:"What your class covers and when",u:"#jplan",y:[1,2,3],e:"🗓️"},

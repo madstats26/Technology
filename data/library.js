@@ -284,6 +284,30 @@ var LIBRARY={
 "x": "PPTX"
 },
 {
+"u": "workbooks/1st-year-energy-electronics-workbook.pdf",
+"t": "Workbook, Book 1: Energy and Electronics (1st year, PDF)",
+"p": "junior-electronics.html",
+"pt": "Electronics",
+"c": "junior",
+"x": "PDF"
+},
+{
+"u": "workbooks/2nd-year-systems-control-workbook.pdf",
+"t": "Workbook, Book 2: Systems and Control (2nd year, PDF)",
+"p": "junior-electronics.html",
+"pt": "Electronics",
+"c": "junior",
+"x": "PDF"
+},
+{
+"u": "workbooks/mechanisms-workbook.pdf",
+"t": "Mechanisms workbook (1st to 3rd year, PDF)",
+"p": "junior-mechanisms.html",
+"pt": "Mechanisms",
+"c": "junior",
+"x": "PDF"
+},
+{
 "u": "project/jc-portfolio-template.pptx",
 "t": "Portfolio template (PowerPoint)",
 "p": "junior-project-jc.html",

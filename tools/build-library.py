@@ -9,7 +9,10 @@ os.chdir(ROOT)
 GAMES = {"junior-keyterms.html", "junior-resistors.html", "junior-safety.html", "junior-exam.html", "battle.html", "junior-cba.html"}
 HUBS = {"index.html", "junior.html", "senior.html", "resources.html", "account.html", "teacher.html"}
 TITLES = {"project/2027-exemplar-folio-sections-1-3.docx": "2027 exemplar folio, sections 1 to 3 (Word)",
-          "project/lamp/lamp-sample-project.pdf": "Sample lamp project by a previous student (PDF)"}
+          "project/lamp/lamp-sample-project.pdf": "Sample lamp project by a previous student (PDF)",
+          "workbooks/1st-year-energy-electronics-workbook.pdf": "Workbook, Book 1: Energy and Electronics (1st year, PDF)",
+          "workbooks/2nd-year-systems-control-workbook.pdf": "Workbook, Book 2: Systems and Control (2nd year, PDF)",
+          "workbooks/mechanisms-workbook.pdf": "Mechanisms workbook (1st to 3rd year, PDF)"}
 PAGE_TITLES = {"index.html": "Home page"}
 EMOJI = {"circuit": "💡", "logic": "🔀", "mechanism": "⚙️", "material": "🪵", "structure": "🌉", "design": "✏️", "safety": "🦺",
          "exam": "🎓", "keyterm": "🃏", "resistor": "🌈", "views": "🧊", "onshape": "📐", "tinkercad": "🧩", "project": "🛠️",
