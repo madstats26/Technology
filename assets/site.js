@@ -35,7 +35,7 @@ T.today = function(){ var d = new Date(); return d.getFullYear() + "-" + String(
 /* ---------- page backgrounds ----------
    Change DEFAULT_BG to set the background for everyone. Preview any one with ?bg=name in the address
    (it's remembered on that device; ?bg=default goes back). Names: grid, blueprint, iso, circuit, gears, doodles, crest, pegboard, icons, future, collage */
-T.DEFAULT_BG = "grid";
+T.DEFAULT_BG = "collage";
 (function(){
   function svg(s, w, h){ return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' + s + '</svg>') + '")'; }
   function gear(cx, cy, r, n){ var d = "", k = n * 2; for(var i = 0; i <= k * 2; i++){ var a = i / (k * 2) * Math.PI * 2, rr = (Math.floor(i / 2) % 2) ? r * 0.82 : r; d += (i ? "L" : "M") + (cx + Math.cos(a) * rr).toFixed(1) + " " + (cy + Math.sin(a) * rr).toFixed(1); } return '<path d="' + d + 'Z"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.3).toFixed(1) + '"/>'; }
