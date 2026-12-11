@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Mechanisms lab: Junior Cycle</title>
+<meta name="description" content="Motion types, levers and moments, gear trains, compound gears, pulleys, chains, worm gears, rack and pinion, cams and calculation practice.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.mbox{background:#fbfaf6;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.mbox svg{display:block;width:100%;height:auto;max-height:460px;user-select:none;-webkit-user-select:none}
+.gear{stroke:#14283c;stroke-width:2;stroke-linejoin:round}
+.lbl{font:700 13px Archivo,sans-serif;fill:#14283c}
+.lblb{font:800 15px Archivo,sans-serif;fill:#14283c}
+.lbls{font:600 11px Archivo,sans-serif;fill:#5b6b7a}
+.arrowc{fill:none;stroke:#e0281d;stroke-width:3}
+.chal{display:grid;gap:6px}
+.chal button{text-align:left;font:600 .9rem "Public Sans",sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:8px 10px;cursor:pointer}
+.chal button[aria-pressed="true"]{border-color:var(--ink)}
+.chal button.done{border-color:var(--ok);background:rgba(29,122,74,.1)}
+.chal button.done::before{content:"✓ ";color:var(--ok);font-weight:800}
+.motion-item{display:flex;flex-direction:column;align-items:center}
+.motion-item svg{width:220px;height:170px;background:#fbfaf6;border:2px solid var(--ink);border-radius:10px}
+.rot{animation:rot 1.6s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.lin{animation:lin 3s linear infinite}
+@keyframes lin{from{transform:translateX(-70px)}to{transform:translateX(70px)}}
+.linup{animation:linup 3s linear infinite}
+@keyframes linup{from{transform:translateY(40px)}to{transform:translateY(-40px)}}
+.recip{animation:recip .7s ease-in-out infinite alternate}
+@keyframes recip{from{transform:translateY(-22px)}to{transform:translateY(22px)}}
+.reciph{animation:reciph .8s ease-in-out infinite alternate}
+@keyframes reciph{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.osc{animation:osc 1.4s ease-in-out infinite alternate;transform-origin:110px 20px}
+@keyframes osc{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
+.oscb{animation:oscb 1.2s ease-in-out infinite alternate;transform-origin:110px 150px}
+@keyframes oscb{from{transform:rotate(-55deg)}to{transform:rotate(55deg)}}
+.belt{fill:none;stroke:#3a3f46;stroke-width:6;stroke-dasharray:14 8}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.grade{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.ans input{width:140px;font-size:1.1rem}
+.qtxt{font-size:1.12rem;margin:6px 0}
+.ok-lift{color:var(--ok);font-weight:800}.no-lift{color:var(--bad);font-weight:800}
+.lvcls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:520px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Applied Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="junior.html">Junior Cycle</a><span class="gt">&rsaquo;</span><a href="junior-mechanisms.html">Mechanisms</a><span class="gt">&rsaquo;</span>Lab</p>
+<h1>Mechanisms <span>lab</span></h1>
+<p class="lead">See how mechanisms change motion and force. Move the sliders, watch what happens, then try the challenges and calculations.</p>
+<nav class="tabs" aria-label="Mechanisms lab sections">
+<a href="#motion">Types of motion</a><a href="#levers">Levers</a><a href="#gears">Gears</a><a href="#more">Pulleys, chains and more</a><a href="#cams">Cams</a><a href="#calc">Calculations</a><a href="#maker">Ornament maker</a>
+</nav>
+
+<!-- MOTION -->
+<section class="view" id="motion"><div class="panel">
+<h2>Sort the motion <span class="yrtag">1st year</span></h2>
+<p style="margin-top:0">Watch how each thing moves, then choose its type of motion.</p>
+<div class="gamebar"><div class="hud"><span>Item <b id="mi">1</b>/8</span><span>Score <b id="ms">0</b></span></div></div>
+<div class="stage"><div class="motion-item" id="mitem"></div><div class="qtitle" id="mname"></div>
+<div class="bins" id="mbins"></div><div class="fbk" id="mfb" aria-live="polite"></div></div>
+<details style="margin-top:12px"><summary><b>The four types of motion</b></summary><ul>
+<li><b>Rotary</b>: turning round in a circle, like a wheel.</li><li><b>Linear</b>: moving in a straight line in one direction, like a sliding door.</li>
+<li><b>Reciprocating</b>: backwards and forwards in a straight line, like a sewing machine needle.</li><li><b>Oscillating</b>: swinging backwards and forwards in an arc, like a pendulum.</li></ul></details>
+</div></section>
+
+<!-- LEVERS -->
+<section class="view" id="levers">
+<div class="panel"><h2>Balance the lever <span class="yrtag">1st year</span><span class="yrtag">moments: 2nd and 3rd</span></h2>
+<p style="margin-top:0">The load is on the left. Drag the <b>effort</b> slider and the effort position until the beam balances. A lever balances when the turning effects (moments) on each side are equal.</p>
+<div class="two-col"><div class="mbox"><svg id="lsvg" viewBox="0 0 640 320" role="img" aria-label="Lever on a fulcrum"></svg></div>
+<div><div class="slider"><label for="leff">Effort (N)</label><input type="range" id="leff" min="10" max="600" step="10"><output id="leffo"></output></div>
+<div class="slider"><label for="ledist">Effort distance (m)</label><input type="range" id="ledist" min="0.1" max="1.5" step="0.1"><output id="ledisto"></output></div>
+<div class="calc" id="lcalc"></div><div class="fbk" id="lfb"></div>
+<button class="btn cta" id="lnew">New lever challenge</button> <span class="tag">Balanced: <b id="lcount">0</b></span></div></div></div>
+<div class="panel"><h2>Which class of lever? <span class="yrtag">1st year</span></h2>
+<p style="margin-top:0">Look where the <b>F</b>ulcrum, <b>L</b>oad and <b>E</b>ffort are. Class 1: fulcrum in the middle. Class 2: load in the middle. Class 3: effort in the middle.</p>
+<div class="stage"><div class="qtitle" id="lcname"></div><svg id="lcsvg" viewBox="0 0 420 150" style="max-width:420px;width:100%"></svg><div class="lvcls" id="lcbtn"></div><div class="fbk" id="lcfb"></div></div></div>
+</section>
+
+<!-- GEARS -->
+<section class="view" id="gears">
+<div class="panel"><h2>Gear train builder</h2>
+<div class="chips" id="gmode" role="group" aria-label="Gear train type"></div>
+<div class="mbox"><svg id="gsvg" viewBox="0 0 900 360" role="img" aria-label="Gear train"></svg></div>
+<div class="two-col" style="margin-top:12px"><div id="gctl"></div><div><div class="calc" id="gcalc"></div></div></div>
+</div>
+<div class="two-col">
+<div class="panel"><h2>Gear challenges</h2><div class="chal" id="gchal"></div><div class="fbk" id="gchfb"></div></div>
+<div class="panel"><h2>Can it lift it? <span class="yrtag">speed vs force</span></h2>
+<p style="margin-top:0">The output shaft winds up a bucket. A bigger gear ratio makes the output <b>slower but stronger</b>.</p>
+<div class="slider"><label for="gmass">Load in bucket (kg)</label><input type="range" id="gmass" min="1" max="40" step="1" value="5"><output id="gmasso"></output></div>
+<div id="glift"></div></div>
+</div>
+</section>
+
+<!-- MORE -->
+<section class="view" id="more"><div class="panel">
+<div class="subnav chips" id="msub" role="group" aria-label="Mechanism"></div>
+<div class="mbox"><svg id="xsvg" viewBox="0 0 900 340" role="img" aria-label="Mechanism"></svg></div>
+<div class="two-col" style="margin-top:12px"><div id="xctl"></div><div><div class="calc" id="xcalc"></div><p id="xnote"></p></div></div>
+</div></section>
+
+<!-- CAMS -->
+<section class="view" id="cams">
+<div class="panel"><h2>Cams and followers <span class="yrtag">1st and 2nd year</span></h2>
+<p style="margin-top:0">A cam turns rotary motion into reciprocating motion. The shape of the cam decides how the follower moves. The graph shows the follower's height as the cam turns once.</p>
+<div class="chips" id="ctype" role="group" aria-label="Cam shape"></div>
+<div class="two-col"><div class="mbox"><svg id="csvg" viewBox="0 0 360 410" role="img" aria-label="Cam and follower"></svg></div>
+<div><div class="mbox"><svg id="cgraph" viewBox="0 0 420 220" role="img" aria-label="Follower displacement graph"></svg></div>
+<div class="brow" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><button class="btn small" id="cdir">↻ Reverse direction</button><button class="btn small" id="cpause">⏸ Pause</button></div>
+<p id="cnote"></p></div></div>
+</div>
+<div class="panel"><h2>Match the cam to its graph</h2><div class="stage"><div class="qtitle" id="cmq"></div><div id="cmshow"></div><div class="bins" id="cmopts"></div><div class="fbk" id="cmfb"></div></div></div>
+</section>
+
+<!-- CALC -->
+<section class="view" id="calc"><div class="panel">
+<h2>Calculation practice</h2>
+<p style="margin-top:0">New numbers every time. Type your answer, then see the full working: <b>formula, substitution, answer, unit</b>.</p>
+<div class="chips" id="cyear" role="group" aria-label="Level"></div>
+<div class="gamebar"><div class="hud"><span>Right <b id="qright">0</b></span><span>Streak <b id="qstreak">0</b></span><span>All time <b id="qall">0</b></span></div></div>
+<div class="stage" style="text-align:left"><div class="tag" id="qtype"></div><div class="qtxt" id="qtxt"></div>
+<div class="ans"><input type="number" step="any" id="qin" aria-label="Your answer"><span id="qunit"></span><button class="btn cta" id="qchk">Check</button><button class="btn" id="qnext">Skip</button></div>
+<div id="qwork"></div></div>
+</div></section>
+
+<!-- MAKER -->
+<section class="view" id="maker"><div class="panel">
+<h2>Ornament maker <span class="yrtag">Christmas project</span></h2>
+<p style="margin-top:0">Combine a motor, a gearbox and a cam to make something move. Use it to get ideas for your Christmas mechanism project.</p>
+<div class="two-col"><div class="mbox"><svg id="osvg" viewBox="0 0 420 460" role="img" aria-label="Moving ornament"></svg></div>
+<div id="octl"></div></div>
+</div></section>
+</div>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+"use strict";
+var T=TECH,$=T.$,esc=T.esc,PG=T.ld("tech-mech",{calc:0,bal:0,cams:{},chal:{}});
+function save(){T.sv("tech-mech",PG)}
+function r2(x){return Math.round(x*100)/100}
+function fmt(x){return (Math.round(x*100)/100).toLocaleString("en-IE")}
+var running={};var raf=null,last=0;
+function loop(t){var dt=Math.min(.05,(t-(last||t))/1000);last=t;Object.keys(running).forEach(function(k){if(running[k])running[k](dt)});raf=requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* ================= GEAR DRAWING ================= */
+function gearPath(N,m){var r=m*N/2,ra=r+m,rd=r-1.25*m,st=2*Math.PI/N,p=[];
+ for(var i=0;i<N;i++){var a=i*st;[[rd,a-st*.27],[ra,a-st*.13],[ra,a+st*.13],[rd,a+st*.27]].forEach(function(q){p.push((q[0]*Math.cos(q[1])).toFixed(1)+","+(q[0]*Math.sin(q[1])).toFixed(1))})}
+ return "M"+p.join("L")+"Z"}
+function gearSvg(id,N,m,col,cx,cy,extra){var r=m*N/2;return '<g transform="translate('+cx+','+cy+')"><g id="'+id+'"><path class="gear" d="'+gearPath(N,m)+'" fill="'+col+'"/>'+
+ '<circle r="'+Math.max(6,r*.28)+'" fill="#fff" stroke="#14283c" stroke-width="2"/><circle r="5" fill="#14283c"/><rect x="-2" y="'+(-r*.75)+'" width="4" height="'+(r*.4)+'" fill="#14283c" opacity=".55"/></g>'+(extra||"")+'</g>'}
+function dirArrow(cx,cy,r,dir,col){var a1=-2.2,a2=-0.9,x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+ if(dir<0){var t=x1;x1=x2;x2=t;t=y1;y1=y2;y2=t}
+ return '<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+' A'+r+' '+r+' 0 0 '+(dir>0?1:0)+' '+x2.toFixed(1)+' '+y2.toFixed(1)+'" class="arrowc" stroke="'+(col||"#e0281d")+'" marker-end="url(#ah)"/>'}
+var DEFS='<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#e0281d"/></marker></defs>';
+var TEETH=[8,10,12,15,16,20,24,30,36,40,48,60];
+function teethSel(id,val,label){return '<div class="slider"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+TEETH.map(function(n){return '<option'+(n===val?" selected":"")+'>'+n+'</option>'}).join("")+'</select><span class="tag">teeth</span></div>'}
+
+/* ================= MOTION SORTER ================= */
+var MOT=[["Car wheel","rotary",'<g class="rot" style="transform-origin:110px 85px"><circle cx="110" cy="85" r="50" fill="#333"/><circle cx="110" cy="85" r="28" fill="#c9cdd2"/><path d="M110 57V113M82 85H138M90 65L130 105M130 65L90 105" stroke="#666" stroke-width="5"/></g>'],
+ ["Ceiling fan","rotary",'<g class="rot" style="transform-origin:110px 85px"><ellipse cx="110" cy="45" rx="12" ry="40" fill="#8b5a2b"/><ellipse cx="110" cy="125" rx="12" ry="40" fill="#8b5a2b"/><ellipse cx="70" cy="85" rx="40" ry="12" fill="#8b5a2b"/><ellipse cx="150" cy="85" rx="40" ry="12" fill="#8b5a2b"/></g><circle cx="110" cy="85" r="12" fill="#ddd" stroke="#555"/>'],
+ ["Drill bit","rotary",'<rect x="40" y="70" width="60" height="30" rx="5" fill="#f07c12"/><g class="rot" style="transform-origin:150px 85px;animation-duration:.5s"><path d="M100 78H190L205 85L190 92H100Z" fill="#b8bec5" stroke="#666"/><path d="M115 78L125 92M135 78L145 92M155 78L165 92M175 78L185 92" stroke="#666" stroke-width="2"/></g>'],
+ ["Clock hands","rotary",'<circle cx="110" cy="85" r="62" fill="#fff" stroke="#14283c" stroke-width="4"/><g class="rot" style="transform-origin:110px 85px;animation-duration:2.5s"><rect x="107" y="32" width="6" height="56" fill="#d0231c"/></g><circle cx="110" cy="85" r="5" fill="#14283c"/>'],
+ ["Sliding door","linear",'<rect x="20" y="20" width="180" height="130" fill="none" stroke="#14283c" stroke-width="4"/><g class="lin"><rect x="70" y="26" width="80" height="120" fill="#7fb3e0" stroke="#14283c" stroke-width="3"/><rect x="138" y="80" width="6" height="18" fill="#14283c"/></g>'],
+ ["Conveyor belt","linear",'<rect x="20" y="110" width="180" height="20" rx="10" fill="#3a3f46"/><circle cx="30" cy="120" r="9" fill="#888"/><circle cx="190" cy="120" r="9" fill="#888"/><g class="lin"><rect x="85" y="72" width="50" height="38" fill="#c98f4f" stroke="#7a5020" stroke-width="2"/></g>'],
+ ["Lift going up","linear",'<rect x="70" y="10" width="80" height="150" fill="#e6eaee" stroke="#14283c" stroke-width="3"/><g class="linup"><rect x="78" y="62" width="64" height="46" fill="#f5c400" stroke="#14283c" stroke-width="3"/><line x1="110" y1="62" x2="110" y2="-60" stroke="#333" stroke-width="2"/></g>'],
+ ["Train on a straight track","linear",'<line x1="10" y1="130" x2="210" y2="130" stroke="#555" stroke-width="5"/><g class="lin"><rect x="70" y="80" width="80" height="40" rx="6" fill="#1d5fd1"/><circle cx="88" cy="124" r="8" fill="#222"/><circle cx="132" cy="124" r="8" fill="#222"/></g>'],
+ ["Sewing machine needle","recip",'<path d="M40 40H180V70H150V60H60V140H40Z" fill="#e6eaee" stroke="#14283c" stroke-width="3"/><g class="recip"><rect x="146" y="70" width="8" height="40" fill="#9aa3ab"/><path d="M150 110V135" stroke="#555" stroke-width="3"/></g><rect x="100" y="140" width="100" height="10" fill="#c9cdd2"/>'],
+ ["Engine piston","recip",'<rect x="70" y="20" width="80" height="130" fill="none" stroke="#14283c" stroke-width="5"/><g class="recip"><rect x="76" y="50" width="68" height="40" fill="#b8bec5" stroke="#555" stroke-width="2"/><rect x="104" y="90" width="12" height="50" fill="#777"/></g>'],
+ ["Jigsaw blade","recip",'<rect x="50" y="40" width="120" height="50" rx="12" fill="#1f9a3d"/><g class="recip" style="animation-duration:.25s"><rect x="105" y="90" width="10" height="55" fill="#b8bec5" stroke="#666"/></g><rect x="20" y="118" width="180" height="10" fill="#c98f4f"/>'],
+ ["Bicycle pump","recip",'<rect x="96" y="70" width="28" height="90" rx="4" fill="#d0231c"/><g class="recip"><rect x="106" y="20" width="8" height="70" fill="#9aa3ab"/><rect x="80" y="14" width="60" height="12" rx="6" fill="#14283c"/></g>'],
+ ["Child's swing","osc",'<line x1="40" y1="20" x2="180" y2="20" stroke="#8b5a2b" stroke-width="8"/><g class="osc"><line x1="95" y1="20" x2="95" y2="130" stroke="#555" stroke-width="3"/><line x1="125" y1="20" x2="125" y2="130" stroke="#555" stroke-width="3"/><rect x="88" y="128" width="44" height="10" fill="#d0231c"/></g>'],
+ ["Pendulum clock","osc",'<rect x="80" y="8" width="60" height="44" rx="6" fill="#8b5a2b"/><g class="osc"><line x1="110" y1="20" x2="110" y2="130" stroke="#c9a227" stroke-width="4"/><circle cx="110" cy="138" r="16" fill="#c9a227"/></g>'],
+ ["Windscreen wiper","osc",'<path d="M20 150 Q110 20 200 150Z" fill="#cfe6f7" stroke="#14283c" stroke-width="3"/><g class="oscb"><line x1="110" y1="150" x2="110" y2="60" stroke="#222" stroke-width="6"/></g>'],
+ ["Metronome","osc",'<path d="M70 160 L95 20 H125 L150 160Z" fill="#8b5a2b"/><g class="oscb" style="animation-duration:.6s"><line x1="110" y1="150" x2="110" y2="40" stroke="#ddd" stroke-width="4"/><rect x="102" y="62" width="16" height="12" fill="#c9a227"/></g>']];
+var MN={rotary:"Rotary",linear:"Linear",recip:"Reciprocating",osc:"Oscillating"},mr=null;
+function motionRound(){mr={items:T.shuffle(MOT).slice(0,8),i:0,score:0};motionItem()}
+function motionItem(){
+ if(mr.i>=8){var g=T.record("mech-motion",{score:mr.score,unit:"/8"});if(mr.score===8)T.award("motion-sort");
+  $("mitem").innerHTML='';$("mname").innerHTML=mr.score+' / 8';$("mbins").innerHTML='';$("mfb").innerHTML='<button class="btn cta" id="magain">Play again</button>';$("magain").onclick=motionRound;return}
+ var it=mr.items[mr.i];$("mi").textContent=mr.i+1;$("ms").textContent=mr.score;
+ $("mitem").innerHTML='<svg viewBox="0 0 220 170" aria-label="'+esc(it[0])+' moving">'+it[2]+'</svg>';$("mname").textContent=it[0];$("mfb").innerHTML='';
+ $("mbins").innerHTML=Object.keys(MN).map(function(k){return '<button class="bin" data-k="'+k+'">'+MN[k]+'</button>'}).join("");
+ [].forEach.call($("mbins").children,function(b){b.onclick=function(){var ok=b.dataset.k===it[1];
+  [].forEach.call($("mbins").children,function(x){x.disabled=true;if(x.dataset.k===it[1])x.classList.add("right")});if(!ok)b.classList.add("wrong");if(ok)mr.score++;
+  $("ms").textContent=mr.score;$("mfb").innerHTML=(ok?'<span class="good">✓ Correct!</span>':'<span class="badc">✗ It is '+MN[it[1]].toLowerCase()+' motion.</span>')+' <button class="btn small" id="mnext">Next</button>';
+  $("mnext").onclick=function(){mr.i++;motionItem()}}})}
+
+/* ================= LEVERS ================= */
+var lv={load:300,ld:0.5,eff:100,ed:1.0},LG=10;
+function leverNew(){for(var tries=0;tries<500;tries++){var e=10*(2+Math.floor(Math.random()*29)),d=(5+Math.floor(Math.random()*11))/10,l=(2+Math.floor(Math.random()*9))/10,L=Math.round(e*d/l*1000)/1000;if(Math.abs(L-Math.round(L/10)*10)<1e-6&&L>=60&&L<=600){lv.load=Math.round(L);lv.ld=l;break}}lv.eff=50;lv.ed=1.0;lv.done=false;$("leff").value=lv.eff;$("ledist").value=lv.ed;lever()}
+function lever(){
+ lv.eff=+$("leff").value;lv.ed=+$("ledist").value;$("leffo").textContent=lv.eff+" N";$("ledisto").textContent=lv.ed.toFixed(1)+" m";
+ var acw=lv.load*lv.ld,cw=lv.eff*lv.ed,net=cw-acw,bal=Math.abs(net)<0.001;
+ var ang=Math.max(-14,Math.min(14,net/Math.max(acw,1)*14)),cx=320,cy=200,sc=180;
+ var s=DEFS+'<path d="M'+(cx-26)+' 270 L'+cx+' '+(cy+6)+' L'+(cx+26)+' 270Z" fill="#8b5a2b" stroke="#14283c" stroke-width="3"/><rect x="0" y="270" width="640" height="50" fill="#e6dcc6"/>';
+ s+='<g transform="rotate('+ang.toFixed(2)+' '+cx+' '+cy+')"><rect x="'+(cx-1.6*sc)+'" y="'+(cy-8)+'" width="'+(3.2*sc)+'" height="16" rx="4" fill="#c98f4f" stroke="#7a5020" stroke-width="2"/>';
+ for(var m=-1.5;m<=1.51;m+=0.5){s+='<line x1="'+(cx+m*sc)+'" y1="'+(cy-8)+'" x2="'+(cx+m*sc)+'" y2="'+(cy+8)+'" stroke="#7a5020"/><text x="'+(cx+m*sc)+'" y="'+(cy+24)+'" text-anchor="middle" class="lbls">'+Math.abs(m)+' m</text>'}
+ var lx=cx-lv.ld*sc,ex=cx+lv.ed*sc,bw=24+lv.load/12;
+ s+='<rect x="'+(lx-bw/2)+'" y="'+(cy-8-bw)+'" width="'+bw+'" height="'+bw+'" fill="#1d5fd1" stroke="#14283c" stroke-width="2"/><text x="'+lx+'" y="'+(cy-14-bw)+'" text-anchor="middle" class="lblb">Load '+lv.load+' N</text>';
+ var al=20+lv.eff/6;s+='<line x1="'+ex+'" y1="'+(cy-10-al)+'" x2="'+ex+'" y2="'+(cy-12)+'" stroke="#e0281d" stroke-width="6" marker-end="url(#ah)"/><text x="'+ex+'" y="'+(cy-18-al)+'" text-anchor="middle" class="lblb" style="fill:#e0281d">Effort '+lv.eff+' N</text></g>';
+ s+='<text x="'+cx+'" y="300" text-anchor="middle" class="lbl">Fulcrum</text>';
+ if(bal)s+='<text x="320" y="40" text-anchor="middle" style="font:800 28px Archivo,sans-serif;fill:#1d7a4a">Balanced!</text>';
+ $("lsvg").innerHTML=s;
+ $("lcalc").innerHTML='Anticlockwise moment = load × distance<br>= '+lv.load+' N × '+lv.ld+' m = <b>'+fmt(acw)+' N m</b><br>Clockwise moment = effort × distance<br>= '+lv.eff+' N × '+lv.ed.toFixed(1)+' m = <b>'+fmt(cw)+' N m</b><br>'+(bal?'Moments are equal: <b>balanced</b>. Mechanical advantage = load ÷ effort = '+lv.load+' ÷ '+lv.eff+' = <b>'+r2(lv.load/lv.eff)+'</b>':net>0?'Clockwise is bigger: the effort side goes down.':'Anticlockwise is bigger: the load side goes down.');
+ if(bal&&!lv.done){lv.done=true;PG.bal++;save();$("lcount").textContent=PG.bal;if(PG.bal>=5)T.award("lever-balance");T.record("mech-lever",{score:PG.bal,unit:" balanced"});$("lfb").innerHTML='<span class="good">✓ Balanced! Try a new challenge.</span>'}else if(!bal)$("lfb").innerHTML='';
+}
+var LCL=[["Seesaw",1,"FML"],["Scissors",1,"FML"],["Crowbar lifting a rock",1,"FML"],["Pliers",1,"FML"],["Wheelbarrow",2,"LMF"],["Nutcracker",2,"LMF"],["Bottle opener",2,"LMF"],["Tweezers",3,"EMF"],["Fishing rod",3,"EMF"],["Your forearm lifting a weight",3,"EMF"],["Stapler (pressing the top)",3,"EMF"],["Oar rowing a boat",2,"LMF"]];
+var lc=null;
+function lclass(){lc=T.pick(LCL);var cls=lc[1],s='<rect x="40" y="70" width="340" height="12" rx="4" fill="#c98f4f" stroke="#7a5020"/>';
+ var pos={1:{F:210,L:70,E:350},2:{F:60,L:210,E:360},3:{F:60,E:210,L:360}}[cls];
+ s+='<path d="M'+(pos.F-18)+' 110 L'+pos.F+' 82 L'+(pos.F+18)+' 110Z" fill="#8b5a2b"/><text x="'+pos.F+'" y="130" text-anchor="middle" class="lblb">F</text>';
+ s+='<rect x="'+(pos.L-16)+'" y="38" width="32" height="32" fill="#1d5fd1"/><text x="'+pos.L+'" y="30" text-anchor="middle" class="lblb">L</text>';
+ s+='<line x1="'+pos.E+'" y1="'+(cls===2?120:20)+'" x2="'+pos.E+'" y2="'+(cls===2?86:66)+'" stroke="#e0281d" stroke-width="5" marker-end="url(#ah)"/><text x="'+(pos.E+16)+'" y="'+(cls===2?120:30)+'" class="lblb" style="fill:#e0281d">E</text>';
+ $("lcsvg").innerHTML=DEFS+s;$("lcname").textContent=lc[0];$("lcfb").innerHTML="";
+ $("lcbtn").innerHTML=[1,2,3].map(function(n){return '<button class="bin" data-n="'+n+'">Class '+n+'</button>'}).join("");
+ [].forEach.call($("lcbtn").children,function(b){b.onclick=function(){var ok=+b.dataset.n===cls;[].forEach.call($("lcbtn").children,function(x){x.disabled=true;if(+x.dataset.n===cls)x.classList.add("right")});if(!ok)b.classList.add("wrong");
+  $("lcfb").innerHTML=(ok?'<span class="good">✓ Correct.</span> ':'<span class="badc">✗ It is class '+cls+'.</span> ')+'<span class="tag">'+({1:"The fulcrum is in the middle.",2:"The load is in the middle.",3:"The effort is in the middle."})[cls]+'</span> <button class="btn small" id="lcnext">Next</button>';$("lcnext").onclick=lclass}})}
+
+/* ================= GEARS ================= */
+var G={mode:"two",n1:12,n2:24,ni:16,n3:12,n4:48,rpm:120,th:0};
+var GMODES=[["two","Two gears"],["idler","With an idler gear"],["compound","Compound train (2nd year)"],["worm","Worm and wheel"],["bevel","Bevel gears"]];
+function gearRatio(){if(G.mode==="compound")return (G.n2/G.n1)*(G.n4/G.n3);if(G.mode==="worm")return G.n2/1;return G.n2/G.n1}
+function outDir(){return G.mode==="idler"||G.mode==="compound"?1:-1}
+function gears(){
+ $("gmode").innerHTML=GMODES.map(function(m){return '<button class="chip" data-m="'+m[0]+'" aria-pressed="'+(G.mode===m[0])+'">'+m[1]+'</button>'}).join("");
+ [].forEach.call($("gmode").children,function(b){b.onclick=function(){G.mode=b.dataset.m;gears()}});
+ var c='<div class="slider"><label for="grpm">Motor speed</label><select id="grpm">'+[30,60,120,240,600,1200,3000].map(function(v){return '<option'+(v===G.rpm?" selected":"")+'>'+v+'</option>'}).join("")+'</select><span class="tag">rpm</span></div>';
+ if(G.mode==="worm")c+='<p class="tag">A worm has one tooth that winds round like a screw. Each full turn of the worm moves the wheel on by just <b>one</b> tooth.</p>'+teethSel("gn2",G.n2,"Worm wheel");
+ else if(G.mode==="bevel")c+=teethSel("gn1",G.n1,"Driver bevel gear")+teethSel("gn2",G.n2,"Driven bevel gear")+'<p class="tag">Bevel gears turn the motion through 90°, like in a hand drill or a car\'s differential.</p>';
+ else{c+=teethSel("gn1",G.n1,"Driver gear");if(G.mode==="idler")c+=teethSel("gni",G.ni,"Idler gear");c+=teethSel("gn2",G.n2,G.mode==="compound"?"Driven gear B":"Driven gear");if(G.mode==="compound")c+=teethSel("gn3",G.n3,"Gear C (same shaft as B)")+teethSel("gn4",G.n4,"Output gear D");}
+ $("gctl").innerHTML=c;
+ ["grpm","gn1","gn2","gni","gn3","gn4"].forEach(function(id){var e=$(id);if(e)e.onchange=function(){var k={grpm:"rpm",gn1:"n1",gn2:"n2",gni:"ni",gn3:"n3",gn4:"n4"}[id];G[k]=+e.value;G.th=0;gearDraw();gearCalc();challenges();lift()}});
+ gearDraw();gearCalc();challenges();lift();
+}
+var gstate={};
+function gearDraw(){
+ var span=G.mode==="compound"?(G.n1+(G.n2+G.n3)/2+G.n4):(G.n1+G.n2+(G.mode==="idler"?G.ni:0)),mxN=Math.max(G.n1,G.n2,G.mode==="idler"?G.ni:0,G.mode==="compound"?Math.max(G.n3,G.n4):0),m=Math.min(7,780/span,250/mxN),s=DEFS,cy=180;
+ gstate={list:[]};
+ if(G.mode==="two"||G.mode==="idler"){
+  var seq=G.mode==="idler"?[G.n1,G.ni,G.n2]:[G.n1,G.n2],names=G.mode==="idler"?["Driver","Idler","Driven"]:["Driver","Driven"],cols=["#f5c400","#9fd3a8","#7fb3e0"];
+  var total=seq.reduce(function(a,n){return a+n*m},0),x=450-total/2+seq[0]*m/2;
+  var prev=null;seq.forEach(function(N,i){var r=m*N/2;if(i>0)x+=prev.r+r;var g={id:"g"+i,N:N,r:r,x:x,y:cy,col:cols[i],name:names[i]};
+   if(i===0)g.c=0;else{var p=prev,stp=2*Math.PI/N,ps=((-p.c)%(2*Math.PI/p.N)+2*Math.PI/p.N)%(2*Math.PI/p.N);g.c=Math.PI+ps*p.N/N-stp/2;g.k=-p.N/N;g.par=p}
+   gstate.list.push(g);prev=g});
+ } else if(G.mode==="compound"){
+  var A={id:"g0",N:G.n1,col:"#f5c400",name:"A driver"},B={id:"g1",N:G.n2,col:"#7fb3e0",name:"B"},C={id:"g2",N:G.n3,col:"#f39a9a",name:"C"},D={id:"g3",N:G.n4,col:"#9fd3a8",name:"D output"};
+  [A,B,C,D].forEach(function(g){g.r=m*g.N/2});
+  var w=A.r+B.r+C.r+D.r+Math.max(B.r,C.r),x0=450-w/2;A.x=x0+A.r;B.x=A.x+A.r+B.r;C.x=B.x;D.x=C.x+C.r+D.r;A.y=B.y=C.y=D.y=cy;
+  A.c=0;B.c=Math.PI-(2*Math.PI/B.N)/2;B.k=-A.N/B.N;B.par=A;C.same=B;C.c=B.c;var stC=2*Math.PI/C.N;D.k=-C.N/D.N;D.par=C;D.c=Math.PI+(((-B.c)%stC+stC)%stC)*C.N/D.N-(2*Math.PI/D.N)/2;
+  gstate.list=[A,B,C,D];
+ }
+ if(G.mode==="worm"||G.mode==="bevel"){gearDrawSpecial();return}
+ gstate.list.forEach(function(g){s+=gearSvg(g.id,g.N,m,g.col,g.x,g.y,"");});
+ /* compound: draw C on top of B with a shaft marker */
+ gstate.list.forEach(function(g){var rpm=G.rpm/ratioTo(g);s+='<text x="'+g.x+'" y="'+(g.y+g.r+m+22)+'" text-anchor="middle" class="lblb">'+g.name+' ('+g.N+')</text><text x="'+g.x+'" y="'+(g.y+g.r+m+40)+'" text-anchor="middle" class="lbl">'+fmt(rpm)+' rpm</text>'+dirArrow(g.x,g.y,g.r+m+10,dirOf(g)*1)});
+ s+='<text x="20" y="30" class="lbls">Speeds shown are real. The animation is slowed down so you can watch it.</text>';
+ $("gsvg").innerHTML=s;
+ running.gears=function(dt){G.th+=dt*Math.min(2.5,G.rpm/60*2*Math.PI)*0.5;
+  gstate.list.forEach(function(g){var a=angleOf(g);var el=document.getElementById(g.id);if(el)el.setAttribute("transform","rotate("+(a*180/Math.PI).toFixed(2)+")")})};
+}
+function ratioTo(g){var r=1,x=g;while(x){if(x.same){x=x.same;continue}if(x.par){r*=x.N/x.par.N;x=x.par}else break}return r}
+function dirOf(g){var d=1,x=g;while(x){if(x.same){x=x.same;continue}if(x.par){d=-d;x=x.par}else break}return d}
+function angleOf(g){if(g.same)return angleOf(g.same);if(!g.par)return G.th+g.c;return g.c+g.k*(angleOf(g.par)-g.par.c)}
+function gearDrawSpecial(){
+ var s=DEFS,cy=180;
+ if(G.mode==="worm"){var N=G.n2,m=Math.min(6,260/N),r=m*N/2,wx=450-r-60,wy=cy;
+  s+=gearSvg("gw",N,m,"#7fb3e0",450,cy-r*0.0,"");
+  s+='<g transform="translate(450,'+(cy+r+m+22)+')"><rect x="-140" y="-18" width="280" height="36" rx="18" fill="#c9cdd2" stroke="#14283c" stroke-width="2"/><g id="wthread">';
+  for(var i=-14;i<=14;i++)s+='<path d="M'+(i*10)+' -18 L'+(i*10+8)+' 18" stroke="#555" stroke-width="3"/>';
+  s+='</g><rect x="-170" y="-6" width="30" height="12" fill="#888"/><text x="-150" y="40" class="lbl">Worm (1 start)</text></g>';
+  s+='<text x="450" y="30" text-anchor="middle" class="lblb">Wheel ('+N+' teeth): '+fmt(G.rpm/N)+' rpm</text><text x="450" y="50" text-anchor="middle" class="lbl">Worm: '+G.rpm+' rpm</text>';
+  $("gsvg").innerHTML=s;var ph=0;
+  running.gears=function(dt){G.th+=dt*1.2;ph=(ph+dt*40)%10;var w=$("wthread");if(w)w.setAttribute("transform","translate("+ph.toFixed(1)+",0)");var g=$("gw");if(g)g.setAttribute("transform","rotate("+(G.th*180/Math.PI/N*6).toFixed(2)+")")};
+ } else {
+  var N1=G.n1,N2=G.n2,s1=40+N1*2.2,s2=40+N2*2.2;
+  s+='<g transform="translate(330,200)"><path d="M-'+(s1/2)+' 0 L-'+(s1/2-26)+' -50 L'+(s1/2-26)+' -50 L'+(s1/2)+' 0 Z" fill="#f5c400" stroke="#14283c" stroke-width="2"/><g id="bv1">';
+  for(var k=0;k<8;k++)s+='<line x1="'+(-s1/2+k*s1/8)+'" y1="0" x2="'+(-s1/2+13+k*(s1-26)/8)+'" y2="-50" stroke="#8a6d00" stroke-width="2"/>';
+  s+='</g><rect x="-8" y="0" width="16" height="120" fill="#888"/><text x="0" y="150" text-anchor="middle" class="lbl">Driver ('+N1+'): '+G.rpm+' rpm</text></g>';
+  s+='<g transform="translate(380,150)"><path d="M0 -'+(s2/2)+' L50 -'+(s2/2-26)+' L50 '+(s2/2-26)+' L0 '+(s2/2)+' Z" fill="#7fb3e0" stroke="#14283c" stroke-width="2"/><rect x="50" y="-8" width="300" height="16" fill="#888"/><text x="200" y="-20" class="lbl">Driven ('+N2+'): '+fmt(G.rpm*N1/N2)+' rpm, turned through 90°</text></g>';
+  $("gsvg").innerHTML=s;var ph2=0;running.gears=function(dt){ph2=(ph2+dt*30)%(s1/8);var b=$("bv1");if(b)b.setAttribute("transform","translate("+ph2.toFixed(1)+",0)")};
+ }
+}
+function gearCalc(){
+ var c='',gr=gearRatio(),out=G.rpm/gr;
+ if(G.mode==="compound"){c='Gear ratio = (B ÷ A) × (D ÷ C)<br>= ('+G.n2+' ÷ '+G.n1+') × ('+G.n4+' ÷ '+G.n3+')<br>= '+r2(G.n2/G.n1)+' × '+r2(G.n4/G.n3)+' = <b>'+r2(gr)+' : 1</b><br>Output speed = input ÷ ratio = '+G.rpm+' ÷ '+r2(gr)+' = <b>'+fmt(out)+' rpm</b><br>Direction: A and D turn the <b>same</b> way (two meshes).'}
+ else if(G.mode==="worm"){c='Gear ratio = wheel teeth ÷ worm starts<br>= '+G.n2+' ÷ 1 = <b>'+G.n2+' : 1</b><br>Wheel speed = '+G.rpm+' ÷ '+G.n2+' = <b>'+fmt(out)+' rpm</b><br>The wheel cannot turn the worm: a worm gear <b>locks</b> when the motor stops.'}
+ else{c='Gear ratio = driven teeth ÷ driver teeth<br>= '+G.n2+' ÷ '+G.n1+' = <b>'+r2(gr)+' : 1</b><br>Output speed = input speed ÷ gear ratio<br>= '+G.rpm+' ÷ '+r2(gr)+' = <b>'+fmt(out)+' rpm</b><br>'+(G.mode==="idler"?'The idler ('+G.ni+' teeth) makes the output turn the <b>same way</b> as the driver. It does not change the ratio.':G.mode==="bevel"?'The output turns through 90°.':'Two meshing gears turn in <b>opposite</b> directions.')+(gr>1?'<br>The output is '+r2(gr)+'× slower but '+r2(gr)+'× stronger (more torque).':gr<1?'<br>The output is '+r2(1/gr)+'× faster but weaker.':'')}
+ $("gcalc").innerHTML=c;
+}
+var GCH=[["Make the output turn 3 times slower than the input",function(){return (G.mode==="two"||G.mode==="idler")&&Math.abs(gearRatio()-3)<1e-9}],
+ ["Make the output turn 2 times faster than the input",function(){return (G.mode==="two"||G.mode==="idler")&&Math.abs(gearRatio()-0.5)<1e-9}],
+ ["Make the output turn the same way as the driver, at the same speed",function(){return G.mode==="idler"&&Math.abs(gearRatio()-1)<1e-9}],
+ ["Use a compound train to get a ratio of 12 : 1",function(){return G.mode==="compound"&&Math.abs(gearRatio()-12)<1e-9}],
+ ["Get 50 rpm out of a 1200 rpm motor with a compound train",function(){return G.mode==="compound"&&G.rpm===1200&&Math.abs(G.rpm/gearRatio()-50)<1e-9}],
+ ["Slow a 600 rpm motor to 15 rpm with a worm and wheel",function(){return G.mode==="worm"&&G.rpm===600&&Math.abs(G.rpm/gearRatio()-15)<1e-9}]];
+function challenges(){var fresh=[];
+ GCH.forEach(function(c,i){if(!PG.chal[i]&&c[1]()){PG.chal[i]=1;fresh.push(i)}});if(fresh.length){save();T.toast("✓ Challenge done: "+GCH[fresh[0]][0]);T.record("mech-gears",{score:Object.keys(PG.chal).length,unit:"/"+GCH.length})}
+ $("gchal").innerHTML=GCH.map(function(c,i){return '<button class="'+(PG.chal[i]?"done":"")+'" disabled style="cursor:default">'+c[0]+'</button>'}).join("")}
+function lift(){
+ var kg=+$("gmass").value;$("gmasso").textContent=kg+" kg";
+ var Tm=0.15,gr=G.mode==="bevel"?G.n2/G.n1:gearRatio(),eff=G.mode==="worm"?0.5:0.9,Tout=Tm*gr*eff,need=kg*9.8*0.02,ok=Tout>=need,out=G.rpm/gr,speed=out*2*Math.PI*0.02/60;
+ $("glift").innerHTML='<div class="calc">Motor torque = '+Tm+' N m<br>Output torque ≈ '+Tm+' × '+r2(gr)+(eff<1?' × '+eff+' (friction)':'')+' = <b>'+r2(Tout)+' N m</b><br>Needed to lift '+kg+' kg on a 2 cm drum = '+kg+' × 9.8 × 0.02 = <b>'+r2(need)+' N m</b></div>'+
+  (ok?'<p class="ok-lift">✓ It lifts! The bucket rises at '+r2(speed*100)+' cm per second.</p>':'<p class="no-lift">✗ Too heavy. The motor stalls. Use a bigger gear ratio (slower, stronger output).</p>')}
+
+/* ================= MORE MECHANISMS ================= */
+var XM="belt",X={d1:40,d2:120,cross:false,front:44,rear:16,pin:20,pitch:2,crank:40,rpm:60};
+var XLIST=[["belt","Belt and pulleys"],["chain","Chain and sprockets"],["rack","Rack and pinion"],["crank","Crank and slider"]];
+function more(){
+ $("msub").innerHTML=XLIST.map(function(m){return '<button class="chip" data-m="'+m[0]+'" aria-pressed="'+(XM===m[0])+'">'+m[1]+'</button>'}).join("");
+ [].forEach.call($("msub").children,function(b){b.onclick=function(){XM=b.dataset.m;more()}});
+ var c='';
+ function rng(id,lab,min,max,step,val,unit){return '<div class="slider"><label for="'+id+'">'+lab+'</label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"><output id="'+id+'o">'+val+' '+unit+'</output></div>'}
+ if(XM==="belt")c=rng("xd1","Driver pulley",20,150,10,X.d1,"mm")+rng("xd2","Driven pulley",20,150,10,X.d2,"mm")+'<label class="sw"><input type="checkbox" id="xcross"'+(X.cross?" checked":"")+'> Crossed belt</label>';
+ if(XM==="chain")c=rng("xf","Chainring (front)",24,52,2,X.front,"teeth")+rng("xr","Rear sprocket",11,34,1,X.rear,"teeth");
+ if(XM==="rack")c=rng("xpin","Pinion",10,40,2,X.pin,"teeth")+rng("xpitch","Tooth spacing",1,5,1,X.pitch,"mm");
+ if(XM==="crank")c=rng("xcrank","Crank radius",20,70,5,X.crank,"mm");
+ $("xctl").innerHTML=c;
+ [].forEach.call($("xctl").querySelectorAll("input"),function(e){e.oninput=function(){var k={xd1:"d1",xd2:"d2",xf:"front",xr:"rear",xpin:"pin",xpitch:"pitch",xcrank:"crank",xcross:"cross"}[e.id];X[k]=e.type==="checkbox"?e.checked:+e.value;var o=$(e.id+"o");if(o)o.textContent=e.value+" "+o.textContent.split(" ").slice(1).join(" ");moreDraw()}});
+ moreDraw()}
+var xa=0;
+function moreDraw(){
+ var s=DEFS,c='',note='';
+ if(XM==="belt"){var pr1=X.d1*0.9,pr2=X.d2*0.9,x1=260,x2=640,y=170;
+  if(X.cross)s+='<path d="M'+x1+' '+(y-pr1)+' L'+x2+' '+(y+pr2)+' M'+x1+' '+(y+pr1)+' L'+x2+' '+(y-pr2)+'" class="belt" id="xbelt"/>';
+  else s+='<path d="M'+x1+' '+(y-pr1)+' L'+x2+' '+(y-pr2)+' M'+x1+' '+(y+pr1)+' L'+x2+' '+(y+pr2)+'" class="belt" id="xbelt"/>';
+  s+='<g transform="translate('+x1+','+y+')"><g id="xp1"><circle r="'+pr1+'" fill="#f5c400" stroke="#14283c" stroke-width="3"/><line x1="0" y1="0" x2="0" y2="'+(-pr1+6)+'" stroke="#14283c" stroke-width="4"/></g></g>';
+  s+='<g transform="translate('+x2+','+y+')"><g id="xp2"><circle r="'+pr2+'" fill="#7fb3e0" stroke="#14283c" stroke-width="3"/><line x1="0" y1="0" x2="0" y2="'+(-pr2+6)+'" stroke="#14283c" stroke-width="4"/></g></g>';
+  var vr=X.d2/X.d1,out=X.rpm/vr;
+  s+='<text x="'+x1+'" y="'+(y+pr1+28)+'" text-anchor="middle" class="lbl">Driver '+X.d1+' mm: '+X.rpm+' rpm</text><text x="'+x2+'" y="'+(y+pr2+28)+'" text-anchor="middle" class="lbl">Driven '+X.d2+' mm: '+fmt(out)+' rpm</text>';
+  c='Velocity ratio = driven ÷ driver<br>= '+X.d2+' ÷ '+X.d1+' = <b>'+r2(vr)+' : 1</b><br>Output speed = '+X.rpm+' ÷ '+r2(vr)+' = <b>'+fmt(out)+' rpm</b>';
+  note=X.cross?'A crossed belt makes the pulleys turn in <b>opposite</b> directions.':'An open belt keeps both pulleys turning the <b>same</b> way. Belts can slip, which protects a machine if it jams.';
+  running.more=function(dt){xa+=dt*1.5;var a=$("xp1"),b=$("xp2"),bl=$("xbelt");if(a)a.setAttribute("transform","rotate("+(xa*57.3).toFixed(1)+")");if(b)b.setAttribute("transform","rotate("+((X.cross?-1:1)*xa*57.3*X.d1/X.d2).toFixed(1)+")");if(bl)bl.style.strokeDashoffset=(-xa*pr1).toFixed(1)}}
+ if(XM==="chain"){var ratio=X.front/X.rear,m=2.6,R1=m*X.front/2,R2=m*X.rear/2;
+  s+='<path d="M250 '+(170-R1)+' L620 '+(170-R2)+' M250 '+(170+R1)+' L620 '+(170+R2)+'" stroke="#555" stroke-width="5" stroke-dasharray="5 3" id="xch"/>';
+  s+='<g transform="translate(250,170)"><g id="xs1"><path class="gear" d="'+gearPath(X.front,m)+'" fill="#b8bec5"/><circle r="10" fill="#14283c"/><rect x="-4" y="0" width="8" height="'+(R1+30)+'" fill="#333"/></g></g>';
+  s+='<g transform="translate(620,170)"><g id="xs2"><circle r="105" fill="none" stroke="#222" stroke-width="10"/><path class="gear" d="'+gearPath(X.rear,m)+'" fill="#d6d9dd"/><circle r="6" fill="#14283c"/></g></g>';
+  c='Wheel turns per pedal turn = chainring ÷ sprocket<br>= '+X.front+' ÷ '+X.rear+' = <b>'+r2(ratio)+'</b>';
+  note=ratio>2.5?'A high gear: fast on the flat, hard to pedal uphill.':ratio<1.6?'A low gear: easy for climbing hills, but slow.':'A middle gear.';
+  running.more=function(dt){xa+=dt*1.2;var a=$("xs1"),b=$("xs2"),ch=$("xch");if(a)a.setAttribute("transform","rotate("+(xa*57.3).toFixed(1)+")");if(b)b.setAttribute("transform","rotate("+(xa*57.3*ratio).toFixed(1)+")");if(ch)ch.style.strokeDashoffset=(-xa*R1).toFixed(1)}}
+ if(XM==="rack"){var m2=3,R=m2*X.pin/2,trav=X.pin*X.pitch;
+  s+='<g id="xrack"><rect x="100" y="'+(200+R)+'" width="700" height="26" fill="#c9cdd2" stroke="#14283c" stroke-width="2"/>';
+  for(var i=0;i<70;i++)s+='<path d="M'+(100+i*10)+' '+(200+R)+' l3 -7 h4 l3 7" fill="#c9cdd2" stroke="#14283c" stroke-width="1.5"/>';
+  s+='</g><g transform="translate(450,200)"><g id="xpn"><path class="gear" d="'+gearPath(X.pin,m2)+'" fill="#f5c400"/><circle r="8" fill="#14283c"/><line x1="0" y1="0" x2="0" y2="'+(-R+8)+'" stroke="#14283c" stroke-width="4"/></g></g>';
+  c='Distance the rack moves per turn = teeth × spacing<br>= '+X.pin+' × '+X.pitch+' mm = <b>'+trav+' mm</b><br>3 turns = 3 × '+trav+' = <b>'+3*trav+' mm</b>';
+  note='Rack and pinion changes rotary motion into linear motion. It is used in car steering and stair lifts.';
+  var t=0;running.more=function(dt){t+=dt;var ang=Math.sin(t*0.8)*2.2,a=$("xpn"),rk=$("xrack");if(a)a.setAttribute("transform","rotate("+(ang*57.3).toFixed(1)+")");if(rk)rk.setAttribute("transform","translate("+(-ang*R*0.33).toFixed(1)+",0)")}}
+ if(XM==="crank"){var r=X.crank*1.6,L=200,cx=220,cy=180;
+  s+='<rect x="'+(cx+L-r-30)+'" y="'+(cy-30)+'" width="'+(2*r+L*0.4+90)+'" height="60" fill="none" stroke="#9aa3ab" stroke-width="3"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r+14)+'" fill="#f5c400" stroke="#14283c" stroke-width="3" opacity=".9"/><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="#14283c"/><g id="xcr"></g>';
+  c='Stroke (how far the slider moves) = 2 × crank radius<br>= 2 × '+X.crank+' mm = <b>'+2*X.crank+' mm</b>';
+  note='A crank and slider changes rotary motion into reciprocating motion, or back again: an engine piston turns a crankshaft.';
+  var th=0;running.more=function(dt){th+=dt*2;var px=cx+r*Math.cos(th),py=cy+r*Math.sin(th),sx=px+Math.sqrt(L*L-(py-cy)*(py-cy)),g=$("xcr");
+   if(g)g.innerHTML='<line x1="'+cx+'" y1="'+cy+'" x2="'+px.toFixed(1)+'" y2="'+py.toFixed(1)+'" stroke="#14283c" stroke-width="10" stroke-linecap="round"/><line x1="'+px.toFixed(1)+'" y1="'+py.toFixed(1)+'" x2="'+sx.toFixed(1)+'" y2="'+cy+'" stroke="#7a5020" stroke-width="8" stroke-linecap="round"/><rect x="'+(sx-30).toFixed(1)+'" y="'+(cy-26)+'" width="70" height="52" rx="6" fill="#1d5fd1" stroke="#14283c" stroke-width="3"/><circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="6" fill="#fff"/>'}}
+ $("xsvg").innerHTML=s;$("xcalc").innerHTML=c;$("xnote").innerHTML=note}
+
+/* ================= CAMS ================= */
+var CAMS={pear:{n:"Pear",r:function(p){var c=Math.cos(p);return 50+(c>0?45*Math.pow(c,3):0)}},ecc:{n:"Eccentric (circular)",ecc:true},snail:{n:"Snail (drop)",r:function(p){var q=((p%(2*Math.PI))+2*Math.PI)%(2*Math.PI);return 48+46*q/(2*Math.PI)}},heart:{n:"Heart",r:function(p){var q=((p+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return 48+44*(1-Math.abs(q)/Math.PI)}}};
+var CNOTE={pear:"The pear cam gives a long <b>dwell</b> (the follower stays still) for half a turn, then a rise and fall. Used in engine valves.",ecc:"The eccentric cam is a circle turning off-centre. It gives smooth up and down motion, like a sine wave.",snail:"The snail cam lifts the follower slowly, then lets it <b>drop</b> suddenly. It can only turn <b>one way</b>. Try reversing it!",heart:"The heart cam gives a steady (uniform) rise and fall, like a triangle. Used where the follower must move at a constant speed."};
+var cam={t:"pear",th:0,dir:1,pause:false,hist:[],prog:0};
+function camOutline(t){var pts=[];for(var i=0;i<360;i++){var p=i*Math.PI/180,r;if(t==="ecc"){var e=22,R=60;pts.push([e+R*Math.cos(p),R*Math.sin(p)]);continue}r=CAMS[t].r(p);pts.push([r*Math.cos(p),r*Math.sin(p)])}return pts}
+function camLift(pts,th){var best=-1e9;for(var i=0;i<pts.length;i++){var x=pts[i][0],y=pts[i][1],yy=x*Math.sin(th)+y*Math.cos(th);if(yy>best)best=yy}return best}
+function cams(){
+ $("ctype").innerHTML=Object.keys(CAMS).map(function(k){return '<button class="chip" data-t="'+k+'" aria-pressed="'+(cam.t===k)+'">'+CAMS[k].n+'</button>'}).join("");
+ [].forEach.call($("ctype").children,function(b){b.onclick=function(){cam.t=b.dataset.t;cam.hist=[];cam.th=0;cam.prog=0;cam.dir=cam.t==="snail"?-1:1;cam.jam=false;cams()}});
+ $("cnote").innerHTML=CNOTE[cam.t];
+ var pts=camOutline(cam.t),pstr=pts.map(function(q){return q[0].toFixed(1)+","+(-q[1]).toFixed(1)}).join(" ");
+ $("csvg").innerHTML='<rect x="160" y="50" width="40" height="160" fill="none" stroke="#9aa3ab" stroke-width="3"/><g id="cf"><rect x="168" y="0" width="24" height="150" fill="#c9cdd2" stroke="#14283c" stroke-width="2"/><rect x="140" y="146" width="80" height="12" rx="3" fill="#7a5020"/><text x="180" y="-6" text-anchor="middle" style="font-size:30px">⭐</text></g>'+
+  '<g transform="translate(180,300)"><g id="cc"><polygon points="'+pstr+'" fill="#f5c400" stroke="#14283c" stroke-width="3"/><circle r="7" fill="#14283c"/><line x1="0" y1="0" x2="40" y2="0" stroke="#14283c" stroke-width="3"/></g></g><text x="180" y="400" text-anchor="middle" class="lbl">Cam turns, follower goes up and down</text>';
+ var g='<rect x="40" y="20" width="360" height="160" fill="#fff" stroke="#c9d3db"/><line x1="40" y1="180" x2="400" y2="180" stroke="#14283c" stroke-width="2"/><line x1="40" y1="20" x2="40" y2="180" stroke="#14283c" stroke-width="2"/>'+
+  '<text x="220" y="205" text-anchor="middle" class="lbls">Angle the cam has turned (0° to 360°)</text><text x="14" y="100" class="lbls" transform="rotate(-90 14 100)" text-anchor="middle">Follower height</text><polyline id="cpl" fill="none" stroke="#e0281d" stroke-width="3"/><circle id="cpt" r="5" fill="#e0281d"/>';
+ [90,180,270].forEach(function(a){g+='<line x1="'+(40+a)+'" y1="20" x2="'+(40+a)+'" y2="180" stroke="#eef1f4"/><text x="'+(40+a)+'" y="194" text-anchor="middle" class="lbls">'+a+'°</text>'});
+ $("cgraph").innerHTML=g;
+ var mn=1e9,mx=-1e9;for(var a=0;a<360;a+=2){var l=camLift(pts,a*Math.PI/180);mn=Math.min(mn,l);mx=Math.max(mx,l)}cam.mn=mn;cam.mx=mx;
+ running.cam=function(dt){if(cam.pause||cam.jam)return;
+  if(cam.t==="snail"&&cam.dir>0){var cur=(((Math.PI/2-cam.th)%(2*Math.PI))+2*Math.PI)%(2*Math.PI);if(cur<0.25){cam.jam=true;$("cnote").innerHTML='<b class="badc">Jammed!</b> The follower hit the flat face of the snail cam. A snail cam can only turn one way. Press Reverse to fix it.';return}}
+  cam.th+=dt*1.3*cam.dir;cam.prog+=dt*1.3;var lift=camLift(pts,cam.th);
+  var f=$("cf");if(f)f.setAttribute("transform","translate(0,"+(142-lift).toFixed(1)+")");
+  var cc=$("cc");if(cc)cc.setAttribute("transform","rotate("+(-cam.th*57.3).toFixed(1)+")");
+  var deg=((cam.prog*57.3)%360+360)%360,gy=180-10-(lift-mn)/(mx-mn||1)*140;
+  if(!cam.hist.length||Math.abs(cam.hist[cam.hist.length-1][0]-deg)>200)cam.hist=[];cam.hist.push([deg,gy]);if(cam.hist.length>400)cam.hist.shift();
+  var pl=$("cpl");if(pl)pl.setAttribute("points",cam.hist.map(function(h){return (40+h[0]).toFixed(1)+","+h[1].toFixed(1)}).join(" "));var pt=$("cpt");if(pt){pt.setAttribute("cx",(40+deg).toFixed(1));pt.setAttribute("cy",gy.toFixed(1))}};
+ $("cdir").onclick=function(){cam.dir=-cam.dir;cam.jam=false;cam.hist=[];cam.prog=0;$("cnote").innerHTML=CNOTE[cam.t]};
+ $("cpause").onclick=function(){cam.pause=!cam.pause;this.textContent=cam.pause?"▶ Play":"⏸ Pause"};
+}
+function graphSvg(t){var pts=camOutline(t),mn=1e9,mx=-1e9,ls=[],sg=t==="snail"?-1:1;for(var a=0;a<=360;a+=4){var l=camLift(pts,sg*a*Math.PI/180);ls.push(l);mn=Math.min(mn,l);mx=Math.max(mx,l)}
+ return '<svg viewBox="0 0 200 90" style="width:100%;max-width:220px;background:#fff;border:1px solid #c9d3db;border-radius:4px"><polyline fill="none" stroke="#e0281d" stroke-width="3" points="'+ls.map(function(l,i){return (10+i*180/90).toFixed(1)+","+(80-(l-mn)/(mx-mn||1)*65).toFixed(1)}).join(" ")+'"/><line x1="10" y1="82" x2="190" y2="82" stroke="#14283c"/></svg>'}
+function camSvgSmall(t){var pts=camOutline(t);return '<svg viewBox="-110 -110 220 220" style="width:110px;height:110px"><polygon points="'+pts.map(function(q){return q[0].toFixed(1)+","+(-q[1]).toFixed(1)}).join(" ")+'" fill="#f5c400" stroke="#14283c" stroke-width="4"/><circle r="7" fill="#14283c"/></svg>'}
+var cm=null;
+function camMatch(){var keys=Object.keys(CAMS);cm={t:T.pick(keys)};var askGraph=Math.random()<0.5;
+ $("cmq").textContent=askGraph?"Which graph does this cam make?":"Which cam makes this graph?";
+ $("cmshow").innerHTML=askGraph?camSvgSmall(cm.t):graphSvg(cm.t);
+ $("cmopts").innerHTML=T.shuffle(keys).map(function(k){return '<button class="bin" data-k="'+k+'">'+(askGraph?graphSvg(k):camSvgSmall(k)+'<br>'+CAMS[k].n)+'</button>'}).join("");$("cmfb").innerHTML="";
+ [].forEach.call($("cmopts").children,function(b){b.onclick=function(){var ok=b.dataset.k===cm.t;[].forEach.call($("cmopts").children,function(x){x.disabled=true;if(x.dataset.k===cm.t)x.classList.add("right")});if(!ok)b.classList.add("wrong");
+  if(ok){PG.cams[cm.t]=1;save();if(Object.keys(PG.cams).length===4)T.award("cam-spotter")}
+  $("cmfb").innerHTML=(ok?'<span class="good">✓ Correct: '+CAMS[cm.t].n+'.</span>':'<span class="badc">✗ That was the '+CAMS[cm.t].n.toLowerCase()+' cam.</span>')+' <button class="btn small" id="cmnext">Next</button>';$("cmnext").onclick=camMatch}})}
+
+/* ================= CALCULATIONS ================= */
+var QY=T.ld("tech-mech-qy","all"),qs={right:0,streak:0,cur:null};
+function rp(a){return T.pick(a)}
+var QGEN=[
+ {y:1,t:"Gear ratio",f:function(){var a=rp([10,12,15,20]),k=rp([2,3,4,5]),b=a*k;return {q:"A driver gear with "+a+" teeth turns a driven gear with "+b+" teeth. What is the gear ratio? (Write 3 for 3 : 1.)",a:k,u:": 1",w:"Gear ratio = driven ÷ driver = "+b+" ÷ "+a+" = <b>"+k+" : 1</b>"}}},
+ {y:1,t:"Output speed",f:function(){var a=rp([10,12,20,24]),k=rp([2,3,4,6]),b=a*k,n=rp([60,120,240,300,600]);return {q:"A motor turns a "+a+"-tooth driver gear at "+n+" rpm. It meshes with a "+b+"-tooth gear. How fast does the driven gear turn?",a:n/k,u:"rpm",w:"Gear ratio = "+b+" ÷ "+a+" = "+k+" : 1<br>Output speed = input ÷ ratio = "+n+" ÷ "+k+" = <b>"+fmt(n/k)+" rpm</b>"}}},
+ {y:1,t:"Levers: moments",f:function(){var L=rp([100,200,300,400]),d=rp([0.5,1,1.5]),e=rp([1,2,3]);return {q:"A "+L+" N load is "+d+" m from the fulcrum. What effort is needed "+e+" m from the fulcrum to balance it?",a:L*d/e,u:"N",w:"Clockwise moment = anticlockwise moment<br>Effort × "+e+" = "+L+" × "+d+" = "+L*d+"<br>Effort = "+L*d+" ÷ "+e+" = <b>"+fmt(L*d/e)+" N</b>"}}},
+ {y:2,t:"Input speed",f:function(){var a=rp([10,15,20]),k=rp([2,3,4]),b=a*k,o=rp([20,30,40,50]);return {q:"The output gear ("+b+" teeth) must turn at "+o+" rpm. It is driven by a "+a+"-tooth gear. How fast must the driver turn?",a:o*k,u:"rpm",w:"Ratio = "+b+" ÷ "+a+" = "+k+"<br>Input = output × ratio = "+o+" × "+k+" = <b>"+o*k+" rpm</b>"}}},
+ {y:2,t:"Compound gear ratio",f:function(){var a=rp([10,12]),k1=rp([2,3,4]),c=rp([10,15]),k2=rp([2,3,5]);return {q:"In a compound train, A ("+a+" teeth) drives B ("+a*k1+" teeth). C ("+c+" teeth) is on the same shaft as B and drives D ("+c*k2+" teeth). What is the overall gear ratio?",a:k1*k2,u:": 1",w:"Ratio = (B ÷ A) × (D ÷ C) = ("+a*k1+" ÷ "+a+") × ("+c*k2+" ÷ "+c+") = "+k1+" × "+k2+" = <b>"+k1*k2+" : 1</b>"}}},
+ {y:2,t:"Compound output speed",f:function(){var k1=rp([3,4,5]),k2=rp([2,4,5]),n=rp([600,1200,3000]);return {q:"A motor at "+n+" rpm drives a compound gear train with stages of "+k1+" : 1 and "+k2+" : 1. What is the output speed?",a:n/(k1*k2),u:"rpm",w:"Overall ratio = "+k1+" × "+k2+" = "+k1*k2+" : 1<br>Output = "+n+" ÷ "+k1*k2+" = <b>"+fmt(n/(k1*k2))+" rpm</b>"}}},
+ {y:2,t:"Pulleys",f:function(){var d1=rp([40,50,60]),k=rp([2,3]),d2=d1*k,n=rp([300,600,900]);return {q:"A "+d1+" mm driver pulley turns at "+n+" rpm. The driven pulley is "+d2+" mm. How fast does it turn?",a:n/k,u:"rpm",w:"Velocity ratio = "+d2+" ÷ "+d1+" = "+k+"<br>Output = "+n+" ÷ "+k+" = <b>"+fmt(n/k)+" rpm</b>"}}},
+ {y:2,t:"Mechanical advantage",f:function(){var L=rp([200,300,400,600]),E=L/rp([2,3,4]);return {q:"A lever lifts a "+L+" N load with an effort of "+E+" N. What is its mechanical advantage?",a:L/E,u:"",w:"MA = load ÷ effort = "+L+" ÷ "+E+" = <b>"+fmt(L/E)+"</b>"}}},
+ {y:2,t:"Worm and wheel",f:function(){var N=rp([20,30,40,50,60]),n=rp([600,1200,1500]);return {q:"A single-start worm turns at "+n+" rpm and drives a "+N+"-tooth worm wheel. How fast does the wheel turn?",a:n/N,u:"rpm",w:"Ratio = "+N+" ÷ 1 = "+N+" : 1<br>Wheel speed = "+n+" ÷ "+N+" = <b>"+fmt(n/N)+" rpm</b>"}}},
+ {y:2,t:"Chain and sprocket",f:function(){var f=rp([32,36,42,48]),r=rp([12,16,24]);return {q:"A bike has a "+f+"-tooth chainring and a "+r+"-tooth rear sprocket. How many times does the back wheel turn for one turn of the pedals?",a:f/r,u:"turns",w:"Turns = chainring ÷ sprocket = "+f+" ÷ "+r+" = <b>"+fmt(f/r)+"</b>"}}},
+ {y:2,t:"Rack and pinion",f:function(){var t=rp([12,16,20,24]),p=rp([2,3,5]),n=rp([2,3,4]);return {q:"A "+t+"-tooth pinion turns "+n+" times. The rack teeth are "+p+" mm apart. How far does the rack move?",a:t*p*n,u:"mm",w:"Per turn = "+t+" × "+p+" = "+t*p+" mm<br>"+n+" turns = "+n+" × "+t*p+" = <b>"+t*p*n+" mm</b>"}}},
+ {y:3,t:"Velocity ratio",f:function(){var le=rp([2,3,4]),k=rp([2,4,5]);return {q:"The effort moves "+le+" m while the load moves "+r2(le/k)+" m. What is the velocity ratio?",a:k,u:"",w:"VR = distance moved by effort ÷ distance moved by load = "+le+" ÷ "+r2(le/k)+" = <b>"+k+"</b>"}}}
+];
+function calcInit(){
+ $("cyear").innerHTML=[["1","1st year"],["2","2nd year"],["all","3rd year revision (everything)"]].map(function(o){return '<button class="chip" data-y="'+o[0]+'" aria-pressed="'+(QY===o[0])+'">'+o[1]+'</button>'}).join("");
+ [].forEach.call($("cyear").children,function(b){b.onclick=function(){QY=b.dataset.y;T.sv("tech-mech-qy",QY);calcInit()}});
+ $("qall").textContent=PG.calc;newQ()}
+function newQ(){var pool=QGEN.filter(function(g){return QY==="all"||g.y<=+QY});var g=rp(pool);qs.cur=g.f();qs.cur.t=g.t;
+ $("qtype").textContent=g.t;$("qtxt").textContent=qs.cur.q;$("qunit").textContent=qs.cur.u;$("qin").value="";$("qwork").innerHTML="";$("qchk").disabled=false;$("qnext").textContent="Skip";setTimeout(function(){$("qin").focus()},50)}
+function checkQ(){var v=parseFloat($("qin").value);if(isNaN(v))return;var a=qs.cur.a,ok=Math.abs(v-a)<=Math.max(0.011,Math.abs(a)*0.01);
+ if(ok){qs.right++;qs.streak++;PG.calc++;save();if(PG.calc>=20)T.award("gear-master");T.record("mech-calc",{score:qs.streak,unit:" in a row"})}else qs.streak=0;
+ $("qright").textContent=qs.right;$("qstreak").textContent=qs.streak;$("qall").textContent=PG.calc;
+ $("qwork").innerHTML='<p class="'+(ok?"good":"badc")+'"><b>'+(ok?"✓ Correct!":"✗ Not quite. The answer is "+fmt(a)+" "+qs.cur.u)+'</b></p><div class="calc">'+qs.cur.w+'</div>';$("qchk").disabled=true;$("qnext").textContent="Next question →"}
+
+/* ================= ORNAMENT MAKER ================= */
+var OR={top:"⭐",cam:"pear",gb:48,rpm:3000,th:0};
+function maker(){
+ var c='<div class="slider"><label>Topper</label><div class="chips" id="otop" style="margin:0">'+["⭐","🎄","🦌","⛄","🔔","🎅"].map(function(e){return '<button class="chip" data-e="'+e+'" aria-pressed="'+(OR.top===e)+'">'+e+'</button>'}).join("")+'</div></div>'+
+  '<div class="slider"><label for="ocam">Cam</label><select id="ocam">'+Object.keys(CAMS).map(function(k){return '<option value="'+k+'"'+(OR.cam===k?" selected":"")+'>'+CAMS[k].n+'</option>'}).join("")+'</select></div>'+
+  '<div class="slider"><label for="orpm">Motor speed</label><select id="orpm">'+[1500,3000,6000].map(function(v){return '<option'+(v===OR.rpm?" selected":"")+'>'+v+'</option>'}).join("")+'</select><span class="tag">rpm</span></div>'+
+  '<div class="slider"><label for="ogb">Gearbox</label><select id="ogb">'+[[1,"1 : 1 (no gearbox)"],[10,"10 : 1"],[48,"48 : 1 (like a yellow TT motor)"],[120,"120 : 1"],[300,"300 : 1"]].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===OR.gb?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div><div class="calc" id="ocalc"></div><p id="onote"></p><p class="tag">See the <a href="junior-projects.html">projects page</a> for the Christmas ornament brief.</p>';
+ $("octl").innerHTML=c;
+ [].forEach.call($("otop").children,function(b){b.onclick=function(){OR.top=b.dataset.e;maker()}});
+ $("ocam").onchange=function(){OR.cam=this.value;maker()};$("orpm").onchange=function(){OR.rpm=+this.value;maker()};$("ogb").onchange=function(){OR.gb=+this.value;maker()};
+ var out=OR.rpm/OR.gb,pts=camOutline(OR.cam);
+ $("ocalc").innerHTML='Cam speed = motor ÷ gearbox = '+OR.rpm+' ÷ '+OR.gb+' = <b>'+fmt(out)+' rpm</b><br>The '+OR.top+' moves up and down <b>'+fmt(out)+' times a minute</b>';
+ $("onote").innerHTML=out>120?'<b class="badc">Far too fast!</b> It would just be a blur and could shake apart. Use a bigger gearbox.':out<4?'Very slow and calm. Maybe a bit too slow to notice?':'<b class="good">A good speed for an ornament.</b> A gentle movement is easy to see.';
+ $("osvg").innerHTML='<rect x="0" y="380" width="420" height="80" fill="#8b5a2b"/><rect x="20" y="300" width="110" height="60" rx="8" fill="#f5c400" stroke="#14283c" stroke-width="3"/><text x="75" y="336" text-anchor="middle" class="lblb">MOTOR</text><rect x="130" y="320" width="40" height="20" fill="#888"/>'+
+  '<rect x="170" y="290" width="56" height="80" rx="6" fill="#c9cdd2" stroke="#14283c" stroke-width="2"/><text x="198" y="336" text-anchor="middle" class="lbls">'+OR.gb+':1</text><path d="M226 330 H300 V300" stroke="#888" stroke-width="10" fill="none"/>'+
+  '<rect x="283" y="40" width="34" height="170" fill="none" stroke="#9aa3ab" stroke-width="3"/>'+
+  '<g id="of"><rect x="290" y="70" width="20" height="150" fill="#c9cdd2" stroke="#14283c" stroke-width="2"/><rect x="270" y="214" width="60" height="10" rx="3" fill="#7a5020"/><text x="300" y="70" text-anchor="middle" style="font-size:70px">'+OR.top+'</text></g>'+
+  '<g transform="translate(300,300)"><g id="oc"><polygon points="'+pts.map(function(q){return (q[0]*.7).toFixed(1)+","+(-q[1]*.7).toFixed(1)}).join(" ")+'" fill="#f39a9a" stroke="#14283c" stroke-width="3"/><circle r="6" fill="#14283c"/></g></g>';
+ var mx=-1e9;for(var a=0;a<360;a+=3)mx=Math.max(mx,camLift(pts,a*Math.PI/180));
+ running.maker=function(dt){var w=Math.min(out/60*2*Math.PI,25)*(OR.cam==="snail"?-1:1);OR.th+=dt*w;var l=camLift(pts,OR.th)*.7,f=$("of"),cc=$("oc");if(f)f.setAttribute("transform","translate(0,"+(mx*.7-l).toFixed(1)+")");if(cc)cc.setAttribute("transform","rotate("+(-OR.th*57.3).toFixed(1)+")")};
+}
+
+/* ================= ROUTER ================= */
+var V=["motion","levers","gears","more","cams","calc","maker"],inited={};
+function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="motion";
+ V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ running={};
+ if(id==="motion"&&!inited.motion)motionRound();
+ if(id==="levers"){if(!inited.levers){$("leff").oninput=lever;$("ledist").oninput=lever;$("lnew").onclick=leverNew;$("lcount").textContent=PG.bal;leverNew();lclass()}}
+ if(id==="gears"){$("gmass").oninput=lift;gears()}
+ if(id==="more")more();
+ if(id==="cams"){cams();if(!inited.cams)camMatch()}
+ if(id==="calc"&&!inited.calc){calcInit();$("qchk").onclick=checkQ;$("qnext").onclick=newQ;$("qin").onkeydown=function(e){if(e.key==="Enter"){if(!$("qchk").disabled)checkQ();else newQ()}}}
+ if(id==="maker")maker();
+ inited[id]=1;window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
