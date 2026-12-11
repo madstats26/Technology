@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Materials lab: Junior Cycle</title>
+<meta name="description" content="Learn materials and their properties: sort materials, test mystery samples, pick the right material, name properties, rank materials and play top trumps.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.sw{display:inline-block;width:46px;height:30px;border-radius:5px;border:2px solid #14283c;vertical-align:middle}
+.swbig{width:150px;height:96px;border-radius:10px;border:3px solid #14283c;margin:0 auto;box-shadow:inset 0 -6px 12px rgba(0,0,0,.12)}
+.bins7{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.props{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.prop{border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:4px;padding:10px 12px;background:var(--card)}
+.prop b{font-family:Archivo,sans-serif;font-size:1.02rem}
+.prop p{margin:4px 0 0;font-size:.9rem}
+.prop .ex{color:var(--mute);font-size:.85rem}
+.tests{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:10px 0}
+.tests button{font:700 .9rem Archivo,sans-serif;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:6px;padding:10px 8px;cursor:pointer;text-align:left}
+.tests button[disabled]{opacity:.55;cursor:default}
+.tlog{list-style:none;padding:0;margin:8px 0}
+.tlog li{border:1px solid var(--line);border-radius:4px;padding:8px 10px;margin:6px 0;background:var(--card);font-size:.93rem}
+.tlog li i{display:block;font-style:normal;color:var(--acc);font-size:.84rem;margin-top:2px}
+.mystery{width:150px;height:96px;border-radius:10px;border:3px dashed #14283c;margin:0 auto;display:flex;align-items:center;justify-content:center;font:800 3rem Archivo,sans-serif;color:#14283c;background:repeating-linear-gradient(45deg,#e6eaee 0 10px,#d6dce2 10px 20px)}
+.ladder{list-style:none;padding:0;margin:10px 0;max-width:520px}
+.ladder li{display:flex;gap:10px;align-items:center;border:2px solid var(--ink);border-radius:6px;padding:8px 10px;margin:6px 0;background:var(--card)}
+.ladder li .nm{flex:1;font:700 1rem Archivo,sans-serif}
+.ladder li.ok{border-color:var(--ok);background:rgba(29,122,74,.1)}.ladder li.no{border-color:var(--bad);background:rgba(179,38,30,.08)}
+.ladder button{font:800 1rem Archivo,sans-serif;border:2px solid var(--ink);background:var(--bg);border-radius:4px;width:36px;height:32px;cursor:pointer}
+.tcard{border:3px solid var(--ink);border-radius:12px;background:var(--card);padding:12px;width:240px;box-shadow:5px 5px 0 var(--ink)}
+.tcard h3{margin:6px 0 2px}
+.tcard .cat{display:flex;justify-content:space-between;gap:8px;width:100%;font:600 .9rem "Public Sans",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;padding:6px 8px;margin:4px 0;cursor:pointer;text-align:left}
+.tcard .cat:hover{border-color:var(--acc)}
+.tcard .cat b{font-family:Archivo,sans-serif}
+.tcard .cat.win{border-color:var(--ok);background:rgba(29,122,74,.15)}.tcard .cat.lose{border-color:var(--bad);background:rgba(179,38,30,.1)}
+.tarena{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start}
+.back{width:240px;height:330px;border:3px solid var(--ink);border-radius:12px;background:repeating-linear-gradient(45deg,#14283c 0 12px,#1d3a56 12px 24px);display:flex;align-items:center;justify-content:center;color:#f5c400;font:800 2rem Archivo,sans-serif;box-shadow:5px 5px 0 var(--ink)}
+.cards2{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.mcard{border:2px solid var(--ink);border-radius:8px;background:var(--card);padding:10px}
+.mcard .swf{height:54px;border-radius:6px;border:2px solid #14283c;margin-bottom:6px}
+.bar5{display:flex;align-items:center;gap:6px;font-size:.8rem;margin:2px 0}
+.bar5 span:first-child{flex:0 0 152px;cursor:help;text-decoration:underline dotted}
+.bar5 i{display:inline-block;width:12px;height:9px;border-radius:2px;background:var(--line)}
+.bar5 i.f{background:var(--acc)}
+.scene svg{width:100%;max-width:420px;height:auto;background:#fbfaf6;border:2px solid var(--ink);border-radius:10px}
+.prompt{font-size:1.05rem;margin:8px auto;max-width:560px}
+.mtiles{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px}
+@media (max-width:620px){.mtiles{grid-template-columns:1fr}}
+.tile{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:9px 11px;margin:0 0 7px;cursor:pointer;font-size:.9rem}
+.tile.t{font:700 .98rem Archivo,sans-serif}
+.tile.sel{background:var(--hi);color:#14283c}
+.tile.ok{border-color:var(--ok);background:rgba(29,122,74,.14);opacity:.5}
+.tile.no{border-color:var(--bad)}
+/* scene animations */
+@keyframes hit{0%,100%{transform:rotate(-38deg)}40%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+@keyframes flat{0%,30%{transform:scale(1,1)}45%,80%{transform:scale(1.25,.8)}95%,100%{transform:scale(1.5,.62)}}
+@keyframes crackin{0%,35%{opacity:0}40%,100%{opacity:1}}
+@keyframes partL{0%,55%{transform:translate(0,0) rotate(0)}100%{transform:translate(-18px,40px) rotate(-14deg)}}
+@keyframes partR{0%,55%{transform:translate(0,0) rotate(0)}100%{transform:translate(18px,40px) rotate(12deg)}}
+@keyframes drop{0%{transform:translateY(-60px)}30%,100%{transform:translateY(0)}}
+@keyframes stretch{0%,15%{transform:scaleY(1)}45%,60%{transform:scaleY(1.7)}90%,100%{transform:scaleY(1)}}
+@keyframes wt{0%,15%{transform:translateY(0)}45%,60%{transform:translateY(42px)}90%,100%{transform:translateY(0)}}
+@keyframes press{0%{transform:translateY(-30px)}40%{transform:translateY(0)}60%{transform:translateY(0)}100%{transform:translateY(-30px)}}
+@keyframes squash{0%,35%{transform:scale(1,1)}45%,100%{transform:scale(1.5,.55)}}
+@keyframes draw{0%{transform:scaleX(.15)}100%{transform:scaleX(1)}}
+@keyframes slide{0%{transform:translateX(0)}100%{transform:translateX(150px)}}
+@keyframes groove{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes heatup{0%{stop-color:#9aa3ab}100%{stop-color:#e0281d}}
+@keyframes spark{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes rust{0%{fill:#b8bec5}100%{fill:#b5651d}}
+@keyframes glow{0%,40%{fill:#e6eaee}60%,100%{fill:#ffd400}}
+@keyframes slideIn{0%,20%{transform:translateY(-40px)}45%,100%{transform:translateY(0)}}
+@keyframes pull{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+@keyframes pullR{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes bend{0%,20%{d:path("M40 90 Q130 90 220 90")}60%,100%{d:path("M40 90 Q130 140 220 90")}}
+@keyframes bendS{0%,20%{d:path("M40 60 Q130 60 220 60")}60%,100%{d:path("M40 60 Q130 66 220 60")}}
+@keyframes tilt{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(12deg)}}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(1.5deg)}75%{transform:rotate(-1.5deg)}}
+@keyframes flex{0%,30%{d:path("M30 100 Q130 100 230 100")}50%{d:path("M30 100 Q130 135 230 100")}70%,100%{d:path("M30 100 Q130 100 230 100")}}
+.anim{animation-duration:2.4s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Applied Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="junior.html">Junior Cycle</a><span class="gt">&rsaquo;</span><a href="junior-materials.html">Materials</a><span class="gt">&rsaquo;</span>Lab</p>
+<h1>Materials <span>lab</span></h1>
+<p class="lead">Every material is chosen for its <b>properties</b>. Learn the property words, test materials, and choose the right one for the job.</p>
+<nav class="tabs" aria-label="Materials lab sections">
+<a href="#props">Properties</a><a href="#sort">Sort it</a><a href="#mystery">Mystery material</a><a href="#pick">Pick the material</a><a href="#which">Which property?</a><a href="#ladder">Property ladder</a><a href="#trumps">Top trumps</a><a href="#cards">Material cards</a>
+</nav>
+
+<section class="view" id="props">
+<div class="panel"><h2>The property words</h2><p style="margin-top:0">Learn these. You need them to explain <b>why</b> a material suits a job, in your projects and in the exam.</p><div class="props" id="plist"></div></div>
+<div class="panel"><h2>Property match race</h2><p style="margin-top:0">Tap a property, then tap its meaning. Six pairs against the clock.</p><div class="gamebar"><div class="hud"><span>Time <b id="pmt">0.0</b>s</span><span>Matched <b id="pmc">0</b>/6</span><span id="pmbest"></span></div><button class="btn small" id="pmgo">New race</button></div><div class="mtiles" id="pm"></div><div class="fbk" id="pmfb"></div></div>
+</section>
+
+<section class="view" id="sort"><div class="panel">
+<h2>Sort it</h2><p style="margin-top:0">Which group does each material belong to? Score as many as you can in 60 seconds.</p>
+<div class="gamebar"><div class="hud"><span>Time <b id="st">60</b>s</span><span>Score <b id="ss">0</b></span><span>Streak <b id="sk">0</b></span></div><button class="btn small" id="sgo">Start</button></div>
+<div class="stage"><div id="sitem"><p class="tag">Press Start.</p></div><div class="bins7" id="sbins"></div><div class="fbk" id="sfb"></div></div>
+</div></section>
+
+<section class="view" id="mystery"><div class="panel">
+<h2>Mystery material</h2><p style="margin-top:0">Run tests on the mystery sample. Each test tells you about a property. When you think you know, make your guess. Fewer tests = better detective!</p>
+<div class="two-col"><div class="stage"><div class="mystery">?</div><div class="tests" id="mtests"></div><p><b>What is it?</b></p><div class="bins" id="mopts"></div></div>
+<div><h3 style="margin-top:0">Your test results</h3><ul class="tlog" id="mlog"></ul><div class="fbk" id="mfb"></div></div></div>
+</div></section>
+
+<section class="view" id="pick"><div class="panel">
+<h2>Pick the material</h2><p style="margin-top:0">Choose the best material for the job, then the best reason. Designers must <b>justify</b> their choice of material.</p>
+<div class="gamebar"><div class="hud"><span>Job <b id="ki">1</b>/8</span><span>Points <b id="kp">0</b></span></div></div>
+<div class="stage"><div class="qtitle" id="kjob"></div><div class="bins" id="kopts"></div><div id="kreason"></div><div class="fbk" id="kfb"></div></div>
+</div></section>
+
+<section class="view" id="which"><div class="panel">
+<h2>Which property is it?</h2><p style="margin-top:0">Watch each test, then name the property it shows.</p>
+<div class="gamebar"><div class="hud"><span>Test <b id="wi">1</b>/10</span><span>Score <b id="ws">0</b></span></div></div>
+<div class="stage scene"><div id="wsvg"></div><p class="prompt" id="wq"></p><div class="bins" id="wopts"></div><div class="fbk" id="wfb"></div></div>
+</div></section>
+
+<section class="view" id="ladder"><div class="panel">
+<h2>Property ladder</h2><p style="margin-top:0">Put the materials in order, <b>highest at the top</b>. Use the arrows to move them, then check.</p>
+<div class="chips" id="lprop" role="group" aria-label="Property"></div>
+<p id="ldef" class="tag"></p>
+<ol class="ladder" id="llist"></ol>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn cta" id="lchk">Check my order</button><button class="btn" id="lnew">New set</button></div>
+<div class="fbk" id="lfb"></div>
+</div></section>
+
+<section class="view" id="trumps"><div class="panel">
+<h2>Materials top trumps</h2><p style="margin-top:0">Pick the property on your card that you think will beat the computer's card. Highest wins. Win the most cards in 8 rounds!</p>
+<div class="gamebar"><div class="hud"><span>Round <b id="tr">1</b>/8</span><span>You <b id="tyou">0</b></span><span>Computer <b id="tcpu">0</b></span></div><button class="btn small" id="tgo">New game</button></div>
+<div class="tarena" id="tarena"></div><div class="fbk center" id="tfb"></div>
+</div></section>
+
+<section class="view" id="cards"><div class="panel">
+<h2>Material cards</h2><p style="margin-top:0">Every material in the lab, with its group, uses and properties. Hover over or tap a property name to see what it means.</p>
+<div class="chips" id="cgrp" role="group" aria-label="Group"></div>
+<div class="cards2" id="clist"></div>
+</div></section>
+</div>
+<script src="assets/site.js"></script>
+<script src="data/jc-terms.js"></script>
+<script src="data/materials.js"></script>
+<script>
+(function(){
+"use strict";
+var T=TECH,$=T.$,esc=T.esc,PG=T.ld("tech-mat",{det:0});
+function save(){T.sv("tech-mat",PG)}
+var TERM={};JC_TERMS.forEach(function(t){TERM[t[0]]=t[1]});
+function def(p){return TERM[p]||PROP_EXTRA[p]||""}
+var GK=Object.keys(MAT_GROUPS);
+function mat(n){return MATS.filter(function(m){return m.n===n})[0]}
+var timers=[];function clr(){timers.forEach(clearInterval);timers=[]}
+
+/* ================= PROPERTIES + MATCH RACE ================= */
+function props(){
+ $("plist").innerHTML=PROP_LIST.map(function(p){return '<div class="prop"><b>'+p+'</b><p>'+esc(def(p))+'</p><p class="ex">'+esc(PROP_EXAMPLE[p]||"")+'</p></div>'}).join("");
+ $("pmgo").onclick=race;race()}
+function race(){clr();var set=T.shuffle(PROP_LIST).slice(0,6),defs=T.shuffle(set),pick=null,n=0,pen=0,t0=null,best=T.game("mat-match").best;
+ $("pmbest").innerHTML=best!==undefined?'Best <b>'+best+'</b>s':'';
+ $("pm").innerHTML='<div>'+set.map(function(p){return '<button class="tile t" data-k="'+esc(p)+'">'+p+'</button>'}).join("")+'</div><div>'+defs.map(function(p){return '<button class="tile" data-k="'+esc(p)+'">'+esc(def(p))+'</button>'}).join("")+'</div>';
+ $("pmc").textContent=0;$("pmt").textContent="0.0";$("pmfb").innerHTML="";
+ [].forEach.call($("pm").querySelectorAll(".tile"),function(b){b.onclick=function(){if(b.classList.contains("ok"))return;
+  if(!t0){t0=Date.now();timers.push(setInterval(function(){$("pmt").textContent=((Date.now()-t0)/1000+pen).toFixed(1)},100))}
+  if(!pick||pick.classList.contains("t")===b.classList.contains("t")){if(pick)pick.classList.remove("sel");pick=b;b.classList.add("sel");return}
+  if(pick.dataset.k===b.dataset.k){[pick,b].forEach(function(x){x.classList.remove("sel");x.classList.add("ok")});pick=null;n++;$("pmc").textContent=n;
+   if(n===6){clr();var t=+(((Date.now()-t0)/1000)+pen).toFixed(1),g=T.record("mat-match",{score:t,best:"low",unit:"s"});$("pmt").textContent=t;$("pmfb").innerHTML='<span class="good">✓ Done in '+t+' s'+(g.newBest?' · new best!':'')+'</span>'}}
+  else{var a=pick;pen+=5;[a,b].forEach(function(x){x.classList.add("no","shake")});setTimeout(function(){[a,b].forEach(function(x){x.classList.remove("no","shake","sel")})},450);pick=null}}})}
+
+/* ================= SORT IT ================= */
+function sortInit(){
+ $("sbins").innerHTML=GK.map(function(k){return '<button class="bin" data-k="'+k+'" disabled>'+MAT_GROUPS[k]+'</button>'}).join("");
+ $("sgo").onclick=sortGo}
+function sortGo(){clr();var left=60,score=0,streak=0,best=0,cur=null,missed=[];
+ $("ss").textContent=0;$("sk").textContent=0;$("st").textContent=60;$("sgo").disabled=true;
+ timers.push(setInterval(function(){left--;$("st").textContent=left;if(left<=0)end()},1000));
+ function next(){cur=T.pick(MATS);$("sitem").innerHTML='<div class="swbig pop" style="background:'+cur.sw+'"></div><div class="qtitle">'+cur.n+'</div>';
+  [].forEach.call($("sbins").children,function(b){b.disabled=false;b.classList.remove("right","wrong")})}
+ [].forEach.call($("sbins").children,function(b){b.onclick=function(){if(!cur)return;var ok=b.dataset.k===cur.g;
+  if(ok){score++;streak++;best=Math.max(best,streak);if(streak>=15)T.award("mat-sort");$("sfb").innerHTML='<span class="good">✓ '+cur.n+' is a '+MAT_GROUPS[cur.g].toLowerCase()+'.</span>'}
+  else{streak=0;missed.push(cur);$("sfb").innerHTML='<span class="badc">✗ '+cur.n+' is a '+MAT_GROUPS[cur.g].toLowerCase()+'.</span>'}
+  $("ss").textContent=score;$("sk").textContent=streak;b.classList.add(ok?"right":"wrong");setTimeout(next,ok?250:900)}});
+ function end(){clr();cur=null;$("sgo").disabled=false;$("sgo").textContent="Play again";[].forEach.call($("sbins").children,function(b){b.disabled=true});
+  var g=T.record("mat-sort",{score:score});
+  $("sitem").innerHTML='<div class="big" style="color:var(--acc)">'+score+'</div><p>sorted in 60 seconds · best streak '+best+(g.newBest&&g.plays>1?' · 🎉 new best!':'')+'</p>'+(missed.length?'<p class="tag">Learn: '+missed.slice(-5).map(function(m){return '<b>'+m.n+'</b> ('+MAT_GROUPS[m.g].toLowerCase()+')'}).join(", ")+'</p>':'');$("sfb").innerHTML=""}
+ next()}
+
+/* ================= MYSTERY ================= */
+var MYS=["Mild steel","Aluminium","Copper","Brass","Cast iron","Oak","Pine","MDF","Acrylic","Polypropylene","Melamine","HIPS"];
+var TESTS=[["mag","🧲 Magnet"],["bend","💪 Try to bend a strip"],["heat","🔥 Heat it gently"],["scratch","📌 Scratch with a nail"],["float","💧 Put it in water"],["elec","💡 Circuit tester"],["look","🔍 Look closely"],["tap","🔨 Tap it"]];
+function testResult(m,k){var g=m.g,metal=g==="fe"||g==="nf",wood=g==="hw"||g==="sw",board=g==="mb",tp=g==="tp",ts=g==="ts";
+ switch(k){
+  case "mag":return m.mag?["It sticks to the magnet.","It contains iron: it is a ferrous metal."]:["Nothing happens. It doesn't stick.","It is not a ferrous metal (or not a metal at all)."];
+  case "bend":if(m.n==="Cast iron")return ["It won't bend. Hit hard, it cracks.","Brittleness: it breaks instead of bending."];
+   if(metal)return ["It bends and stays bent without cracking.","Plasticity and malleability: it can be reshaped."];
+   if(m.n==="Polypropylene"||m.n==="HIPS")return ["It bends easily and springs back.","Flexibility and elasticity, and it is tough."];
+   if(m.n==="Acrylic"||ts)return ["It snaps!","Brittleness: it breaks without bending first."];
+   if(board)return ["A thin strip snaps cleanly.","It is not very strong or tough in thin pieces."];
+   return ["It bends a little, then splinters along the grain.","Wood is fairly tough, but splits along the grain."];
+  case "heat":if(tp)return ["It goes soft and floppy. When it cools, it is hard again.","It is a thermoplastic: it can be reheated and reshaped."];
+   if(ts)return ["It doesn't soften. Keep heating and it scorches.","It is a thermosetting plastic: it can't be reshaped."];
+   if(metal)return ["The whole sample gets hot very quickly.","It is a good thermal conductor."];
+   return ["It slowly scorches and smells of burning.","It is a poor thermal conductor (an insulator) and it burns."];
+  case "scratch":return m.h>=5?["The nail barely leaves a mark.","It is very hard."]:m.h>=3?["The nail leaves a light scratch.","It is fairly hard."]:["The nail leaves a deep scratch.","It is soft."];
+  case "float":return m.fl?["It floats.","Its density is low: lower than water."]:["It sinks.","Its density is higher than water."];
+  case "elec":return m.el>=3?["The bulb lights up!","It is a good electrical conductor."]:["The bulb stays off.","It is an electrical insulator."];
+  case "look":var col={"Mild steel":"Dull silver-grey","Aluminium":"Light, shiny silver","Copper":"Shiny orange-brown","Brass":"Shiny yellow-gold","Cast iron":"Dark grey and rough","Oak":"Brown with a strong, open grain","Pine":"Pale yellow with clear grain lines and knots","MDF":"Smooth brown faces and fine fibres at the edge, no grain","Acrylic":"Glossy and see-through","Polypropylene":"Smooth, slightly waxy plastic","Melamine":"Very smooth, glossy, hard surface","HIPS":"Plain white plastic sheet"}[m.n]||"";
+   return [col+".", metal?"Shiny surfaces are typical of metals.":wood?"Grain shows it is natural timber.":board?"No grain: it is a manufactured board.":"A smooth, man-made surface: a plastic."];
+  case "tap":return metal?["It rings with a clear metal sound.","Metals are dense and stiff."]:wood||board?["A dull knock.","Wood and boards absorb the sound."]:["A light, hollow click.","Plastics are light and less stiff."];
+ }}
+var my=null;
+function mystery(){my={m:mat(T.pick(MYS)),used:{},done:false};
+ $("mlog").innerHTML="";$("mfb").innerHTML="";
+ $("mtests").innerHTML=TESTS.map(function(t){return '<button data-k="'+t[0]+'">'+t[1]+'</button>'}).join("");
+ [].forEach.call($("mtests").children,function(b){b.onclick=function(){if(my.done||my.used[b.dataset.k])return;my.used[b.dataset.k]=1;b.disabled=true;var r=testResult(my.m,b.dataset.k);
+  $("mlog").innerHTML+='<li><b>'+b.textContent+'</b>: '+r[0]+'<i>'+r[1]+'</i></li>'}});
+ var opts=T.shuffle([my.m.n].concat(T.shuffle(MYS.filter(function(n){return n!==my.m.n})).slice(0,5)));
+ var box=document.querySelector("#mystery .bins");box.innerHTML=opts.map(function(n){return '<button class="bin" data-n="'+n+'">'+n+'</button>'}).join("");
+ [].forEach.call(box.children,function(b){b.onclick=function(){if(my.done)return;var n=Object.keys(my.used).length;if(!n){$("mfb").innerHTML='<span class="badc">Run at least one test first!</span>';return}
+  my.done=true;var ok=b.dataset.n===my.m.n;[].forEach.call(box.children,function(x){if(x.dataset.n===my.m.n)x.classList.add("right")});if(!ok)b.classList.add("wrong");
+  if(ok){PG.det++;save();if(PG.det>=5)T.award("mat-detective");T.record("mat-mystery",{score:n,best:"low",unit:" tests"})}
+  $("mfb").innerHTML=(ok?'<span class="good">✓ Correct: it was '+my.m.n+'. You used '+n+' test'+(n>1?'s':'')+'.</span>':'<span class="badc">✗ It was '+my.m.n+'.</span>')+'<br><span class="tag">'+my.m.n+' is a '+MAT_GROUPS[my.m.g].toLowerCase()+'. Uses: '+my.m.u+'.</span><br><button class="btn cta small" id="mnext" style="margin-top:8px">New mystery sample</button>';$("mnext").onclick=mystery}})}
+
+/* ================= PICK THE MATERIAL ================= */
+var pk=null;
+function pick(){pk={jobs:T.shuffle(MAT_JOBS).slice(0,8),i:0,pts:0};pickJob()}
+function pickJob(){if(pk.i>=8){var g=T.record("mat-pick",{score:pk.pts,unit:"/16"});$("kjob").innerHTML=pk.pts+' / 16 points';$("kopts").innerHTML="";$("kreason").innerHTML="";$("kfb").innerHTML='<button class="btn cta" id="kagain">Play again</button>';$("kagain").onclick=pick;return}
+ var j=pk.jobs[pk.i];$("ki").textContent=pk.i+1;$("kp").textContent=pk.pts;$("kjob").textContent=j.j;$("kreason").innerHTML="";$("kfb").innerHTML="";
+ $("kopts").innerHTML=T.shuffle(j.o).map(function(n){var m=mat(n);return '<button class="bin" data-n="'+n+'"><span class="sw" style="background:'+m.sw+'"></span><br>'+n+'</button>'}).join("");
+ [].forEach.call($("kopts").children,function(b){b.onclick=function(){var ok=b.dataset.n===j.a;[].forEach.call($("kopts").children,function(x){x.disabled=true;if(x.dataset.n===j.a)x.classList.add("right")});if(!ok)b.classList.add("wrong");if(ok)pk.pts++;$("kp").textContent=pk.pts;
+  $("kreason").innerHTML='<p><b>'+(ok?'✓ Good choice.':'✗ The best choice is '+j.a+'.')+' Now, why is '+j.a.toLowerCase()+' best?</b></p>'+T.shuffle(j.r.map(function(r,i){return [r,i]})).map(function(r){return '<button class="opt" data-i="'+r[1]+'">'+esc(r[0])+'</button>'}).join("");
+  [].forEach.call($("kreason").querySelectorAll(".opt"),function(o){o.onclick=function(){var ok2=o.dataset.i==="0";[].forEach.call($("kreason").querySelectorAll(".opt"),function(x){x.disabled=true;if(x.dataset.i==="0")x.classList.add("right")});if(!ok2)o.classList.add("wrong");if(ok2)pk.pts++;$("kp").textContent=pk.pts;
+   $("kfb").innerHTML=(ok2?'<span class="good">✓ That\'s the reason.</span>':'<span class="badc">✗ The best reason is: '+esc(j.r[0])+'</span>')+' <button class="btn small" id="knext">Next job</button>';$("knext").onclick=function(){pk.i++;pickJob()}}})}})}
+
+/* ================= WHICH PROPERTY ================= */
+var SCN=[
+ {p:"Malleability",q:"The copper block is hammered flat and doesn't crack.",s:'<rect x="70" y="128" width="120" height="30" fill="#555"/><path d="M80 128 L100 112 H160 L180 128Z" fill="#666"/><g class="anim" style="animation-name:flat;transform-origin:130px 112px"><rect x="105" y="88" width="50" height="24" rx="3" fill="#c87533" stroke="#7a3d14" stroke-width="2"/></g><g class="anim" style="animation-name:hit;transform-origin:230px 40px"><rect x="150" y="34" width="84" height="10" rx="3" fill="#8b5a2b"/><rect x="132" y="22" width="28" height="44" rx="4" fill="#9aa3ab" stroke="#555"/></g>'},
+ {p:"Brittleness",q:"The acrylic sheet falls onto the floor and shatters.",s:'<rect x="0" y="150" width="260" height="20" fill="#c9cdd2"/><g class="anim" style="animation-name:drop;animation-iteration-count:infinite"><g class="anim" style="animation-name:partL"><path d="M80 90 H130 L122 150 H80Z" fill="rgba(140,200,255,.6)" stroke="#5b8fb9" stroke-width="2"/></g><g class="anim" style="animation-name:partR"><path d="M130 90 H180 V150 H122Z" fill="rgba(140,200,255,.6)" stroke="#5b8fb9" stroke-width="2"/></g><path class="anim" style="animation-name:crackin" d="M130 90 L124 110 L134 120 L122 150 M126 112 L108 120 M132 122 L150 132" stroke="#14283c" stroke-width="2" fill="none"/></g>'},
+ {p:"Elasticity",q:"The spring stretches under the weight, then goes back to its shape.",s:'<rect x="80" y="10" width="100" height="10" fill="#8b5a2b"/><g class="anim" style="animation-name:stretch;transform-origin:130px 20px"><path d="M130 20 l-14 6 l28 6 l-28 6 l28 6 l-28 6 l28 6 l-28 6 l14 6" fill="none" stroke="#555" stroke-width="3"/></g><g class="anim" style="animation-name:wt"><rect x="112" y="68" width="36" height="30" fill="#1d5fd1"/></g>'},
+ {p:"Plasticity",q:"The plasticine is squashed and stays in its new shape.",s:'<rect x="0" y="150" width="260" height="20" fill="#c9cdd2"/><g class="anim" style="animation-name:squash;transform-origin:130px 150px;animation-fill-mode:forwards"><ellipse cx="130" cy="128" rx="30" ry="22" fill="#e05a8a"/></g><g class="anim" style="animation-name:press"><rect x="80" y="60" width="100" height="14" fill="#8b5a2b"/><rect x="122" y="20" width="16" height="40" fill="#8b5a2b"/></g>'},
+ {p:"Ductility",q:"Copper is pulled through a small hole to make a long, thin wire.",s:'<rect x="40" y="50" width="30" height="80" fill="#555"/><circle cx="55" cy="90" r="4" fill="#fbfaf6"/><rect x="0" y="80" width="42" height="20" fill="#c87533"/><g class="anim" style="animation-name:draw;transform-origin:70px 90px;animation-direction:alternate"><rect x="70" y="88" width="170" height="4" fill="#c87533"/></g><path d="M240 90 l10 -8 v16z" fill="#14283c"/>'},
+ {p:"Hardness",q:"A nail is dragged across pine and steel. It digs into the pine but barely marks the steel.",s:'<rect x="20" y="40" width="220" height="40" fill="#f0d49a" stroke="#b08a4a"/><rect x="20" y="110" width="220" height="40" fill="#9ea5ad" stroke="#555"/><g class="anim" style="animation-name:groove;transform-origin:30px 60px"><rect x="30" y="57" width="200" height="6" fill="#8a6a3a"/></g><g class="anim" style="animation-name:slide"><path d="M30 28 L40 58" stroke="#333" stroke-width="5"/><path d="M30 98 L40 128" stroke="#333" stroke-width="5"/><circle class="anim" style="animation-name:spark;animation-duration:.3s" cx="42" cy="130" r="4" fill="#ffd400"/></g>'},
+ {p:"Toughness",q:"A heavy weight is dropped on the ash plank. It flexes but doesn't break.",s:'<rect x="20" y="100" width="20" height="60" fill="#555"/><rect x="220" y="100" width="20" height="60" fill="#555"/><path class="anim" style="animation-name:flex" d="M30 100 Q130 100 230 100" stroke="#e9d3ab" stroke-width="12" fill="none"/><g class="anim" style="animation-name:slideIn"><rect x="112" y="60" width="36" height="32" fill="#1d5fd1"/><text x="130" y="82" text-anchor="middle" style="font:800 12px Archivo,sans-serif;fill:#fff">10kg</text></g>'},
+ {p:"Thermal conductivity",q:"The pan sits on the flame. Heat travels quickly up the metal handle.",s:'<defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#e0281d"/><stop offset=".5" class="anim" style="animation-name:heatup;animation-direction:alternate" stop-color="#9aa3ab"/><stop offset="1" stop-color="#9aa3ab" class="anim" style="animation-name:heatup;animation-direction:alternate;animation-duration:3.6s"/></linearGradient></defs><path d="M40 70 H150 V110 Q150 125 135 125 H55 Q40 125 40 110Z" fill="#9aa3ab" stroke="#555" stroke-width="2"/><rect x="150" y="78" width="100" height="10" fill="url(#hg)"/><path d="M60 150 q8 -20 16 0 q8 -20 16 0 q8 -20 16 0 q8 -20 16 0" fill="#f07c12"/>'},
+ {p:"Electrical conductivity",q:"A copper strip is placed across the gap. The bulb lights up.",s:'<rect x="20" y="70" width="50" height="30" fill="#1f2c42"/><text x="45" y="90" text-anchor="middle" style="font:800 12px Archivo,sans-serif;fill:#fff">9V</text><path d="M70 85 H110 M150 85 H190 V50 M45 70 V30 H170" stroke="#d0231c" stroke-width="3" fill="none"/><circle cx="190" cy="40" r="14" stroke="#555" stroke-width="2" class="anim" style="animation-name:glow;animation-direction:alternate"/><g class="anim" style="animation-name:slideIn;animation-direction:alternate"><rect x="104" y="80" width="52" height="10" fill="#c87533"/></g>'},
+ {p:"Corrosion resistance",q:"Two nails sit in salty water for weeks. The steel nail rusts; the stainless steel nail stays shiny.",s:'<rect x="40" y="60" width="70" height="90" rx="6" fill="rgba(160,210,255,.35)" stroke="#5b8fb9" stroke-width="2"/><rect x="150" y="60" width="70" height="90" rx="6" fill="rgba(160,210,255,.35)" stroke="#5b8fb9" stroke-width="2"/><rect x="72" y="40" width="6" height="100" class="anim" style="animation-name:rust;animation-direction:alternate;animation-duration:3s" fill="#b8bec5"/><rect x="182" y="40" width="6" height="100" fill="#dfe4e8" stroke="#9aa3ab"/><text x="75" y="166" text-anchor="middle" style="font:700 11px Archivo,sans-serif">steel</text><text x="185" y="166" text-anchor="middle" style="font:700 11px Archivo,sans-serif">stainless</text>'},
+ {p:"Density",q:"Two blocks are exactly the same size. The steel one is much heavier than the pine one.",s:'<path d="M130 150 L120 165 H140Z" fill="#555"/><g class="anim" style="animation-name:tilt;transform-origin:130px 80px;animation-direction:alternate"><rect x="40" y="78" width="180" height="6" fill="#555"/><rect x="50" y="50" width="40" height="28" fill="repeating-linear-gradient(90deg,#f0d49a,#d9b26a)" style="fill:#e9cb8a"/><rect x="170" y="50" width="40" height="28" fill="#8a9199"/></g><line x1="130" y1="80" x2="130" y2="150" stroke="#555" stroke-width="4"/>'},
+ {p:"Tensile strength",q:"The rope is pulled hard from both ends. It doesn't snap.",s:'<rect x="40" y="86" width="180" height="8" fill="#c9a227"/><g class="anim" style="animation-name:pull"><path d="M40 90 H10 M22 78 L10 90 L22 102" stroke="#e0281d" stroke-width="5" fill="none"/></g><g class="anim" style="animation-name:pullR"><path d="M220 90 H250 M238 78 L250 90 L238 102" stroke="#e0281d" stroke-width="5" fill="none"/></g>'},
+ {p:"Compressive strength",q:"A huge weight presses down on the cast iron column. It holds without being crushed.",s:'<rect x="0" y="150" width="260" height="20" fill="#c9cdd2"/><rect x="110" y="70" width="40" height="80" fill="#4d5358"/><g class="anim" style="animation-name:press"><rect x="70" y="40" width="120" height="30" fill="#1d5fd1"/><text x="130" y="60" text-anchor="middle" style="font:800 13px Archivo,sans-serif;fill:#fff">5 tonnes</text></g>'},
+ {p:"Stiffness",q:"The same load is put on a steel beam and a plastic beam. The steel beam hardly bends.",s:'<rect x="30" y="50" width="10" height="20" fill="#555"/><rect x="220" y="50" width="10" height="20" fill="#555"/><path class="anim" style="animation-name:bendS;animation-direction:alternate" d="M40 60 Q130 60 220 60" stroke="#8a9199" stroke-width="8" fill="none"/><rect x="30" y="80" width="10" height="20" fill="#555"/><rect x="220" y="80" width="10" height="20" fill="#555"/><path class="anim" style="animation-name:bend;animation-direction:alternate" d="M40 90 Q130 90 220 90" stroke="#5ec0e8" stroke-width="8" fill="none"/><text x="130" y="40" text-anchor="middle" style="font:700 11px Archivo,sans-serif">steel</text><text x="130" y="160" text-anchor="middle" style="font:700 11px Archivo,sans-serif">plastic</text>'}
+];
+var wr=null;
+function which(){wr={qs:T.shuffle(SCN).slice(0,10),i:0,score:0};whichQ()}
+function whichQ(){if(wr.i>=10){T.record("mat-which",{score:wr.score,unit:"/10"});if(wr.score===10)T.award("prop-pro");$("wsvg").innerHTML='<div class="big" style="color:var(--acc)">'+wr.score+' / 10</div>';$("wq").textContent="";$("wopts").innerHTML="";$("wfb").innerHTML='<button class="btn cta" id="wagain">Play again</button>';$("wagain").onclick=which;return}
+ var s=wr.qs[wr.i];$("wi").textContent=wr.i+1;$("ws").textContent=wr.score;$("wfb").innerHTML="";
+ $("wsvg").innerHTML='<svg viewBox="0 0 260 170" role="img" aria-label="'+esc(s.q)+'">'+s.s+'</svg>';$("wq").textContent=s.q;
+ var others=T.shuffle(SCN.map(function(x){return x.p}).filter(function(p){return p!==s.p})).slice(0,3),opts=T.shuffle(others.concat([s.p]));
+ $("wopts").innerHTML=opts.map(function(p){return '<button class="bin" data-p="'+p+'">'+p+'</button>'}).join("");
+ [].forEach.call($("wopts").children,function(b){b.onclick=function(){var ok=b.dataset.p===s.p;[].forEach.call($("wopts").children,function(x){x.disabled=true;if(x.dataset.p===s.p)x.classList.add("right")});if(!ok)b.classList.add("wrong");if(ok)wr.score++;$("ws").textContent=wr.score;
+  $("wfb").innerHTML=(ok?'<span class="good">✓ '+s.p+'.</span> ':'<span class="badc">✗ It shows '+s.p.toLowerCase()+'.</span> ')+'<span class="tag">'+esc(def(s.p))+'</span> <button class="btn small" id="wnext">Next</button>';$("wnext").onclick=function(){wr.i++;whichQ()}}})}
+
+/* ================= LADDER ================= */
+var LP=[["h","Hardness"],["d","Density"],["t","Toughness"],["st","Strength"],["th","Thermal conductivity"],["c","Cost"],["cr","Corrosion resistance"]],lk="h",lorder=[];
+function ladderInit(){
+ $("lprop").innerHTML=LP.map(function(p){return '<button class="chip" data-k="'+p[0]+'" aria-pressed="'+(p[0]===lk)+'">'+p[1]+'</button>'}).join("");
+ [].forEach.call($("lprop").children,function(b){b.onclick=function(){lk=b.dataset.k;ladderInit()}});
+ var name=LP.filter(function(p){return p[0]===lk})[0][1];$("ldef").textContent=name+": "+def(name);
+ var by={};T.shuffle(MATS).forEach(function(m){if(!by[m[lk]])by[m[lk]]=m});var set=Object.keys(by).map(function(k){return by[k]}).slice(0,5);
+ lorder=T.shuffle(set);ladderDraw();$("lfb").innerHTML="";
+ $("lchk").onclick=ladderCheck;$("lnew").onclick=ladderInit}
+function ladderDraw(res){$("llist").innerHTML=lorder.map(function(m,i){return '<li class="'+(res?(res[i]?"ok":"no"):"")+'"><span class="sw" style="background:'+m.sw+'"></span><span class="nm">'+m.n+'</span><button data-u="'+i+'" aria-label="Move up"'+(i===0?' disabled':'')+'>↑</button><button data-d="'+i+'" aria-label="Move down"'+(i===lorder.length-1?' disabled':'')+'>↓</button></li>'}).join("");
+ [].forEach.call($("llist").querySelectorAll("[data-u]"),function(b){b.onclick=function(){var i=+b.dataset.u,t=lorder[i];lorder[i]=lorder[i-1];lorder[i-1]=t;ladderDraw()}});
+ [].forEach.call($("llist").querySelectorAll("[data-d]"),function(b){b.onclick=function(){var i=+b.dataset.d,t=lorder[i];lorder[i]=lorder[i+1];lorder[i+1]=t;ladderDraw()}})}
+function ladderCheck(){var right=lorder.slice().sort(function(a,b){return b[lk]-a[lk]}),res=lorder.map(function(m,i){return m===right[i]}),ok=res.every(Boolean);ladderDraw(res);
+ if(ok)T.record("mat-ladder",{score:1});
+ var name=LP.filter(function(p){return p[0]===lk})[0][1].toLowerCase();
+ $("lfb").innerHTML=ok?'<span class="good">✓ Perfect order!</span>':'<span class="badc">Not quite.</span> <span class="tag">Highest '+name+' to lowest: '+right.map(function(m){return m.n}).join(" → ")+'</span>'}
+
+/* ================= TOP TRUMPS ================= */
+var CATS=[["st","Strength",1],["h","Hardness",1],["t","Toughness",1],["cr","Corrosion resistance",1],["s","Sustainability",1],["d","Lightness",-1],["c","Cheapness",-1]];
+function val(m,c){return c[2]>0?m[c[0]]:6-m[c[0]]}
+var tg=null;
+function trumps(){var deck=T.shuffle(MATS);tg={you:deck.slice(0,8),cpu:deck.slice(8,16),r:0,ys:0,cs:0,turn:"you"};$("tyou").textContent=0;$("tcpu").textContent=0;tround()}
+function cardHtml(m,clickable,res){return '<div class="tcard"><div class="swf" style="height:60px;border-radius:6px;border:2px solid #14283c;background:'+m.sw+'"></div><h3>'+m.n+'</h3><div class="tag">'+MAT_GROUPS[m.g]+'</div>'+
+ CATS.map(function(c){var cls=res&&res.cat===c[0]?(res.win?" win":" lose"):"";return '<button class="cat'+cls+'" data-c="'+c[0]+'"'+(clickable?'':' disabled')+' title="'+esc(c[1]==="Lightness"?"Low density: "+def("Density"):c[1]==="Cheapness"?def("Cost"):def(c[1]))+'"><span>'+c[1]+'</span><b>'+val(m,c)+'</b></button>'}).join("")+'</div>'}
+function tround(){if(tg.r>=8){var w=tg.ys>tg.cs?"you":tg.cs>tg.ys?"cpu":"draw";if(w==="you")T.award("trumps");T.record("mat-trumps",{score:tg.ys,unit:" cards"});
+  $("tarena").innerHTML='<div class="center"><div class="big" style="color:var(--acc)">'+tg.ys+' – '+tg.cs+'</div><p>'+(w==="you"?"🏆 You win!":w==="cpu"?"The computer wins this time.":"It's a draw!")+'</p></div>';$("tfb").innerHTML='<button class="btn cta" id="tagain">Play again</button>';$("tagain").onclick=trumps;return}
+ $("tr").textContent=tg.r+1;var my=tg.you[tg.r],cp=tg.cpu[tg.r];
+ if(tg.turn==="cpu"){var best=CATS.slice().sort(function(a,b){return val(cp,b)-val(cp,a)})[0];
+  $("tarena").innerHTML=cardHtml(my,false)+'<div class="back">?</div>';$("tfb").innerHTML='The computer won the last round, so it chooses… <b>'+best[1]+'</b>';setTimeout(function(){resolve(best[0])},1300);return}
+ $("tarena").innerHTML=cardHtml(my,true)+'<div class="back">?</div>';$("tfb").innerHTML='Your turn: choose a property on your card.';
+ [].forEach.call($("tarena").querySelectorAll(".cat"),function(b){b.onclick=function(){resolve(b.dataset.c)}});
+ function resolve(ck){var c=CATS.filter(function(x){return x[0]===ck})[0],a=val(my,c),b=val(cp,c),res=a>b?"you":b>a?"cpu":"draw";
+  if(res==="you"){tg.ys++;tg.turn="you"}else if(res==="cpu"){tg.cs++;tg.turn="cpu"}
+  $("tyou").textContent=tg.ys;$("tcpu").textContent=tg.cs;
+  $("tarena").innerHTML=cardHtml(my,false,{cat:ck,win:res==="you"})+cardHtml(cp,false,{cat:ck,win:res==="cpu"});
+  $("tfb").innerHTML='<b>'+c[1]+'</b>: '+my.n+' '+a+' vs '+cp.n+' '+b+'. '+(res==="you"?'<span class="good">You win the round!</span>':res==="cpu"?'<span class="badc">The computer wins the round.</span>':'Draw!')+'<br><span class="tag">'+esc(c[1]==="Lightness"?"Lightness means low density. "+def("Density"):c[1]==="Cheapness"?def("Cost"):def(c[1]))+'</span><br><button class="btn small" id="tnext" style="margin-top:6px">Next round</button>';
+  $("tnext").onclick=function(){tg.r++;tround()}}}
+
+/* ================= CARDS ================= */
+var CG="all";
+function cards(){
+ $("cgrp").innerHTML=[["all","All"]].concat(GK.map(function(k){return [k,MAT_GROUPS[k]]})).map(function(g){return '<button class="chip" data-g="'+g[0]+'" aria-pressed="'+(CG===g[0])+'">'+g[1]+'</button>'}).join("");
+ [].forEach.call($("cgrp").children,function(b){b.onclick=function(){CG=b.dataset.g;cards()}});
+ var rows=[["st","Strength"],["h","Hardness"],["t","Toughness"],["d","Density"],["cr","Corrosion resistance"],["th","Thermal conductivity"],["el","Electrical conductivity"],["s","Sustainability"],["c","Cost"]];
+ $("clist").innerHTML=MATS.filter(function(m){return CG==="all"||m.g===CG}).map(function(m){return '<div class="mcard"><div class="swf" style="background:'+m.sw+'"></div><b style="font-family:Archivo,sans-serif;font-size:1.05rem">'+m.n+'</b> <span class="tag">'+MAT_GROUPS[m.g]+'</span><p style="margin:4px 0 6px;font-size:.85rem">'+m.u+'</p>'+
+  rows.map(function(r){var v=m[r[0]];return '<div class="bar5"><span tabindex="0" data-p="'+r[1]+'" title="'+esc(def(r[1]))+'">'+r[1]+'</span>'+[1,2,3,4,5].map(function(i){return '<i class="'+(i<=v?"f":"")+'"></i>'}).join("")+'</div>'}).join("")+(m.mag?'<div class="tag">🧲 Magnetic</div>':'')+(m.fl?'<div class="tag">💧 Floats</div>':'')+'</div>'}).join("");
+ [].forEach.call($("clist").querySelectorAll("[data-p]"),function(s){s.onclick=function(){T.toast('<b>'+s.dataset.p+'</b>: '+esc(def(s.dataset.p)),"",4500)}})}
+
+/* ================= ROUTER ================= */
+var V=["props","sort","mystery","pick","which","ladder","trumps","cards"],inited={};
+function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="props";clr();
+ V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ if(id==="props")props();if(id==="sort"){sortInit();$("sgo").disabled=false}if(id==="mystery")mystery();if(id==="pick")pick();if(id==="which")which();if(id==="ladder")ladderInit();if(id==="trumps"){$("tgo").onclick=trumps;trumps()}if(id==="cards")cards();
+ inited[id]=1;window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
