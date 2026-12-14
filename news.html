@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Tech in the news · St. Joseph's College Technology</title>
+<meta name="description" content="Real technology news linked to the Leaving Cert and Junior Cycle courses, with a question to think about for each story.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.story{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:14px 16px;margin:12px 0;box-shadow:4px 4px 0 var(--ink)}
+.story.draft{border-style:dashed;box-shadow:none}
+.story .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:700 .78rem Archivo,sans-serif;color:var(--mute)}
+.story .tg{border:1.5px solid var(--line);border-radius:20px;padding:1px 8px}
+.story h2{margin:6px 0 8px;font-size:1.25rem}
+.story .why{border-left:5px solid var(--acc);background:var(--bg);padding:8px 12px;margin:10px 0}
+.story .think{border-left:5px solid var(--hi);background:var(--bg);padding:8px 12px;margin:10px 0}
+.story .src{font-size:.85rem;color:var(--mute)}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.dr{background:var(--bad);color:#fff;font:800 .72rem Archivo,sans-serif;padding:2px 7px;border-radius:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span>Tech in the news</p>
+<h1>Tech in the <span>news</span></h1>
+<p class="lead">Real stories from Ireland and around the world, each linked to what you're studying. Examiners love questions built on current events: reading these is revision.</p>
+<div class="flt" id="flt"></div>
+<div id="list"></div>
+</div>
+<script src="assets/site.js"></script>
+<script src="data/news.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},T=window.TECH,E=T.esc,drafts=/[?&]drafts=1/.test(location.search),f="All";
+var L=NEWS.filter(function(n){return n.status==="published"||(drafts&&n.status==="draft")}).sort(function(a,b){return a.date<b.date?1:-1});
+var tags=["All"];L.forEach(function(n){n.tags.forEach(function(t){if(tags.indexOf(t)<0)tags.push(t)})});
+function draw(){$("flt").innerHTML=tags.length>2?tags.map(function(t){return '<button class="chip" aria-pressed="'+(t===f)+'">'+E(t)+'</button>'}).join(""):"";
+ [].forEach.call($("flt").children,function(b){b.onclick=function(){f=b.textContent;draw()}});
+ var S=L.filter(function(n){return f==="All"||n.tags.indexOf(f)>=0});
+ $("list").innerHTML=(drafts?'<div class="note"><b>Draft preview.</b> Stories marked DRAFT are hidden from students until their status is changed to "published" in data/news.js.</div>':'')+
+  (S.length?S.map(function(n){return '<article class="story'+(n.status==="draft"?" draft":"")+'" id="'+E(n.id)+'"><div class="meta">'+(n.status==="draft"?'<span class="dr">DRAFT</span>':'')+'<span>'+new Date(n.date+"T12:00:00").toLocaleDateString("en-IE",{day:"numeric",month:"long",year:"numeric"})+'</span>'+n.tags.map(function(t){return '<span class="tg">'+E(t)+'</span>'}).join("")+'</div><h2>'+E(n.title)+'</h2><p>'+E(n.text)+'</p><div class="why"><b>Why it matters for Technology:</b> '+E(n.why)+(n.link?' <a href="'+n.link[1]+'">'+E(n.link[0])+' →</a>':'')+'</div><div class="think"><b>Think about it:</b> '+E(n.q)+'</div><p class="src">Sources: '+n.src.map(function(s){return '<a href="'+E(s[1])+'" target="_blank" rel="noopener">'+E(s[0])+'</a>'}).join(" · ")+'</p></article>'}).join(""):'<div class="panel"><p style="margin:0">New stories are on the way. Check back soon.</p></div>')}
+draw();
+})();
+</script>
+</body>
+</html>

@@ -52,3 +52,12 @@ Exam papers and marking schemes are copyright of the State Examinations Commissi
 - `assets/site.css` and `assets/site.js`: shared styles, saved progress, badges and search for the new pages.
 - `tools/build-search.py`: rebuilds `data/search-jc.js` (run it after adding or changing a Junior Cycle page).
 - Progress, scores and photos are saved on each student's device for now. Sign-in with school Microsoft accounts is planned.
+
+## December 2026: TY and Senior Cycle additions
+- `ty.html` + `data/ty.js`: TY Technology, weeks 1–20 (Tinkercad circuits, micro:bit, Onshape, card phone holder, spaghetti tower, paper cantilever, Egg Drop). Ticks and reflections save on the device (`tech-ty`).
+- `senior-options.html` + `data/lc-options.js`: full option notes for Electronics and Control and ICT, with quick checks and every past Section C question.
+- `senior-path.html`: 5th year Learn path (with a space for 5th year projects: add them to `PROJECTS5` at the top of the page script) and 6th year project-to-exam path. Uses `data/lc-yearplan.js`, which `senior-learn.html` now also uses.
+- `senior-ec-lab.html`, `senior-ict-lab.html`, `senior-core-lab.html`: interactive labs.
+- `senior-exam-builder.html`: build a paper from `data/lc-bank.js` (moved out of `senior.html`), timer, self-marking, answer trainer, results.
+- `senior-planner.html`: revision planner and grade/CAO points calculator.
+- `news.html` + `data/news.js`: Tech in the news. Stories with `status:"draft"` only show at `news.html?drafts=1`; change to `"published"` to show students.

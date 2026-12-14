@@ -242,6 +242,14 @@ var LIBRARY={
 "e": "🏫"
 },
 {
+"u": "news.html",
+"t": "Tech in the news",
+"d": "Real technology news linked to the Leaving Cert and Junior Cycle courses, with a question to think about for each story.",
+"k": "Notes",
+"c": "all",
+"e": "📄"
+},
+{
 "u": "resources.html",
 "t": "Resources library and printables",
 "d": "Every page, game, download and past paper on the site in one place, plus printable formula sheets, symbol sheets, key terms, grid paper and posters.",
@@ -250,9 +258,65 @@ var LIBRARY={
 "e": "📚"
 },
 {
+"u": "senior-core-lab.html",
+"t": "Core lab · Leaving Cert Technology",
+"d": "Leaving Cert Technology core areas, hands-on: gear trains and levers, energy and efficiency, a Gantt chart builder for your project, Pareto charts for quality, and choosing materia",
+"k": "Games and labs",
+"c": "senior",
+"e": "📘"
+},
+{
+"u": "senior-ec-lab.html",
+"t": "Electronics and Control lab · Leaving Cert Technology",
+"d": "Interactive Leaving Cert Electronics and Control: sensor circuits with transistor switches, op-amp comparators and amplifiers, capacitor timing and the 555, logic circuits and trut",
+"k": "Games and labs",
+"c": "senior",
+"e": "📘"
+},
+{
+"u": "senior-exam-builder.html",
+"t": "Exam builder and answer trainer · Leaving Cert Technology",
+"d": "Build your own Leaving Cert Technology paper from real past questions (2018 to 2026), sit it against the clock, self-mark it with the marking schemes, and train your Section A answ",
+"k": "Notes",
+"c": "senior",
+"e": "🎓"
+},
+{
+"u": "senior-ict-lab.html",
+"t": "ICT lab · Leaving Cert Technology",
+"d": "Interactive Leaving Cert ICT: binary and hex, file sizes and download times, network devices and topologies, Boolean searching, and cyber security scenarios.",
+"k": "Games and labs",
+"c": "senior",
+"e": "📘"
+},
+{
 "u": "senior-learn.html",
 "t": "Leaving Cert Technology: Learn",
 "d": "Your year plan, notes on every topic, formulas and exam skills for 5th and 6th year.",
+"k": "Notes",
+"c": "senior",
+"e": "📘"
+},
+{
+"u": "senior-options.html",
+"t": "Option notes: Electronics and Control, ICT · Leaving Cert Technology",
+"d": "Full Leaving Cert Technology option notes for Electronics and Control and for ICT, with formulas, worked examples, quick checks and every past Section C question since 2019.",
+"k": "Notes",
+"c": "senior",
+"e": "📘"
+},
+{
+"u": "senior-path.html",
+"t": "My path: 5th and 6th year · Leaving Cert Technology",
+"d": "Step-by-step paths through Leaving Cert Technology: the 5th year Learn path with space for your projects, and the 6th year path from project to exam.",
+"k": "Notes",
+"c": "senior",
+"e": "📘"
+},
+{
+"u": "senior-planner.html",
+"t": "Revision planner and grade calculator · Leaving Cert Technology",
+"d": "Make a week-by-week Leaving Cert Technology revision plan that focuses on your weak topics, and work out your grade and CAO points from your project and written paper marks.",
 "k": "Notes",
 "c": "senior",
 "e": "📘"
