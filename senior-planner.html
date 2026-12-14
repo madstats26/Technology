@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Revision planner and grade calculator · Leaving Cert Technology</title>
+<meta name="description" content="Make a week-by-week Leaving Cert Technology revision plan that focuses on your weak topics, and work out your grade and CAO points from your project and written paper marks.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:8px 0}
+.ctl label{display:flex;flex-direction:column;gap:4px;font:700 .85rem Archivo,sans-serif}
+.ctl select,.ctl input,.fld{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:7px}
+.conf{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin:8px 0}
+.conf .stars{display:flex;gap:3px}.conf .stars button{width:34px;height:34px;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);font:800 .9rem Archivo,sans-serif;cursor:pointer}
+.conf .stars button.on{background:var(--ink);color:var(--bg)}
+.wkp{border:2px solid var(--ink);border-radius:8px;background:var(--card);padding:8px 12px;margin:8px 0}
+.wkp.now{box-shadow:5px 5px 0 var(--hi)}.wkp.past{opacity:.55}
+.wkp h3{margin:0 0 4px;font-size:1rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wkp ul{margin:4px 0 0;padding-left:18px}.wkp li{margin:3px 0}
+.wkp .ev{font:700 .78rem Archivo,sans-serif;background:var(--hi);color:#14283c;padding:1px 6px;border-radius:3px}
+.big{font:800 2.2rem Archivo,sans-serif;color:var(--acc)}
+.gtab td,.gtab th{text-align:center}
+#printArea{display:none}
+@media print{body.printing .wrap,body.printing #toasts{display:none!important}body.printing #printArea{display:block!important;color:#000;font:10pt/1.35 Arial,sans-serif}body.printing{background:#fff!important}#printArea .wkp{border:1px solid #000;page-break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="senior.html">Senior Cycle: Revise</a><span class="gt">&rsaquo;</span>Planner</p>
+<h1>Revision <span>planner</span></h1>
+<p class="lead">Rate how confident you are in each topic and you'll get a week-by-week plan up to your exam, with more time on the topics you need most. Then use the grade calculator to see where you stand.</p>
+<nav class="tabs" aria-label="Sections"><a href="#plan">Revision plan</a><a href="#grade">Grade calculator</a></nav>
+
+<section class="view" id="plan">
+<div class="panel"><h2>1. Your settings</h2>
+<div class="ctl"><label>Your Technology exam date<input type="date" id="pex"></label><label>Revision sessions a week<select id="pses"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Each session<select id="plen"><option value="30">30 minutes</option><option value="45" selected>45 minutes</option><option value="60">1 hour</option></select></label></div>
+<p class="tag">Set the date when the SEC timetable is published. Until then it uses an estimate in early June.</p>
+</div>
+<div class="panel"><h2>2. How confident are you?</h2>
+<p style="margin-top:0">1 = I don't know this at all, 5 = I could teach it. Be honest: the plan gives the low ones more time.</p>
+<div id="conf"></div></div>
+<div class="panel"><h2>3. Your plan</h2>
+<p id="psum" style="margin-top:0"></p>
+<p><button class="btn cta" id="pprint">Print my plan</button></p>
+<div id="pweeks"></div></div>
+</section>
+
+<section class="view" id="grade">
+<div class="panel"><h2>Grade calculator</h2>
+<p style="margin-top:0">Leaving Cert Technology is 50% written paper and 50% project. Enter what you have, or what you expect.</p>
+<div class="ctl"><label>Project (%)<input type="number" id="gp" min="0" max="100" value="75"></label><label>Written paper mark<input type="number" id="gw" min="0" max="160" value="100"></label><label>Paper out of<select id="gwo"><option value="160" selected>160 marks</option><option value="100">100 (a percentage)</option></select></label></div>
+<p>Overall <span class="big" id="gpct">–</span> &nbsp; Grade <span class="big" id="ggr">–</span> &nbsp; CAO points <span class="big" id="gpts">–</span></p>
+<p class="tag">Higher Level points: H1 100, H2 88, H3 77, H4 66, H5 56, H6 46, H7 37, H8 0. Your 6 best subjects count for CAO.</p>
+<h3>What do I need on the written paper?</h3>
+<p style="margin-top:0" id="gneedl"></p>
+<div class="scroll"><table class="gtab"><thead><tr><th>Target</th><th>Overall needed</th><th>Paper % needed</th><th>Out of 160</th></tr></thead><tbody id="gneed"></tbody></table></div>
+<div class="note">Use the <a href="senior-exam-builder.html">exam builder</a> to sit and mark real papers, so your written mark estimate is based on evidence. Your project mark is Mr Madden's estimate until the SEC marks it.</div>
+</div></section>
+<div id="printArea"></div>
+</div>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},T=window.TECH,E=T.esc,K="tech-lcplanner",S=T.ld(K,{});
+/* topic, importance (how often it is examined, 1-3), activities [label, link] */
+var TOP=[["Mechanisms, work and power",3,[["Core lab: mechanisms","senior-core-lab.html#mech"],["Calculations","senior.html#calc"]]],
+ ["Energy, electricity and electronics",3,[["Core lab: energy","senior-core-lab.html#energy"],["Core notes","senior-learn.html#core"]]],
+ ["Materials and production",2,[["Core lab: materials","senior-core-lab.html#materials"],["Core notes","senior-learn.html#core"]]],
+ ["Structures",2,[["Core notes","senior-learn.html#core"],["Formulas","senior-learn.html#formulas"]]],
+ ["Design process and graphics",2,[["Answer trainer","senior-exam-builder.html#trainer"],["Core notes","senior-learn.html#core"]]],
+ ["Project and quality management",1,[["Core lab: Gantt and Pareto","senior-core-lab.html#gantt"],["Core notes","senior-learn.html#core"]]],
+ ["ICT (core) and cyber security",2,[["ICT lab: security","senior-ict-lab.html#security"],["Option notes: ICT","senior-options.html#ict"]]],
+ ["Option: Electronics and Control",3,[["E&C lab","senior-ec-lab.html"],["E&C notes and past questions","senior-options.html#ec"]]],
+ ["Option: ICT",3,[["ICT lab","senior-ict-lab.html"],["ICT notes and past questions","senior-options.html#ict"]]],
+ ["Section A short questions",3,[["Answer trainer","senior-exam-builder.html#trainer"],["Section A quizzes","senior.html#practice"]]]];
+S.conf=S.conf||{};
+function day(s){return new Date(s+"T12:00:00")}
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function confDraw(){$("conf").innerHTML='<div class="conf">'+TOP.map(function(t,i){var c=S.conf[i]||3;return '<span>'+t[0]+'</span><span class="stars">'+[1,2,3,4,5].map(function(n){return '<button data-i="'+i+'" data-n="'+n+'" class="'+(n<=c?"on":"")+'" aria-label="'+t[0]+': '+n+' out of 5">'+n+'</button>'}).join("")+'</span>'}).join("")+'</div>';
+ [].forEach.call($("conf").querySelectorAll("button"),function(b){b.onclick=function(){S.conf[b.dataset.i]=+b.dataset.n;save();confDraw();planDraw()}})}
+function save(){T.sv(K,S)}
+function planDraw(){var ex=S.exam||"2027-06-03",exd=day(ex),now=new Date();now.setHours(12,0,0,0);var mon=new Date(now);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+ var weeks=[],d=new Date(mon);while(d<exd&&weeks.length<60){weeks.push(new Date(d));d.setDate(d.getDate()+7)}
+ if(!weeks.length){$("psum").textContent="That exam date has passed. Set your exam date above.";$("pweeks").innerHTML="";return}
+ var ses=+(S.ses||3),len=+(S.len||45),ev={"2027-03-15":"Project deadline week (Fri 19 March): light revision","2027-02-08":"Mocks (date to be confirmed)"},
+ w=TOP.map(function(t,i){var c=S.conf[i]||3;return {i:i,w:t[1]*(6-c)}}),tot=w.reduce(function(a,x){return a+x.w},0)||1,slots=[],total=0;
+ weeks.forEach(function(wk){var k=ymd(wk);total+=ev[k]?1:ses});
+ /* share sessions by weight, then interleave so a topic doesn't repeat in a row */
+ var bag=[],cw=w.map(function(){return 0});
+ if(tot>0)for(var q=0;q<total;q++){var best=-1;w.forEach(function(x,j){cw[j]+=x.w;if(best<0||cw[j]>cw[best])best=j});cw[best]-=tot;bag.push(w[best].i)}
+ var p=0,h="",finalWeeks=Math.min(4,weeks.length);
+ weeks.forEach(function(wk,wi){var k=ymd(wk),n=ev[k]?1:ses,items=[],last=wi>=weeks.length-finalWeeks;
+  for(var s=0;s<n;s++){if(last&&s===0){items.push('<b>Full paper practice</b> under timed conditions: <a href="senior-exam-builder.html">exam builder</a>');continue}var ti=bag.length?bag[p++%bag.length]:9,t=TOP[ti];items.push('<b>'+t[0]+'</b>: '+t[2].map(function(a){return '<a href="'+a[1]+'">'+a[0]+'</a>'}).join(" · "))}
+  var isNow=now>=wk&&now<new Date(wk.getTime()+7*864e5);
+  h+='<div class="wkp'+(isNow?" now":"")+'"><h3><span>Week of '+wk.toLocaleDateString("en-IE",{day:"numeric",month:"short"})+(isNow?' · <span class="ev">THIS WEEK</span>':'')+'</span>'+(ev[k]?'<span class="ev">'+ev[k]+'</span>':last?'<span class="ev">Final weeks</span>':'')+'</h3><ul>'+items.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div>'});
+ $("pweeks").innerHTML=h;
+ var low=TOP.map(function(t,i){return [t[0],S.conf[i]||3]}).filter(function(x){return x[1]<=2}).map(function(x){return x[0]});
+ $("psum").innerHTML=weeks.length+" weeks to "+exd.toLocaleDateString("en-IE",{weekday:"long",day:"numeric",month:"long"})+": about "+total+" sessions of "+len+" minutes."+(low.length?" Most time goes on: <b>"+low.map(E).join(", ")+"</b>.":" Rate some topics lower to focus the plan.")}
+$("pex").value=S.exam||"";$("pses").value=S.ses||"3";$("plen").value=S.len||"45";
+$("pex").onchange=function(){S.exam=$("pex").value||null;save();planDraw()};$("pses").onchange=function(){S.ses=$("pses").value;save();planDraw()};$("plen").onchange=function(){S.len=$("plen").value;save();planDraw()};
+$("pprint").onclick=function(){$("printArea").innerHTML='<div style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><img src="assets/crest.png" style="height:46px"><div><b style="font-size:13pt">Leaving Cert Technology: my revision plan</b><br>'+$("psum").innerHTML+'</div></div>'+$("pweeks").innerHTML;document.body.classList.add("printing");setTimeout(function(){window.print();document.body.classList.remove("printing")},150)};
+
+/* ===== GRADE ===== */
+var G=[["H1",90,100],["H2",80,88],["H3",70,77],["H4",60,66],["H5",50,56],["H6",40,46],["H7",30,37],["H8",0,0]];
+function gr(p){for(var i=0;i<G.length;i++)if(p>=G[i][1])return G[i];return G[7]}
+function gDraw(){var pj=Math.max(0,Math.min(100,+$("gp").value||0)),out=+$("gwo").value,wr=Math.max(0,Math.min(out,+$("gw").value||0)),wp=wr/out*100,ov=pj/2+wp/2,g=gr(ov);
+ $("gw").max=out;$("gpct").textContent=(Math.round(ov*10)/10)+"%";$("ggr").textContent=g[0];$("gpts").textContent=g[2];
+ S.grade={p:pj,w:wr,o:out};save();
+ $("gneedl").textContent="With a project mark of "+pj+"%, here's the written paper mark you'd need for each grade:";
+ $("gneed").innerHTML=G.slice(0,6).map(function(x){var need=2*x[1]-pj;return '<tr><td><b>'+x[0]+'</b> ('+x[2]+' pts)</td><td>'+x[1]+'%</td><td>'+(need>100?"not possible":need<=0?"already there":Math.ceil(need)+"%")+'</td><td>'+(need>100||need<=0?"–":Math.ceil(need*1.6))+'</td></tr>'}).join("")}
+if(S.grade){$("gp").value=S.grade.p;$("gwo").value=S.grade.o;$("gw").value=S.grade.w}
+["gp","gw","gwo"].forEach(function(k){$(k).oninput=gDraw;$(k).onchange=gDraw});
+
+var V=["plan","grade"];function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="plan";V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll("nav.tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});if(id==="plan"){confDraw();planDraw()}else gDraw()}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
