@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Exam builder and answer trainer · Leaving Cert Technology</title>
+<meta name="description" content="Build your own Leaving Cert Technology paper from real past questions (2018 to 2026), sit it against the clock, self-mark it with the marking schemes, and train your Section A answers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:8px 0}
+.ctl label{display:flex;flex-direction:column;gap:4px;font:700 .85rem Archivo,sans-serif}
+.ctl select,.fld{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:7px}
+.yrs{display:flex;flex-wrap:wrap;gap:6px}.yrs label{display:flex;gap:4px;align-items:center;border:2px solid var(--line);border-radius:4px;padding:4px 8px;font:700 .85rem Archivo,sans-serif;cursor:pointer}
+.qblk{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;margin:10px 0}
+.qblk h3{margin:0 0 6px;font-size:1rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.qblk img{max-width:100%;height:auto;display:block;border:1px solid var(--line);margin:6px 0;background:#fff}
+.qblk pre{white-space:pre-wrap;font:.84rem/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);padding:8px;max-height:460px;overflow:auto}
+.mk{display:flex;gap:6px;align-items:center;font:700 .9rem Archivo,sans-serif}.mk input{width:70px}
+.clock{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);border-radius:0 0 8px 8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:800 1.1rem Archivo,sans-serif}
+.clock .btn{padding:5px 10px}
+.score{font:800 2rem Archivo,sans-serif;color:var(--acc)}
+.cw{display:inline-block;background:var(--hi);color:#14283c;font:800 .9rem Archivo,sans-serif;padding:2px 8px;border-radius:4px}
+.ck{list-style:none;padding:0}.ck li{margin:4px 0}.ck label{display:flex;gap:8px;cursor:pointer}
+#printArea{display:none}
+@media print{body.printing .wrap,body.printing #toasts{display:none!important}body.printing #printArea{display:block!important;color:#000}body.printing{background:#fff!important}#printArea img{max-width:100%;page-break-inside:avoid;margin:0 0 8px}}
+@media (max-width:600px){.clock{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="senior.html">Senior Cycle: Revise</a><span class="gt">&rsaquo;</span>Exam builder</p>
+<h1>Exam <span>builder</span></h1>
+<p class="lead">Real past questions from 2018 to 2026, mixed into a new paper every time. Sit it against the clock, then mark it yourself with the official marking schemes.</p>
+<nav class="tabs" aria-label="Sections"><a href="#build">Build a paper</a><a href="#trainer">Answer trainer</a><a href="#history">My results</a></nav>
+
+<section class="view" id="build">
+<div class="panel" id="setup">
+<h2>Build a paper</h2>
+<div class="ctl">
+<label>Paper<select id="btype"><option value="full">Full paper (current format): 150 min</option><option value="A">Section A only (15 questions, answer 12): 65 min</option><option value="B">Section B only (2 questions): 45 min</option><option value="C">Section C only (1 option): 35 min</option><option value="quick">Quick 6 (6 Section A questions): 30 min</option></select></label>
+<label>Option for Section C<select id="bopt"><option value="2">Electronics and Control</option><option value="3">ICT</option><option value="r">Either (random)</option></select></label>
+<label>Timer<select id="btime"><option value="1">On</option><option value="0">Off</option></select></label>
+</div>
+<p style="margin:6px 0 4px;font:700 .85rem Archivo,sans-serif">Years to use</p><div class="yrs" id="byrs"></div>
+<p><button class="btn cta" id="bgo">Build my paper</button> <span class="tag">Questions are the real exam questions (images from the SEC papers).</span></p>
+</div>
+<div id="paper"></div>
+</section>
+
+<section class="view" id="trainer"><div class="panel">
+<h2>Answer trainer</h2>
+<p style="margin-top:0">Section A is 72 marks: twelve 6-mark questions. Most marks are lost by not answering what was asked. Practise one at a time: read the command word, write your answer, then mark it against the scheme.</p>
+<div class="ctl"><label>Year<select id="tyr"><option value="">Any year</option></select></label></div>
+<div class="qblk" id="tq"></div>
+</div></section>
+
+<section class="view" id="history"><div class="panel">
+<h2>My results</h2><div id="hist"></div>
+<p class="tag">Saved on this device. Sign in on the <a href="account.html">account page</a> to keep them across devices.</p>
+</div></section>
+<div id="printArea"></div>
+</div>
+<script src="assets/site.js"></script>
+<script src="data/lc-bank.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},T=window.TECH,E=T.esc,HK="tech-lcexam",H=T.ld(HK,[]);
+var YEARS=[2026,2025,2024,2023,2022,2021,2020,2019,2018];
+var CN={1:"Applied Control Systems",2:"Electronics and Control",3:"ICT",4:"Manufacturing Systems",5:"Materials Technology"};
+function grade(p){return p>=90?["H1",100]:p>=80?["H2",88]:p>=70?["H3",77]:p>=60?["H4",66]:p>=50?["H5",56]:p>=40?["H6",46]:p>=30?["H7",37]:["H8",0]}
+function imgs(b){return [].concat(b[4])}
+
+/* ===== BUILD ===== */
+$("byrs").innerHTML=YEARS.map(function(y){return '<label><input type="checkbox" value="'+y+'" checked> '+y+'</label>'}).join("");
+var P=null,tick=null;
+function yrs(){return [].map.call($("byrs").querySelectorAll("input:checked"),function(i){return +i.value})}
+function build(){var y=yrs();if(!y.length){T.toast("Pick at least one year");return}var t=$("btype").value,qs=[],pool;
+ function A(n){pool=T.shuffle(BANK.filter(function(b){return b[1]==="A"&&y.indexOf(b[0])>=0}));return pool.slice(0,n).map(function(b){return {b:b,sec:"A",max:6}})}
+ function B(){var q=[];[2,3].forEach(function(n){var p=BANK.filter(function(b){return b[1]==="B"&&b[2]===n&&y.indexOf(b[0])>=0});if(!p.length)p=BANK.filter(function(b){return b[1]==="B"&&y.indexOf(b[0])>=0});if(p.length)q.push({b:T.pick(p),sec:"B",max:24})});return q}
+ function C(){var o=$("bopt").value==="r"?T.pick([2,3]):+$("bopt").value,p=BANK.filter(function(b){return b[1]==="C"&&b[2]===o&&y.indexOf(b[0])>=0});return p.length?[{b:T.pick(p),sec:"C",max:40}]:[]}
+ if(t==="full")qs=A(15).concat(B(),C());if(t==="A")qs=A(15);if(t==="B")qs=B();if(t==="C")qs=C();if(t==="quick")qs=A(6);
+ if(!qs.length){T.toast("No questions for those years. Section B and C start in 2019.");return}
+ var mins={full:150,A:65,B:45,C:35,quick:30}[t],best={full:12,A:12,quick:6}[t];
+ P={type:t,qs:qs,mins:mins,bestA:best||0,start:Date.now(),left:mins*60,run:$("btime").value==="1",stage:"sit"};draw()}
+function draw(){var h="",t=P.type;
+ h+='<div class="clock"><span id="ptime">'+(P.run?fmt(P.left):"Untimed")+'</span><span style="display:flex;gap:6px;flex-wrap:wrap">'+(P.run?'<button class="btn" id="ppause">Pause</button>':'')+'<button class="btn" id="pprint">Print</button><button class="btn cta" id="pmark">'+(P.stage==="sit"?"Finish and mark":"Marking")+'</button></span></div>';
+ if(t==="full"||t==="A")h+='<p class="note">Section A: answer <b>any 12</b> of the 15. When marking, your best 12 count.</p>';
+ var last="";P.qs.forEach(function(q,i){var b=q.b;if(q.sec!==last){h+='<h2 style="margin-top:18px">Section '+q.sec+'</h2>';last=q.sec}
+  h+='<div class="qblk"><h3><span>'+(q.sec==="A"?"Q"+(i+1):q.sec==="C"?"Option: "+CN[b[2]]:"Question "+b[2])+' <span class="tag">('+b[0]+' paper)</span></span><span class="tag">'+q.max+' marks</span></h3>'+imgs(b).map(function(s){return '<img loading="lazy" src="'+s+'" alt="'+b[0]+' Section '+q.sec+' question">'}).join("");
+  if(P.stage==="mark")h+='<details'+(i===0?" open":"")+'><summary><b>Marking scheme</b></summary><pre>'+E(b[5])+'</pre></details><div class="mk">My mark <input type="number" class="fld" min="0" max="'+q.max+'" data-i="'+i+'" value="'+(q.got==null?"":q.got)+'"> / '+q.max+'</div>';
+  h+='</div>'});
+ if(P.stage==="mark")h+='<div class="panel" id="ptot"></div>';
+ $("paper").innerHTML=h;$("setup").hidden=true;
+ $("pmark").onclick=function(){if(P.stage==="sit"){P.stage="mark";P.run=false;if(tick)clearInterval(tick);P.used=Math.round((Date.now()-P.start)/60000);draw();window.scrollTo(0,$("paper").offsetTop)}};
+ $("pprint").onclick=function(){$("printArea").innerHTML='<div style="display:flex;gap:12px;align-items:center;font:12pt Arial;margin-bottom:10px"><img src="assets/crest.png" style="height:48px;max-width:none"><div><b>Leaving Cert Technology: practice paper</b><br>Built from past SEC questions · '+P.mins+' minutes</div></div>'+P.qs.map(function(q){return imgs(q.b).map(function(s){return '<img src="'+s+'">'}).join("")}).join("");document.body.classList.add("printing");setTimeout(function(){window.print();document.body.classList.remove("printing")},400)};
+ if($("ppause"))$("ppause").onclick=function(){P.paused=!P.paused;$("ppause").textContent=P.paused?"Resume":"Pause"};
+ if(P.stage==="sit"&&P.run){if(tick)clearInterval(tick);tick=setInterval(function(){if(P.paused)return;P.left--;var el=$("ptime");if(el){el.textContent=fmt(P.left);if(P.left===600)T.toast("10 minutes left");if(P.left<=0){clearInterval(tick);T.toast("Time's up: finish your sentence, then mark it.");el.textContent="Time's up"}}},1000)}
+ if(P.stage==="mark"){[].forEach.call($("paper").querySelectorAll(".mk input"),function(inp){inp.oninput=function(){var q=P.qs[+inp.dataset.i];q.got=inp.value===""?null:Math.max(0,Math.min(q.max,+inp.value));tot()}});tot()}}
+function fmt(s){if(s<0)s=0;var m=Math.floor(s/60);return (m>=60?Math.floor(m/60)+":"+String(m%60).padStart(2,"0"):m)+":"+String(s%60).padStart(2,"0")}
+function tot(){var a=P.qs.filter(function(q){return q.sec==="A"}),rest=P.qs.filter(function(q){return q.sec!=="A"}),aG=a.map(function(q){return q.got||0}).sort(function(x,y){return y-x}).slice(0,P.bestA||a.length),
+ got=aG.reduce(function(s,v){return s+v},0)+rest.reduce(function(s,q){return s+(q.got||0)},0),max=(P.bestA?P.bestA*6:0)+rest.reduce(function(s,q){return s+q.max},0),pct=max?got/max*100:0,g=grade(pct),missing=P.qs.filter(function(q){return q.got==null}).length;
+ $("ptot").innerHTML='<h2>Your mark</h2><p class="score">'+got+' / '+max+' · '+Math.round(pct)+'% · '+g[0]+'</p><p class="tag">'+(P.bestA&&a.length>P.bestA?"Your best "+P.bestA+" Section A answers count. ":"")+(missing?missing+" question"+(missing>1?"s":"")+" still to mark. ":"")+'Time used: '+(P.used||0)+' of '+P.mins+' minutes. This is the written paper only; your project is the other 50%.</p><p><button class="btn cta" id="psave">Save this result</button> <button class="btn" id="pnew">Build another paper</button></p>';
+ $("psave").onclick=function(){H.unshift({d:T.today(),t:P.type,got:got,max:max,pct:Math.round(pct),g:g[0],min:P.used||0,qs:P.qs.map(function(q){return [q.b[0],q.sec,q.b[2],q.got,q.max]})});T.sv(HK,H.slice(0,50));T.record("lc-exam-built",{score:Math.round(pct)});T.toast("Saved to My results");$("psave").disabled=true};
+ $("pnew").onclick=function(){P=null;$("paper").innerHTML="";$("setup").hidden=false;window.scrollTo(0,0)}}
+$("bgo").onclick=build;
+
+/* ===== TRAINER ===== */
+var CMD=[["outline","Outline","Give the main points briefly: usually one clear sentence per point, as many points as asked for."],["explain","Explain","Give reasons: say how or why, not just what. Use 'because' or 'so that'."],["describe","Describe","Say what it is or how it works, step by step, with features. A labelled sketch can help."],["discuss","Discuss","Look at more than one side or point and develop each one."],["distinguish","Distinguish","Say how two things differ: one point for each, side by side."],["differentiate","Differentiate","Say how two things differ: one point for each, side by side."],["compare","Compare","Give similarities and differences."],["calculate","Calculate","Formula, substitution, answer, unit. Show every step for method marks."],["sketch","Sketch","A clear, large, labelled sketch. Annotations earn marks."],["identify","Identify","A short, specific answer: name it."],["state","State","A short answer: no explanation needed."],["name","Name","A short answer: no explanation needed."],["suggest","Suggest","Put forward a sensible idea with a reason, linked to the situation."],["justify","Justify","Give reasons for the choice, tied to the context."],["evaluate","Evaluate","Weigh up strengths and weaknesses and reach a judgement."],["list","List","Short points, no explanation needed."],["determine","Determine","Work it out (often a calculation) and show your working."]];
+function cmdOf(t){var low=t.toLowerCase(),best=null,bi=1e9;CMD.forEach(function(c){var i=low.search(new RegExp("\\b"+c[0]+"\\b"));if(i>=0&&i<bi){bi=i;best=c}});return best}
+function split(t){var m=t.match(/\((\d+)\s*\+\s*(\d+)(?:\s*\+\s*(\d+))?\s*marks?\)/i);return m?m.slice(1).filter(Boolean).map(Number):null}
+var TY=T.ld("tech-lctrain",{n:0,tot:0,got:0});
+YEARS.forEach(function(y){var o=document.createElement("option");o.value=y;o.textContent=y;$("tyr").appendChild(o)});
+function trainNew(){var y=+$("tyr").value,p=BANK.filter(function(b){return b[1]==="A"&&(!y||b[0]===y)}),b=T.pick(p),c=cmdOf(b[5]),sp=split(b[5]);
+ var h='<h3><span>'+b[0]+' Section A, Question '+b[2]+'</span><span class="tag">6 marks</span></h3>'+imgs(b).map(function(s){return '<img src="'+s+'" alt="'+b[0]+' Section A question '+b[2]+'">'}).join("");
+ h+='<div class="note">'+(c?'<span class="cw">'+c[1]+'</span> '+c[2]:'Read the question twice and underline the command word.')+(sp?'<br><b>Marks:</b> '+sp.join(" + ")+'. That means about <b>'+sp.length+' separate points</b>'+(sp.length===2?' (for example two advantages, or a point and an explanation)':'')+'.':'')+'</div>';
+ h+='<label class="tag" for="tans" style="display:block;margin-top:8px">Your answer</label><textarea class="fld" id="tans" rows="5" style="width:100%" placeholder="Write it as you would in the exam. Use the product or situation in the question."></textarea>';
+ h+='<p><button class="btn cta" id="treveal">Show the marking scheme</button> <button class="btn" id="tskip">Different question</button></p><div id="tscheme" hidden></div>';
+ $("tq").innerHTML=h;$("tskip").onclick=trainNew;
+ $("treveal").onclick=function(){var ans=$("tans").value.trim();
+  $("tscheme").hidden=false;$("treveal").hidden=true;
+  $("tscheme").innerHTML='<pre>'+E(b[5])+'</pre><p class="sub" style="font:700 .8rem Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)">Check your answer</p><ul class="ck"><li><label><input type="checkbox"> I answered the command word ('+(c?c[1].toLowerCase():"what was asked")+')</label></li><li><label><input type="checkbox"> I gave '+(sp?sp.length:"enough")+' separate, different points</label></li><li><label><input type="checkbox"> Each point is linked to the product or situation in the question</label></li><li><label><input type="checkbox"> My points match ideas in the marking scheme</label></li></ul>'+
+   (ans?'':'<p class="tag">You didn\'t write anything. Try writing your answer before you look next time: it\'s how the learning sticks.</p>')+
+   '<div class="mk">My mark <input type="number" class="fld" id="tmk" min="0" max="6"> / 6 <button class="btn cta" id="tsave">Save and next</button></div>';
+  $("tsave").onclick=function(){var m=+$("tmk").value;if($("tmk").value===""||m<0||m>6){$("tmk").focus();return}TY.n++;TY.got+=m;TY.tot+=6;T.sv("tech-lctrain",TY);T.record("lc-trainer",{score:m});trainNew();T.toast("Saved. Average so far: "+(TY.got/TY.n).toFixed(1)+" / 6")}}}
+$("tyr").onchange=trainNew;
+
+/* ===== HISTORY ===== */
+function hist(){var nm={full:"Full paper",A:"Section A",B:"Section B",C:"Section C",quick:"Quick 6"};
+ var h=TY.n?'<p><b>Answer trainer:</b> '+TY.n+' question'+(TY.n===1?'':'s')+', average <b>'+(TY.got/TY.n).toFixed(1)+' / 6</b>.</p>':'<p class="tag">No answer trainer questions yet.</p>';
+ h+=H.length?'<div class="scroll"><table><tr><th>Date</th><th>Paper</th><th>Mark</th><th>%</th><th>Grade</th><th>Time</th><th></th></tr>'+H.map(function(r,i){return '<tr><td>'+r.d+'</td><td>'+nm[r.t]+'</td><td>'+r.got+' / '+r.max+'</td><td>'+r.pct+'%</td><td><b>'+r.g+'</b></td><td>'+r.min+' min</td><td><button class="btn" style="padding:3px 8px" data-del="'+i+'" aria-label="Delete">✕</button></td></tr>'}).join("")+'</table></div>':'<p class="tag">No papers saved yet. Build one and mark it.</p>';
+ if(H.length>1){var pts=H.slice(0,12).reverse(),w=520,s='<svg viewBox="0 0 '+w+' 160" style="width:100%;max-width:560px;color:var(--ink)"><path d="M30 10V140H510" stroke="currentColor" fill="none"/>';
+  [40,70,90].forEach(function(p){s+='<line x1="30" y1="'+(140-p*1.3)+'" x2="510" y2="'+(140-p*1.3)+'" stroke="var(--line)" stroke-dasharray="3 3"/><text x="2" y="'+(144-p*1.3)+'" font-size="10" fill="currentColor">'+p+'%</text>'});
+  s+='<path d="'+pts.map(function(r,i){return (i?"L":"M")+(30+i*(470/Math.max(1,pts.length-1)))+" "+(140-r.pct*1.3)}).join("")+'" stroke="var(--acc)" stroke-width="3" fill="none"/>'+pts.map(function(r,i){return '<circle cx="'+(30+i*(470/Math.max(1,pts.length-1)))+'" cy="'+(140-r.pct*1.3)+'" r="4" fill="var(--acc)"/>'}).join("")+'</svg>';h+=s}
+ $("hist").innerHTML=h;[].forEach.call($("hist").querySelectorAll("[data-del]"),function(b){b.onclick=function(){H.splice(+b.dataset.del,1);T.sv(HK,H);hist()}})}
+
+var V=["build","trainer","history"],inited={};
+function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="build";V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll("nav.tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ if(id==="trainer"&&!inited.t){inited.t=1;trainNew()}if(id==="history")hist()}
+window.addEventListener("hashchange",route);route();
+window.EBTest={cmdOf:cmdOf,split:split};
+})();
+</script>
+</body>
+</html>
