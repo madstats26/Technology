@@ -91,8 +91,11 @@ var sbP=null;
 function sb(){if(sbP)return sbP;sbP=new Promise(function(res,rej){if(window.supabase&&window.supabase.createClient)return res();var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.onload=res;s.onerror=function(){rej(new Error("Couldn't reach the sign-in service. Check the internet connection."))};document.head.appendChild(s)}).then(function(){return window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce"}})});return sbP}
 function q(p){return p.then(function(r){if(r.error)throw new Error(r.error.message);return r.data})}
 var cloud={
- whoami:function(){return sb().then(function(c){return c.auth.getSession().then(function(s){if(!s.data.session)return setMe(null)||{role:null};return q(c.rpc("whoami")).then(function(m){
-   if(!m.role&&s.data.session.user&&s.data.session.user.email)return q(c.rpc("claim_email")).then(setMe);return setMe(m.role?m:null)||m})})})},
+ whoami:function(){return sb().then(function(c){return c.auth.getSession().then(function(s){if(!s.data.session)return setMe(null)||{role:null};
+   /* an expired or rejected sign-in: try to renew it once; if that fails, sign out on this device so the page offers sign-in instead of hanging */
+   var who=function(){return c.rpc("whoami").then(function(r){if(r.error&&/jwt|token/i.test(r.error.message))return c.auth.refreshSession().then(function(rr){if(rr.error||!rr.data||!rr.data.session)throw {expired:true};return q(c.rpc("whoami"))});if(r.error)throw new Error(r.error.message);return r.data})};
+   return who().then(function(m){
+   if(!m.role&&s.data.session.user&&s.data.session.user.email)return q(c.rpc("claim_email")).then(setMe);return setMe(m.role?m:null)||m}).catch(function(e){if(e&&e.expired)return c.auth.signOut({scope:"local"}).catch(function(){}).then(function(){setMe(null);if(T.toast)T.toast("Your sign-in had expired. Please sign in again.");return {role:null}});throw e})})})},
  signInMicrosoft:function(){sessionStorage.setItem("tech-cloud-new","1");return sb().then(function(c){return q(c.auth.signInWithOAuth({provider:"azure",options:{scopes:"email openid profile",redirectTo:location.href.split("#")[0].split("?")[0]}}))})},
  signInPassword:function(email,pw){return sb().then(function(c){return c.auth.signInWithPassword({email:email,password:pw}).then(function(r){if(r.error)throw new Error(/invalid/i.test(r.error.message)?"That email and password don't match. If you haven't set a password yet, use the email link first.":r.error.message);return cloud.whoami()})})},
  setPassword:function(pw){return sb().then(function(c){return q(c.auth.updateUser({password:pw}))})},
