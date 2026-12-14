@@ -30,7 +30,7 @@ function apply(remote){if(!remote||!remote.data)return false;var st=lget("tech-c
  lset("tech-cloud-stamps",st);return changed}
 
 /* ======================= DEMO BACK END ======================= */
-var D={db:function(){return lget("tech-demo-db",{classes:[],students:[],progress:{},tasks:[],done:[],results:[]})},put:function(db){lset("tech-demo-db",db)},
+var D={db:function(){var d=lget("tech-demo-db",{classes:[],students:[],progress:{},tasks:[],done:[],results:[]});d.exams=d.exams||[];d.keys=d.keys||{};d.xres=d.xres||[];return d},put:function(db){lset("tech-demo-db",db)},
  device:function(){var d=localStorage.getItem("tech-demo-device");if(!d){d=uid();T._applying=true;localStorage.setItem("tech-demo-device",d);T._applying=false}return d}};
 function P(v){return Promise.resolve(v)}
 function E(msg){return Promise.reject(new Error(msg))}
@@ -63,6 +63,18 @@ var demo={
  markDone:function(taskId,on){var db=D.db(),m=C.me();if(!m)return E("Sign in first");db.done=db.done.filter(function(d){return !(d.task_id===taskId&&d.student_id===m.student_id)});if(on!==false)db.done.push({task_id:taskId,student_id:m.student_id,done_at:new Date().toISOString()});D.put(db);return P()},
  results:function(classId){return P(D.db().results.filter(function(r){return r.class_id===classId}).reverse())},
  saveBattle:function(classId,title,results){var db=D.db();db.results.push({id:uid(),class_id:classId,title:title,results:results,created_at:new Date().toISOString()});D.put(db);return P()},
+ exams:function(classId){return P(D.db().exams.filter(function(e){return e.class_id===classId}).sort(function(a,b){return (a.due||"9999")<(b.due||"9999")?-1:1}))},
+ examKey:function(id){return P(D.db().keys[id]||[])},
+ saveExam:function(ex,key){var db=D.db(),row;if(ex.id){db.exams.forEach(function(e){if(e.id===ex.id){Object.assign(e,ex);row=e}})}else{row=Object.assign({id:uid(),released:false,created_at:new Date().toISOString()},ex);db.exams.push(row)}if(key)db.keys[row.id]=key;D.put(db);return P(row)},
+ deleteExam:function(id){var db=D.db();db.exams=db.exams.filter(function(e){return e.id!==id});delete db.keys[id];db.xres=db.xres.filter(function(r){return r.exam_id!==id});D.put(db);return P()},
+ examResults:function(ids){return P(D.db().xres.filter(function(r){return ids.indexOf(r.exam_id)>=0}))},
+ setResult:function(examId,studentId,patch){var db=D.db(),r=db.xres.filter(function(x){return x.exam_id===examId&&x.student_id===studentId})[0];if(!r){r={exam_id:examId,student_id:studentId,answers:null,marks:null,score:null,needs_marking:false,submitted_at:null};db.xres.push(r)}Object.assign(r,patch,{updated_at:new Date().toISOString()});D.put(db);return P(r)},
+ clearResult:function(examId,studentId){var db=D.db();db.xres=db.xres.filter(function(x){return !(x.exam_id===examId&&x.student_id===studentId)});D.put(db);return P()},
+ myExams:function(){var db=D.db(),m=C.me();if(!m||m.role!=="student")return P([]);return P(db.exams.filter(function(e){return e.students.indexOf(m.student_id)>=0&&(e.kind==="online"||e.released)}).map(function(e){var r=db.xres.filter(function(x){return x.exam_id===e.id&&x.student_id===m.student_id})[0]||{};
+   return {id:e.id,title:e.title,kind:e.kind,max_marks:e.max_marks,due:e.due,created_at:e.created_at,released:e.released,questions:(e.kind==="online"&&!r.submitted_at)||e.released?e.questions:null,submitted_at:r.submitted_at||null,score:e.released?(r.score===undefined?null:r.score):null,marks:e.released?r.marks||null:null,answers:e.released?r.answers||null:null,key:e.released?db.keys[e.id]||null:null}}))},
+ submitExam:function(id,ans){var db=D.db(),m=C.me();if(!m||m.role!=="student")return E("Sign in first.");var e=db.exams.filter(function(x){return x.id===id&&x.kind==="online"&&x.students.indexOf(m.student_id)>=0})[0];if(!e)return E("That exam was not found.");
+   if(db.xres.some(function(x){return x.exam_id===id&&x.student_id===m.student_id&&x.submitted_at}))return E("You have already handed in this exam.");
+   var mk=C.markExam(e.questions,db.keys[id]||[],ans);db.xres=db.xres.filter(function(x){return !(x.exam_id===id&&x.student_id===m.student_id)});db.xres.push({exam_id:id,student_id:m.student_id,answers:ans,marks:mk.marks,score:mk.score,needs_marking:mk.pending,submitted_at:new Date().toISOString(),updated_at:new Date().toISOString()});D.put(db);return P({submitted:true})},
  channel:function(pin,on){var bc=new BroadcastChannel("tech-battle-"+pin);bc.onmessage=function(e){on(e.data)};return P({send:function(t,p){var m=Object.assign({t:t},p||{});bc.postMessage(m)},close:function(){bc.close()}})}
 };
 
@@ -98,11 +110,37 @@ var cloud={
  markDone:function(taskId,on){var m=C.me();return sb().then(function(c){return on===false?q(c.from("task_done").delete().eq("task_id",taskId).eq("student_id",m.student_id)):q(c.from("task_done").upsert({task_id:taskId,student_id:m.student_id}))})},
  results:function(classId){return sb().then(function(c){return q(c.from("battle_results").select("*").eq("class_id",classId).order("created_at",{ascending:false}).limit(20))})},
  saveBattle:function(classId,title,results){return sb().then(function(c){return q(c.from("battle_results").insert({class_id:classId,title:title,results:results}))})},
+ exams:function(classId){return sb().then(function(c){return q(c.from("exams").select("*").eq("class_id",classId).order("due",{ascending:true,nullsFirst:false}))})},
+ examKey:function(id){return sb().then(function(c){return q(c.from("exam_keys").select("key").eq("exam_id",id).maybeSingle())}).then(function(r){return r?r.key:[]})},
+ saveExam:function(ex,key){return sb().then(function(c){var body=Object.assign({},ex);delete body.id;delete body.created_at;var p=ex.id?q(c.from("exams").update(body).eq("id",ex.id).select().single()):q(c.from("exams").insert(body).select().single());
+   return p.then(function(row){return key?q(c.from("exam_keys").upsert({exam_id:row.id,key:key})).then(function(){return row}):row})})},
+ deleteExam:function(id){return sb().then(function(c){return q(c.from("exams").delete().eq("id",id))})},
+ examResults:function(ids){if(!ids.length)return P([]);return sb().then(function(c){return q(c.from("exam_results").select("*").in("exam_id",ids))})},
+ setResult:function(examId,studentId,patch){return sb().then(function(c){return q(c.from("exam_results").upsert(Object.assign({exam_id:examId,student_id:studentId,updated_at:new Date().toISOString()},patch)).select().single())})},
+ clearResult:function(examId,studentId){return sb().then(function(c){return q(c.from("exam_results").delete().eq("exam_id",examId).eq("student_id",studentId))})},
+ myExams:function(){return sb().then(function(c){return q(c.rpc("my_exams"))}).then(function(r){return r||[]})},
+ submitExam:function(id,ans){return sb().then(function(c){return q(c.rpc("submit_exam",{e:id,ans:ans}))})},
  channel:function(pin,on){return sb().then(function(c){var ch=c.channel("battle-"+pin,{config:{broadcast:{self:false}}});ch.on("broadcast",{event:"m"},function(e){on(e.payload)});return new Promise(function(res){ch.subscribe(function(st){if(st==="SUBSCRIBED")res({send:function(t,p){ch.send({type:"broadcast",event:"m",payload:Object.assign({t:t},p||{})})},close:function(){c.removeChannel(ch)}})})})})}
 };
 var B=CLOUD?cloud:demo;
 Object.keys(demo).forEach(function(k){if(!C[k])C[k]=function(){return (B[k]||demo[k]).apply(null,arguments)}});
 C.teacherDemo=function(){return CLOUD?E("The demo teacher view is only available before the site is connected."):demo.teacherDemo()};
+
+/* ---------- exams: marking (used in demo mode; the database marks real exams the same way) and grades ---------- */
+C.markExam=function(qs,key,ans){var marks=[],score=0,pending=false,norm=function(v){return String(v==null?"":v).trim().replace(/\s+/g," ").toLowerCase()},isNum=function(v){return /^\s*-?\d+(\.\d+)?\s*$/.test(String(v==null?"":v))};
+ (qs||[]).forEach(function(qq,i){var m=+qq.m||1,k=(key||[])[i],a=(ans||[])[i],got=0;
+  if(qq.type==="written"){got=null;pending=true}
+  else if(a===null||a===undefined||!k){got=0}
+  else if(qq.type==="mcq"){if(String(a)===String(k.a))got=m}
+  else if(qq.type==="num"){if(isNum(a)&&isNum(k.a)&&Math.abs(parseFloat(a)-parseFloat(k.a))<=(+k.tol||0)+1e-9)got=m}
+  else if(qq.type==="text"){if((k.a||[]).some(function(t){return norm(t)===norm(a)}))got=m}
+  marks.push(got);score+=got||0});
+ return {marks:marks,score:score,pending:pending}};
+/* Junior Cycle descriptors for 1st-3rd year, Leaving Cert higher level grades for 5th-6th year */
+C.grade=function(pct,year){if(pct===null||pct===undefined||isNaN(pct))return "";var y=String(year).toLowerCase();
+ if(y==="5"||y==="6"){var g=pct>=90?1:pct>=80?2:pct>=70?3:pct>=60?4:pct>=50?5:pct>=40?6:pct>=30?7:8;return "H"+g}
+ if(y==="1"||y==="2"||y==="3")return pct>=90?"Distinction":pct>=75?"Higher Merit":pct>=55?"Merit":pct>=40?"Achieved":pct>=20?"Partially Achieved":"Not Graded";
+ return ""};
 
 /* ---------- signing in on a shared device ---------- */
 C.localHas=function(){var x=collect().data;return Object.keys(x).some(function(k){return k!=="tech-year"&&k!=="tech-cloud-stamps"})};

@@ -23,6 +23,7 @@ Students are under 18, so check with the principal and the school's data protect
 
 1. In the project, open **SQL Editor** and choose **New query**.
 2. Open `supabase/schema.sql` from this repository, copy all of it, paste it in, and press **Run**. You should see "Success".
+3. Do the same with `supabase/exams.sql` (the tables for online and paper exams). If your database was set up before exams were added, just run this one file; it changes nothing else.
 
 ## 3. Turn on class-code sign-in
 
