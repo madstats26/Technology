@@ -21,7 +21,9 @@ try{
   };
 }catch(e){}
 (function(){
-  function add(src, then){ var s = document.createElement("script"); s.src = T.BASE + src; s.onload = then || null; s.onerror = then || null; (document.head || document.documentElement).appendChild(s); }
+  /* version stamp: pages load site.js?v=…, and the same stamp is added to the sign-in scripts so a new version is never served from an old cached copy */
+  var V = ((document.currentScript && document.currentScript.src || "").match(/[?&]v=([^&#]+)/) || [])[1] || "";
+  function add(src, then){ var s = document.createElement("script"); s.src = T.BASE + src + (V ? "?v=" + V : ""); s.onload = then || null; s.onerror = then || null; (document.head || document.documentElement).appendChild(s); }
   if(!/[?&]nocloud/.test(location.search)) add("assets/config.js", function(){ add("assets/cloud.js"); });
 })();
 T.$ = function(id){ return document.getElementById(id); };
