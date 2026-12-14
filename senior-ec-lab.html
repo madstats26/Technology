@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Electronics and Control lab · Leaving Cert Technology</title>
+<meta name="description" content="Interactive Leaving Cert Electronics and Control: sensor circuits with transistor switches, op-amp comparators and amplifiers, capacitor timing and the 555, logic circuits and truth tables, and exam calculations.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:8px 0}
+.ctl label{display:flex;flex-direction:column;gap:4px;font:700 .85rem Archivo,sans-serif}
+.ctl select,.ctl input[type=number],.fld{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:7px}
+.ctl output{font-weight:600;color:var(--acc)}
+.sim svg{width:100%;height:auto;display:block;max-width:620px;margin:0 auto}
+.read{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.read span{border:2px solid var(--line);border-radius:6px;padding:5px 10px;font:700 .9rem Archivo,sans-serif;background:var(--card)}
+.read span b{color:var(--acc)}
+.chal{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+table.tt{width:auto;border-collapse:collapse}table.tt th,table.tt td{border:1px solid var(--line);text-align:center;padding:6px 12px;font:700 1rem Archivo,sans-serif}
+table.tt td.q{cursor:pointer;background:var(--bg);min-width:44px}table.tt td.q:hover{outline:2px solid var(--acc)}
+table.tt td.ok{background:rgba(29,122,74,.2)}table.tt td.no{background:rgba(179,38,30,.18)}
+.blink{width:34px;height:34px;border-radius:50%;background:#511;border:3px solid var(--ink);display:inline-block;vertical-align:middle}.blink.on{background:#ff3b2f;box-shadow:0 0 14px #ff3b2f}
+.method{border-left:5px solid var(--hi);background:var(--bg);padding:8px 12px;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="senior-options.html#ec">Electronics and Control</a><span class="gt">&rsaquo;</span>Lab</p>
+<h1>Electronics and Control <span>lab</span></h1>
+<p class="lead">Change the parts and watch the circuit respond. Every circuit here is one you could be asked to explain, draw or calculate in Section C.</p>
+<nav class="tabs" aria-label="Lab sections"><a href="#divider">Sensor circuits</a><a href="#opamp">Op-amps</a><a href="#timer">Timing and the 555</a><a href="#logic">Logic circuits</a><a href="#calc">Calculations</a></nav>
+
+<section class="view" id="divider"><div class="panel">
+<h2>Sensor and transistor switch</h2>
+<p style="margin-top:0">A potential divider feeds the base of an NPN transistor. When V<sub>out</sub> reaches the switch-on voltage, the transistor turns on and the LED (or a relay) switches.</p>
+<div class="ctl">
+<label>Sensor<select id="dsen"><option value="ldr">LDR (light)</option><option value="th">NTC thermistor (heat)</option></select></label>
+<label>Sensor position<select id="dpos"><option value="bot">Bottom (R2)</option><option value="top">Top (R1)</option></select></label>
+<label>Transistor<select id="dtr"><option value="0.7">Single NPN (0.7 V)</option><option value="1.4">Darlington pair (1.4 V)</option></select></label>
+<label>Variable resistor: <output id="dvo"></output><input type="range" id="dvr" min="0" max="100" value="50"></label>
+<label id="denvl">Light level: <output id="denvo"></output><input type="range" id="denv" min="0" max="100" value="80"></label>
+</div>
+<div class="sim" id="dsvg"></div>
+<div class="read" id="dread"></div>
+<h3>Challenges</h3>
+<p style="margin-top:0">Pick a challenge, set up the circuit, then press Test. It's tested at two conditions.</p>
+<div class="chal" id="dchal"></div><p id="dbrief" style="font-weight:600"></p><button class="btn cta" id="dtest">Test my circuit</button><p class="fbk" id="dfb"></p>
+</div></section>
+
+<section class="view" id="opamp"><div class="panel">
+<h2>Comparator</h2>
+<p style="margin-top:0">A thermistor divider goes to the + input, and a reference set by a potentiometer goes to the − input. If V<sub>+</sub> &gt; V<sub>−</sub>, the output goes high and the fan comes on.</p>
+<div class="ctl"><label>Temperature: <output id="ctv"></output><input type="range" id="ct" min="0" max="60" value="22"></label><label>Reference (−): <output id="crv"></output><input type="range" id="cr" min="0" max="900" value="450"></label></div>
+<div class="sim" id="csvg"></div><p class="fbk" id="cfb"></p>
+</div>
+<div class="panel"><h2>Amplifier</h2>
+<div class="ctl"><label>Type<select id="at"><option value="inv">Inverting</option><option value="non">Non-inverting</option></select></label>
+<label><span>R<sub>f</sub> (kΩ)</span><input type="number" id="arf" value="47" min="1" max="1000"></label><label><span>R<sub>in</sub> or R<sub>1</sub> (kΩ)</span><input type="number" id="ari" value="10" min="1" max="1000"></label>
+<label>Input peak (V)<input type="number" id="avi" value="1" min="0.01" max="10" step="0.1"></label><label>Supply rails (± V)<input type="number" id="avs" value="9" min="3" max="15"></label></div>
+<div class="method" id="awork"></div><div class="sim" id="asvg"></div>
+</div></section>
+
+<section class="view" id="timer"><div class="panel">
+<h2>Capacitor charging</h2>
+<div class="ctl"><label>R (kΩ)<input type="number" id="rr" value="100" min="1" max="1000"></label><label>C (µF)<input type="number" id="rc" value="100" min="1" max="2200"></label><label>Supply (V)<input type="number" id="rv" value="9" min="1" max="15"></label></div>
+<div class="method" id="rwork"></div><div class="sim" id="rsvg"></div>
+</div>
+<div class="panel"><h2>555 timer</h2>
+<div class="tabs" style="margin-top:0"><button id="m0" aria-pressed="true">Astable (flasher)</button><button id="m1" aria-pressed="false">Monostable (timer)</button></div>
+<div class="ctl" id="tctl"></div>
+<div class="method" id="twork"></div>
+<div class="sim" id="tsvg"></div>
+<p id="tled" style="text-align:center"></p>
+</div></section>
+
+<section class="view" id="logic"><div class="panel">
+<h2>Logic circuits</h2>
+<p style="margin-top:0">Work through the circuit gate by gate, then tap each output cell to set it to 0 or 1. Press Check when the column is complete.</p>
+<div class="gamebar"><div class="hud"><span>Circuit <b id="lgn">1</b></span><span>Correct <b id="lgs">0</b></span></div><button class="btn" id="lgnew">New circuit</button></div>
+<div class="sim" id="lgsvg"></div>
+<p style="text-align:center;font:700 1.05rem Archivo,sans-serif" id="lgexp"></p>
+<div class="scroll"><table class="tt" id="lgtt" style="margin:0 auto"></table></div>
+<p style="text-align:center"><button class="btn cta" id="lgchk">Check</button> <button class="btn" id="lghint">Show the working column</button></p><p class="fbk" id="lgfb" style="text-align:center"></p>
+</div>
+<div class="panel"><h2>Which expression?</h2>
+<div class="stage" style="text-align:left"><p class="qtitle" id="lsq" style="font-size:1.05rem"></p><div id="lso"></div><p class="fbk" id="lsf"></p><button class="btn cta" id="lsn" hidden>Next →</button></div>
+</div></section>
+
+<section class="view" id="calc"><div class="panel">
+<h2>Exam calculations</h2>
+<p style="margin-top:0">New numbers every time. Write the formula, substitute, calculate, give the unit. Answers within 2% are accepted.</p>
+<div class="ctl"><label>Topic<select id="xtop"><option value="">Mixed</option></select></label></div>
+<div class="gamebar"><div class="hud"><span>Done <b id="xn">0</b></span><span>Right <b id="xs">0</b></span><span>Streak <b id="xk">0</b></span></div></div>
+<div class="stage" style="text-align:left"><p class="qtitle" id="xq" style="font-size:1.08rem"></p>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input class="fld" id="xa" inputmode="decimal" style="max-width:180px"><b id="xu"></b><button class="btn cta" id="xgo">Check</button><button class="btn" id="xskip">Show me</button></div>
+<div class="method" id="xm" hidden></div><button class="btn" id="xnext" hidden>Next question →</button></div>
+</div></section>
+</div>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},T=window.TECH,E=T.esc;
+function fmtR(r){return r>=1e6?(r/1e6).toPrecision(3)+" MΩ":r>=1e3?(r/1e3).toPrecision(3)+" kΩ":Math.round(r)+" Ω"}
+function rnd(x,n){var p=Math.pow(10,n||2);return Math.round(x*p)/p}
+var INK="currentColor";
+function res(x,y,lab,val,vert){/* zigzag box resistor */return vert?'<rect x="'+(x-9)+'" y="'+y+'" width="18" height="50" fill="var(--card)" stroke="'+INK+'" stroke-width="2.5"/><text x="'+(x+16)+'" y="'+(y+22)+'" font-size="13" font-weight="700" fill="'+INK+'">'+lab+'</text><text x="'+(x+16)+'" y="'+(y+40)+'" font-size="12" fill="'+INK+'">'+val+'</text>':''}
+
+/* ===== DIVIDER ===== */
+var VS=9;
+function sensorR(){var e=+$("denv").value;return $("dsen").value==="ldr"?1e6*Math.pow(10,-e*3/100):10000*Math.exp(3950*(1/(273.15+e*0.6)-1/298.15))}
+function envText(){var e=+$("denv").value;return $("dsen").value==="ldr"?(e<15?"dark":e<45?"dim":e<75?"daylight":"bright sun")+" ("+e+"%)":Math.round(e*0.6)+" °C"}
+function varR(){return 100*Math.pow(10,+$("dvr").value*4/100)}
+function divCalc(sen,pos,vr,thr){var R1=pos==="top"?sen:vr,R2=pos==="top"?vr:sen,v=VS*R2/(R1+R2);return {R1:R1,R2:R2,v:v,on:v>=thr}}
+function divDraw(){var sen=$("dsen").value,pos=$("dpos").value,thr=+$("dtr").value,s=sensorR(),vr=varR(),c=divCalc(s,pos,vr,thr);
+ $("dvo").textContent=fmtR(vr);$("denvo").textContent=envText();$("denvl").firstChild.textContent=sen==="ldr"?"Light level: ":"Temperature: ";
+ var top=pos==="top"?(sen==="ldr"?"LDR":"Thermistor"):"VR",bot=pos==="top"?"VR":(sen==="ldr"?"LDR":"Thermistor");
+ var on=c.on,LC=on?"#ff3b2f":"var(--card)";
+ var g='<svg viewBox="0 0 470 300" style="color:var(--ink)"><g stroke="'+INK+'" stroke-width="2.5" fill="none">'+
+ '<path d="M40 30H342M40 270H342M40 30V120M40 180V270M150 30V55M150 105V145M150 195V270M150 125H200V170H225M280 170H312M312 150V190"/>'+
+ '<path d="M24 120H56M30 132H50M24 144H56M30 156H50M24 168H56M30 180H50"/>'+
+ '<circle cx="332" cy="170" r="30"/><path d="M312 160L342 145V130M342 95V88M342 30V58M312 180L342 195V270M342 195L333 194M342 195L337 187"/></g>'+
+ '<rect x="141" y="55" width="18" height="50" fill="var(--card)" stroke="'+INK+'" stroke-width="2.5"/><rect x="141" y="145" width="18" height="50" fill="var(--card)" stroke="'+INK+'" stroke-width="2.5"/>'+
+ '<rect x="225" y="161" width="55" height="18" fill="var(--card)" stroke="'+INK+'" stroke-width="2.5"/><text x="252" y="196" font-size="12" text-anchor="middle" fill="'+INK+'">1 kΩ</text>'+
+ '<rect x="333" y="95" width="18" height="35" fill="var(--card)" stroke="'+INK+'" stroke-width="2.5"/><text x="358" y="118" font-size="12" fill="'+INK+'">470 Ω</text>'+
+ (on?'<circle cx="342" cy="72" r="22" fill="#ff3b2f" opacity=".35"/>':'')+'<path d="M328 58H356L342 86Z" fill="'+LC+'" stroke="'+INK+'" stroke-width="2.5"/><path d="M328 88H356" stroke="'+INK+'" stroke-width="2.5"/>'+
+ '<text x="0" y="22" font-size="13" font-weight="700" fill="'+INK+'">+9 V</text><text x="0" y="292" font-size="13" font-weight="700" fill="'+INK+'">0 V</text>'+
+ '<text x="166" y="76" font-size="13" font-weight="700" fill="'+INK+'">'+top+'</text><text x="166" y="92" font-size="12" fill="'+INK+'">'+fmtR(c.R1)+'</text>'+
+ '<text x="166" y="166" font-size="13" font-weight="700" fill="'+INK+'">'+bot+'</text><text x="166" y="182" font-size="12" fill="'+INK+'">'+fmtR(c.R2)+'</text>'+
+ '<circle cx="150" cy="125" r="4" fill="'+INK+'"/><text x="70" y="114" font-size="12" fill="'+INK+'">V<tspan font-size="9" dy="3">out</tspan></text><text x="70" y="132" font-size="14" font-weight="800" fill="var(--acc)">'+rnd(c.v,2)+' V</text>'+
+ '<text x="368" y="175" font-size="12" fill="'+INK+'">NPN</text><text x="362" y="70" font-size="12" font-weight="700" fill="'+INK+'">LED '+(on?"ON":"off")+'</text></svg>';
+ $("dsvg").innerHTML=g;
+ $("dread").innerHTML='<span>V<sub>out</sub> = 9 × '+fmtR(c.R2)+' ÷ ('+fmtR(c.R1)+' + '+fmtR(c.R2)+') = <b>'+rnd(c.v,2)+' V</b></span><span>Switch-on: <b>'+thr+' V</b></span><span>Transistor: <b>'+(c.on?"ON":"OFF")+'</b></span>'}
+var DCH=[{n:"Night light",s:"ldr",b:"LED ON when it's dark (light 10%), OFF in daylight (light 70%).",t:[[10,true],[70,false]]},
+ {n:"Drawer alarm",s:"ldr",b:"LED ON when the drawer opens and light gets in (light 60%), OFF in the dark drawer (light 5%).",t:[[60,true],[5,false]]},
+ {n:"Overheat alarm",s:"th",b:"LED ON above about 45 °C (test at 50 °C), OFF at room temperature (20 °C).",t:[[50/0.6,true],[20/0.6,false]]},
+ {n:"Frost alarm",s:"th",b:"LED ON when it's cold (test at 2 °C), OFF at 15 °C.",t:[[2/0.6,true],[15/0.6,false]]}],dc=0,dWon=T.ld("tech-ecdiv",{});
+function dChal(){$("dchal").innerHTML=DCH.map(function(c,i){return '<button class="chip" data-i="'+i+'" aria-pressed="'+(i===dc)+'">'+(dWon[i]?"✔ ":"")+c.n+'</button>'}).join("");$("dbrief").textContent=DCH[dc].b;$("dfb").textContent="";
+ [].forEach.call($("dchal").children,function(b){b.onclick=function(){dc=+b.dataset.i;dChal()}})}
+$("dtest").onclick=function(){var ch=DCH[dc];if($("dsen").value!==ch.s){$("dfb").textContent="✘ This challenge needs the "+(ch.s==="ldr"?"LDR":"thermistor")+".";return}
+ var thr=+$("dtr").value,ok=true,msg=[];ch.t.forEach(function(t){var save=$("denv").value;$("denv").value=t[0];var c=divCalc(sensorR(),$("dpos").value,varR(),thr);$("denv").value=save;msg.push(envOf(t[0])+": V<sub>out</sub> "+rnd(c.v,2)+" V, LED "+(c.on?"ON":"off")+(c.on===t[1]?" ✔":" ✘"));if(c.on!==t[1])ok=false});
+ $("dfb").innerHTML=(ok?"✔ It works! ":"✘ Not yet. ")+msg.join(" · ")+(ok?"":" Try the other sensor position, or adjust the variable resistor.");
+ if(ok){dWon[dc]=1;T.sv("tech-ecdiv",dWon);T.record("ec-divider",{score:Object.keys(dWon).length});dChal();$("dfb").innerHTML="✔ It works! "+msg.join(" · ")}divDraw()};
+function envOf(e){return $("dsen").value==="ldr"?"light "+Math.round(e)+"%":Math.round(e*0.6)+" °C"}
+
+/* ===== OP-AMP ===== */
+function compDraw(){var t=+$("ct").value,Rth=10000*Math.exp(3950*(1/(273.15+t)-1/298.15)),vp=VS*10000/(10000+Rth),vm=+$("cr").value/100,hi=vp>vm;
+ $("ctv").textContent=t+" °C";$("crv").textContent=rnd(vm,2)+" V";
+ $("csvg").innerHTML='<svg viewBox="0 0 520 220" style="color:var(--ink)"><g stroke="'+INK+'" stroke-width="2.5" fill="none"><path d="M220 60L220 160L320 110Z" fill="var(--card)"/><path d="M160 85H220M160 135H220M320 110H380"/></g><text x="226" y="90" font-size="20" font-weight="800" fill="'+INK+'">+</text><text x="226" y="142" font-size="22" font-weight="800" fill="'+INK+'">−</text>'+
+ '<text x="20" y="80" font-size="13" fill="'+INK+'">Thermistor divider</text><text x="20" y="98" font-size="15" font-weight="800" fill="var(--acc)">V+ = '+rnd(vp,2)+' V</text><text x="20" y="140" font-size="13" fill="'+INK+'">Reference</text><text x="20" y="158" font-size="15" font-weight="800" fill="var(--acc)">V− = '+rnd(vm,2)+' V</text>'+
+ '<g transform="translate(420 110)"><circle r="34" fill="var(--card)" stroke="'+INK+'" stroke-width="2.5"/><text text-anchor="middle" y="6" font-size="20" font-weight="800" fill="'+INK+'">M</text>'+(hi?'<path d="M-24 -44a50 50 0 0 1 48 0" stroke="var(--acc)" stroke-width="3" fill="none"/>':'')+'</g><text x="326" y="136" font-size="13" font-weight="700" fill="'+(hi?"var(--ok)":INK)+'">'+(hi?"HIGH ≈ 9 V":"LOW ≈ 0 V")+'</text></svg>';
+ $("cfb").textContent=hi?"V+ ("+rnd(vp,2)+" V) is bigger than V− ("+rnd(vm,2)+" V), so the output is high: the fan is ON.":"V+ ("+rnd(vp,2)+" V) is less than V− ("+rnd(vm,2)+" V), so the output is low: the fan is off. Warm it up or lower the reference."}
+function ampDraw(){var inv=$("at").value==="inv",rf=+$("arf").value||1,ri=+$("ari").value||1,vi=+$("avi").value||0,vs=+$("avs").value||9,A=inv?-rf/ri:1+rf/ri,peak=A*vi,clip=Math.abs(peak)>vs-1.5,lim=vs-1.5;
+ $("awork").innerHTML=(inv?"Gain = −R<sub>f</sub> ÷ R<sub>in</sub> = −"+rf+" ÷ "+ri:"Gain = 1 + R<sub>f</sub> ÷ R<sub>1</sub> = 1 + "+rf+" ÷ "+ri)+" = <b>"+rnd(A,2)+"</b>. Output peak = "+rnd(A,2)+" × "+vi+" = <b>"+rnd(peak,2)+" V</b>"+(clip?". That's beyond the rails, so the output <b>clips</b> at about ±"+rnd(lim,1)+" V.":".")+(inv?" The output is upside down (inverted).":"");
+ var W=520,H=200,mid=100,sc=80/vs,pi="",po="";for(var x=0;x<=W-40;x+=4){var t=x/(W-40)*4*Math.PI,a=vi*Math.sin(t),b=Math.max(-lim,Math.min(lim,A*a));pi+=(x?"L":"M")+(x+30)+" "+(mid-a*sc);po+=(x?"L":"M")+(x+30)+" "+(mid-b*sc)}
+ $("asvg").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="color:var(--ink)"><line x1="30" y1="'+mid+'" x2="'+W+'" y2="'+mid+'" stroke="var(--line)"/><line x1="30" y1="'+(mid-lim*sc)+'" x2="'+W+'" y2="'+(mid-lim*sc)+'" stroke="var(--bad)" stroke-dasharray="4 4"/><line x1="30" y1="'+(mid+lim*sc)+'" x2="'+W+'" y2="'+(mid+lim*sc)+'" stroke="var(--bad)" stroke-dasharray="4 4"/><path d="'+pi+'" stroke="#888" stroke-width="2" fill="none"/><path d="'+po+'" stroke="var(--acc)" stroke-width="3" fill="none"/><text x="34" y="16" font-size="12" fill="'+INK+'">grey: input · blue: output · red: rails limit</text></svg>'}
+
+/* ===== TIMING ===== */
+function rcDraw(){var R=(+$("rr").value||1)*1e3,C=(+$("rc").value||1)*1e-6,V=+$("rv").value||9,Tc=R*C,W=520,H=210,tm=5*Tc,p="";
+ for(var i=0;i<=100;i++){var t=i/100*tm,v=V*(1-Math.exp(-t/Tc));p+=(i?"L":"M")+(40+i*4.6)+" "+(180-v/V*150)}
+ $("rwork").innerHTML="Time constant T = R × C = "+fmtR(R)+" × "+rnd(C*1e6,3)+" µF = <b>"+rnd(Tc,3)+" s</b>. After T it's at 63% ("+rnd(V*.632,2)+" V); after 5T ≈ "+rnd(5*Tc,2)+" s it's effectively full.";
+ var tx=40+460/5;$("rsvg").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="color:var(--ink)"><path d="M40 20V180H505" stroke="'+INK+'" stroke-width="2" fill="none"/><path d="'+p+'" stroke="var(--acc)" stroke-width="3" fill="none"/><line x1="'+tx+'" y1="180" x2="'+tx+'" y2="'+(180-.632*150)+'" stroke="var(--bad)" stroke-dasharray="4 3"/><line x1="40" y1="'+(180-.632*150)+'" x2="'+tx+'" y2="'+(180-.632*150)+'" stroke="var(--bad)" stroke-dasharray="4 3"/><text x="'+(tx+4)+'" y="'+(180-.632*150-6)+'" font-size="12" fill="var(--bad)">63% at T</text><text x="4" y="34" font-size="12" fill="'+INK+'">'+V+' V</text>'+[1,2,3,4,5].map(function(k){return '<text x="'+(40+k*92)+'" y="196" font-size="11" text-anchor="middle" fill="'+INK+'">'+k+'T</text>'}).join("")+'</svg>'}
+var tMode=0,tAnim=null;
+function tCtl(){$("m0").setAttribute("aria-pressed",tMode===0);$("m1").setAttribute("aria-pressed",tMode===1);
+ $("tctl").innerHTML=tMode===0?'<label>R1 (kΩ)<input type="number" id="t1" value="1" min="0.1" step="0.1"></label><label>R2 (kΩ)<input type="number" id="t2" value="47" min="0.1"></label><label>C (µF)<input type="number" id="tc" value="10" min="0.001" step="any"></label>':'<label>R (kΩ)<input type="number" id="t1" value="100" min="0.1"></label><label>C (µF)<input type="number" id="tc" value="47" min="0.001" step="any"></label><label>&nbsp;<button class="btn cta" id="ttrig">Trigger ▶</button></label>';
+ [].forEach.call($("tctl").querySelectorAll("input"),function(i){i.oninput=tCalc});if($("ttrig"))$("ttrig").onclick=trig;tCalc()}
+function tCalc(){if(tAnim){clearInterval(tAnim);tAnim=null}var C=(+$("tc").value||1)*1e-6;
+ if(tMode===0){var R1=(+$("t1").value||1)*1e3,R2=(+$("t2").value||1)*1e3,f=1.44/((R1+2*R2)*C),mk=.693*(R1+R2)*C,sp=.693*R2*C,duty=mk/(mk+sp)*100;
+  $("twork").innerHTML="f = 1.44 ÷ ((R1 + 2R2) × C) = 1.44 ÷ (("+fmtR(R1)+" + 2 × "+fmtR(R2)+") × "+rnd(C*1e6,3)+" µF) = <b>"+rnd(f,f<10?2:1)+" Hz</b><br>Mark (high) = 0.693(R1 + R2)C = <b>"+rnd(mk,mk<1?3:2)+" s</b> · Space (low) = 0.693R2C = <b>"+rnd(sp,sp<1?3:2)+" s</b> · Duty cycle = <b>"+rnd(duty,1)+"%</b>";
+  var W=520,p="M30 160",x=30,per=mk+sp,scale=460/(Math.min(4,Math.max(2,Math.round(4))))/per;for(var k=0;k<4;k++){p+="V40H"+(x+=mk*scale)+"V160H"+(x+=sp*scale)}
+  $("tsvg").innerHTML='<svg viewBox="0 0 '+W+' 190" style="color:var(--ink)"><path d="M30 20V170H510" stroke="var(--line)" fill="none"/><path d="'+p+'" stroke="var(--acc)" stroke-width="3" fill="none"/><text x="34" y="34" font-size="12" fill="'+INK+'">high</text><text x="34" y="184" font-size="12" fill="'+INK+'">4 cycles = '+rnd(4*per,3)+' s</text></svg>';
+  var on=false,ms=Math.max(30,1000/f/2);$("tled").innerHTML='<span class="blink" id="tl"></span> '+(f>25?"Too fast to see: it looks steadily on.":"The LED flashes at "+rnd(f,2)+" Hz.");
+  tAnim=setInterval(function(){on=!on;var l=$("tl");if(l)l.classList.toggle("on",f>25?true:on)},f>25?500:Math.round(1000/f/2))}
+ else{var R=(+$("t1").value||1)*1e3,t=1.1*R*C;$("twork").innerHTML="t = 1.1 × R × C = 1.1 × "+fmtR(R)+" × "+rnd(C*1e6,3)+" µF = <b>"+rnd(t,t<1?3:2)+" s</b>. Press Trigger: the output goes high for this long, then drops back low.";
+  $("tsvg").innerHTML='<svg viewBox="0 0 520 120" style="color:var(--ink)"><path d="M30 20V100H510" stroke="var(--line)" fill="none"/><path d="M30 90H100V30H'+(100+300)+'V90H510" stroke="var(--acc)" stroke-width="3" fill="none"/><text x="250" y="22" font-size="12" text-anchor="middle" fill="'+INK+'">'+rnd(t,2)+' s</text><text x="100" y="114" font-size="12" text-anchor="middle" fill="'+INK+'">trigger</text></svg>';$("tled").innerHTML='<span class="blink" id="tl"></span> <span id="tcount"></span>'}}
+function trig(){if(tAnim)clearInterval(tAnim);var C=(+$("tc").value||1)*1e-6,R=(+$("t1").value||1)*1e3,t=1.1*R*C,st=Date.now();$("tl").classList.add("on");
+ tAnim=setInterval(function(){var left=t-(Date.now()-st)/1000;if(left<=0){clearInterval(tAnim);tAnim=null;$("tl").classList.remove("on");$("tcount").textContent="Done. Back to low.";T.record("ec-555",{score:1})}else $("tcount").textContent=rnd(left,1)+" s left"},100)}
+
+/* ===== LOGIC ===== */
+var GT=["AND","OR","NAND","NOR"],lg=null,lgCount=0,lgRight=0;
+function gate(g,a,b){var r=g==="AND"||g==="NAND"?(a&&b):(a||b);return (g==="NAND"||g==="NOR")?!r:r}
+function gShape(x,y,g){var bub=g==="NAND"||g==="NOR",s="";
+ if(g==="AND"||g==="NAND")s='<path d="M'+x+' '+(y-22)+'H'+(x+24)+'A22 22 0 0 1 '+(x+24)+' '+(y+22)+'H'+x+'Z" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/>';
+ else s='<path d="M'+x+' '+(y-22)+'Q'+(x+36)+' '+(y-22)+' '+(x+50)+' '+y+'Q'+(x+36)+' '+(y+22)+' '+x+' '+(y+22)+'Q'+(x+12)+' '+y+' '+x+' '+(y-22)+'Z" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/>';
+ if(bub)s+='<circle cx="'+(x+52)+'" cy="'+y+'" r="5" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/>';
+ return s+'<text x="'+(x+18)+'" y="'+(y+40)+'" font-size="11" text-anchor="middle" fill="currentColor">'+g+'</text>'}
+function gEnd(x,g){return x+(g==='AND'||g==='NAND'?46:50)+(g==='NAND'||g==='NOR'?11:0)}
+function lgNew(){var form=Math.random()<.5?0:1,g1=T.pick(GT),g2=T.pick(GT),g3=T.pick(GT),nt=Math.floor(Math.random()*4);/* nt: 0 none,1 NOT A,2 NOT C,3 NOT on output */
+ lg={form:form,g1:g1,g2:g2,g3:g3,nt:nt,ans:[],pick:[]};lgCount++;
+ function f(A,B,C){var a=nt===1?!A:A,c=nt===2?!C:C,x=gate(g1,a,B),o=form===0?gate(g2,x,c):gate(g3,x,gate(g2,B,c));return {x:x,o:nt===3?!o:o}}
+ for(var i=0;i<8;i++){var A=!!(i&4),B=!!(i&2),C=!!(i&1);lg.ans.push(f(A,B,C));lg.pick.push(null)}
+ var nm=function(v,n){return n?v+"̅":v},Ax=nm("A",nt===1),Cx=nm("C",nt===2),sym={AND:"·",OR:"+"};
+ function ex(g,p,q){var core=(g==="AND"||g==="NAND")?p+" · "+q:p+" + "+q;return (g==="NAND"||g==="NOR")?"NOT("+core+")":"("+core+")"}
+ var X=ex(g1,Ax,"B"),Q=form===0?ex(g2,"X",Cx):ex(g3,"X",ex(g2,"B",Cx));if(nt===3)Q="NOT"+Q;
+ $("lgexp").innerHTML="X = "+X+" &nbsp;&nbsp; Q = "+Q;lgDraw();lgTable(false);$("lgfb").textContent="";$("lgn").textContent=lgCount}
+function lgDraw(){var s='<svg viewBox="0 0 520 230" style="color:var(--ink)"><g stroke="currentColor" stroke-width="2.5" fill="none">',f=lg.form,nt=lg.nt;
+ var inA=40,inB=f===0?100:80,inC=f===0?170:170;
+ s+='<path d="M40 '+inA+'H'+(nt===1?90:150)+'"/>'+(nt===1?'<path d="M120 '+inA+'H150"/>':'')+'<path d="M150 '+inA+'V68H180"/><path d="M40 '+inB+'H150V92H180"/>';
+ if(f===0){s+='<path d="M235 80H280V'+(nt===0||nt===3?110:110)+'H310M40 170H'+(nt===2?90:280)+'"/>'+(nt===2?'<path d="M120 170H280"/>':'')+'<path d="M280 170V134H310M365 122H'+(nt===3?400:480)+'"/>'+(nt===3?'<path d="M430 122H480"/>':'')}
+ else{s+='<path d="M100 '+inB+'V150H180M40 '+inC+'H'+(nt===2?90:150)+'"/>'+(nt===2?'<path d="M120 170H150"/>':'')+'<path d="M150 170V162H180M235 80H290V104H320M235 156H290V128H320M375 116H'+(nt===3?400:480)+'"/>'+(nt===3?'<path d="M430 116H480"/>':'')+'<circle cx="100" cy="'+inB+'" r="3" fill="currentColor"/>'}
+ s+='</g>';
+ var wire=function(x1,y,x2){return '<path d="M'+x1+' '+y+'H'+x2+'" stroke="currentColor" stroke-width="2.5"/>'};
+ s+=wire(gEnd(180,lg.g1),80,240);
+ if(f===0)s+=wire(gEnd(310,lg.g2),122,370);else{s+=wire(gEnd(180,lg.g2),156,240);s+=wire(gEnd(320,lg.g3),116,380)}
+ function NOT(x,y){return '<path d="M'+x+' '+(y-12)+'L'+(x+24)+' '+y+'L'+x+' '+(y+12)+'Z" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><circle cx="'+(x+28)+'" cy="'+y+'" r="4" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/>'}
+ if(nt===1)s+=NOT(90,inA);if(nt===2)s+=NOT(90,170);
+ s+=gShape(180,80,lg.g1)+'<text x="248" y="72" font-size="13" font-weight="800" fill="var(--acc)">X</text>';
+ if(f===0){s+=gShape(310,122,lg.g2);if(nt===3)s+=NOT(400,122)}else{s+=gShape(180,156,lg.g2)+gShape(320,116,lg.g3);if(nt===3)s+=NOT(400,116)}
+ s+='<text x="18" y="'+(inA+5)+'" font-size="16" font-weight="800" fill="currentColor">A</text><text x="18" y="'+(inB+5)+'" font-size="16" font-weight="800" fill="currentColor">B</text><text x="18" y="'+(inC+5)+'" font-size="16" font-weight="800" fill="currentColor">C</text><text x="488" y="'+((f===0?122:116)+5)+'" font-size="16" font-weight="800" fill="currentColor">Q</text></svg>';
+ $("lgsvg").innerHTML=s}
+function lgTable(showX,mark){var h='<tr><th>A</th><th>B</th><th>C</th>'+(showX?'<th>X</th>':'')+'<th>Q</th></tr>';
+ for(var i=0;i<8;i++){var p=lg.pick[i],cls=mark?(p===lg.ans[i].o?"ok":"no"):"";h+='<tr><td>'+(i&4?1:0)+'</td><td>'+(i&2?1:0)+'</td><td>'+(i&1?1:0)+'</td>'+(showX?'<td>'+(lg.ans[i].x?1:0)+'</td>':'')+'<td class="q '+cls+'" data-i="'+i+'">'+(p===null?"?":p?1:0)+'</td></tr>'}
+ $("lgtt").innerHTML=h;[].forEach.call($("lgtt").querySelectorAll("td.q"),function(td){td.onclick=function(){var i=+td.dataset.i;lg.pick[i]=lg.pick[i]===null?true:lg.pick[i]?false:true;lgTable(showX)}})}
+$("lgnew").onclick=lgNew;$("lghint").onclick=function(){lgTable(true)};
+$("lgchk").onclick=function(){if(lg.pick.some(function(p){return p===null})){$("lgfb").textContent="Fill in every Q cell first (tap to set 0 or 1).";return}
+ var n=lg.pick.filter(function(p,i){return p===lg.ans[i].o}).length;lgTable(document.querySelector("#lgtt th:nth-child(4)")&&document.querySelector("#lgtt th:nth-child(4)").textContent==="X",true);
+ $("lgfb").textContent=n===8?"✔ All 8 rows correct!":n+" of 8 right. The red cells are wrong: work through X first.";if(n===8){lgRight++;$("lgs").textContent=lgRight;T.record("ec-logic",{score:lgRight})}};
+var LS=[["A car alarm sounds when the door is opened (D) OR the bonnet is opened (B), but only if the alarm is set (S).","S · (D + B)",["S + D · B","D · B · S","NOT(S) · (D + B)"]],
+ ["A seat-belt warning lights when the seat is occupied (O) AND the belt is NOT fastened (F).","O · F̅",["O + F","O · F","NOT(O + F)"]],
+ ["A press runs only when both hands are on the two buttons (L AND R) and the guard is closed (G).","L · R · G",["L + R + G","(L + R) · G","L · R + G"]],
+ ["A greenhouse fan runs if it's too hot (H) OR too humid (M).","H + M",["H · M","NOT(H + M)","H · M̅"]],
+ ["A night light comes on when it's dark (D) AND movement is detected (M), OR the override switch (O) is pressed.","D · M + O",["D + M · O","(D + M) · O","D · M · O"]],
+ ["A buzzer sounds when NEITHER sensor A NOR sensor B detects a pupil at the door (an empty doorway alarm).","NOT(A + B)",["A + B","A · B","NOT(A · B)"]]],lq=[],lk=0;
+function lsShow(){if(!lq.length||lk>=lq.length){lq=T.shuffle(LS);lk=0}var q=lq[lk],o=T.shuffle([q[1]].concat(q[2]));$("lsq").textContent=q[0];$("lsf").textContent="";$("lsn").hidden=true;
+ $("lso").innerHTML=o.map(function(x){return '<button class="opt" style="font-family:ui-monospace,Menlo,monospace">'+x+'</button>'}).join("");
+ [].forEach.call($("lso").children,function(b){b.onclick=function(){if(!$("lsn").hidden)return;var ok=b.textContent===q[1];b.classList.add(ok?"right":"wrong");[].forEach.call($("lso").children,function(c){if(c.textContent===q[1])c.classList.add("right")});$("lsf").textContent=ok?"✔ Correct":"✘ The answer is "+q[1];$("lsn").hidden=false}})}
+$("lsn").onclick=function(){lk++;lsShow()};
+
+/* ===== CALCULATIONS ===== */
+function r(a,b,s){s=s||1;return Math.round((a+Math.random()*(b-a))/s)*s}
+var CG={
+ "Battery life":function(){var c=T.pick([1200,2000,2500,3000,4000,5000]),i=T.pick([50,80,100,120,150,200,250]);return {q:"A "+c+" mAh battery supplies a circuit drawing "+i+" mA. How long will it last?",a:c/i,u:"hours",m:"Life = capacity ÷ current = "+c+" ÷ "+i+" = "+rnd(c/i,2)+" hours"}},
+ "LED resistor":function(){var v=T.pick([5,6,9,12]),vf=T.pick([2,2.1,3.2]),i=T.pick([10,15,20]);return {q:"An LED ("+vf+" V, "+i+" mA) runs from a "+v+" V supply. Calculate the series resistor.",a:(v-vf)/(i/1000),u:"Ω",m:"R = (V<sub>s</sub> − V<sub>LED</sub>) ÷ I = ("+v+" − "+vf+") ÷ "+(i/1000)+" = "+rnd((v-vf)/(i/1000),1)+" Ω"}},
+ "Transistor gain":function(){var h=T.pick([50,80,100,150,200,250]),ib=T.pick([0.5,1,1.5,2,2.5]);return {q:"A transistor with a gain of "+h+" has a base current of "+ib+" mA. Find the collector current.",a:h*ib,u:"mA",m:"I<sub>C</sub> = h<sub>FE</sub> × I<sub>B</sub> = "+h+" × "+ib+" = "+rnd(h*ib,2)+" mA"}},
+ "Darlington pair":function(){var a=T.pick([50,80,100,120]),b=T.pick([40,60,100,150]);return {q:"Two transistors with gains of "+a+" and "+b+" form a Darlington pair. What is the overall gain?",a:a*b,u:"",m:"Gain = h<sub>FE1</sub> × h<sub>FE2</sub> = "+a+" × "+b+" = "+(a*b)+" (no unit)"}},
+ "Potential divider":function(){var v=T.pick([5,6,9,12]),r1=T.pick([1,2.2,4.7,10,22,47]),r2=T.pick([1,2.2,4.7,10,22,47,100]);return {q:"R1 = "+r1+" kΩ (top) and R2 = "+r2+" kΩ (bottom) are across "+v+" V. Find V<sub>out</sub> across R2.",a:v*r2/(r1+r2),u:"V",m:"V<sub>out</sub> = V<sub>in</sub> × R2 ÷ (R1 + R2) = "+v+" × "+r2+" ÷ ("+r1+" + "+r2+") = "+rnd(v*r2/(r1+r2),2)+" V"}},
+ "Op-amp gain":function(){var inv=Math.random()<.5,rf=T.pick([22,47,100,220]),ri=T.pick([2.2,4.7,10,22]),vi=T.pick([0.1,0.2,0.25,0.5]),A=inv?-rf/ri:1+rf/ri;return {q:"A"+(inv?"n inverting":" non-inverting")+" amplifier has R<sub>f</sub> = "+rf+" kΩ and R<sub>"+(inv?"in":"1")+"</sub> = "+ri+" kΩ. The input is "+vi+" V. Calculate the output voltage.",a:A*vi,u:"V",m:(inv?"A = −R<sub>f</sub> ÷ R<sub>in</sub> = −"+rf+" ÷ "+ri:"A = 1 + R<sub>f</sub> ÷ R<sub>1</sub> = 1 + "+rf+" ÷ "+ri)+" = "+rnd(A,3)+"; V<sub>out</sub> = "+rnd(A,3)+" × "+vi+" = "+rnd(A*vi,3)+" V"}},
+ "555 monostable":function(){var R=T.pick([10,22,47,100,220,470]),C=T.pick([10,22,47,100,220]);return {q:"A 555 monostable has R = "+R+" kΩ and C = "+C+" µF. How long is the output high?",a:1.1*R*1e3*C*1e-6,u:"s",m:"t = 1.1RC = 1.1 × "+R+" 000 × "+C+" × 10⁻⁶ = "+rnd(1.1*R*C/1000,3)+" s"}},
+ "555 astable":function(){var r1=T.pick([1,2.2,4.7,10]),r2=T.pick([10,22,47,68,100]),C=T.pick([1,2.2,4.7,10,22]);var f=1.44/((r1+2*r2)*1e3*C*1e-6);return {q:"A 555 astable has R1 = "+r1+" kΩ, R2 = "+r2+" kΩ and C = "+C+" µF. Calculate the frequency.",a:f,u:"Hz",m:"f = 1.44 ÷ ((R1 + 2R2)C) = 1.44 ÷ (("+r1+" + "+(2*r2)+") × 10³ × "+C+" × 10⁻⁶) = "+rnd(f,3)+" Hz"}},
+ "Time constant":function(){var R=T.pick([10,22,47,100,470]),C=T.pick([10,47,100,220,470,1000]);return {q:"A "+C+" µF capacitor charges through a "+R+" kΩ resistor. What is the time constant?",a:R*C/1000,u:"s",m:"T = R × C = "+R+" 000 × "+C+" × 10⁻⁶ = "+rnd(R*C/1000,3)+" s"}},
+ "Power and efficiency":function(){var v=T.pick([6,9,12,24]),i=T.pick([0.5,1,1.5,2,2.5,3]),out=rnd(v*i*T.pick([.55,.6,.65,.7,.75,.8,.85]),1);return {q:"A "+v+" V motor draws "+i+" A and gives "+out+" W of useful output. Calculate its efficiency.",a:out/(v*i)*100,u:"%",m:"Input = V × I = "+v+" × "+i+" = "+(v*i)+" W; efficiency = "+out+" ÷ "+(v*i)+" × 100 = "+rnd(out/(v*i)*100,1)+"%"}}
+};
+Object.keys(CG).forEach(function(k){var o=document.createElement("option");o.textContent=k;o.value=k;$("xtop").appendChild(o)});
+var xq=null,xn=0,xs=0,xk=0;
+function xNew(){var k=$("xtop").value||T.pick(Object.keys(CG));xq=CG[k]();$("xq").innerHTML="<span class='tag'>"+k+"</span><br>"+xq.q;$("xu").textContent=xq.u;$("xa").value="";$("xm").hidden=true;$("xnext").hidden=true;$("xgo").disabled=false;$("xa").focus()}
+function xShow(ok){$("xm").hidden=false;$("xm").innerHTML=(ok===true?"✔ Correct. ":ok===false?"✘ Not quite. ":"")+xq.m;$("xnext").hidden=false;$("xgo").disabled=true}
+$("xgo").onclick=function(){var v=parseFloat($("xa").value.replace(",","."));if(isNaN(v)){$("xa").focus();return}var ok=Math.abs(v-xq.a)<=Math.abs(xq.a)*0.02+1e-9;xn++;if(ok){xs++;xk++}else xk=0;$("xn").textContent=xn;$("xs").textContent=xs;$("xk").textContent=xk;xShow(ok);T.record("ec-calc",{score:xk})};
+$("xa").addEventListener("keydown",function(e){if(e.key==="Enter"&&!$("xgo").disabled)$("xgo").onclick()});
+$("xskip").onclick=function(){xk=0;$("xk").textContent=0;xShow(null)};$("xnext").onclick=xNew;$("xtop").onchange=xNew;
+
+/* ===== ROUTER ===== */
+var V=["divider","opamp","timer","logic","calc"],inited={};
+function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="divider";V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll("nav.tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ if(id!=="timer"&&tAnim){clearInterval(tAnim);tAnim=null}
+ if(!inited[id]){inited[id]=1;
+  if(id==="divider"){["dsen","dpos","dtr"].forEach(function(k){$(k).onchange=function(){$("dfb").textContent="";divDraw()}});$("dvr").oninput=divDraw;$("denv").oninput=divDraw;divDraw();dChal()}
+  if(id==="opamp"){$("ct").oninput=compDraw;$("cr").oninput=compDraw;compDraw();["at","arf","ari","avi","avs"].forEach(function(k){$(k).oninput=ampDraw;$(k).onchange=ampDraw});ampDraw()}
+  if(id==="timer"){["rr","rc","rv"].forEach(function(k){$(k).oninput=rcDraw});rcDraw();$("m0").onclick=function(){tMode=0;tCtl()};$("m1").onclick=function(){tMode=1;tCtl()};tCtl()}
+  if(id==="logic"){lgNew();lsShow()}
+  if(id==="calc")xNew()}
+ else if(id==="timer")tCalc()}
+window.addEventListener("hashchange",route);route();
+window.ECTest={divCalc:divCalc,CG:CG,lg:function(){return lg}};
+})();
+</script>
+</body>
+</html>

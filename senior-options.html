@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Option notes: Electronics and Control, ICT · Leaving Cert Technology</title>
+<meta name="description" content="Full Leaving Cert Technology option notes for Electronics and Control and for ICT, with formulas, worked examples, quick checks and every past Section C question since 2019.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+details.tp{background:var(--card);border:2px solid var(--ink);border-radius:8px;margin:10px 0}
+details.tp>summary{cursor:pointer;padding:12px 14px;font:800 1.08rem Archivo,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.tp>summary::-webkit-details-marker{display:none}
+details.tp>summary::after{content:"+";font-size:1.4rem;color:var(--acc)}details.tp[open]>summary::after{content:"−"}
+details.tp>summary .ok{font:700 .75rem Archivo,sans-serif;color:var(--ok);margin-left:auto;padding-right:8px}
+details.tp .in{padding:0 14px 14px}
+.nl{padding-left:20px}.nl li{margin:7px 0}
+.formula{font:600 .95rem ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--acc);padding:6px 10px;margin:6px 0;overflow-x:auto}
+.worked{border:1px solid var(--line);border-left:5px solid var(--hi);padding:8px 12px;margin:10px 0;background:var(--bg)}.worked p{margin:4px 0}
+.sub{font:700 .8rem Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:16px 0 4px}
+.pq{display:flex;flex-wrap:wrap;gap:8px}
+.pq details{flex:1 1 100%;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.pq summary{cursor:pointer;padding:8px 12px;font-weight:700}
+.pq img{max-width:100%;height:auto;border:1px solid var(--line);display:block;margin:6px 0}
+.pq pre{white-space:pre-wrap;font:.85rem/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);padding:8px;max-height:420px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="senior-learn.html">Senior Cycle: Learn</a><span class="gt">&rsaquo;</span>Option notes</p>
+<h1>Option <span>notes</span></h1>
+<p class="lead">Your class studies two Section C options: Electronics and Control, and Information and Communications Technology. Everything you need for both, with a quick check at the end of each topic and every past question since 2019.</p>
+<nav class="tabs" aria-label="Options"><a href="#ec">Electronics and Control</a><a href="#ict">ICT</a></nav>
+<section class="view" id="ec"></section>
+<section class="view" id="ict"></section>
+</div>
+<script src="assets/site.js"></script>
+<script src="data/lc-options.js"></script>
+<script src="data/lc-bank.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},T=window.TECH,E=T.esc,KEY="tech-lcopt",S=T.ld(KEY,{});
+function render(k){var o=LC_OPT[k],h='<div class="panel"><h2>'+o.name+'</h2><p style="margin-top:0">'+o.intro+'</p><p><a class="btn cta" href="'+o.lab+'">Open the '+(k==="ec"?"Electronics and Control":"ICT")+' lab</a> <span class="tag" id="'+k+'-prog"></span></p></div>';
+ o.topics.forEach(function(t,ti){var id=k+"-"+t.id;
+  h+='<details class="tp" id="'+id+'"><summary><span>'+(ti+1)+'. '+t.t+'</span><span class="ok" data-ok="'+id+'"></span></summary><div class="in">';
+  h+='<ul class="nl">'+t.notes.map(function(n){return '<li>'+n+'</li>'}).join("")+'</ul>';
+  if(t.f&&t.f.length)h+='<p class="sub">Formulas</p>'+t.f.map(function(f){return '<div class="formula">'+f+'</div>'}).join("");
+  if(t.w&&t.w.length)h+='<p class="sub">Worked example'+(t.w.length>1?"s":"")+'</p>'+t.w.map(function(w){return '<div class="worked"><p><b>Q.</b> '+w[0]+'</p><p><b>A.</b> '+w[1]+'</p></div>'}).join("");
+  if(t.lab)h+='<p><a class="btn" href="'+o.lab+t.lab+'">Try it in the lab →</a></p>';
+  h+='<p class="sub">Quick check</p><div data-chk="'+id+'"></div><button class="btn" data-go="'+id+'">Check my answers</button><p class="fbk" data-fb="'+id+'"></p></div></details>'});
+ var pq=BANK.filter(function(b){return b[1]==="C"&&b[2]===o.n}).sort(function(a,b){return b[0]-a[0]});
+ h+='<div class="panel"><h2>Past exam questions</h2><p style="margin-top:0">Every Section C '+o.name+' question since 2019. Try it on paper first, then open the marking scheme.</p><div class="pq">'+pq.map(function(b){var imgs=[].concat(b[4]);return '<details><summary>'+b[0]+' · Question '+o.n+' · 40 marks</summary><div style="padding:0 12px 12px">'+imgs.map(function(s){return '<img loading="lazy" src="'+s+'" alt="'+b[0]+' Section C question '+o.n+'">'}).join("")+'<details><summary>Marking scheme</summary><pre>'+E(b[5])+'</pre></details></div></details>'}).join("")+'</div><p class="tag">Want a full timed paper? Use the <a href="senior-exam-builder.html">exam builder</a>.</p></div>';
+ $(k).innerHTML=h;
+ o.topics.forEach(function(t){var id=k+"-"+t.id,box=document.querySelector('[data-chk="'+id+'"]');
+  box.innerHTML=t.c.map(function(c,ci){var opts=T.shuffle([c[1]].concat(c[2]));return '<fieldset style="border:0;padding:0;margin:10px 0"><legend style="font-weight:700">'+(ci+1)+'. '+c[0]+'</legend>'+opts.map(function(x){return '<label class="opt" style="display:flex;gap:8px"'+(x===c[1]?' data-r="1"':'')+'><input type="radio" name="'+id+ci+'" value="'+E(x)+'"> <span>'+x+'</span></label>'}).join("")+'<p class="tag" data-why hidden>'+c[3]+'</p></fieldset>'}).join("");
+  document.querySelector('[data-go="'+id+'"]').onclick=function(){var sc=0,fs=box.querySelectorAll("fieldset");
+   t.c.forEach(function(c,ci){var f=fs[ci],pick=f.querySelector("input:checked"),ok=pick&&pick.parentNode.hasAttribute("data-r");if(ok)sc++;
+    [].forEach.call(f.querySelectorAll("label"),function(l){l.classList.remove("right","wrong");if(l.hasAttribute("data-r"))l.classList.add("right");else if(l.querySelector("input").checked)l.classList.add("wrong")});f.querySelector("[data-why]").hidden=false});
+   document.querySelector('[data-fb="'+id+'"]').textContent=sc+" / "+t.c.length+(sc===t.c.length?" · All correct ✔":" · Read the notes again for the ones you missed.");
+   var best=Math.max(S[id]||0,sc/t.c.length);S[id]=best;T.sv(KEY,S);T.record("lc-opt-"+k,{score:sc});marks(k)}});
+ marks(k)}
+function marks(k){var o=LC_OPT[k],n=0;o.topics.forEach(function(t){var id=k+"-"+t.id,el=document.querySelector('[data-ok="'+id+'"]');if(S[id]===1){n++;el.textContent="✔ checked"}else if(S[id]){el.textContent=Math.round(S[id]*100)+"%"}});$(k+"-prog").textContent=n+" of "+o.topics.length+" topics checked with full marks"}
+var V=["ec","ict"],done={};
+function route(){var h=location.hash.slice(1),id=h.split("-")[0];if(V.indexOf(id)<0)id="ec";V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ if(!done[id]){done[id]=1;render(id)}
+ if(h.indexOf("-")>0&&$(h)){$(h).open=true;$(h).scrollIntoView()}}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>

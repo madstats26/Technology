@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>ICT lab · Leaving Cert Technology</title>
+<meta name="description" content="Interactive Leaving Cert ICT: binary and hex, file sizes and download times, network devices and topologies, Boolean searching, and cyber security scenarios.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:8px 0}
+.ctl label{display:flex;flex-direction:column;gap:4px;font:700 .85rem Archivo,sans-serif}
+.ctl select,.ctl input,.fld{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:7px}
+.bits{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.bit{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bit small{font:700 .78rem Archivo,sans-serif;color:var(--mute)}
+.bit button{width:46px;height:56px;font:800 1.6rem Archivo,sans-serif;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+.bit button.on{background:var(--ink);color:var(--bg)}
+.big{font:800 1.5rem Archivo,sans-serif;color:var(--acc)}
+.method{border-left:5px solid var(--hi);background:var(--bg);padding:8px 12px;margin:8px 0}
+.sim svg{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+.sim svg .dev{cursor:pointer}.sim svg .dev:hover rect{stroke:var(--acc)}
+.res{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0;background:var(--card)}
+.res b{color:var(--acc)}.res.hit{border-color:var(--ok);box-shadow:3px 3px 0 var(--ok)}
+.res small{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="senior-options.html#ict">ICT</a><span class="gt">&rsaquo;</span>Lab</p>
+<h1>ICT <span>lab</span></h1>
+<p class="lead">Number systems, file sizes, networks, searching and security: practise the parts of the ICT option that come up again and again.</p>
+<nav class="tabs" aria-label="Lab sections"><a href="#binary">Binary and hex</a><a href="#storage">File sizes and speed</a><a href="#network">Networks</a><a href="#search">Boolean search</a><a href="#security">Security</a></nav>
+
+<section class="view" id="binary"><div class="panel">
+<h2>Flip the bits</h2>
+<p style="margin-top:0">Tap a bit to switch it between 0 and 1. Add up the place values of the 1s.</p>
+<div class="bits" id="bits"></div>
+<p style="text-align:center">Denary <span class="big" id="bden">0</span> &nbsp; · &nbsp; Hex <span class="big" id="bhex">00</span></p>
+<p style="text-align:center" class="tag" id="bsum"></p>
+</div>
+<div class="panel"><h2>Convert it</h2>
+<div class="ctl"><label>Type<select id="cvt"><option value="b2d">Binary → denary</option><option value="d2b">Denary → binary</option><option value="h2d">Hex → denary</option><option value="d2h">Denary → hex</option><option value="b2h">Binary → hex</option><option value="mix" selected>Mixed</option></select></label></div>
+<div class="gamebar"><div class="hud"><span>Done <b id="cn">0</b></span><span>Right <b id="cs">0</b></span><span>Streak <b id="ck">0</b></span></div></div>
+<div class="stage"><p class="qtitle" id="cq"></p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><input class="fld" id="ca" autocomplete="off" style="max-width:200px;text-align:center;font:700 1.2rem ui-monospace,Menlo,monospace"><button class="btn cta" id="cgo">Check</button></div><p class="fbk" id="cf"></p><button class="btn" id="cnext" hidden>Next →</button></div>
+</div></section>
+
+<section class="view" id="storage"><div class="panel">
+<h2>File size calculator</h2>
+<div class="tabs" style="margin-top:0"><button data-k="img" aria-pressed="true">Image</button><button data-k="snd" aria-pressed="false">Sound</button><button data-k="vid" aria-pressed="false">Video</button><button data-k="dl" aria-pressed="false">Download time</button></div>
+<div class="ctl" id="sctl"></div><div class="method" id="swork"></div>
+</div>
+<div class="panel"><h2>Exam-style questions</h2>
+<p style="margin-top:0">Answers within 2% are accepted. Use 1 KB = 1024 bytes for storage and 1 Mb = 1 000 000 bits for speeds unless the question says otherwise.</p>
+<div class="gamebar"><div class="hud"><span>Done <b id="qn">0</b></span><span>Right <b id="qs">0</b></span></div></div>
+<div class="stage" style="text-align:left"><p class="qtitle" id="qq" style="font-size:1.05rem"></p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input class="fld" id="qa" inputmode="decimal" style="max-width:170px"><b id="qu"></b><button class="btn cta" id="qgo">Check</button><button class="btn" id="qshow">Show me</button></div><div class="method" id="qm" hidden></div><button class="btn" id="qnext" hidden>Next →</button></div>
+</div></section>
+
+<section class="view" id="network"><div class="panel">
+<h2>Name the network parts</h2>
+<p style="margin-top:0">A small school network. Tap a numbered part, then choose what it is.</p>
+<div class="sim" id="nsvg"></div>
+<div id="nopts" class="bins" style="margin-top:8px"></div><p class="fbk" id="nfb"></p>
+</div>
+<div class="panel"><h2>Which topology?</h2>
+<div class="stage"><div class="sim" id="tsvg"></div><div class="bins" id="topts"></div><p class="fbk" id="tfb"></p><button class="btn" id="tnext" hidden>Next →</button></div>
+</div>
+<div class="panel"><h2>Which protocol or device?</h2>
+<div class="stage" style="text-align:left"><p class="qtitle" id="pq" style="font-size:1.05rem"></p><div id="po"></div><p class="fbk" id="pf"></p><button class="btn" id="pnext" hidden>Next →</button></div>
+</div></section>
+
+<section class="view" id="search"><div class="panel">
+<h2>Boolean search simulator</h2>
+<p style="margin-top:0">This mini search engine has 12 pages. Type a search using AND, OR, NOT and "quote marks", and see which pages match. (Words next to each other with no operator are treated as AND.)</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="fld" id="sq" style="flex:1;min-width:220px" placeholder='e.g. robot AND arm NOT toy' autocomplete="off"><button class="btn cta" id="sgo">Search</button></div>
+<p class="tag" id="sinfo"></p><div id="sres"></div>
+<h3>Challenges</h3><div id="schal"></div>
+</div></section>
+
+<section class="view" id="security"><div class="panel">
+<h2>What's the threat? What's the fix?</h2>
+<p style="margin-top:0">Read each scenario. First name the threat, then pick the best safeguard.</p>
+<div class="gamebar"><div class="hud"><span>Scenario <b id="yi">1</b>/10</span><span>Score <b id="ys">0</b></span></div></div>
+<div class="stage" style="text-align:left"><p class="qtitle" id="yq" style="font-size:1.05rem"></p><p id="ystep" class="tag"></p><div id="yo"></div><p class="fbk" id="yf"></p><button class="btn" id="ynext" hidden>Next →</button></div>
+</div></section>
+</div>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},T=window.TECH,E=T.esc;
+function rnd(x,n){var p=Math.pow(10,n==null?2:n);return Math.round(x*p)/p}
+function hx(n,w){return n.toString(16).toUpperCase().padStart(w||2,"0")}
+function bn(n,w){var s=n.toString(2).padStart(w||8,"0");return s.slice(0,4)+" "+s.slice(4)}
+
+/* ===== BINARY ===== */
+var bv=[0,0,0,0,0,0,0,0];
+function bDraw(){var pv=[128,64,32,16,8,4,2,1],n=0,parts=[];$("bits").innerHTML=bv.map(function(b,i){if(b){n+=pv[i];parts.push(pv[i])}return '<div class="bit"><small>'+pv[i]+'</small><button class="'+(b?"on":"")+'" data-i="'+i+'" aria-label="Bit worth '+pv[i]+'">'+b+'</button></div>'}).join("");
+ $("bden").textContent=n;$("bhex").textContent=hx(n);$("bsum").textContent=parts.length?parts.join(" + ")+" = "+n+"  ·  "+bn(n)+" → "+bn(n).split(" ").map(function(g){return parseInt(g,2).toString(16).toUpperCase()}).join(" and ")+" = "+hx(n):"All zeros = 0";
+ [].forEach.call($("bits").querySelectorAll("button"),function(b){b.onclick=function(){bv[+b.dataset.i]^=1;bDraw()}})}
+var cq=null,cn=0,cs=0,ck=0;
+function cNew(){var t=$("cvt").value;if(t==="mix")t=T.pick(["b2d","d2b","h2d","d2h","b2h"]);var n=1+Math.floor(Math.random()*255);
+ var Q={b2d:["Convert binary "+bn(n)+" to denary",String(n)],d2b:["Convert "+n+" to 8-bit binary",n.toString(2).padStart(8,"0")],h2d:["Convert hex "+hx(n)+" to denary",String(n)],d2h:["Convert "+n+" to hex",hx(n)],b2h:["Convert binary "+bn(n)+" to hex",hx(n)]}[t];
+ cq={q:Q[0],a:Q[1],n:n,t:t};$("cq").textContent=cq.q;$("ca").value="";$("cf").textContent="";$("cnext").hidden=true;$("cgo").disabled=false}
+$("cgo").onclick=function(){var v=$("ca").value.replace(/\s/g,"").toUpperCase().replace(/^0X/,"");if(!v)return;var a=cq.a.toUpperCase(),ok=v===a||(/2b$/.test(cq.t)&&v.replace(/^0+/,"")===a.replace(/^0+/,""))||(cq.t==="d2h"||cq.t==="b2h")&&v.replace(/^0+/,"")===a.replace(/^0+/,"");
+ cn++;if(ok){cs++;ck++}else ck=0;$("cn").textContent=cn;$("cs").textContent=cs;$("ck").textContent=ck;
+ $("cf").innerHTML=(ok?"✔ Correct. ":"✘ It's "+cq.a+". ")+'<span class="tag">'+bn(cq.n)+" = "+cq.n+" = "+hx(cq.n)+" hex</span>";$("cnext").hidden=false;$("cgo").disabled=true;T.record("ict-binary",{score:ck})};
+$("ca").addEventListener("keydown",function(e){if(e.key==="Enter"){if(!$("cgo").disabled)$("cgo").onclick();else cNew()}});$("cnext").onclick=cNew;$("cvt").onchange=cNew;
+
+/* ===== STORAGE ===== */
+function sz(b){return b>=1073741824?rnd(b/1073741824,2)+" GB":b>=1048576?rnd(b/1048576,2)+" MB":b>=1024?rnd(b/1024,2)+" KB":b+" bytes"}
+function tm(s){return s>=3600?rnd(s/3600,2)+" hours":s>=60?Math.floor(s/60)+" min "+Math.round(s%60)+" s":rnd(s,2)+" s"}
+var SK="img",SC={
+ img:{c:'<label>Width (px)<input type="number" id="s1" value="1920"></label><label>Height (px)<input type="number" id="s2" value="1080"></label><label>Colour depth<select id="s3"><option value="1">1-bit (black and white)</option><option value="8">8-bit (256 colours)</option><option value="24" selected>24-bit (16.7 million)</option><option value="32">32-bit (with transparency)</option></select></label>',
+  f:function(){var w=+$("s1").value,h=+$("s2").value,d=+$("s3").value,b=w*h*d/8;return "Size = width × height × bits per pixel ÷ 8 = "+w+" × "+h+" × "+d+" ÷ 8 = <b>"+b.toLocaleString()+" bytes = "+sz(b)+"</b> (uncompressed). As a JPEG it might be about a tenth of this."}},
+ snd:{c:'<label>Sample rate (Hz)<select id="s1"><option value="8000">8 000 (phone)</option><option value="22050">22 050</option><option value="44100" selected>44 100 (CD)</option><option value="48000">48 000 (video)</option></select></label><label>Bit depth<select id="s2"><option value="8">8-bit</option><option value="16" selected>16-bit</option><option value="24">24-bit</option></select></label><label>Channels<select id="s3"><option value="1">1 (mono)</option><option value="2" selected>2 (stereo)</option></select></label><label>Length (s)<input type="number" id="s4" value="180"></label>',
+  f:function(){var r=+$("s1").value,d=+$("s2").value,c=+$("s3").value,t=+$("s4").value,b=r*d*c*t/8;return "Size = sample rate × bit depth × channels × seconds ÷ 8 = "+r+" × "+d+" × "+c+" × "+t+" ÷ 8 = <b>"+b.toLocaleString()+" bytes = "+sz(b)+"</b>. As a 128 kbps MP3 it would be about "+sz(128000*t/8)+"."}},
+ vid:{c:'<label>Width (px)<input type="number" id="s1" value="1920"></label><label>Height (px)<input type="number" id="s2" value="1080"></label><label>Frames per second<input type="number" id="s3" value="30"></label><label>Length (s)<input type="number" id="s4" value="60"></label>',
+  f:function(){var w=+$("s1").value,h=+$("s2").value,f=+$("s3").value,t=+$("s4").value,b=w*h*3*f*t;return "Uncompressed = width × height × 3 bytes (24-bit) × fps × seconds = <b>"+sz(b)+"</b>. That's why video is always compressed: H.264 at about 8 Mbps would make it roughly "+sz(8e6*t/8)+"."}},
+ dl:{c:'<label>File size<input type="number" id="s1" value="500"></label><label>Unit<select id="s2"><option value="1">KB</option><option value="2" selected>MB</option><option value="3">GB</option></select></label><label>Connection speed (Mbps)<input type="number" id="s3" value="100"></label>',
+  f:function(){var v=+$("s1").value,u=+$("s2").value,sp=+$("s3").value,bits=v*Math.pow(1000,u)*8,s=bits/(sp*1e6);return "Bits = "+v+" "+["","KB","MB","GB"][u]+" × "+["","1 000","1 000 000","1 000 000 000"][u]+" × 8 = "+bits.toLocaleString()+" bits. Time = bits ÷ bits per second = "+bits.toLocaleString()+" ÷ "+(sp*1e6).toLocaleString()+" = <b>"+tm(s)+"</b>, ignoring overheads. (Using 1024s instead gives a slightly longer time.)"}}};
+function sDraw(){$("swork").innerHTML=SC[SK].f()}
+function sLoad(k){SK=k;[].forEach.call(document.querySelectorAll("[data-k]"),function(b){b.setAttribute("aria-pressed",b.dataset.k===k)});$("sctl").innerHTML=SC[k].c;[].forEach.call($("sctl").querySelectorAll("input,select"),function(i){i.oninput=sDraw;i.onchange=sDraw});sDraw()}
+var QG=[
+ function(){var w=T.pick([640,800,1024,1280,1920]),h=T.pick([480,600,768,720,1080]),d=T.pick([8,24]);return {q:"An uncompressed image is "+w+" × "+h+" pixels with "+d+"-bit colour. What is its size in KB? (1 KB = 1024 bytes)",a:w*h*d/8/1024,u:"KB",m:w+" × "+h+" × "+d+" ÷ 8 = "+(w*h*d/8).toLocaleString()+" bytes ÷ 1024 = "+rnd(w*h*d/8/1024,1)+" KB"}},
+ function(){var t=T.pick([30,60,90,120,180]),r=44100,c=T.pick([1,2]);return {q:"A "+t+"-second recording uses 44 100 Hz, 16-bit, "+(c===2?"stereo":"mono")+". What is its size in MB? (1 MB = 1024 × 1024 bytes)",a:r*16*c*t/8/1048576,u:"MB",m:"44 100 × 16 × "+c+" × "+t+" ÷ 8 = "+(r*16*c*t/8).toLocaleString()+" bytes ÷ 1 048 576 = "+rnd(r*16*c*t/8/1048576,2)+" MB"}},
+ function(){var s=T.pick([50,200,500,750,1500]),sp=T.pick([10,25,50,100,500,1000]);return {q:"How many seconds to download a "+s+" MB file at "+sp+" Mbps? (Use 1 MB = 1 000 000 bytes.)",a:s*8/sp,u:"s",m:s+" MB × 8 = "+(s*8)+" Mb; "+(s*8)+" ÷ "+sp+" = "+rnd(s*8/sp,2)+" s"}},
+ function(){var g=T.pick([1,2,4,8,16,32]),f=T.pick([2,3,4,5,6]);return {q:"How many "+f+" MB photos fit on a "+g+" GB card? (1 GB = 1024 MB; whole photos only)",a:Math.floor(g*1024/f),u:"photos",m:g+" × 1024 = "+(g*1024)+" MB; "+(g*1024)+" ÷ "+f+" = "+rnd(g*1024/f,2)+", so "+Math.floor(g*1024/f)+" whole photos"}},
+ function(){var k=T.pick([96,128,192,256,320]),m=T.pick([3,4,5]);return {q:"A "+m+"-minute song is streamed at "+k+" kbps. How much data is used, in MB? (1 MB = 1000 kB)",a:k*m*60/8/1000,u:"MB",m:k+" × "+(m*60)+" s = "+(k*m*60)+" kb ÷ 8 = "+(k*m*60/8)+" kB ÷ 1000 = "+rnd(k*m*60/8/1000,2)+" MB"}},
+ function(){var o=T.pick([12,20,25,40,48]),c=T.pick([2,2.5,4,5,6,8]);return {q:"A "+o+" MB file is compressed to "+rnd(o/c,2)+" MB. What is the compression ratio (x : 1)?",a:c,u:": 1",m:"Ratio = original ÷ compressed = "+o+" ÷ "+rnd(o/c,2)+" = "+c+" : 1"}}],qc=null,qn=0,qs=0;
+function qNew(){qc=T.pick(QG)();$("qq").textContent=qc.q;$("qu").textContent=qc.u;$("qa").value="";$("qm").hidden=true;$("qnext").hidden=true;$("qgo").disabled=false}
+function qShow(ok){$("qm").hidden=false;$("qm").innerHTML=(ok===true?"✔ Correct. ":ok===false?"✘ Not quite. ":"")+qc.m;$("qnext").hidden=false;$("qgo").disabled=true}
+$("qgo").onclick=function(){var v=parseFloat($("qa").value.replace(",","."));if(isNaN(v))return;var ok=Math.abs(v-qc.a)<=Math.abs(qc.a)*.02+1e-9;qn++;if(ok)qs++;$("qn").textContent=qn;$("qs").textContent=qs;qShow(ok);T.record("ict-storage",{score:qs})};
+$("qa").addEventListener("keydown",function(e){if(e.key==="Enter"&&!$("qgo").disabled)$("qgo").onclick()});$("qshow").onclick=function(){qShow(null)};$("qnext").onclick=qNew;
+
+/* ===== NETWORK ===== */
+var ND=[["Router","Joins the school network to the internet and forwards packets between networks using IP addresses."],["Switch","Connects the wired devices in the LAN and sends data only to the device it's meant for (by MAC address)."],["Wireless access point","Lets laptops and phones join the network by Wi-Fi."],["Server","Stores shared files, user accounts and backups for the whole network (client–server)."],["Firewall","Filters traffic coming in from the internet and blocks anything not allowed."],["Modem / fibre broadband","Connects to the internet service provider over the fibre line."]],nSel=-1,nDone={};
+function nDraw(){var pos=[[300,70],[300,175],[480,265],[120,265],[300,265],[300,0]],lab=["2","3","5","4","6","1"],order=[5,4,0,1,3,2];
+ /* indices: 0 router,1 switch,2 AP,3 server,4 firewall,5 modem */
+ var P={modem:[320,30],fw:[320,95],router:[320,160],sw:[320,225],srv:[120,300],ap:[520,300]},s='<svg viewBox="0 0 640 400" style="color:var(--ink)"><g stroke="currentColor" stroke-width="2.5">';
+ s+='<path d="M320 30V225M320 225L120 300M320 225L520 300M320 225V330M320 225L220 330M320 225L420 330" fill="none"/>';
+ s+='</g><text x="390" y="22" font-size="13" fill="currentColor">☁ Internet</text>';
+ function dev(k,i,x,y,lbl){var d=nDone[i],sel=nSel===i;return '<g class="dev" data-i="'+i+'"><rect x="'+(x-58)+'" y="'+(y-18)+'" width="116" height="36" rx="6" fill="var(--card)"/><rect x="'+(x-58)+'" y="'+(y-18)+'" width="116" height="36" rx="6" fill="'+(d?"rgba(29,122,74,.18)":"var(--card)")+'" stroke="'+(sel?"var(--acc)":"currentColor")+'" stroke-width="'+(sel?4:2.5)+'"/><text x="'+x+'" y="'+(y+5)+'" font-size="'+(d?11:15)+'" font-weight="800" text-anchor="middle" fill="currentColor">'+(d?ND[i][0]:lbl)+'</text></g>'}
+ s+=dev("modem",5,320,30,"1")+dev("fw",4,320,95,"2")+dev("router",0,320,160,"3")+dev("sw",1,320,225,"4")+dev("srv",3,120,300,"5")+dev("ap",2,520,300,"6");
+ [220,320,420].forEach(function(x){s+='<rect x="'+(x-26)+'" y="330" width="52" height="34" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M'+(x-12)+' 372H'+(x+12)+'" stroke="currentColor" stroke-width="2.5"/>'});
+ s+='<text x="320" y="392" font-size="12" text-anchor="middle" fill="currentColor">classroom PCs (wired)</text><text x="520" y="336" font-size="18" text-anchor="middle">💻 📱</text></svg>';
+ $("nsvg").innerHTML=s;[].forEach.call($("nsvg").querySelectorAll(".dev"),function(g){g.onclick=function(){nSel=+g.dataset.i;if(nDone[nSel]){$("nfb").textContent=ND[nSel][0]+": "+ND[nSel][1];return}nDraw();nOpts()}})}
+function nOpts(){if(nSel<0){$("nopts").innerHTML="";return}$("nfb").textContent="What is part "+["3","4","6","5","2","1"][nSel]+"?";$("nopts").innerHTML=ND.map(function(d,i){return '<button class="opt" data-i="'+i+'" style="text-align:center">'+d[0]+'</button>'}).join("");
+ [].forEach.call($("nopts").children,function(b){b.onclick=function(){var ok=+b.dataset.i===nSel;if(ok){nDone[nSel]=1;$("nfb").textContent="✔ "+ND[nSel][0]+": "+ND[nSel][1];nSel=-1;nDraw();$("nopts").innerHTML="";if(Object.keys(nDone).length===6){$("nfb").textContent+=" All six named!";T.record("ict-network",{score:6})}}else{b.classList.add("wrong");$("nfb").textContent="✘ Not that one. Think about what it's connected to."}}})}
+var TOPS=[["Star",function(){var s="";for(var i=0;i<6;i++){var a=i/6*Math.PI*2,x=160+Math.cos(a)*95,y=100+Math.sin(a)*75;s+='<path d="M160 100L'+x+' '+y+'" stroke="currentColor" stroke-width="2.5"/><circle cx="'+x+'" cy="'+y+'" r="13" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/>'}return s+'<rect x="140" y="88" width="40" height="24" rx="3" fill="var(--hi)" stroke="currentColor" stroke-width="2.5"/>'},"Every device has its own cable to a central switch. One cable fails: only that device is affected."],
+ ["Bus",function(){var s='<path d="M20 100H300" stroke="currentColor" stroke-width="4"/>';for(var i=0;i<5;i++){var x=40+i*60,y=i%2?150:50;s+='<path d="M'+x+' 100V'+y+'" stroke="currentColor" stroke-width="2.5"/><circle cx="'+x+'" cy="'+y+'" r="13" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/>'}return s},"All devices share one backbone cable. Cheap, but a break stops everything and collisions slow it down."],
+ ["Ring",function(){var s='<circle cx="160" cy="100" r="75" fill="none" stroke="currentColor" stroke-width="2.5"/>';for(var i=0;i<6;i++){var a=i/6*Math.PI*2;s+='<circle cx="'+(160+Math.cos(a)*75)+'" cy="'+(100+Math.sin(a)*75)+'" r="13" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/>'}return s},"Each device connects to the next in a loop and data travels round. One break can stop the ring."],
+ ["Mesh",function(){var p=[[80,50],[240,50],[290,130],[160,170],[30,130]],s="";p.forEach(function(a,i){p.forEach(function(b,j){if(j>i)s+='<path d="M'+a[0]+' '+a[1]+'L'+b[0]+' '+b[1]+'" stroke="currentColor" stroke-width="2"/>'})});p.forEach(function(a){s+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="13" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/>'});return s},"Devices have many links between them, so there are alternative routes: very reliable. The internet works like this."]],tq=null;
+function tNew(){tq=T.pick(TOPS);$("tsvg").innerHTML='<svg viewBox="0 0 320 200" style="color:var(--ink);max-width:340px">'+tq[1]()+'</svg>';$("tfb").textContent="";$("tnext").hidden=true;
+ $("topts").innerHTML=TOPS.map(function(t){return '<button class="opt" style="text-align:center">'+t[0]+'</button>'}).join("");
+ [].forEach.call($("topts").children,function(b){b.onclick=function(){if(!$("tnext").hidden)return;var ok=b.textContent===tq[0];b.classList.add(ok?"right":"wrong");[].forEach.call($("topts").children,function(c){if(c.textContent===tq[0])c.classList.add("right")});$("tfb").textContent=(ok?"✔ ":"✘ It's "+tq[0]+". ")+tq[2];$("tnext").hidden=false}})}
+$("tnext").onclick=tNew;
+var PQ=[["Turns www.examinations.ie into an IP address.","DNS",["DHCP","FTP","HTTPS"]],["Automatically gives each device an IP address when it joins.","DHCP",["DNS","SMTP","MAC"]],["Sends email from your device to the mail server.","SMTP",["IMAP","HTTP","DNS"]],["Keeps your email on the server and syncs it across devices.","IMAP",["POP3","SMTP","FTP"]],["Encrypts web traffic between the browser and the site (the padlock).","HTTPS",["HTTP","FTP","DHCP"]],["Splits data into packets, numbers them, and makes sure they all arrive and are reassembled.","TCP",["DNS","HTML","URL"]],["A fixed hardware address built into a network card.","MAC address",["IP address","URL","Port"]],["Uses pulses of light in glass for very high bandwidth over long distances.","Fibre optic",["Twisted pair copper","Bluetooth","Coaxial cable"]],["A short-range wireless link for headphones and a phone (a PAN).","Bluetooth",["Ethernet","Fibre optic","4G"]],["The delay before data starts to arrive; it matters for online gaming and video calls.","Latency",["Bandwidth","Resolution","Bit depth"]]],pq=[],pk=0;
+function pShow(){if(pk>=pq.length){pq=T.shuffle(PQ);pk=0}var q=pq[pk],o=T.shuffle([q[1]].concat(q[2]));$("pq").textContent=q[0];$("pf").textContent="";$("pnext").hidden=true;
+ $("po").innerHTML=o.map(function(x){return '<button class="opt">'+x+'</button>'}).join("");[].forEach.call($("po").children,function(b){b.onclick=function(){if(!$("pnext").hidden)return;var ok=b.textContent===q[1];b.classList.add(ok?"right":"wrong");[].forEach.call($("po").children,function(c){if(c.textContent===q[1])c.classList.add("right")});$("pf").textContent=ok?"✔ Correct":"✘ It's "+q[1];$("pnext").hidden=false}})}
+$("pnext").onclick=function(){pk++;pShow()};
+
+/* ===== SEARCH ===== */
+var DOCS=[["Robot arm kits for schools","Build a programmable robot arm with servos and an Arduino. Ideal for Leaving Cert projects."],["Toy robot dog review","A cheap toy robot that barks and walks. Fun for kids but not programmable."],["How solar panels work","Photovoltaic cells turn sunlight into electricity. Panels on Irish homes and schools."],["Electric cars in Ireland","Charging points, range and battery costs for electric vehicles."],["Robot vacuum cleaners compared","Smart robot vacuums map your home using sensors and Wi-Fi."],["Solar powered phone charger project","Make a portable charger with a small solar panel, a battery and a USB regulator."],["Battery recycling and e-waste","Where to recycle old phone batteries safely in Ireland under WEEE rules."],["Arduino servo tutorial","Control a servo motor angle with an Arduino and a potentiometer."],["Industrial robot arms in car factories","Welding and painting robot arms on car assembly lines."],["Smart home security cameras","Wi-Fi cameras, motion sensors and privacy settings."],["Wind turbines on Irish farms","Renewable energy from wind, and how farmers sell electricity to the grid."],["3D printed robot toy","Print and assemble a simple robot toy with moving arms."]];
+function sTokens(q){var t=[],re=/"([^"]+)"|(\S+)/g,m;while((m=re.exec(q)))t.push(m[1]?{p:m[1].toLowerCase()}:{w:m[2]});return t}
+function sMatch(doc,q){var text=(doc[0]+" "+doc[1]).toLowerCase(),toks=sTokens(q),groups=[[]],neg=false,res=[];
+ function has(tk){if(tk.p)return text.indexOf(tk.p)>=0;var w=tk.w.toLowerCase().replace(/[^a-z0-9-]/g,"");return w&&new RegExp("\\b"+w).test(text)}
+ /* OR binds groups of ANDed terms */
+ var cur=[];groups=[cur];toks.forEach(function(tk){if(tk.w==="OR"){cur=[];groups.push(cur);return}if(tk.w==="AND")return;if(tk.w==="NOT"){neg=true;return}if(tk.w&&tk.w[0]==="-"&&tk.w.length>1){cur.push({t:{w:tk.w.slice(1)},n:true});return}cur.push({t:tk,n:neg});neg=false});
+ return groups.some(function(g){return g.length&&g.every(function(x){return has(x.t)!==x.n})})}
+function sRun(){var q=$("sq").value.trim();if(!q){$("sres").innerHTML="";$("sinfo").textContent="";return null}var hits=DOCS.map(function(d,i){return sMatch(d,q)?i:-1}).filter(function(i){return i>=0});
+ $("sinfo").textContent=hits.length+" of 12 pages match.";$("sres").innerHTML=DOCS.map(function(d,i){var h=hits.indexOf(i)>=0;return h?'<div class="res hit"><b>'+E(d[0])+'</b><br><small>'+E(d[1])+'</small></div>':""}).join("")||'<p class="tag">No pages match.</p>';return hits}
+var SCH=[["Find pages about robot arms that aren't toys (2 pages).",[0,8]],["Find every page about solar OR wind (3 pages).",[2,5,10]],["Find the Arduino pages (2 pages).",[0,7]],["Find every page that mentions Wi-Fi OR servos (4 pages).",[0,4,7,9]],["Find only the page with the exact phrase \"robot arm kits\".",[0]]],sDone=T.ld("tech-ictsearch",{});
+function sChal(){$("schal").innerHTML=SCH.map(function(c,i){return '<p style="margin:6px 0">'+(sDone[i]?"✔ ":"☐ ")+E(c[0])+'</p>'}).join("")}
+$("sgo").onclick=function(){var h=sRun();if(!h)return;SCH.forEach(function(c,i){if(!sDone[i]&&h.length===c[1].length&&c[1].every(function(x){return h.indexOf(x)>=0})){sDone[i]=1;T.toast("✔ Challenge done: "+c[0]);T.record("ict-search",{score:Object.keys(sDone).length})}});T.sv("tech-ictsearch",sDone);sChal()};
+$("sq").addEventListener("keydown",function(e){if(e.key==="Enter")$("sgo").onclick()});
+
+/* ===== SECURITY ===== */
+var SEC=[["An email that looks like it's from your bank asks you to 'confirm your account' by clicking a link and typing your password.","Phishing",["Ransomware","DDoS","Click fraud"],"Don't click: go to the bank's site yourself and report the email",["Buy a faster router","Turn off the firewall","Reply asking if it's real"]],
+ ["A hospital's files are suddenly encrypted and a message demands payment in cryptocurrency to unlock them.","Ransomware",["Phishing","Web scraping","Spyware"],"Restore from offline backups and patch the systems",["Pay the ransom straight away","Delete the message and carry on","Buy more storage"]],
+ ["An online shop's website stops responding because millions of requests flood in from hacked devices around the world.","DDoS attack",["Virus","Click fraud","Phishing"],"Use a traffic-filtering service and firewall rules to absorb and block the flood",["Change the shop's logo","Ask users to use a different browser","Encrypt the product photos"]],
+ ["A company pays for adverts per click, but bots keep clicking them with no real customers.","Click fraud",["DDoS attack","Ransomware","Trojan"],"Use the ad network's fraud detection and block suspicious traffic",["Make the adverts bigger","Turn off HTTPS","Use a shorter password"]],
+ ["A bot copies every page of a forum, including users' names and email addresses, to sell on.","Web scraping",["Phishing","Ransomware","Worm"],"Rate-limit and block bots, and don't show personal data publicly",["Delete the forum","Use a bigger hard drive","Remove the search box"]],
+ ["Someone's school account is logged into from another country even though they used a strong password.","Stolen password (account takeover)",["DDoS attack","Click fraud","Overheating"],"Turn on two-factor authentication and change the password",["Write the password on a sticky note","Use the same password everywhere","Turn off updates"]],
+ ["A free 'game booster' download secretly gives an attacker remote control of the PC.","Trojan",["Worm","Phishing","DDoS"],"Only install software from trusted sources and run antivirus",["Download more boosters","Disable the firewall for speed","Share the file with friends"]],
+ ["Malware spreads by itself from computer to computer across a school network without anyone opening a file.","Worm",["Trojan","Phishing","Click fraud"],"Install security updates promptly and segment the network",["Unplug the monitors","Use larger fonts","Turn off backups"]],
+ ["A laptop with unencrypted student records is left on a bus.","Data breach (lost device)",["DDoS attack","Click fraud","Web scraping"],"Encrypt devices and report the breach to the Data Protection Commission",["Hope nobody finds it","Buy a new laptop and say nothing","Post about it on social media"]],
+ ["A smart doorbell still uses its factory default password and is taken over to join a botnet.","Weak IoT security",["Phishing","Ransomware","Spyware"],"Change default passwords and update the device firmware",["Ring the doorbell more often","Move it to a different door","Turn up the volume"]]],yq=[],yk=0,ys=0,ystep=0;
+function yShow(){var s=yq[yk],step=ystep===0,opts=T.shuffle(step?[s[1]].concat(s[2]):[s[3]].concat(s[4])),right=step?s[1]:s[3];$("yi").textContent=yk+1;$("ys").textContent=ys;$("yq").textContent=s[0];$("ystep").textContent=step?"Step 1: what is the threat?":"Step 2: what's the best safeguard?";$("yf").textContent="";$("ynext").hidden=true;
+ $("yo").innerHTML=opts.map(function(x){return '<button class="opt">'+E(x)+'</button>'}).join("");
+ [].forEach.call($("yo").children,function(b){b.onclick=function(){if($("yo").dataset.lock)return;$("yo").dataset.lock=1;var ok=b.textContent===right;if(ok)ys++;$("ys").textContent=ys;b.classList.add(ok?"right":"wrong");[].forEach.call($("yo").children,function(c){if(c.textContent===right)c.classList.add("right")});$("yf").textContent=ok?"✔ Correct":"✘ It's: "+right;$("ynext").hidden=false}})}
+$("ynext").onclick=function(){delete $("yo").dataset.lock;if(ystep===0){ystep=1}else{ystep=0;yk++}if(yk>=yq.length){$("yq").textContent="Finished: "+ys+" out of 20.";$("ystep").textContent="";$("yo").innerHTML='<button class="btn cta" id="yagain">Play again</button>';$("ynext").hidden=true;$("yf").textContent="";T.record("ict-security",{score:ys});$("yagain").onclick=yStart;return}yShow()};
+function yStart(){yq=T.shuffle(SEC);yk=0;ys=0;ystep=0;delete $("yo").dataset.lock;yShow()}
+
+/* ===== ROUTER ===== */
+var V=["binary","storage","network","search","security"],inited={};
+function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="binary";V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll("nav.tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ if(!inited[id]){inited[id]=1;
+  if(id==="binary"){bDraw();cNew()}
+  if(id==="storage"){[].forEach.call(document.querySelectorAll("[data-k]"),function(b){b.onclick=function(){sLoad(b.dataset.k)}});sLoad("img");qNew()}
+  if(id==="network"){nDraw();tNew();pq=T.shuffle(PQ);pShow()}
+  if(id==="search"){sChal()}
+  if(id==="security")yStart()}}
+window.addEventListener("hashchange",route);route();
+window.ICTTest={sMatch:sMatch,DOCS:DOCS,SCH:SCH};
+})();
+</script>
+</body>
+</html>

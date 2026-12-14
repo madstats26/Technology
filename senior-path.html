@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>My path: 5th and 6th year · Leaving Cert Technology</title>
+<meta name="description" content="Step-by-step paths through Leaving Cert Technology: the 5th year Learn path with space for your projects, and the 6th year path from project to exam.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.path{position:relative;margin:14px 0 0 0;padding-left:30px}
+.path::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;margin:0 0 10px}
+.step::before{content:"";position:absolute;left:-27px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--line)}
+.step.done{border-color:var(--ok)}.step.done::before{background:var(--ok);border-color:var(--ok)}
+.step.now{box-shadow:5px 5px 0 var(--hi);border-color:var(--ink)}.step.now::before{background:var(--hi);border-color:var(--ink)}
+.step .wk{font:800 .72rem Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.step h3{margin:2px 0 4px;font-size:1.05rem}.step p{margin:0 0 6px;font-size:.92rem}
+.step .go{display:flex;flex-wrap:wrap;gap:6px}.step .go a{font:700 .82rem Archivo,sans-serif;border:2px solid var(--ink);border-radius:4px;padding:4px 9px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.step label{float:right;font:700 .75rem Archivo,sans-serif;color:var(--mute);display:flex;gap:5px;align-items:center;cursor:pointer}
+.step input{width:18px;height:18px;accent-color:var(--ok)}
+.here{font:800 .7rem Archivo,sans-serif;background:var(--hi);color:#14283c;padding:1px 6px;border-radius:3px;margin-left:6px}
+.proj{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.proj .slot{border:2px dashed var(--line);border-radius:8px;padding:14px;color:var(--mute);min-height:110px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.cd{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cd div{border:2px solid var(--ink);border-radius:8px;background:var(--card);padding:10px;text-align:center}
+.cd b{display:block;font:800 2rem Archivo,sans-serif;color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span>Senior Cycle<span class="gt">&rsaquo;</span>My path</p>
+<h1>My <span>path</span></h1>
+<p class="lead">Your year, step by step, with the right notes, labs and practice for each part. Tick a step when it's done; ticks are shared with the year plan on the Learn page.</p>
+<nav class="tabs" aria-label="Year"><a href="#y5">5th year: Learn</a><a href="#y6">6th year: project to exam</a></nav>
+
+<section class="view" id="y5">
+<div class="panel"><h2>5th year</h2><p style="margin-top:0">Build the foundations: electronics and control, the design process, then the core areas and your two options. <span id="c5" class="tag"></span></p>
+<div class="path" id="p5"></div></div>
+<div class="panel" id="projects5"><h2>5th year projects</h2><p style="margin-top:0">Your 5th year mini-projects will appear here as Mr Madden adds them. Each one practises skills you'll need for the 6th year project.</p><div class="proj" id="pj5"></div></div>
+</section>
+
+<section class="view" id="y6">
+<div class="panel"><h2>6th year</h2>
+<div class="cd"><div><b id="dproj">–</b>days to the project deadline<br><span class="tag">Friday 19 March 2027</span></div><div><b id="dmock">–</b>days to the mocks<br><span class="tag">from 8 February (to be confirmed)</span></div><div><b id="dexam">–</b>days to your exam<br><span class="tag" id="dexl">set it in the <a href="senior-planner.html">revision planner</a></span></div></div>
+<p><a class="btn cta" href="senior-project.html">Project hub</a> <a class="btn" href="senior-planner.html">Revision planner and grade calculator</a> <a class="btn" href="senior-exam-builder.html">Exam builder</a></p>
+<p class="tag" id="c6"></p>
+<div class="path" id="p6"></div></div>
+</section>
+</div>
+<script src="assets/site.js"></script>
+<script src="data/lc-yearplan.js"></script>
+<script>
+/* 5th year projects: add one line per project, e.g. {t:"Arduino night light", d:"Light sensor, transistor and LED", wk:"Weeks 2-3", href:"project/..."} */
+var PROJECTS5 = [];
+(function(){
+var $=function(i){return document.getElementById(i)},T=window.TECH,E=T.esc;
+var done=T.ld("lc-plan",{});
+var L={notes:["Core notes","senior-learn.html#core"],opts:["Option notes","senior-options.html"],ec:["E&C lab","senior-ec-lab.html"],ict:["ICT lab","senior-ict-lab.html"],core:["Core lab","senior-core-lab.html"],tink:["Tinkercad help","junior-tinkercad.html"],hub:["Project hub","senior-project.html"],quiz:["Section A quizzes","senior.html#practice"],calc:["Calculations","senior.html#calc"],papers:["Past papers","senior.html#papers"],build:["Exam builder","senior-exam-builder.html"],train:["Answer trainer","senior-exam-builder.html#trainer"],plan:["Revision planner","senior-planner.html"],mocks:["Mock papers","senior.html#mocks"],skills:["Exam skills","senior-learn.html#skills"],form:["Formulas","senior-learn.html#formulas"],onshape:["Onshape help","junior-onshape.html"]};
+function links(t){t=t.toLowerCase();var k=[];
+ if(/electronic|electricity/.test(t))k.push("ec","notes");if(/arduino|control/.test(t))k.push("ec");if(/tinkercad/.test(t))k.push("tink");
+ if(/materials and production|materials technology|materials$/.test(t))k.push("core","notes");if(/energy/.test(t))k.push("core");if(/structures|mechanisms/.test(t))k.push("core","form");
+ if(/project and quality|design and project|quality/.test(t))k.push("core");if(/ict/.test(t))k.push("ict","opts");if(/communications and graphic|graphic/.test(t))k.push("notes");
+ if(/design process|coursework|research|generating|developing|modelling|working drawings|manufacture|assembly|portfolio|project completion|final project/.test(t))k.push("hub");
+ if(/cad|working drawings/.test(t))k.push("onshape");if(/option/.test(t))k.push("opts");
+ if(/mock exam/.test(t))k.push("build","mocks");if(/mock review/.test(t))k.push("plan","train");if(/short questions/.test(t))k.push("quiz","train");if(/core and options|full paper/.test(t))k.push("build","papers");if(/final revision/.test(t))k.push("plan","form","skills");
+ if(/^core|revision/.test(t))k.push("quiz","calc");if(/testing and mock/.test(t))k.push("calc","quiz");
+ var seen={};return k.filter(function(x){if(seen[x])return false;seen[x]=1;return true}).slice(0,4).map(function(x){return '<a href="'+L[x][1]+'">'+L[x][0]+'</a>'}).join("")}
+function draw(y){var rows=y===5?LC_Y5:LC_Y6,h="",n=0,now=-1;
+ rows.forEach(function(r,i){if(!done[y+"-"+i]&&now<0)now=i});
+ rows.forEach(function(r,i){var k=y+"-"+i,d=!!done[k];if(d)n++;
+  h+='<div class="step'+(d?" done":"")+(i===now?" now":"")+'"><label><input type="checkbox" data-k="'+k+'"'+(d?" checked":"")+'>done</label><span class="wk">Week'+(String(r[0]).indexOf("-")>0?"s ":" ")+E(r[0])+'</span>'+(i===now?'<span class="here">YOU ARE HERE</span>':'')+'<h3>'+E(r[1])+'</h3><p>'+E(r[2])+'</p><div class="go">'+links(r[1]+" "+r[2])+'</div></div>'});
+ $("p"+y).innerHTML=h;$("c"+y).textContent=n+" of "+rows.length+" steps done.";
+ [].forEach.call($("p"+y).querySelectorAll("input"),function(c){c.onchange=function(){if(c.checked)done[c.dataset.k]=1;else delete done[c.dataset.k];T.sv("lc-plan",done);draw(y)}})}
+function days(s){var d=new Date(s+"T09:00:00"),n=Math.ceil((d-new Date())/864e5);return n>0?n:0}
+function y6(){draw(6);$("dproj").textContent=days("2027-03-19");$("dmock").textContent=days("2027-02-08");var ex=T.ld("tech-lcplanner",{}).exam;if(ex){$("dexam").textContent=days(ex);$("dexl").textContent=new Date(ex+"T09:00:00").toLocaleDateString("en-IE",{weekday:"long",day:"numeric",month:"long"})}}
+function y5(){draw(5);$("pj5").innerHTML=PROJECTS5.length?PROJECTS5.map(function(p){return '<a class="card" href="'+E(p.href||"#")+'"><h3>'+E(p.t)+'</h3><p>'+E(p.d||"")+'</p><span class="yrs">'+E(p.wk||"")+'</span></a>'}).join(""):'<div class="slot"><b>Project 1</b>Coming soon</div><div class="slot"><b>Project 2</b>Coming soon</div><div class="slot"><b>Project 3</b>Coming soon</div>'}
+var V=["y5","y6"];function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id=(T.year&&T.year()==="6")?"y6":"y5";V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});if(id==="y5")y5();else y6()}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
