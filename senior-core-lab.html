@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Core lab · Leaving Cert Technology</title>
+<meta name="description" content="Leaving Cert Technology core areas, hands-on: gear trains and levers, energy and efficiency, a Gantt chart builder for your project, Pareto charts for quality, and choosing materials.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:8px 0}
+.ctl label{display:flex;flex-direction:column;gap:4px;font:700 .85rem Archivo,sans-serif}
+.ctl select,.ctl input,.fld{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:7px}
+.method{border-left:5px solid var(--hi);background:var(--bg);padding:8px 12px;margin:8px 0}
+.sim svg{width:100%;height:auto;display:block;margin:0 auto}
+.gt{width:100%;border-collapse:collapse}.gt td,.gt th{padding:4px 6px;border-bottom:1px solid var(--line)}
+.gt input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:5px}
+.gt input[type=number]{width:62px}
+#printArea{display:none}
+@media print{body.printing .wrap,body.printing #toasts{display:none!important}body.printing #printArea{display:block!important;color:#000}body.printing{background:#fff!important}@page{size:A4 landscape;margin:10mm}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="senior-learn.html#core">Core notes</a><span class="gt">&rsaquo;</span>Core lab</p>
+<h1>Core <span>lab</span></h1>
+<p class="lead">The core areas, hands-on. Mechanisms and energy calculations with new numbers every time, plus a Gantt chart and Pareto chart you can use straight in your folio.</p>
+<nav class="tabs" aria-label="Lab sections"><a href="#mech">Mechanisms</a><a href="#energy">Energy</a><a href="#gantt">Gantt chart</a><a href="#pareto">Pareto chart</a><a href="#materials">Choosing materials</a></nav>
+
+<section class="view" id="mech"><div class="panel">
+<h2>Gear train</h2>
+<div class="ctl"><label>Driver teeth<input type="number" id="g1" value="12" min="6" max="120"></label><label>Driven teeth<input type="number" id="g2" value="36" min="6" max="120"></label><label>Second stage?<select id="g3"><option value="0">No: simple train</option><option value="1">Yes: compound train</option></select></label><label id="g4l" hidden>Stage 2: driver / driven<input id="g4" value="10/40" class="fld"></label><label>Input speed (rpm)<input type="number" id="g5" value="1200"></label></div>
+<div class="sim" id="gsvg" style="max-width:560px;margin:0 auto"></div><div class="method" id="gwork"></div>
+</div>
+<div class="panel"><h2>Mechanism calculations</h2>
+<p style="margin-top:0">Answers within 2% are accepted.</p>
+<div class="ctl"><label>Topic<select id="mtop"><option value="">Mixed</option></select></label></div>
+<div class="gamebar"><div class="hud"><span>Done <b id="mn">0</b></span><span>Right <b id="ms">0</b></span><span>Streak <b id="mk">0</b></span></div></div>
+<div class="stage" style="text-align:left"><p class="qtitle" id="mq" style="font-size:1.05rem"></p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input class="fld" id="ma" inputmode="decimal" style="max-width:170px"><b id="mu"></b><button class="btn cta" id="mgo">Check</button><button class="btn" id="mshow">Show me</button></div><div class="method" id="mm" hidden></div><button class="btn" id="mnext" hidden>Next →</button></div>
+</div></section>
+
+<section class="view" id="energy"><div class="panel">
+<h2>Where does the energy go?</h2>
+<p style="margin-top:0">Set the input power and the losses, and see the useful output and efficiency.</p>
+<div class="ctl"><label>Device<select id="edev"><option value="motor">Electric motor</option><option value="led">LED lamp</option><option value="bulb">Filament bulb</option><option value="car">Petrol car engine</option><option value="pv">Solar panel</option></select></label><label>Input power (W)<input type="number" id="ein" value="100"></label><label>Hours used per day<input type="number" id="ehr" value="2" step="0.5"></label><label>Price per kWh (€)<input type="number" id="epr" value="0.35" step="0.01"></label></div>
+<div class="sim" id="esvg" style="max-width:600px;margin:0 auto"></div><div class="method" id="ework"></div>
+</div>
+<div class="panel"><h2>Energy calculations</h2>
+<div class="gamebar"><div class="hud"><span>Done <b id="en">0</b></span><span>Right <b id="es">0</b></span></div></div>
+<div class="stage" style="text-align:left"><p class="qtitle" id="eq" style="font-size:1.05rem"></p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input class="fld" id="ea" inputmode="decimal" style="max-width:170px"><b id="eu"></b><button class="btn cta" id="ego">Check</button><button class="btn" id="eshow">Show me</button></div><div class="method" id="em" hidden></div><button class="btn" id="enext" hidden>Next →</button></div>
+</div></section>
+
+<section class="view" id="gantt"><div class="panel">
+<h2>Gantt chart builder</h2>
+<p style="margin-top:0">Plan your project week by week. Your folio needs a <b>proposed</b> Gantt chart (section 2) and an <b>actual</b> one (section 9): make the plan, save it, then keep a second copy that you update as you go. Saved on this device.</p>
+<div class="ctl"><label>Chart<select id="gver"><option value="plan">Proposed plan</option><option value="actual">Actual progress</option></select></label><label>Start date (a Monday)<input type="date" id="gstart"></label><label>Weeks shown<input type="number" id="gweeks" min="4" max="40"></label></div>
+<div class="scroll"><table class="gt" id="gtab"><thead><tr><th>Task</th><th>Start wk</th><th>Weeks</th><th>Done %</th><th>Milestone</th><th></th></tr></thead><tbody></tbody></table></div>
+<p><button class="btn" id="gadd">Add a task</button> <button class="btn" id="gcopy">Copy the plan into Actual</button> <button class="btn" id="gdef">Load the suggested project plan</button> <button class="btn cta" id="gprint">Print (A4 landscape)</button></p>
+<div class="sim scroll" id="gsvg2"></div>
+</div></section>
+
+<section class="view" id="pareto"><div class="panel">
+<h2>Pareto chart</h2>
+<p style="margin-top:0">The Pareto principle: roughly 80% of problems come from 20% of the causes. Enter what went wrong (defects, faults, complaints) and how often. The chart sorts them and shows the cumulative percentage, so you know what to fix first.</p>
+<div class="scroll"><table class="gt" id="ptab"><thead><tr><th>Cause</th><th>Count</th><th></th></tr></thead><tbody></tbody></table></div>
+<p><button class="btn" id="padd">Add a cause</button> <button class="btn" id="pex">Example: 3D print faults</button></p>
+<div class="sim" id="psvg" style="max-width:640px"></div><div class="method" id="pwork"></div>
+</div></section>
+
+<section class="view" id="materials"><div class="panel">
+<h2>Choose the material</h2>
+<p style="margin-top:0">Pick the best material for each job, then read why. In the exam, always give the <b>property</b> that makes it suitable.</p>
+<div class="gamebar"><div class="hud"><span>Job <b id="ti">1</b>/12</span><span>Score <b id="ts">0</b></span></div></div>
+<div class="stage" style="text-align:left"><p class="qtitle" id="tq" style="font-size:1.05rem"></p><div id="to"></div><p class="fbk" id="tf"></p><button class="btn" id="tnext" hidden>Next →</button></div>
+</div></section>
+<div id="printArea"></div>
+</div>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},T=window.TECH,E=T.esc;
+function rnd(x,n){var p=Math.pow(10,n==null?2:n);return Math.round(x*p)/p}
+
+/* ===== GEARS ===== */
+function gearPath(cx,cy,n,m){var r=n*m/2,d="",k=n*4;for(var i=0;i<=k;i++){var a=i/k*Math.PI*2,rr=(i%4<2)?r+m:r-m*0.9;d+=(i?"L":"M")+rnd(cx+Math.cos(a)*rr,1)+" "+rnd(cy+Math.sin(a)*rr,1)}return d+"Z"}
+var gRot=0,gAnim=null;
+function gDraw(){var a=+$("g1").value||12,b=+$("g2").value||36,comp=$("g3").value==="1",st=($("g4").value||"10/40").split("/").map(Number),c=st[0]||10,d=st[1]||40,inp=+$("g5").value||1000;
+ $("g4l").hidden=!comp;var vr=b/a*(comp?d/c:1),out=inp/vr;
+ $("gwork").innerHTML=comp?"Velocity ratio = (driven ÷ driver) × (driven ÷ driver) = ("+b+" ÷ "+a+") × ("+d+" ÷ "+c+") = <b>"+rnd(vr,3)+" : 1</b><br>Output speed = input ÷ VR = "+inp+" ÷ "+rnd(vr,3)+" = <b>"+rnd(out,1)+" rpm</b>. A compound train gives a big reduction in a small space: the two middle gears share a shaft and turn together.":
+  "Velocity ratio = driven teeth ÷ driver teeth = "+b+" ÷ "+a+" = <b>"+rnd(vr,3)+" : 1</b><br>Output speed = "+inp+" ÷ "+rnd(vr,3)+" = <b>"+rnd(out,1)+" rpm</b>, turning the <b>opposite</b> way. "+(vr>1?"Slower output, more torque.":vr<1?"Faster output, less torque.":"Same speed.");
+ var wU=a/2+(a/2+b/2)+Math.max(b/2,comp?(c/2+d/2)*.5+d/2:0)+3,tU=Math.max(a,b)/2+1.5,bU=comp?Math.max(b/2,(c/2+d/2)*.866+d/2)+1.5:b/2+1.5,
+  m=Math.min(4,480/wU,220/(tU+bU)),ra=a*m/2,rb=b*m/2,cx1=20+ra+m,cy=20+tU*m,cx2=cx1+ra+rb,W=520,H=Math.round(40+(tU+bU)*m);
+ var cx3=comp?cx2+(c*m/2+d*m/2)*.5:0,cy3=comp?cy+(c*m/2+d*m/2)*.866:0;
+ function draw(){var s='<svg viewBox="0 0 '+W+' '+H+'" style="color:var(--ink)">';
+  s+='<g transform="rotate('+rnd(gRot,2)+' '+cx1+' '+cy+')"><path d="'+gearPath(cx1,cy,a,m)+'" fill="#f5c400" stroke="currentColor" stroke-width="1.5"/><path d="M'+cx1+' '+cy+'L'+(cx1+ra*.7)+' '+cy+'" stroke="currentColor" stroke-width="3"/></g>';
+  var r2=-gRot*a/b+180/b;
+  s+='<g transform="rotate('+rnd(r2,2)+' '+cx2+' '+cy+')"><path d="'+gearPath(cx2,cy,b,m)+'" fill="#7fb7e6" stroke="currentColor" stroke-width="1.5"/><path d="M'+cx2+' '+cy+'L'+(cx2+rb*.7)+' '+cy+'" stroke="currentColor" stroke-width="3"/></g>';
+  if(comp){s+='<g transform="rotate('+rnd(r2,2)+' '+cx2+' '+cy+')"><path d="'+gearPath(cx2,cy,c,m)+'" fill="#e98a7c" stroke="currentColor" stroke-width="1.5"/></g><g transform="rotate('+rnd(-r2*c/d+180/d,2)+' '+cx3+' '+cy3+')"><path d="'+gearPath(cx3,cy3,d,m)+'" fill="#9fd39a" stroke="currentColor" stroke-width="1.5" opacity=".92"/><path d="M'+cx3+' '+cy3+'L'+(cx3+d*m/2*.7)+' '+cy3+'" stroke="currentColor" stroke-width="3"/></g>'}
+  s+='<circle cx="'+cx1+'" cy="'+cy+'" r="3" fill="currentColor"/><circle cx="'+cx2+'" cy="'+cy+'" r="3" fill="currentColor"/>'+(comp?'<circle cx="'+cx3+'" cy="'+cy3+'" r="3" fill="currentColor"/>':'')+'</svg>';
+  $("gsvg").innerHTML=s+'<p class="tag" style="text-align:center">🟡 driver '+a+'T → 🔵 '+b+'T'+(comp?' · 🔴 '+c+'T (same shaft as the '+b+'T) → 🟢 '+d+'T output':' output')+'</p>'}
+ draw();if(gAnim)clearInterval(gAnim);gAnim=setInterval(function(){gRot=(gRot+3)%360000;draw()},60)}
+
+var MG={
+ "Gears":function(){var a=T.pick([10,12,15,20,24]),b=T.pick([30,36,40,45,60,72]),n=T.pick([600,900,1200,1500,3000]);return {q:"A "+a+"-tooth driver gear meshes with a "+b+"-tooth driven gear. The driver turns at "+n+" rpm. Find the output speed.",a:n*a/b,u:"rpm",m:"VR = "+b+" ÷ "+a+" = "+rnd(b/a,3)+"; output = "+n+" ÷ "+rnd(b/a,3)+" = "+rnd(n*a/b,2)+" rpm"}},
+ "Compound gears":function(){var a=T.pick([10,12,15]),b=T.pick([30,40,45]),c=T.pick([10,12,15]),d=T.pick([40,48,60]),n=T.pick([1500,2400,3000]);var vr=b/a*d/c;return {q:"A compound gear train: "+a+"T drives "+b+"T; on the same shaft, "+c+"T drives "+d+"T. Input is "+n+" rpm. Find the output speed.",a:n/vr,u:"rpm",m:"VR = ("+b+" ÷ "+a+") × ("+d+" ÷ "+c+") = "+rnd(vr,3)+"; output = "+n+" ÷ "+rnd(vr,3)+" = "+rnd(n/vr,2)+" rpm"}},
+ "Pulleys":function(){var a=T.pick([40,50,60,80]),b=T.pick([120,150,160,200,240]),n=T.pick([1400,1450,2800]);return {q:"A "+a+" mm driver pulley turns a "+b+" mm driven pulley. The motor runs at "+n+" rpm. Find the driven pulley speed.",a:n*a/b,u:"rpm",m:"Output = input × driver diameter ÷ driven diameter = "+n+" × "+a+" ÷ "+b+" = "+rnd(n*a/b,2)+" rpm"}},
+ "Levers":function(){var L=T.pick([100,150,200,250,300,400,500]),dl=T.pick([20,25,40,50,60,75,80]),de=T.pick([150,200,250,300,400,500,600]);return {q:"A lever holds a "+L+" N load "+dl+" mm from the fulcrum. The effort is "+de+" mm from the fulcrum. Calculate the effort needed.",a:L*dl/de,u:"N",m:"Moments: effort × "+de+" = "+L+" × "+dl+" → effort = "+(L*dl)+" ÷ "+de+" = "+rnd(L*dl/de,2)+" N"}},
+ "Mechanical advantage":function(){var L=T.pick([200,300,400,500,600,800]),e=T.pick([50,75,80,100,120,150]);return {q:"A machine lifts a load of "+L+" N with an effort of "+e+" N. Find the mechanical advantage.",a:L/e,u:"",m:"MA = load ÷ effort = "+L+" ÷ "+e+" = "+rnd(L/e,3)}},
+ "Torque":function(){var F=T.pick([20,40,50,80,100,150]),d=T.pick([0.1,0.15,0.2,0.25,0.3,0.5]);return {q:"A force of "+F+" N acts at "+d+" m from a pivot. Calculate the torque (moment).",a:F*d,u:"N m",m:"T = F × d = "+F+" × "+d+" = "+rnd(F*d,3)+" N m"}},
+ "Work and power":function(){var m=T.pick([10,20,25,40,50,80]),h=T.pick([2,3,4,5,6,8]),t=T.pick([5,8,10,12,15,20]);var W=m*9.81*h;return {q:"A motor lifts a "+m+" kg mass "+h+" m in "+t+" s. Find the power output (g = 9.81 m/s²).",a:W/t,u:"W",m:"Work = mgh = "+m+" × 9.81 × "+h+" = "+rnd(W,1)+" J; P = W ÷ t = "+rnd(W,1)+" ÷ "+t+" = "+rnd(W/t,2)+" W"}}};
+Object.keys(MG).forEach(function(k){var o=document.createElement("option");o.textContent=k;o.value=k;$("mtop").appendChild(o)});
+function quizBox(pre,gen,rec){var st={n:0,s:0,k:0,q:null};
+ function nw(){st.q=gen();$(pre+"q").innerHTML=st.q.q;$(pre+"u").textContent=st.q.u;$(pre+"a").value="";$(pre+"m").hidden=true;$(pre+"next").hidden=true;$(pre+"go").disabled=false}
+ function sh(ok){$(pre+"m").hidden=false;$(pre+"m").innerHTML=(ok===true?"✔ Correct. ":ok===false?"✘ Not quite. ":"")+st.q.m;$(pre+"next").hidden=false;$(pre+"go").disabled=true}
+ $(pre+"go").onclick=function(){var v=parseFloat($(pre+"a").value.replace(",","."));if(isNaN(v))return;var ok=Math.abs(v-st.q.a)<=Math.abs(st.q.a)*.02+1e-9;st.n++;if(ok){st.s++;st.k++}else st.k=0;$(pre+"n").textContent=st.n;$(pre+"s").textContent=st.s;if($(pre+"k"))$(pre+"k").textContent=st.k;sh(ok);T.record(rec,{score:st.k})};
+ $(pre+"a").addEventListener("keydown",function(e){if(e.key==="Enter"&&!$(pre+"go").disabled)$(pre+"go").onclick()});$(pre+"show").onclick=function(){st.k=0;sh(null)};$(pre+"next").onclick=nw;return nw}
+var mNew=quizBox("m",function(){var k=$("mtop").value||T.pick(Object.keys(MG));var q=MG[k]();q.q='<span class="tag">'+k+'</span><br>'+q.q;return q},"lc-core-mech");$("mtop").onchange=function(){mNew()};
+
+/* ===== ENERGY ===== */
+var DEV={motor:{e:[["Kinetic (useful)",.8],["Heat in windings",.12],["Friction",.05],["Sound",.03]]},led:{e:[["Light (useful)",.4],["Heat",.6]]},bulb:{e:[["Light (useful)",.05],["Heat",.95]]},car:{e:[["Kinetic (useful)",.25],["Heat in exhaust",.4],["Heat in cooling",.3],["Friction and sound",.05]]},pv:{e:[["Electricity (useful)",.2],["Reflected and heat",.8]]}};
+function eDraw(){var d=DEV[$("edev").value],P=+$("ein").value||0,h=+$("ehr").value||0,pr=+$("epr").value||0,y=20,s='<svg viewBox="0 0 600 '+(40+d.e.length*48)+'" style="color:var(--ink)">',u=d.e[0][1];
+ s+='<rect x="10" y="20" width="120" height="'+(d.e.length*48-8)+'" rx="6" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><text x="70" y="'+(20+d.e.length*24)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#14283c">'+P+' W in</text>';
+ d.e.forEach(function(x,i){var w=Math.max(4,x[1]*44),yy=20+i*48+20;s+='<path d="M130 '+(20+d.e.length*24)+'C200 '+(20+d.e.length*24)+' 220 '+yy+' 300 '+yy+'" stroke="'+(i?"#d0231c":"#1d7a4a")+'" stroke-width="'+w+'" fill="none" opacity=".75"/><text x="310" y="'+(yy+5)+'" font-size="14" font-weight="'+(i?400:800)+'" fill="currentColor">'+x[0]+': '+rnd(P*x[1],1)+' W ('+Math.round(x[1]*100)+'%)</text>'});
+ $("esvg").innerHTML=s+'</svg>';var kwh=P*h/1000;
+ $("ework").innerHTML="Efficiency = useful output ÷ input × 100 = "+rnd(P*u,1)+" ÷ "+P+" × 100 = <b>"+Math.round(u*100)+"%</b>.<br>Energy per day = power × time = "+P+" W × "+h+" h = "+rnd(P*h,1)+" Wh = <b>"+rnd(kwh,3)+" kWh</b>. Cost: "+rnd(kwh,3)+" × €"+pr+" = <b>€"+rnd(kwh*pr,2)+" a day</b>, about €"+rnd(kwh*pr*365,0)+" a year."+($("edev").value==="pv"?" (For the panel, 'cost' is the value of the electricity it makes.)":"")}
+var EG=[function(){var i=T.pick([200,500,750,1000,1500,2000]),o=rnd(i*T.pick([.3,.45,.6,.75,.85,.9]),0);return {q:"A device takes in "+i+" J and gives out "+o+" J of useful energy. Calculate its efficiency.",a:o/i*100,u:"%",m:"Efficiency = "+o+" ÷ "+i+" × 100 = "+rnd(o/i*100,2)+"%"}},
+ function(){var p=T.pick([60,100,800,1000,2000,2500,3000]),h=T.pick([0.5,1,2,3,4,6]),c=T.pick([.28,.3,.32,.35,.4]);return {q:"A "+p+" W appliance runs for "+h+" h. Electricity costs €"+c+" per kWh. What does it cost to run?",a:p*h/1000*c,u:"€",m:"Energy = "+p+" × "+h+" ÷ 1000 = "+rnd(p*h/1000,3)+" kWh; cost = "+rnd(p*h/1000,3)+" × "+c+" = €"+rnd(p*h/1000*c,3)}},
+ function(){var v=T.pick([12,24,230]),i=T.pick([0.5,1.5,2,4,5,10]);return {q:"A "+v+" V supply delivers "+i+" A. Calculate the power.",a:v*i,u:"W",m:"P = V × I = "+v+" × "+i+" = "+rnd(v*i,2)+" W"}},
+ function(){var p=T.pick([5,10,20,50]),t=T.pick([30,60,120,300]);return {q:"How much energy does a "+p+" W motor use in "+t+" s?",a:p*t,u:"J",m:"E = P × t = "+p+" × "+t+" = "+(p*t)+" J"}},
+ function(){var m=T.pick([2,5,10,20]),v=T.pick([3,5,8,10,12]);return {q:"Find the kinetic energy of a "+m+" kg trolley moving at "+v+" m/s.",a:.5*m*v*v,u:"J",m:"KE = ½mv² = 0.5 × "+m+" × "+v+"² = "+(.5*m*v*v)+" J"}},
+ function(){var area=T.pick([10,15,20,25]),kwp=rnd(area*0.2,1),yld=T.pick([850,900,950,1000]);return {q:"A home has "+kwp+" kWp of solar panels. Each kWp makes about "+yld+" kWh a year in Ireland. How many kWh a year will they make?",a:kwp*yld,u:"kWh",m:"Yearly output = "+kwp+" × "+yld+" = "+rnd(kwp*yld,1)+" kWh"}}];
+var eNew=quizBox("e",function(){return T.pick(EG)()},"lc-core-energy");
+
+/* ===== GANTT ===== */
+var GK="tech-lcgantt",G=T.ld(GK,null);
+var DEF=[["Analyse the brief and research",1,2,"",0],["Project management plan and Gantt",3,1,"",0],["Generate ideas (sketches)",3,2,"",0],["Develop the chosen idea",5,2,"",0],["Modelling and feasibility testing",7,3,"",0],["CAD and working drawings (Onshape)",9,7,"CAD finished",0],["Circuit and control design and testing",12,6,"",0],["Manufacture: main parts",16,7,"",0],["Assembly and systems integration",21,4,"",0],["Mocks (no project work)",23,1,"Mocks",0],["Testing and evaluation",25,2,"",0],["Folio: final sections and photos",24,5,"",0],["Hand-in",28,1,"19 March",0]];
+function gInit(){if(!G){G={start:"2026-09-07",weeks:30,plan:DEF.map(function(r){return r.slice()}),actual:[]};gSave()}
+ $("gstart").value=G.start;$("gweeks").value=G.weeks;$("gver").onchange=gTable;$("gstart").onchange=function(){G.start=$("gstart").value;gSave();ganttDraw()};$("gweeks").onchange=function(){G.weeks=Math.max(4,Math.min(40,+$("gweeks").value||24));gSave();ganttDraw()};
+ $("gadd").onclick=function(){cur().push(["New task",1,1,"",0]);gSave();gTable()};$("gcopy").onclick=function(){if(G.actual.length&&!confirm("Replace your Actual chart with a copy of the plan?"))return;G.actual=G.plan.map(function(r){return r.slice()});gSave();$("gver").value="actual";gTable()};
+ $("gdef").onclick=function(){if(!confirm("Replace this chart with the suggested project plan?"))return;G[$("gver").value]=DEF.map(function(r){return r.slice()});gSave();gTable()};
+ $("gprint").onclick=function(){$("printArea").innerHTML='<div style="display:flex;gap:12px;align-items:center;font:12pt Arial"><img src="assets/crest.png" style="height:48px"><div><b>Project '+($("gver").value==="plan"?"proposed":"actual")+' Gantt chart</b><br>St. Joseph\'s College · Leaving Cert Technology</div></div>'+gSvg(true);document.body.classList.add("printing");setTimeout(function(){window.print();document.body.classList.remove("printing")},150)};
+ gTable()}
+function gSave(){T.sv(GK,G)}function cur(){return G[$("gver").value]}
+function gTable(){var rows=cur();$("gtab").tBodies[0].innerHTML=rows.map(function(r,i){return '<tr><td><input data-i="'+i+'" data-f="0" value="'+E(r[0])+'"></td><td><input type="number" min="1" data-i="'+i+'" data-f="1" value="'+r[1]+'"></td><td><input type="number" min="1" data-i="'+i+'" data-f="2" value="'+r[2]+'"></td><td><input type="number" min="0" max="100" step="10" data-i="'+i+'" data-f="4" value="'+(r[4]||0)+'"></td><td><input data-i="'+i+'" data-f="3" value="'+E(r[3]||"")+'" placeholder="optional"></td><td><button class="btn" style="padding:3px 8px" data-del="'+i+'" aria-label="Delete">✕</button></td></tr>'}).join("")||'<tr><td colspan="6" class="tag">No tasks yet. Add one, or copy the plan.</td></tr>';
+ [].forEach.call($("gtab").querySelectorAll("input"),function(el){el.oninput=function(){var r=cur()[el.dataset.i],f=+el.dataset.f;r[f]=f===1||f===2||f===4?Math.max(f===4?0:1,+el.value||0):el.value;gSave();ganttDraw()}});
+ [].forEach.call($("gtab").querySelectorAll("[data-del]"),function(b){b.onclick=function(){cur().splice(+b.dataset.del,1);gSave();gTable()}});ganttDraw()}
+function gSvg(pr){var rows=cur(),W=G.weeks,lw=230,cw=Math.max(20,Math.min(34,560/W)),H=40+rows.length*26+20,s='<svg viewBox="0 0 '+(lw+W*cw+10)+' '+H+'" style="color:'+(pr?"#000":"var(--ink)")+';min-width:'+(lw+W*cw+10)+'px;font-family:Arial,sans-serif">',st=new Date(G.start+"T12:00:00"),dl=new Date("2027-03-19T12:00:00");
+ for(var w=0;w<W;w++){var d=new Date(st.getTime()+w*7*864e5);s+='<rect x="'+(lw+w*cw)+'" y="30" width="'+cw+'" height="'+(rows.length*26+4)+'" fill="'+(w%2?"rgba(127,127,127,.07)":"none")+'"/><text x="'+(lw+w*cw+cw/2)+'" y="14" font-size="9" text-anchor="middle" fill="currentColor">'+(w+1)+'</text><text x="'+(lw+w*cw+cw/2)+'" y="25" font-size="8" text-anchor="middle" fill="currentColor">'+d.getDate()+"/"+(d.getMonth()+1)+'</text>'}
+ var dw=(dl-st)/(7*864e5);if(dw>=0&&dw<=W)s+='<line x1="'+(lw+dw*cw)+'" y1="28" x2="'+(lw+dw*cw)+'" y2="'+(36+rows.length*26)+'" stroke="#d0231c" stroke-width="2" stroke-dasharray="4 3"/><text x="'+(lw+dw*cw-3)+'" y="'+(48+rows.length*26)+'" font-size="10" text-anchor="end" fill="#d0231c">19 March deadline</text>';
+ var tw=(new Date()-st)/(7*864e5);if(tw>=0&&tw<=W)s+='<line x1="'+(lw+tw*cw)+'" y1="28" x2="'+(lw+tw*cw)+'" y2="'+(36+rows.length*26)+'" stroke="#0b6e99" stroke-width="2"/><text x="'+(lw+tw*cw+3)+'" y="'+(48+rows.length*26)+'" font-size="10" fill="#0b6e99">today</text>';
+ rows.forEach(function(r,i){var y=34+i*26,x=lw+(r[1]-1)*cw,w=r[2]*cw,p=(r[4]||0)/100;s+='<text x="4" y="'+(y+16)+'" font-size="11" fill="currentColor">'+E(String(r[0]).slice(0,34))+'</text><rect x="'+x+'" y="'+(y+4)+'" width="'+w+'" height="16" rx="3" fill="#7fb7e6" stroke="currentColor" stroke-width="1"/>'+(p?'<rect x="'+x+'" y="'+(y+4)+'" width="'+(w*p)+'" height="16" rx="3" fill="#1d7a4a" opacity=".85"/>':'')+(r[3]?'<path d="M'+(x+w)+' '+(y+4)+'l7 8-7 8-7-8z" fill="#f5c400" stroke="currentColor"/><text x="'+(x+w+10)+'" y="'+(y+16)+'" font-size="9" fill="currentColor">'+E(r[3])+'</text>':'')});
+ return s+'</svg>'}
+function ganttDraw(){$("gsvg2").innerHTML=gSvg(false)}
+
+/* ===== PARETO ===== */
+var PK="tech-lcpareto",PR=T.ld(PK,[["Layer shifting",4],["Warping at the corners",18],["Stringing",9],["Poor bed adhesion",22],["Under-extrusion",6],["Wrong dimensions",3]]);
+function pTable(){$("ptab").tBodies[0].innerHTML=PR.map(function(r,i){return '<tr><td><input data-i="'+i+'" data-f="0" value="'+E(r[0])+'"></td><td><input type="number" min="0" data-i="'+i+'" data-f="1" value="'+r[1]+'"></td><td><button class="btn" style="padding:3px 8px" data-del="'+i+'" aria-label="Delete">✕</button></td></tr>'}).join("");
+ [].forEach.call($("ptab").querySelectorAll("input"),function(el){el.oninput=function(){PR[el.dataset.i][+el.dataset.f]=el.dataset.f==="1"?Math.max(0,+el.value||0):el.value;T.sv(PK,PR);pDraw()}});
+ [].forEach.call($("ptab").querySelectorAll("[data-del]"),function(b){b.onclick=function(){PR.splice(+b.dataset.del,1);T.sv(PK,PR);pTable()}});pDraw()}
+function pDraw(){var d=PR.filter(function(r){return r[1]>0}).slice().sort(function(a,b){return b[1]-a[1]}),tot=d.reduce(function(a,r){return a+r[1]},0);if(!tot){$("psvg").innerHTML="";$("pwork").textContent="Add some counts.";return}
+ var W=600,H=300,L=40,R=40,B=90,n=d.length,bw=(W-L-R)/n,mx=d[0][1],s='<svg viewBox="0 0 '+W+' '+H+'" style="color:var(--ink)"><path d="M'+L+' 10V'+(H-B)+'H'+(W-R)+'V10" stroke="currentColor" fill="none"/>',cum=0,pts=[],top=[];
+ d.forEach(function(r,i){var h=r[1]/mx*(H-B-20),x=L+i*bw;cum+=r[1];var cp=cum/tot;pts.push([x+bw/2,(H-B)-cp*(H-B-10)]);if(cp-r[1]/tot<0.8)top.push(r[0]);
+  s+='<rect x="'+(x+4)+'" y="'+((H-B)-h)+'" width="'+(bw-8)+'" height="'+h+'" fill="'+(cp-r[1]/tot<0.8?"#0b6e99":"#9db0c0")+'"/><text x="'+(x+bw/2)+'" y="'+((H-B)-h-4)+'" font-size="11" text-anchor="middle" fill="currentColor">'+r[1]+'</text><text transform="translate('+(x+bw/2)+' '+(H-B+10)+') rotate(35)" font-size="11" fill="currentColor">'+E(String(r[0]).slice(0,18))+'</text>'});
+ s+='<path d="'+pts.map(function(p,i){return (i?"L":"M")+p[0]+" "+p[1]}).join("")+'" stroke="#d0231c" stroke-width="2.5" fill="none"/>'+pts.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#d0231c"/>'}).join("");
+ var y80=(H-B)-0.8*(H-B-10);s+='<line x1="'+L+'" y1="'+y80+'" x2="'+(W-R)+'" y2="'+y80+'" stroke="#d0231c" stroke-dasharray="4 4"/><text x="'+(W-R+4)+'" y="'+(y80+4)+'" font-size="11" fill="#d0231c">80%</text><text x="'+(W-R+4)+'" y="16" font-size="11" fill="#d0231c">100%</text></svg>';
+ $("psvg").innerHTML=s;$("pwork").innerHTML="Total: "+tot+". The dark bars ("+top.map(E).join(", ")+") cause about 80% of the problems, so fix those first. The red line is the cumulative percentage."}
+$("padd").onclick=function(){PR.push(["New cause",1]);T.sv(PK,PR);pTable()};$("pex").onclick=function(){PR=[["Layer shifting",4],["Warping at the corners",18],["Stringing",9],["Poor bed adhesion",22],["Under-extrusion",6],["Wrong dimensions",3]];T.sv(PK,PR);pTable()};
+
+/* ===== MATERIALS ===== */
+var MAT=[["The outer case of a handheld games controller (made in large numbers)","ABS (injection moulded)",["Pine","Mild steel","Glass"],"ABS is tough, impact resistant, takes colour and injection-moulds cheaply in large batches."],
+ ["A drone frame that must be very light and stiff","Carbon fibre composite",["Cast iron","Oak","Polystyrene foam"],"Carbon fibre has a very high strength-to-weight and stiffness-to-weight ratio."],
+ ["The window of a school door that must not shatter if hit","Polycarbonate",["Glass","Acrylic (PMMA)","Pine"],"Polycarbonate is transparent and has very high impact resistance; acrylic can crack."],
+ ["A drinks can","Aluminium",["Copper","Lead","Mild steel (uncoated)"],"Aluminium is light, doesn't rust, is easily formed and is very recyclable."],
+ ["Electrical wiring in a house","Copper",["Aluminium foil","Stainless steel","Nylon"],"Copper is an excellent conductor and very ductile, so it draws into wire."],
+ ["A kitchen sink","Stainless steel",["Mild steel","Aluminium","MDF"],"Stainless steel resists corrosion and staining and is hygienic and hard-wearing."],
+ ["A laser-cut box for a project","Acrylic or plywood",["Cast iron","Glass","Concrete"],"Both cut cleanly on a laser cutter; acrylic gives colour and transparency, plywood is cheap and strong."],
+ ["A snap-fit battery cover that's opened many times","Polypropylene",["Acrylic","Glass","Cast iron"],"Polypropylene has excellent fatigue resistance, so it flexes many times without cracking (it's used for living hinges)."],
+ ["A garden bench left outside all year","Iroko or treated hardwood",["MDF","Chipboard","Balsa"],"Oily hardwoods like iroko resist rot and weather; MDF and chipboard swell when wet."],
+ ["Gears in a small toy gearbox","Nylon",["Glass","Balsa","Copper"],"Nylon is tough, wear resistant and self-lubricating, and quiet in use."],
+ ["A frame for a wheelchair ramp outdoors","Galvanised steel",["Pine","Acrylic","Brass"],"Steel is strong; galvanising (zinc coating) protects it from corrosion."],
+ ["A temperature-sensitive mug that changes colour when hot","Thermochromic pigment (smart material)",["Shape memory alloy","Piezoelectric crystal","Photochromic glass"],"Thermochromic materials change colour with temperature."]],tq=[],tk=0,ts=0;
+function tShow(){var m=tq[tk],o=T.shuffle([m[1]].concat(m[2]));$("ti").textContent=tk+1;$("ts").textContent=ts;$("tq").textContent=m[0];$("tf").textContent="";$("tnext").hidden=true;
+ $("to").innerHTML=o.map(function(x){return '<button class="opt">'+E(x)+'</button>'}).join("");
+ [].forEach.call($("to").children,function(b){b.onclick=function(){if(!$("tnext").hidden)return;var ok=b.textContent===m[1];if(ok)ts++;$("ts").textContent=ts;b.classList.add(ok?"right":"wrong");[].forEach.call($("to").children,function(c){if(c.textContent===m[1])c.classList.add("right")});$("tf").textContent=(ok?"✔ ":"✘ It's "+m[1]+". ")+m[3];$("tnext").hidden=false}})}
+$("tnext").onclick=function(){tk++;if(tk>=tq.length){$("tq").textContent="Finished: "+ts+" / "+tq.length;$("to").innerHTML='<button class="btn cta" id="tag">Again</button>';$("tag").onclick=tStart;$("tnext").hidden=true;$("tf").textContent="";T.record("lc-core-mat",{score:ts});return}tShow()};
+function tStart(){tq=T.shuffle(MAT);tk=0;ts=0;tShow()}
+
+/* ===== ROUTER ===== */
+var V=["mech","energy","gantt","pareto","materials"],inited={};
+function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="mech";V.forEach(function(v){$(v).classList.toggle("on",v===id)});
+ [].forEach.call(document.querySelectorAll("nav.tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
+ if(id!=="mech"&&gAnim){clearInterval(gAnim);gAnim=null}
+ if(!inited[id]){inited[id]=1;
+  if(id==="mech"){["g1","g2","g3","g4","g5"].forEach(function(k){$(k).oninput=gDraw;$(k).onchange=gDraw});mNew()}
+  if(id==="energy"){["edev","ein","ehr","epr"].forEach(function(k){$(k).oninput=eDraw;$(k).onchange=eDraw});eDraw();eNew()}
+  if(id==="gantt")gInit();if(id==="pareto")pTable();if(id==="materials")tStart()}
+ if(id==="mech")gDraw()}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
