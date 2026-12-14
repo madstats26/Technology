@@ -30,7 +30,7 @@ function apply(remote){if(!remote||!remote.data)return false;var st=lget("tech-c
  lset("tech-cloud-stamps",st);return changed}
 
 /* ======================= DEMO BACK END ======================= */
-var D={db:function(){var d=lget("tech-demo-db",{classes:[],students:[],progress:{},tasks:[],done:[],results:[]});d.exams=d.exams||[];d.keys=d.keys||{};d.xres=d.xres||[];return d},put:function(db){lset("tech-demo-db",db)},
+var D={db:function(){var d=lget("tech-demo-db",{classes:[],students:[],progress:{},tasks:[],done:[],results:[]});d.exams=d.exams||[];d.keys=d.keys||{};d.xres=d.xres||[];d.plans=d.plans||[];return d},put:function(db){lset("tech-demo-db",db)},
  device:function(){var d=localStorage.getItem("tech-demo-device");if(!d){d=uid();T._applying=true;localStorage.setItem("tech-demo-device",d);T._applying=false}return d}};
 function P(v){return Promise.resolve(v)}
 function E(msg){return Promise.reject(new Error(msg))}
@@ -77,6 +77,12 @@ var demo={
    if(e.opens_at&&Date.now()<Date.parse(e.opens_at))return E("This exam isn't open yet.");if(e.closes_at&&Date.now()>Date.parse(e.closes_at)+6e5)return E("This exam has closed.");
    if(db.xres.some(function(x){return x.exam_id===id&&x.student_id===m.student_id&&x.submitted_at}))return E("You have already handed in this exam.");
    var mk=C.markExam(e.questions,db.keys[id]||[],ans);db.xres=db.xres.filter(function(x){return !(x.exam_id===id&&x.student_id===m.student_id)});db.xres.push({exam_id:id,student_id:m.student_id,answers:ans,marks:mk.marks,score:mk.score,needs_marking:mk.pending,submitted_at:new Date().toISOString(),updated_at:new Date().toISOString()});D.put(db);return P({submitted:true})},
+ plans:function(classId){return P(D.db().plans.filter(function(p){return p.class_id===classId}))},
+ savePlan:function(classId,unitId,patch){var db=D.db(),r=db.plans.filter(function(p){return p.class_id===classId&&p.unit_id===unitId})[0];if(!r){r={class_id:classId,unit_id:unitId,starts:null,done:false,notes:null};db.plans.push(r)}Object.assign(r,patch,{updated_at:new Date().toISOString()});D.put(db);return P(r)},
+ listDocs:function(){return P([])},
+ uploadDoc:function(){return E("Documents can be stored once the site is connected to its database.")},
+ docUrl:function(){return E("Documents can be stored once the site is connected to its database.")},
+ deleteDoc:function(){return P()},
  channel:function(pin,on){var bc=new BroadcastChannel("tech-battle-"+pin);bc.onmessage=function(e){on(e.data)};return P({send:function(t,p){var m=Object.assign({t:t},p||{});bc.postMessage(m)},close:function(){bc.close()}})}
 };
 
@@ -122,6 +128,13 @@ var cloud={
  clearResult:function(examId,studentId){return sb().then(function(c){return q(c.from("exam_results").delete().eq("exam_id",examId).eq("student_id",studentId))})},
  myExams:function(){return sb().then(function(c){return q(c.rpc("my_exams"))}).then(function(r){return r||[]})},
  submitExam:function(id,ans){return sb().then(function(c){return q(c.rpc("submit_exam",{e:id,ans:ans}))})},
+ plans:function(classId){return sb().then(function(c){return q(c.from("class_plans").select("*").eq("class_id",classId))})},
+ savePlan:function(classId,unitId,patch){return sb().then(function(c){return q(c.from("class_plans").upsert(Object.assign({class_id:classId,unit_id:unitId,updated_at:new Date().toISOString()},patch)).select().single())})},
+ listDocs:function(){return sb().then(function(c){return q(c.storage.from("planning").list("",{limit:500,sortBy:{column:"name",order:"asc"}}))}).then(function(r){return (r||[]).filter(function(f){return f.id&&f.name!==".emptyFolderPlaceholder"})})},
+ uploadDoc:function(file){var safe=String(file.name).replace(/[^A-Za-z0-9 ._()-]+/g,"_").replace(/^\.+/,"")||"document";
+   return sb().then(function(c){var up=function(n){return c.storage.from("planning").upload(n,file,{upsert:false,contentType:file.type||undefined}).then(function(r){if(r.error&&/exist|duplicate/i.test(r.error.message)){var i=n.lastIndexOf(".");return up((i>0?n.slice(0,i):n)+" (new)"+(i>0?n.slice(i):""))}if(r.error)throw new Error(r.error.message);return r.data})};return up(safe)})},
+ docUrl:function(name){return sb().then(function(c){return q(c.storage.from("planning").createSignedUrl(name,3600))}).then(function(d){return d.signedUrl})},
+ deleteDoc:function(name){return sb().then(function(c){return q(c.storage.from("planning").remove([name]))})},
  channel:function(pin,on){return sb().then(function(c){var ch=c.channel("battle-"+pin,{config:{broadcast:{self:false}}});ch.on("broadcast",{event:"m"},function(e){on(e.payload)});return new Promise(function(res){ch.subscribe(function(st){if(st==="SUBSCRIBED")res({send:function(t,p){ch.send({type:"broadcast",event:"m",payload:Object.assign({t:t},p||{})})},close:function(){c.removeChannel(ch)}})})})})}
 };
 var B=CLOUD?cloud:demo;

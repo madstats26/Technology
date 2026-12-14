@@ -81,6 +81,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(
 <p class="tag"><a href="index.html">&larr; Home</a> &middot; <a href="junior.html">Junior Cycle</a> &middot; <a href="junior-projects.html">Projects</a> &middot; <a href="junior-tinkercad.html">Tinkercad</a> &middot; <a href="junior-onshape.html">Onshape</a></p>
 <h1>Junior Cycle <span>project</span></h1>
 <p class="lead">3rd year. The SEC sets the brief, and you design, make and document a solution. It is worth 70% of your Applied Technology grade. 2027 deadline: 30 April.</p>
+<div data-units="jc-project"></div>
 <nav role="tablist" id="tabs"></nav>
 
 <section id="jover"><h2>The project at a glance</h2>
@@ -201,4 +202,6 @@ var KEY="jc-projects",tk=ld(KEY,{});
 function tp(){[].forEach.call(document.querySelectorAll(".prog i"),function(bar){var g=bar.dataset.g,all=[].slice.call(document.querySelectorAll('.tick[data-g="'+g+'"]')),d=all.filter(function(c){return c.checked}).length;bar.style.width=(all.length?d/all.length*100:0)+"%";bar.parentNode.title=d+" of "+all.length})}
 [].forEach.call(document.querySelectorAll(".tick"),function(c){var k=c.dataset.g+"|"+c.dataset.i;c.checked=!!tk[k];c.onchange=function(){if(c.checked)tk[k]=1;else delete tk[k];sv(KEY,tk);tp()}});tp();
 </script><script src="assets/site.js"></script>
+<script src="data/units.js"></script>
+<script src="assets/units.js"></script>
 </body></html>
