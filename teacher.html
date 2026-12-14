@@ -94,7 +94,8 @@ function init(){$("turl").innerHTML='<option value="">(no link)</option>'+LIBRAR
  window.addEventListener("hashchange",route);route();cur=T.ld("tech-cloud-tclass",null);loadClasses()}
 var V=["students","progress","tasks","battles"];
 function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="students";V.forEach(function(v){$(v).classList.toggle("on",v===id)});[].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")})}
-function loadClasses(){C.classes().then(function(cs){CLS=cs;if(!cs.length){$("cls").innerHTML='<option value="">No classes yet</option>';cur=null;loadClass();return}
+function yrKey(y){return {"1":1,"2":2,"3":3,"ty":4,"4":4,"5":5,"6":6}[String(y).toLowerCase()]||9}
+function loadClasses(){C.classes().then(function(cs){cs=cs.slice().sort(function(a,b){return yrKey(a.year)-yrKey(b.year)||String(a.name).localeCompare(String(b.name),undefined,{numeric:true,sensitivity:"base"})});CLS=cs;if(!cs.length){$("cls").innerHTML='<option value="">No classes yet</option>';cur=null;loadClass();return}
  if(!cur||!cs.some(function(c){return c.id===cur}))cur=cs[0].id;$("cls").innerHTML=cs.map(function(c){return '<option value="'+c.id+'"'+(c.id===cur?' selected':'')+'>'+esc(c.name)+' ('+esc(c.year==="ty"?"TY":c.year+(c.year<4?["","st","nd","rd"][c.year]:"th")+" year")+')</option>'}).join("");loadClass()}).catch(err)}
 function loadClass(){if(!cur){ST=[];renderRoster();$("ptable").innerHTML="";$("tlist").innerHTML="";loadUnassigned();return}
  $("bstart").href="battle.html?class="+encodeURIComponent(cur)+"#host";
