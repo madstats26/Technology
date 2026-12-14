@@ -11,6 +11,8 @@
 <style>
 .join{max-width:420px;margin:20px auto;text-align:center}
 .join input{font:800 1.6rem Archivo,sans-serif;text-align:center;width:100%;padding:12px;border:3px solid var(--ink);border-radius:10px;margin:6px 0;background:var(--card);color:var(--ink)}
+.lob{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.qr{background:#fff;padding:10px;border-radius:12px;border:3px solid var(--ink);width:min(320px,70vw);line-height:0}.qr svg{width:100%;height:auto}
 .pin{font:800 clamp(3rem,12vw,6rem) Archivo,sans-serif;letter-spacing:.1em;color:var(--acc);text-align:center;line-height:1}
 .players{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
 .players span{background:var(--ink);color:var(--bg);border-radius:20px;padding:6px 12px;font:700 .95rem Archivo,sans-serif}
@@ -38,7 +40,8 @@
 <div id="mode"></div>
 <div id="app"><p class="tag" style="text-align:center">Loading…</p></div>
 </div>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261214b"></script>
+<script src="assets/qrcode.js"></script>
 <script src="data/jc-terms.js"></script>
 <script src="data/jc-exam.js"></script>
 <script>
@@ -65,7 +68,8 @@ function hostSetup(){var m=C.me();if(!m||m.role!=="teacher"){$("app").innerHTML=
 function names(){return Object.keys(H.players).map(function(k){return H.players[k].name})}
 function hostMsg(m){if(!H)return;if(m.t==="join"){if(!H.players[m.id]){var nm=String(m.name||"Player").slice(0,20);H.players[m.id]={name:nm,score:0,streak:0}}H.ch.send("hello",{to:m.id,state:H.state,n:H.qs.length});if(H.state==="lobby")lobby()}
  if(m.t==="ans"&&H.state==="q"&&m.i===H.i&&H.players[m.id]&&H.answers[m.id]===undefined){H.answers[m.id]={c:m.c,at:Date.now()};var el=$("hcount");if(el)el.textContent=Object.keys(H.answers).length+" / "+Object.keys(H.players).length+" answered";if(Object.keys(H.answers).length>=Object.keys(H.players).length)reveal()}}
-function lobby(){var url=location.href.split("#")[0].split("?")[0];$("app").innerHTML='<div class="panel" style="text-align:center"><p style="margin:0">Go to <b>'+esc(url.replace(/^https?:\/\//,""))+'</b> and enter the PIN</p><div class="pin">'+H.pin+'</div><p class="tag">'+esc(H.title)+' · '+H.qs.length+' questions</p><div class="players" id="hpl">'+(names().map(function(n){return '<span>'+esc(n)+'</span>'}).join("")||'<span style="background:none;color:var(--mute)">Waiting for players…</span>')+'</div><button class="btn cta" id="hstart"'+(names().length?'':' disabled')+'>Start ('+names().length+' player'+(names().length===1?'':'s')+')</button></div>';
+function qrSvg(text){try{var q=qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return ""}}
+function lobby(){var url=location.href.split("#")[0].split("?")[0],qr=qrSvg(url+"?pin="+H.pin);$("app").innerHTML='<div class="panel" style="text-align:center"><p style="margin:0"><b>Scan to join</b>, or go to <b>'+esc(url.replace(/^https?:\/\//,""))+'</b> and enter the PIN</p><div class="lob">'+(qr?'<div class="qr" aria-label="QR code to join the battle">'+qr+'</div>':'')+'<div class="pin">'+H.pin+'</div></div><p class="tag">'+esc(H.title)+' · '+H.qs.length+' questions</p><div class="players" id="hpl">'+(names().map(function(n){return '<span>'+esc(n)+'</span>'}).join("")||'<span style="background:none;color:var(--mute)">Waiting for players…</span>')+'</div><button class="btn cta" id="hstart"'+(names().length?'':' disabled')+'>Start ('+names().length+' player'+(names().length===1?'':'s')+')</button></div>';
  $("hstart").onclick=function(){next()}}
 function next(){H.i++;H.answers={};if(H.i>=H.qs.length)return finish();var q=H.qs[H.i];H.state="q";H.t0=Date.now();
  H.ch.send("q",{i:H.i,n:H.qs.length,text:q.text,opts:q.opts,secs:H.secs});
@@ -84,9 +88,10 @@ function finish(){H.state="end";clearInterval(H.beat);var board=lead();H.ch.send
 
 /* ===== PLAYER ===== */
 var Pl=null;
-function joinView(){var m=C.me(),nm=m&&m.role==="student"?m.name:T.ld("tech-battle-name","");
- $("app").innerHTML='<div class="join panel"><h2>Join a battle</h2><label for="jpin" class="tag">Game PIN</label><input id="jpin" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off"><label for="jname" class="tag">Your name</label><input id="jname" maxlength="20" value="'+esc(nm)+'" placeholder="Your first name"><button class="btn cta" id="jgo" style="width:100%;font-size:1.2rem;padding:12px">Join</button><p class="fbk" id="jfb"></p>'+(m&&m.role==="teacher"?'<p><a href="battle.html#host">Host a battle instead</a></p>':'')+'</div>';
- $("jgo").onclick=join;$("jpin").onkeydown=$("jname").onkeydown=function(e){if(e.key==="Enter")join()}}
+function joinView(){var m=C.me(),nm=m&&m.role==="student"?m.name:T.ld("tech-battle-name",""),qp=(qs.get("pin")||"").replace(/\D/g,"").slice(0,4);
+ $("app").innerHTML='<div class="join panel"><h2>Join a battle</h2><label for="jpin" class="tag">Game PIN</label><input id="jpin" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off" value="'+esc(qp)+'"><label for="jname" class="tag">Your name</label><input id="jname" maxlength="20" value="'+esc(nm)+'" placeholder="Your first name"><button class="btn cta" id="jgo" style="width:100%;font-size:1.2rem;padding:12px">Join</button><p class="fbk" id="jfb"></p>'+(m&&m.role==="teacher"?'<p><a href="battle.html#host">Host a battle instead</a></p>':'')+'</div>';
+ $("jgo").onclick=join;$("jpin").onkeydown=$("jname").onkeydown=function(e){if(e.key==="Enter")join()};
+ if(qp.length===4){if(history.replaceState)history.replaceState(null,"",location.pathname);if(m&&m.role==="student"&&nm)join();else $("jname").focus()}}
 function join(){var pin=$("jpin").value.trim(),nm=$("jname").value.trim();if(!/^\d{4}$/.test(pin)){$("jfb").innerHTML='<span class="badc">The PIN is 4 numbers.</span>';return}if(!nm){$("jfb").innerHTML='<span class="badc">Type your name.</span>';return}
  T.sv("tech-battle-name",nm);Pl={pin:pin,name:nm,id:Math.random().toString(36).slice(2,10),score:0,ok:false};$("jfb").textContent="Joining…";
  C.channel(pin,playerMsg).then(function(ch){Pl.ch=ch;ch.send("join",{id:Pl.id,name:nm});Pl.retry=setInterval(function(){if(!Pl.ok)ch.send("join",{id:Pl.id,name:nm});else clearInterval(Pl.retry)},1500);setTimeout(function(){if(!Pl.ok)$("jfb").innerHTML='<span class="badc">Still looking for that battle. Check the PIN on the board.</span>'},6000)}).catch(function(e){$("jfb").textContent=e.message})}

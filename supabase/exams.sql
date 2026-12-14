@@ -35,14 +35,20 @@ create table if not exists public.exam_results (
   primary key (exam_id, student_id)
 );
 
+-- Added later: an optional window when an online exam can be sat. Safe to run on an existing database.
+alter table public.exams add column if not exists opens_at timestamptz;
+alter table public.exams add column if not exists closes_at timestamptz;
+
 -- ---------- a student's own exams ----------
 -- Lists the exams assigned to the signed-in student. Questions are only sent while the exam
 -- is still to do; marks, answers and the correct answers only once the teacher releases results.
 create or replace function public.my_exams() returns json
 language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(x order by x.due nulls last, x.created_at), '[]'::json) from (
-    select e.id, e.title, e.kind, e.max_marks, e.due, e.created_at, e.released,
-      case when e.kind = 'online' and r.submitted_at is null then e.questions
+    select e.id, e.title, e.kind, e.max_marks, e.due, e.created_at, e.released, e.opens_at, e.closes_at, now() as server_now,
+      case when e.kind = 'online' and r.submitted_at is null
+            and (e.opens_at is null or now() >= e.opens_at)
+            and (e.closes_at is null or now() <= e.closes_at + interval '10 minutes') then e.questions
            when e.released then e.questions end as questions,
       r.submitted_at,
       case when e.released then r.score end as score,
@@ -68,6 +74,9 @@ begin
   if s is null then raise exception 'Sign in first.'; end if;
   select * into ex from exams where id = e and s = any(students) and kind = 'online';
   if not found then raise exception 'That exam was not found.'; end if;
+  if ex.opens_at is not null and now() < ex.opens_at then raise exception 'This exam isn''t open yet.'; end if;
+  -- 10 minutes' grace after closing, so answers being handed in at the bell still count
+  if ex.closes_at is not null and now() > ex.closes_at + interval '10 minutes' then raise exception 'This exam has closed.'; end if;
   if exists (select 1 from exam_results where exam_id = e and student_id = s and submitted_at is not null) then
     raise exception 'You have already handed in this exam.';
   end if;

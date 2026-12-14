@@ -71,8 +71,10 @@ var demo={
  setResult:function(examId,studentId,patch){var db=D.db(),r=db.xres.filter(function(x){return x.exam_id===examId&&x.student_id===studentId})[0];if(!r){r={exam_id:examId,student_id:studentId,answers:null,marks:null,score:null,needs_marking:false,submitted_at:null};db.xres.push(r)}Object.assign(r,patch,{updated_at:new Date().toISOString()});D.put(db);return P(r)},
  clearResult:function(examId,studentId){var db=D.db();db.xres=db.xres.filter(function(x){return !(x.exam_id===examId&&x.student_id===studentId)});D.put(db);return P()},
  myExams:function(){var db=D.db(),m=C.me();if(!m||m.role!=="student")return P([]);return P(db.exams.filter(function(e){return e.students.indexOf(m.student_id)>=0&&(e.kind==="online"||e.released)}).map(function(e){var r=db.xres.filter(function(x){return x.exam_id===e.id&&x.student_id===m.student_id})[0]||{};
-   return {id:e.id,title:e.title,kind:e.kind,max_marks:e.max_marks,due:e.due,created_at:e.created_at,released:e.released,questions:(e.kind==="online"&&!r.submitted_at)||e.released?e.questions:null,submitted_at:r.submitted_at||null,score:e.released?(r.score===undefined?null:r.score):null,marks:e.released?r.marks||null:null,answers:e.released?r.answers||null:null,key:e.released?db.keys[e.id]||null:null}}))},
+   var now=Date.now(),open=(!e.opens_at||now>=Date.parse(e.opens_at))&&(!e.closes_at||now<=Date.parse(e.closes_at)+6e5);
+   return {id:e.id,title:e.title,kind:e.kind,max_marks:e.max_marks,due:e.due,created_at:e.created_at,released:e.released,opens_at:e.opens_at||null,closes_at:e.closes_at||null,server_now:new Date().toISOString(),questions:(e.kind==="online"&&!r.submitted_at&&open)||e.released?e.questions:null,submitted_at:r.submitted_at||null,score:e.released?(r.score===undefined?null:r.score):null,marks:e.released?r.marks||null:null,answers:e.released?r.answers||null:null,key:e.released?db.keys[e.id]||null:null}}))},
  submitExam:function(id,ans){var db=D.db(),m=C.me();if(!m||m.role!=="student")return E("Sign in first.");var e=db.exams.filter(function(x){return x.id===id&&x.kind==="online"&&x.students.indexOf(m.student_id)>=0})[0];if(!e)return E("That exam was not found.");
+   if(e.opens_at&&Date.now()<Date.parse(e.opens_at))return E("This exam isn't open yet.");if(e.closes_at&&Date.now()>Date.parse(e.closes_at)+6e5)return E("This exam has closed.");
    if(db.xres.some(function(x){return x.exam_id===id&&x.student_id===m.student_id&&x.submitted_at}))return E("You have already handed in this exam.");
    var mk=C.markExam(e.questions,db.keys[id]||[],ans);db.xres=db.xres.filter(function(x){return !(x.exam_id===id&&x.student_id===m.student_id)});db.xres.push({exam_id:id,student_id:m.student_id,answers:ans,marks:mk.marks,score:mk.score,needs_marking:mk.pending,submitted_at:new Date().toISOString(),updated_at:new Date().toISOString()});D.put(db);return P({submitted:true})},
  channel:function(pin,on){var bc=new BroadcastChannel("tech-battle-"+pin);bc.onmessage=function(e){on(e.data)};return P({send:function(t,p){var m=Object.assign({t:t},p||{});bc.postMessage(m)},close:function(){bc.close()}})}
@@ -151,8 +153,13 @@ C.adopt=function(keepLocal){return C.remote().then(function(r){if(!keepLocal)C.w
 C.signOutAll=function(){return C.push().catch(function(){}).then(function(){return C.signOut()}).then(function(){C.wipeLocal();sessionStorage.removeItem("tech-cloud-pulled")})};
 
 /* ---------- tasks into "What's due" ---------- */
-C.refreshTasks=function(){var m=C.me();if(!m||m.role!=="student"||!m.class_id){lset("tech-cloud-tasks",[]);return P([])}
- return Promise.all([C.tasks(),C.myDone()]).then(function(r){var done={};r[1].forEach(function(d){done[d.task_id]=1});var list=r[0].map(function(t){return {id:t.id,date:t.due||"",title:t.title,note:(t.note?t.note+" · ":"")+(done[t.id]?"done ✓":"set by your teacher"),url:t.url,who:["all"],done:!!done[t.id]}});lset("tech-cloud-tasks",list);return list})};
+C.refreshTasks=function(){var m=C.me();if(!m||m.role!=="student"){lset("tech-cloud-tasks",[]);return P([])}
+ var tk=m.class_id?Promise.all([C.tasks(),C.myDone()]):P([[],[]]);
+ return Promise.all([tk,C.myExams().catch(function(){return []})]).then(function(z){var r=z[0],done={};r[1].forEach(function(d){done[d.task_id]=1});var list=r[0].map(function(t){return {id:t.id,date:t.due||"",title:t.title,note:(t.note?t.note+" · ":"")+(done[t.id]?"done ✓":"set by your teacher"),url:t.url,who:["all"],done:!!done[t.id]}});
+  (z[1]||[]).forEach(function(e){if(e.kind!=="online"||e.submitted_at||e.released)return;var closed=e.closes_at&&Date.now()>Date.parse(e.closes_at)+6e5;if(closed)return;
+   var d=e.opens_at?String(e.opens_at).slice(0,10):e.closes_at?String(e.closes_at).slice(0,10):(e.due||"");
+   list.push({id:"exam-"+e.id,exam:true,date:d,title:"Exam: "+e.title,note:e.opens_at&&Date.now()<Date.parse(e.opens_at)?"online exam · opens "+new Date(e.opens_at).toLocaleString("en-IE",{weekday:"short",hour:"2-digit",minute:"2-digit"}):"online exam · to do",url:BASE+"exams.html#sit="+e.id,who:["all"],done:false})});
+  lset("tech-cloud-tasks",list);return list})};
 
 /* ---------- automatic sync ---------- */
 var pt=null;C.dirty=function(){var m=C.me();if(!m||m.role!=="student")return;clearTimeout(pt);pt=setTimeout(function(){C.push().catch(function(){})},4000)};

@@ -27,6 +27,8 @@
 .rv{margin:6px 0;font-size:.95rem}.rv .tag{display:block}
 .prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--ink);margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .prog .bar{flex:1;min-width:120px;height:10px;border:1px solid var(--line);border-radius:5px;background:var(--card);overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--acc)}
+.qpic{max-width:100%;max-height:460px;border:1px solid var(--line);border-radius:6px;background:#fff;display:block;margin:0 0 10px}
+.clock{font:800 1rem Archivo,sans-serif;white-space:nowrap}.clock.low{color:var(--bad)}
 .modeb{border-left:5px solid var(--warn);background:rgba(184,110,0,.1);padding:8px 12px;margin:8px 0}
 </style>
 </head>
@@ -41,7 +43,12 @@
 <script>
 (function(){
 "use strict";
-var T=TECH,$=T.$,esc=T.esc,C=null,XS=[],me=null;
+var T=TECH,$=T.$,esc=T.esc,C=null,XS=[],me=null,skew=0,tick=null,poll=null;
+function now(){return Date.now()+skew}
+function fdt(iso){return new Date(iso).toLocaleString("en-IE",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+function ftime(iso){return new Date(iso).toLocaleTimeString("en-IE",{hour:"2-digit",minute:"2-digit"})}
+function notYet(e){return e.opens_at&&now()<Date.parse(e.opens_at)}
+function closed(e){return e.closes_at&&now()>Date.parse(e.closes_at)+6e5}
 function wait(){return new Promise(function(res){(function t(){if(T.cloud)res(T.cloud);else setTimeout(t,50)})()})}
 function fdate(s){if(!s)return "";return new Date(s+"T12:00:00").toLocaleDateString("en-IE",{weekday:"short",day:"numeric",month:"short"})}
 function fnum(v){return v===null||v===undefined?"":String(Math.round(v*10)/10)}
@@ -53,21 +60,23 @@ function txt(s){return esc(s).replace(/\n/g,"<br>")}
 wait().then(function(c){C=c;return C.mode==="cloud"?C.whoami():Promise.resolve(C.me())}).then(function(){me=C.me();
  if(!me||me.role!=="student"){$("body").innerHTML='<div class="card"><p>Sign in to see the exams your teacher has set you.</p><p><a class="btn cta" href="account.html">Sign in</a></p></div>';return}
  load()}).catch(function(e){$("body").innerHTML='<div class="card"><p>⚠ '+esc(e.message||e)+'</p></div>'});
-function load(){C.myExams().then(function(x){XS=x||[];route()}).catch(function(e){$("body").innerHTML='<div class="card"><p>⚠ Couldn\'t load your exams: '+esc(e.message)+'</p></div>'})}
+function load(){C.myExams().then(function(x){XS=x||[];if(XS[0]&&XS[0].server_now)skew=Date.parse(XS[0].server_now)-Date.now();route()}).catch(function(e){$("body").innerHTML='<div class="card"><p>⚠ Couldn\'t load your exams: '+esc(e.message)+'</p></div>'})}
 window.addEventListener("hashchange",function(){if(me&&me.role==="student")route()});
-function route(){var h=location.hash.slice(1).split("="),e=XS.filter(function(x){return x.id===h[1]})[0];
- if(h[0]==="sit"&&e&&e.kind==="online"&&!e.submitted_at)return sit(e);if(h[0]==="result"&&e&&e.released)return result(e);list()}
-function list(){var todo=XS.filter(function(e){return e.kind==="online"&&!e.submitted_at&&!e.released}),wait=XS.filter(function(e){return e.submitted_at&&!e.released}),done=XS.filter(function(e){return e.released});
+function route(){clearInterval(tick);clearTimeout(poll);var h=location.hash.slice(1).split("="),e=XS.filter(function(x){return x.id===h[1]})[0];
+ if(h[0]==="sit"&&e&&e.kind==="online"&&!e.submitted_at&&e.questions&&!closed(e))return sit(e);if(h[0]==="result"&&e&&e.released)return result(e);list()}
+function list(){var todo=XS.filter(function(e){return e.kind==="online"&&!e.submitted_at&&!e.released&&!closed(e)}),missed=XS.filter(function(e){return e.kind==="online"&&!e.submitted_at&&!e.released&&closed(e)}),wait=XS.filter(function(e){return e.submitted_at&&!e.released}),done=XS.filter(function(e){return e.released});
  var item=function(e,right){return '<div class="xi"><div class="w"><b>'+esc(e.title)+'</b><span class="tag">'+(e.kind==="online"?"💻 Online":"📝 Paper")+' · '+fnum(e.max_marks)+' marks'+(e.due?' · '+fdate(e.due):'')+'</span></div>'+right+'</div>'};
  $("body").innerHTML=
-  '<div class="card"><h2 style="margin-top:0">To do</h2><div class="xl">'+(todo.length?todo.map(function(e){var d=draft(e.id);return item(e,'<a class="btn cta" href="#sit='+e.id+'">'+(d?'Carry on':'Start')+'</a>')}).join(""):'<p class="tag" style="margin:0">Nothing to do. 👍</p>')+'</div></div>'+
+  '<div class="card"><h2 style="margin-top:0">To do</h2><div class="xl">'+(todo.length?todo.map(function(e){var d=draft(e.id);if(notYet(e))return item(e,'<span class="pill">opens '+esc(fdt(e.opens_at))+'</span>');return item(e,(e.closes_at?'<span class="tag">closes '+esc(ftime(e.closes_at))+'</span>':'')+'<a class="btn cta" href="#sit='+e.id+'">'+(d?'Carry on':'Start')+'</a>')}).join(""):'<p class="tag" style="margin:0">Nothing to do. 👍</p>')+'</div></div>'+
+  (missed.length?'<div class="card"><h2 style="margin-top:0">Closed</h2><div class="xl">'+missed.map(function(e){return item(e,'<span class="pill">closed '+esc(fdt(e.closes_at))+'</span>')}).join("")+'</div></div>':'')+
   (wait.length?'<div class="card"><h2 style="margin-top:0">Handed in</h2><div class="xl">'+wait.map(function(e){return item(e,'<span class="pill">waiting for results</span>')}).join("")+'</div></div>':'')+
   '<div class="card"><h2 style="margin-top:0">Results</h2><div class="xl">'+(done.length?done.map(function(e){var has=e.score!==null&&e.score!==undefined,p=has&&e.max_marks?Math.round(e.score/e.max_marks*1000)/10:null,g=p===null?"":C.grade(p,me.year);
-   return item(e,has?'<div style="text-align:right"><span class="big">'+fnum(p)+'%</span><span class="tag">'+fnum(e.score)+' / '+fnum(e.max_marks)+(g?' · '+esc(g):'')+'</span></div>'+(e.kind==="online"&&e.submitted_at?'<a class="btn small" href="#result='+e.id+'">See answers</a>':''):'<span class="tag">'+(e.kind==="online"&&!e.submitted_at?'not handed in':'absent')+'</span>')}).join(""):'<p class="tag" style="margin:0">No results yet.</p>')+'</div></div>'}
+   return item(e,has?'<div style="text-align:right"><span class="big">'+fnum(p)+'%</span><span class="tag">'+fnum(e.score)+' / '+fnum(e.max_marks)+(g?' · '+esc(g):'')+'</span></div>'+(e.kind==="online"&&e.submitted_at?'<a class="btn small" href="#result='+e.id+'">See answers</a>':''):'<span class="tag">'+(e.kind==="online"&&!e.submitted_at?'not handed in':'absent')+'</span>')}).join(""):'<p class="tag" style="margin:0">No results yet.</p>')+'</div></div>';
+ var soon=todo.filter(notYet).map(function(e){return Date.parse(e.opens_at)-now()}).filter(function(ms){return ms<36e5});if(soon.length)poll=setTimeout(load,Math.max(1000,Math.min.apply(null,soon)+1500))}
 function sit(e){var qs=e.questions||[],ans=draft(e.id)||qs.map(function(){return null});
- $("body").innerHTML='<p style="margin:0 0 6px"><a href="#">‹ My exams</a></p><h2 style="margin:0">'+esc(e.title)+'</h2><p class="tag" style="margin-top:2px">'+qs.length+' questions · '+fnum(e.max_marks)+' marks'+(e.due?' · '+fdate(e.due):'')+'. Your answers save on this device as you go. You can only hand it in once.</p>'+
-  '<div class="prog"><span id="cnt"></span><span class="bar"><i id="bar"></i></span></div>'+
-  qs.map(function(q,i){var a=ans[i],h='<div class="q"><div class="qh"><span>Question '+(i+1)+'</span><span class="tag">'+fnum(q.m)+' mark'+(q.m==1?'':'s')+'</span></div><p class="qt">'+txt(q.t)+'</p>';
+ $("body").innerHTML='<p style="margin:0 0 6px"><a href="#">‹ My exams</a></p><h2 style="margin:0">'+esc(e.title)+'</h2><p class="tag" style="margin-top:2px">'+qs.length+' question'+(qs.length===1?'':'s')+' · '+fnum(e.max_marks)+' marks'+(e.due?' · '+fdate(e.due):'')+'. Your answers save on this device as you go. You can only hand it in once.</p>'+
+  '<div class="prog"><span id="cnt"></span><span class="bar"><i id="bar"></i></span>'+(e.closes_at?'<span class="clock" id="clock"></span>':'')+'</div>'+
+  qs.map(function(q,i){var a=ans[i],h='<div class="q"><div class="qh"><span>Question '+(i+1)+'</span><span class="tag">'+fnum(q.m)+' mark'+(q.m==1?'':'s')+'</span></div><p class="qt">'+txt(q.t)+'</p>'+(q.img?'<img class="qpic" src="'+q.img+'" alt="Picture for question '+(i+1)+'">':'');
    if(q.type==="mcq")h+=(q.opts||[]).map(function(o,j){return '<label class="o"><input type="radio" name="q'+i+'" data-i="'+i+'" value="'+j+'"'+(a!==null&&+a===j?' checked':'')+'> <span><b>'+String.fromCharCode(65+j)+'.</b> '+esc(o)+'</span></label>'}).join("");
    else if(q.type==="num")h+='<input class="a" data-i="'+i+'" inputmode="decimal" placeholder="Type a number" value="'+esc(a===null?"":a)+'" aria-label="Answer to question '+(i+1)+'"><span class="tag">Just the number, no units.</span>';
    else if(q.type==="text")h+='<input class="a" data-i="'+i+'" placeholder="Your answer" value="'+esc(a===null?"":a)+'" aria-label="Answer to question '+(i+1)+'">';
@@ -77,16 +86,19 @@ function sit(e){var qs=e.questions||[],ans=draft(e.id)||qs.map(function(){return
  function count(){var n=ans.filter(function(a){return a!==null&&String(a).trim()!==""}).length;$("cnt").textContent=n+" of "+qs.length+" answered";$("bar").style.width=(qs.length?n/qs.length*100:0)+"%"}
  [].forEach.call($("body").querySelectorAll("[data-i]"),function(el){var f=function(){var i=+el.dataset.i;if(el.type==="radio"){if(el.checked)ans[i]=+el.value}else ans[i]=el.value===""?null:el.value;saveDraft(e.id,ans);count()};el.onchange=f;if(el.type!=="radio")el.oninput=f});
  count();window.scrollTo(0,0);
+ var auto=false;
+ if(e.closes_at){var end=Date.parse(e.closes_at),upd=function(){var ms=end-now();if(ms<=0){clearInterval(tick);$("clock").textContent="⏱ time's up";if(!auto){auto=true;T.toast("Time's up: handing in your answers…");send()}return}var m=Math.floor(ms/6e4),sec=Math.floor(ms%6e4/1e3);$("clock").textContent="⏱ "+(m>=60?Math.floor(m/60)+"h "+(m%60)+"m":m+":"+("0"+sec).slice(-2))+" left";$("clock").classList.toggle("low",ms<3e5)};upd();tick=setInterval(upd,1000)}
+ function send(){$("hand").disabled=true;$("hfb").textContent="Handing in…";
+  var clean=ans.map(function(a,i){if(a===null||String(a).trim()==="")return null;return qs[i].type==="mcq"?+a:String(a).trim()});
+  C.submitExam(e.id,clean).then(function(){clearInterval(tick);dropDraft(e.id);T.toast("✓ Handed in. Your teacher will release the results.");location.hash="";load()}).catch(function(x){$("hand").disabled=false;$("hfb").textContent="⚠ "+x.message+(auto?" Your answers are saved on this device: tell your teacher.":"")})}
  $("hand").onclick=function(){var left=ans.filter(function(a){return a===null||String(a).trim()===""}).length;
   if(!confirm((left?"You haven't answered "+left+" question"+(left===1?"":"s")+".\n\n":"")+"Hand in your exam now? You can't change your answers after this."))return;
-  $("hand").disabled=true;$("hfb").textContent="Handing in…";
-  var clean=ans.map(function(a,i){if(a===null||String(a).trim()==="")return null;return qs[i].type==="mcq"?+a:String(a).trim()});
-  C.submitExam(e.id,clean).then(function(){dropDraft(e.id);T.toast("✓ Handed in. Your teacher will release the results.");location.hash="";load()}).catch(function(x){$("hand").disabled=false;$("hfb").textContent="⚠ "+x.message})}}
+  send()}}
 function result(e){var qs=e.questions||[],key=e.key||[],marks=e.marks||[],ans=e.answers||[],p=e.max_marks?Math.round((e.score||0)/e.max_marks*1000)/10:null,g=C.grade(p,me.year);
  var show=function(q,a){if(a===null||a===undefined||a==="")return '<i class="tag">no answer</i>';if(q.type==="mcq")return esc(String.fromCharCode(65+ +a)+". "+((q.opts||[])[+a]||""));return txt(a)};
  $("body").innerHTML='<p style="margin:0 0 6px"><a href="#">‹ My exams</a></p><h2 style="margin:0">'+esc(e.title)+'</h2><p style="margin:6px 0 14px"><span class="big">'+fnum(p)+'%</span> &nbsp;'+fnum(e.score)+' / '+fnum(e.max_marks)+(g?' · <b>'+esc(g)+'</b>':'')+'</p>'+
   qs.map(function(q,i){var m=marks[i],k=key[i]||{},cls=m===null||m===undefined?'':m>=q.m?'ok':m>0?'part':'no',right=q.type==="mcq"?show(q,k.a):q.type==="num"?esc(k.a):q.type==="text"?esc((k.a||[])[0]||""):(k.model?txt(k.model):"");
-   return '<div class="q '+cls+'"><div class="qh"><span>Question '+(i+1)+'</span><span>'+(m===null||m===undefined?'–':fnum(m))+' / '+fnum(q.m)+'</span></div><p class="qt">'+txt(q.t)+'</p><div class="rv"><span class="tag">Your answer</span>'+show(q,ans[i])+'</div>'+(right&&cls!=="ok"?'<div class="rv"><span class="tag">'+(q.type==="written"?'A good answer':'Correct answer')+'</span>'+right+'</div>':'')+'</div>'}).join("");window.scrollTo(0,0)}
+   return '<div class="q '+cls+'"><div class="qh"><span>Question '+(i+1)+'</span><span>'+(m===null||m===undefined?'–':fnum(m))+' / '+fnum(q.m)+'</span></div><p class="qt">'+txt(q.t)+'</p>'+(q.img?'<img class="qpic" src="'+q.img+'" alt="">':'')+'<div class="rv"><span class="tag">Your answer</span>'+show(q,ans[i])+'</div>'+(right&&cls!=="ok"?'<div class="rv"><span class="tag">'+(q.type==="written"?'A good answer':'Correct answer')+'</span>'+right+'</div>':'')+'</div>'}).join("");window.scrollTo(0,0)}
 })();
 </script>
 </body>
