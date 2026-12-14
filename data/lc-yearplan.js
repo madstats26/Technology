@@ -62,13 +62,13 @@ var LC_Y5 = [
 ],
 [
 "21-22",
-"Option: Materials Technology",
-"In-depth study of material properties and testing, case studies of applications"
+"Option: Electronics and Control",
+"Sensors and transistor switching, op-amps, 555 timers, logic and counters, motor control and protection, power supplies, PCB production"
 ],
 [
 "23-24",
-"Option: Applied Control Systems",
-"Advanced Arduino programming, integration with project work, troubleshooting and debugging"
+"Option: ICT",
+"Computer architecture, binary and file sizes, networks and protocols, the internet, security and ethics, AI, multimedia"
 ]
 ];
 var LC_Y6 = [
