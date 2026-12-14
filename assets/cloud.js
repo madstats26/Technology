@@ -40,6 +40,8 @@ var demo={
  signInCode:function(code){var db=D.db(),s=db.students.filter(function(x){return x.code===String(code).trim().toUpperCase()})[0];if(!s)return E("That code was not found. Check it with your teacher.");var c=db.classes.filter(function(x){return x.id===s.class_id})[0];
   return P(setMe({role:"student",name:s.name,student_id:s.id,class_id:s.class_id,class_name:c&&c.name,year:c&&c.year,demo:true}))},
  signInEmail:function(){return E("Email sign-in starts working once the site is connected to its database.")},
+ signInPassword:function(){return E("Password sign-in starts working once the site is connected to its database.")},
+ setPassword:function(){return E("Passwords start working once the site is connected to its database.")},
  signInMicrosoft:function(){return E("Microsoft sign-in starts working once the site is connected to its database. For now, try a class code.")},
  signOut:function(){setMe(null);return P()},
  push:function(){var m=C.me();if(!m||m.role!=="student")return P();var db=D.db(),x=collect();db.progress[m.student_id]={data:x.data,stamps:x.stamps,updated_at:new Date().toISOString()};D.put(db);return P()},
@@ -72,6 +74,8 @@ var cloud={
  whoami:function(){return sb().then(function(c){return c.auth.getSession().then(function(s){if(!s.data.session)return setMe(null)||{role:null};return q(c.rpc("whoami")).then(function(m){
    if(!m.role&&s.data.session.user&&s.data.session.user.email)return q(c.rpc("claim_email")).then(setMe);return setMe(m.role?m:null)||m})})})},
  signInMicrosoft:function(){sessionStorage.setItem("tech-cloud-new","1");return sb().then(function(c){return q(c.auth.signInWithOAuth({provider:"azure",options:{scopes:"email openid profile",redirectTo:location.href.split("#")[0].split("?")[0]}}))})},
+ signInPassword:function(email,pw){return sb().then(function(c){return c.auth.signInWithPassword({email:email,password:pw}).then(function(r){if(r.error)throw new Error(/invalid/i.test(r.error.message)?"That email and password don't match. If you haven't set a password yet, use the email link first.":r.error.message);return cloud.whoami()})})},
+ setPassword:function(pw){return sb().then(function(c){return q(c.auth.updateUser({password:pw}))})},
  signInEmail:function(email){return sb().then(function(c){return q(c.auth.signInWithOtp({email:email,options:{emailRedirectTo:location.href.split("#")[0].split("?")[0],shouldCreateUser:true}}))})},
  signInCode:function(code){return sb().then(function(c){return c.auth.getSession().then(function(s){return s.data.session?null:q(c.auth.signInAnonymously())}).then(function(){return q(c.rpc("claim_code",{c:code}))}).then(setMe)})},
  signOut:function(){return sb().then(function(c){return c.auth.signOut()}).then(function(){setMe(null)})},
