@@ -13,7 +13,7 @@ TITLES = {"project/2027-exemplar-folio-sections-1-3.docx": "2027 exemplar folio,
           "workbooks/1st-year-energy-electronics-workbook.pdf": "Workbook, Book 1: Energy and Electronics (1st year, PDF)",
           "workbooks/2nd-year-systems-control-workbook.pdf": "Workbook, Book 2: Systems and Control (2nd year, PDF)",
           "workbooks/mechanisms-workbook.pdf": "Mechanisms workbook (1st to 3rd year, PDF)"}
-PAGE_TITLES = {"index.html": "Home page"}
+PAGE_TITLES = {"index.html": "Home page", "ty.html": "TY Technology"}
 EMOJI = {"circuit": "💡", "logic": "🔀", "mechanism": "⚙️", "material": "🪵", "structure": "🌉", "design": "✏️", "safety": "🦺",
          "exam": "🎓", "keyterm": "🃏", "resistor": "🌈", "views": "🧊", "onshape": "📐", "tinkercad": "🧩", "project": "🛠️",
          "electronic": "🔋", "senior": "📘", "index": "🏠", "junior": "🏫", "resources": "📚"}

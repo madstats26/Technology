@@ -272,6 +272,14 @@ var LIBRARY={
 "k": "Hubs",
 "c": "senior",
 "e": "📘"
+},
+{
+"u": "ty.html",
+"t": "TY Technology",
+"d": "Transition Year Technology: 20 weeks of Tinkercad circuits, micro:bit coding, Onshape CAD, a card phone holder, spaghetti tower, paper cantilever and the Egg Drop Challenge.",
+"k": "Notes",
+"c": "all",
+"e": "📄"
 }
 ],
 "downloads": [
