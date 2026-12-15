@@ -84,6 +84,9 @@
 "use strict";
 var T=TECH,$=T.$,TOPICS=["Design","Electronics","Control","Mechanisms","Materials","Structures","Energy","Society","Safety"];
 var sel=T.ld("tech-terms-filter",{topics:[],year:T.year()});
+/* links such as junior-keyterms.html?topic=Electronics&year=1 open with that choice (topic=all shows every topic) */
+(function(){var q=new URLSearchParams(location.search),t=q.get("topic"),y=q.get("year");
+ if(t)sel.topics=TOPICS.indexOf(t)>=0?[t]:[];if(y&&/^[123]$/.test(y))sel.year=y})();
 if(["1","2","3"].indexOf(String(sel.year))<0)sel.year=null;
 var BOX=T.ld("tech-terms-box",{});            /* term -> level 0..5 for flip cards */
 var mode="flip", timers=[];

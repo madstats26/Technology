@@ -75,7 +75,32 @@ dl{margin:0}dt{font:700 1rem Archivo,sans-serif;margin-top:12px}dd{margin:2px 0 
 .plan td:first-child{width:34px}
 .plan tr.dn td{color:var(--mute);text-decoration:line-through}
 .nl li{margin:6px 0}
-.linkrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.linkrow a{font:600 .92rem "Public Sans",sans-serif;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:4px;text-decoration:none}.linkrow a:hover{background:var(--ink);color:var(--bg)}.tcard{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}.tcard:hover,.tcard:focus-visible{background:var(--bg)}.tcard h3{color:var(--acc)}nav{flex-wrap:wrap;overflow-x:visible}nav a.tablink{font:600 .95rem "Public Sans",sans-serif;white-space:nowrap;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:4px;text-decoration:none;display:inline-block}nav a.tablink:hover,nav a.tablink:focus-visible{background:var(--ink);color:var(--bg)}</style>
+.linkrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.linkrow a{font:600 .92rem "Public Sans",sans-serif;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:4px;text-decoration:none}.linkrow a:hover{background:var(--ink);color:var(--bg)}.tcard{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}.tcard:hover,.tcard:focus-visible{background:var(--bg)}.tcard h3{color:var(--acc)}nav{flex-wrap:wrap;overflow-x:visible}nav a.tablink{font:600 .95rem "Public Sans",sans-serif;white-space:nowrap;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:4px;text-decoration:none;display:inline-block}nav a.tablink:hover,nav a.tablink:focus-visible{background:var(--ink);color:var(--bg)}
+.ytabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.ytabs button{font:800 1.15rem Archivo,sans-serif;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:13px 8px;border-radius:4px;cursor:pointer}
+.ytabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:inset 0 -5px 0 var(--hi)}
+.pathhead{margin:24px 0 10px}.pathhead h2{margin:0}.pathhead p{margin:3px 0 0;color:var(--mute);font-size:.92rem}
+details.unit{border:2px solid var(--ink);border-radius:6px;background:var(--card);margin:0 0 12px}
+details.unit>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;font:inherit}
+details.unit>summary::-webkit-details-marker{display:none}
+details.unit>summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.unit .num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 1.15rem/40px Archivo,sans-serif;text-align:center}
+.unit.now .num{background:var(--hi);color:#14283c}
+.unit .ut{flex:1;min-width:0}.unit .ut h3{margin:0;font-size:1.2rem}.unit .ut small{display:block;color:var(--mute);font-size:.85rem;margin-top:2px}
+.unit .nowtag{flex:none;background:var(--hi);color:#14283c;border:2px solid #14283c;border-radius:3px;font:800 .75rem Archivo,sans-serif;padding:3px 8px}
+.unit .chev{flex:none;width:10px;height:10px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg) translate(-2px,-2px);margin-right:4px}
+.unit[open] .chev{transform:rotate(225deg) translate(-2px,-2px)}
+.unit .ubody{padding:2px 14px 16px;border-top:1px solid var(--line)}
+.unit .ubody>p{margin:12px 0 0}
+.unit h4,.anyt h4{font:800 1rem Archivo,sans-serif;margin:16px 0 8px}
+.ulinks{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
+.ulink{display:flex;gap:11px;align-items:center;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:6px;background:var(--bg);padding:10px 12px;min-height:62px}
+.ulink:hover,.ulink:focus-visible{border-color:var(--ink)}
+.ulink .e{flex:none;font-size:1.5rem;line-height:1;width:30px;text-align:center}.ulink img{flex:none;width:38px;height:auto;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.ulink b{display:block;font:700 1rem/1.2 Archivo,sans-serif;color:var(--acc)}.ulink small{display:block;color:var(--mute);font-size:.84rem;line-height:1.35;margin-top:2px}
+.anyt{margin-top:26px}.anyt h2{margin:0 0 10px}
+@media (max-width:520px){.unit .nowtag{font-size:.68rem;padding:2px 5px}.unit .num{width:34px;height:34px;line-height:34px}details.unit>summary{gap:9px;padding:11px 10px}.unit .ubody{padding:2px 10px 12px}.ytabs button{font-size:1rem;padding:12px 4px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -83,14 +108,15 @@ dl{margin:0}dt{font:700 1rem Archivo,sans-serif;margin-top:12px}dd{margin:2px 0 
 <p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="#" id="crjc">Junior Cycle</a><span id="crsec"></span></p>
 <h1>Junior Cycle <span>Applied Technology</span></h1>
 <div id="home">
-<p class="lead">Learn it, play it, practise it. Choose your year and the things for you come first.</p>
-<div class="yearrow"><b style="font-family:Archivo,sans-serif">I'm in</b><div class="chips" id="yearpick" role="group" aria-label="Your year"></div></div>
+<p class="lead">Pick your year, then work through the units in the order you do them in class.</p>
+<div class="ytabs" id="yearpick" role="group" aria-label="Your year"></div>
 <div class="search"><input id="q" type="search" placeholder="Search notes, key terms, games and guides" aria-label="Search the Junior Cycle pages" autocomplete="off"><div class="sres" id="qres" hidden></div></div>
 <div class="homegrid">
 <div class="panel flat"><h2 class="mini">What's due</h2><div class="due" id="due"></div></div>
 <div class="panel flat"><h2 class="mini">My progress</h2><div id="mini"></div><a href="#progress">See all my progress and badges &rarr;</a></div>
 </div>
-<div id="groups"></div>
+<div id="path"></div>
+<div id="anytime"></div>
 <p class="tag" style="margin-top:28px">In 5th or 6th year? Go to <a href="senior.html">Senior Cycle</a>.</p>
 </div>
 <p id="secbar" hidden><a class="btn small" href="#">&larr; Junior Cycle home</a></p>
@@ -228,6 +254,7 @@ dl{margin:0}dt{font:700 1rem Archivo,sans-serif;margin-top:12px}dd{margin:2px 0 
 <script src="assets/site.js"></script>
 <script src="data/jc-terms.js"></script>
 <script src="data/dates.js"></script>
+<script src="data/jc-path.js"></script>
 <script src="data/search-jc.js"></script>
 <script>
 var $=function(i){return document.getElementById(i)};
@@ -313,60 +340,27 @@ mockRender("junior");
 (function(){
 var T=window.TECH, Y=["1","2","3"];
 var SECS={workbooks:"Workbooks",course:"The course",outcomes:"Learning outcomes",assess:"How you are assessed",terms:"Key terms",practice:"Practice quiz",ctopics:"Topics",jplan:"Year plan",jnotes:"Notes",jproj:"CBA planners",papers:"Past papers",mocks:"Mock papers",progress:"My progress"};
-var CARDS=[
- ["Play","Games and labs to learn as you play",[
-  {t:"Class battle",d:"Join the live class quiz with the PIN on the board",u:"battle.html",y:[1,2,3],e:"⚔️",nw:1},
-  {t:"Key terms games",d:"Flip cards, a match-up race and fill the gap",u:"junior-keyterms.html",y:[1,2,3],e:"🃏",nw:1},
-  {t:"Circuit lab",d:"Build circuits, watch the current flow, fix faults",u:"junior-circuit-lab.html",y:[1,2],e:"💡",nw:1},
-  {t:"Resistor colour code",d:"Read and make resistors against the clock",u:"junior-resistors.html",y:[1,2],e:"🌈",nw:1},
-  {t:"3D views and drawing lab",d:"Turn models in 3D, see the elevation, end view and plan, build from views, fold cube nets, drawing rules.",u:"junior-views-lab.html",y:[1,2,3],e:"🧊",nw:1},
-  {t:"Design process lab",d:"Sixteen real clients: key words, specifications, research, best idea, test and improve, evaluate, brief roulette.",u:"junior-design-lab.html",y:[1,2,3],e:"🧭",nw:1},
-  {t:"Workshop safety",d:"Spot the hazards, kit people out, safety signs, name that tool, risk assessments and your safety passport.",u:"junior-safety.html",y:[1,2,3],e:"🦺",nw:1},
-  {t:"Structures lab",d:"Name the forces, build and load-test bridges and towers, struts and ties, bridge types, beam shapes and stability.",u:"junior-structures-lab.html",y:[1,2,3],e:"🌉",nw:1},
-  {t:"Materials lab",d:"Properties, sort it, mystery tests, pick the material, top trumps",u:"junior-materials-lab.html",y:[1,2,3],e:"🪵",nw:1},
-  {t:"Mechanisms lab",d:"Motion, levers, gear trains, cams, pulleys and calculations",u:"junior-mechanisms-lab.html",y:[1,2,3],e:"⚙️",nw:1},
-  {t:"Logic gates lab",d:"Gate explorer, mystery gates, real-life puzzles and a sandbox",u:"junior-logic-lab.html",y:[2,3],e:"🔀",nw:1}]],
- ["Learn","Topics, notes and key terms",[
-  {t:"Electronics",d:"Components, Ohm's law, series and parallel",u:"junior-electronics.html",y:[1,2],e:"🔋"},
-  {t:"Mechanisms",d:"Motion, levers, gears, pulleys and cams",u:"junior-mechanisms.html",y:[1,2,3],e:"⚙️"},
-  {t:"Materials",d:"Woods, metals, plastics and their properties",u:"junior-materials.html",y:[1],e:"🪵"},
-  {t:"Structures and forces",d:"Forces, triangulation, stability and bridges",u:"junior-structures.html",y:[1],e:"🌉"},
-  {t:"Logic gates",d:"AND, OR, NOT, truth tables and control",u:"junior-logic.html",y:[2],e:"🔀"},
-  {t:"Design process",d:"From brief to evaluation",u:"junior-design.html",y:[1,2,3],e:"✏️"},
-  {t:"Workbooks",d:"Energy and Electronics, Systems and Control, Mechanisms (PDF)",u:"#workbooks",y:[1,2,3],e:"📒",nw:1},
-  {t:"Notes",d:"Short notes on the three strands",u:"#jnotes",y:[1,2,3],e:"📝"},
-  {t:"Key terms",d:"Every word you need, with definitions",u:"#terms",y:[1,2,3],e:"📖"},
-  {t:"Year plan",d:"What your class covers and when",u:"#jplan",y:[1,2,3],e:"🗓️"},
-  {t:"Learning outcomes",d:"Tick the ones you can do",u:"#outcomes",y:[1,2,3],e:"✅"},
-  {t:"The course",d:"The three strands and four skills",u:"#course",y:[1,2,3],e:"🧭"}]],
- ["Projects and CAD","Your projects and design software",[
-  {t:"1st and 2nd year projects",d:"Lamp, bridge, cams and mechanisms",u:"junior-projects.html",y:[1,2],e:"🛠️"},
-  {t:"3rd year project",d:"The SEC brief, steps and examples",u:"junior-project-jc.html",y:[3],e:"🏁"},
-  {t:"Tinkercad",d:"Circuits, Arduino code and 3D design",u:"junior-tinkercad.html",y:[1,2],e:"🧩"},
-  {t:"Onshape",d:"Sketches, features, assemblies, drawings",u:"junior-onshape.html",y:[1,2,3],e:"📐"}]],
- ["CBAs and assessment","How you are assessed and your CBA planners",[
-  {t:"How you are assessed",d:"The project, the exam and the CBAs",u:"#assess",y:[1,2,3],e:"⚖️"},
-  {t:"CBA helpers",d:"Two-week plans, learning log, system diagram, skills tracker, self-check",u:"junior-cba.html",y:[2,3],e:"🧪",nw:1},
-  {t:"CBA planners",d:"Step checklists for CBA 1 and CBA 2",u:"#jproj",y:[2,3],e:"📋"}]],
- ["Exam","Practise for the 3rd year exam",[
-  {t:"Exam practice",d:"What comes up, exam-style questions, wiring, sketches and a timed mock",u:"junior-exam.html",y:[2,3],e:"🎓",nw:1},
-  {t:"My account and tasks",d:"Sign in to save your progress and see tasks your teacher has set",u:"account.html",y:[1,2,3],e:"👤",nw:1},
-  {t:"Resources and printables",d:"Every page, download and printable: formula sheet, symbols, key terms, grid paper",u:"resources.html",y:[1,2,3],e:"📚",nw:1},
-  {t:"Practice quiz",d:"Questions on every strand, with explanations",u:"#practice",y:[1,2,3],e:"❓"},
-  {t:"Past papers",d:"State exam papers",u:"#papers",y:[3],e:"📄"},
-  {t:"Mock papers",d:"Practice papers and solutions",u:"#mocks",y:[3],e:"⏱️"}]]
-];
-var year=T.year(); if(Y.indexOf(year)<0) year=null;
+var PATH=window.JC_PATH||{};
+function hashYear(){var m=/^#year([123])$/.exec(location.hash);return m?m[1]:null}
+var year=hashYear()||String(T.year()||""); if(Y.indexOf(year)<0) year="1";
 
-function cardHtml(c){var mine=!year||c.y.indexOf(+year)>=0;
- return '<a class="card'+(mine?'':' dim')+'" href="'+c.u+'">'+(c.nw?'<span class="new">NEW</span>':'')+'<span class="icon" aria-hidden="true">'+c.e+'</span><h3>'+c.t+'</h3><p>'+c.d+'</p><span class="yrs">'+c.y.map(function(n){return ["","1st","2nd","3rd"][n]}).join(", ")+' year</span></a>'}
-function renderGroups(){
- $("groups").innerHTML=CARDS.map(function(g){
-  var items=g[2].slice().sort(function(a,b){if(!year)return 0;var ma=a.y.indexOf(+year)>=0,mb=b.y.indexOf(+year)>=0;return ma===mb?0:(ma?-1:1)});
-  return '<div class="group"><h2>'+g[0]+'</h2><span class="tag">'+g[1]+'</span></div><div class="cards">'+items.map(cardHtml).join("")+'</div>'}).join("")}
+function linkHtml(c){return '<a class="ulink" href="'+c.u+'"'+(c.pdf?' target="_blank" rel="noopener"':'')+'>'+(c.img?'<img src="'+c.img+'" alt="" width="38" height="54" loading="lazy">':'<span class="e" aria-hidden="true">'+c.e+'</span>')+'<span><b>'+c.t+'</b>'+(c.d?'<small>'+c.d+(c.pdf?' (PDF)':'')+'</small>':'')+'</span></a>'}
+function links(l){return '<div class="ulinks">'+l.map(linkHtml).join("")+'</div>'}
+/* which unit is on now: compares today with each unit's from/to in data/jc-path.js (school year runs August to June) */
+function nowUnit(L){var k=function(md){return (md<"08-01"?"1":"0")+md},t=k(T.today().slice(5));
+ return L.filter(function(u){return k(u.from)<=t&&t<=k(u.to)})[0]||null}
+function renderPath(){
+ var L=PATH[year]||[],now=nowUnit(L),saved=T.ld("tech-jcopen",{})[year],open=saved&&saved.now===(now?now.id:"")?saved.ids:[(now||L[0]||{}).id];
+ $("path").innerHTML='<div class="pathhead"><h2>'+["","1st","2nd","3rd"][year]+' year, step by step</h2><p>Tap a unit to open it. Times come from the <a href="#jplan">year plan</a> and can change.</p></div>'+
+  L.map(function(u,i){var n=u===now;return '<details class="unit'+(n?' now':'')+'" data-id="'+u.id+'"'+(open.indexOf(u.id)>=0?' open':'')+'><summary><span class="num">'+(i+1)+'</span><span class="ut"><h3>'+u.t+'</h3><small>'+u.when+' &middot; '+u.weeks+'</small></span>'+(n?'<span class="nowtag">Around now</span>':'')+'<span class="chev" aria-hidden="true"></span></summary><div class="ubody"><p>'+u.d+'</p>'+
+   u.rows.map(function(r){return '<h4>'+r[0]+'</h4>'+links(r[1])}).join("")+'</div></details>'}).join("");
+ [].forEach.call($("path").querySelectorAll("details"),function(d){d.addEventListener("toggle",function(){
+  var s=T.ld("tech-jcopen",{});s[year]={now:now?now.id:"",ids:[].map.call($("path").querySelectorAll("details[open]"),function(x){return x.dataset.id})};T.sv("tech-jcopen",s)})})}
+$("anytime").innerHTML='<div class="anyt"><h2>Anytime</h2>'+links(window.JC_ANYTIME||[])+'<details class="unit" style="margin-top:12px"><summary><span class="ut"><h3>All games and labs</h3><small>Every game, whatever unit it belongs to</small></span><span class="chev" aria-hidden="true"></span></summary><div class="ubody" style="padding-top:14px">'+links(window.JC_GAMES||[])+'</div></details></div>';
+function setYear(y){year=y;T.year(y);renderYear();renderPath();renderDue()}
 function renderYear(){
- $("yearpick").innerHTML=[["1","1st year"],["2","2nd year"],["3","3rd year"],["","All years"]].map(function(o){return '<button class="chip" aria-pressed="'+((year||"")===o[0])+'" data-y="'+o[0]+'">'+o[1]+'</button>'}).join("");
- [].forEach.call($("yearpick").children,function(b){b.onclick=function(){year=b.dataset.y||null;T.year(year);renderYear();renderGroups();renderDue()}})}
+ $("yearpick").innerHTML=Y.map(function(y){return '<button type="button" aria-pressed="'+(year===y)+'" data-y="'+y+'">'+["","1st","2nd","3rd"][y]+' year</button>'}).join("");
+ [].forEach.call($("yearpick").children,function(b){b.onclick=function(){if(hashYear())history.replaceState(null,"",location.pathname+location.search);setYear(b.dataset.y);$("yearpick").querySelector('[data-y="'+year+'"]').focus()}})}
 function renderDue(){var all=window.DATES||[];var list=year?T.upcoming(all,year,4):T.upcoming(all.filter(function(d){return !d.who||d.who.some(function(w){return Y.indexOf(w)>=0||w==="all"})}),null,4);T.renderDue($("due"),list)}
 function loCount(){var d=T.ld("jc-at-lo",{});return Object.keys(d).length}
 function renderMini(){var p=T.progress(),nb=Object.keys(p.badges).length,ng=Object.keys(p.games).reduce(function(s,k){return s+(p.games[k].plays||0)},0);
@@ -386,7 +380,7 @@ if(window.JC_TERMS){var terms=JC_TERMS.slice().sort(function(a,b){return a[0].lo
  $("glcount").textContent=terms.length+" key terms."}
 
 /* router: #section opens a section, empty hash shows the home cards */
-function route(){var id=location.hash.slice(1),on=!!SECS[id];
+function route(){var id=location.hash.slice(1),on=!!SECS[id],hy=hashYear();if(hy&&hy!==year)setYear(hy);
  $("home").hidden=on;$("secbar").hidden=!on;
  Object.keys(SECS).forEach(function(s){var el=$(s);if(el)el.classList.toggle("on",s===id)});
  $("crsec").innerHTML=on?'<span class="gt">&rsaquo;</span>'+SECS[id]:"";
@@ -397,8 +391,10 @@ function route(){var id=location.hash.slice(1),on=!!SECS[id];
 $("crjc").onclick=function(e){e.preventDefault();history.pushState(null,"",location.pathname);route()};
 $("secbar").querySelector("a").onclick=function(e){e.preventDefault();history.pushState(null,"",location.pathname);route()};
 window.addEventListener("hashchange",route);window.addEventListener("popstate",route);
-renderYear();renderGroups();renderDue();renderMini();
-var IDX=[];CARDS.forEach(function(g){g[2].forEach(function(c){IDX.push({t:c.t,d:g[0]+" · "+c.d,u:c.u,w:4})})});
+renderYear();renderPath();renderDue();renderMini();
+var IDX=[];(function(){var seen={};function add(c,g){if(seen[c.u])return;seen[c.u]=1;IDX.push({t:c.t,d:g+(c.d?" · "+c.d:""),u:c.u,w:4})}
+(window.JC_GAMES||[]).forEach(function(c){add(c,"Play")});(window.JC_ANYTIME||[]).forEach(function(c){add(c,"Anytime")});
+Y.forEach(function(y){(PATH[y]||[]).forEach(function(u){u.rows.forEach(function(r){r[1].forEach(function(c){if(!/^junior-keyterms/.test(c.u))add(c,u.t)})})})})})();
 Object.keys(SECS).forEach(function(s){IDX.push({t:SECS[s],d:"Junior Cycle",u:"#"+s,w:2})});
 (window.JC_TERMS||[]).forEach(function(t){IDX.push({t:t[0],d:"Key term: "+t[1],u:"?t="+encodeURIComponent(t[0])+"#terms",w:2})});
 T.search($("q"),$("qres"),IDX.concat(window.JC_SEARCH||[]));
