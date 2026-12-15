@@ -267,7 +267,7 @@ T.upcoming = function(dates, who, n){
     var dt = new Date(d.date + "T12:00:00");
     return dt >= now && (!who || !d.who || d.who.indexOf(who) >= 0 || d.who.indexOf("all") >= 0);
   }).sort(function(a, b){ return a.date < b.date ? -1 : 1; }).slice(0, n || 4).map(function(d){
-    var dt = new Date(d.date + "T12:00:00"); d.days = Math.round((dt - now) / 864e5); return d;
+    var dt = new Date(d.date + "T12:00:00"); d.days = Math.floor((dt - now) / 864e5); return d;
   });
 };
 T.renderDue = function(el, list){

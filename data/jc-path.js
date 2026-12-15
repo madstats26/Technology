@@ -30,11 +30,11 @@ window.JC_PATH={
  {id:"design",t:"The design process",e:"✏️",when:"Winter",weeks:"3 weeks",from:"11-02",to:"11-22",d:"The seven steps every designer follows, tried out on quick mini-tasks.",rows:[
   ["Learn",[nDes]],
   ["Play",[dlab,views,words("Design",1)]]]},
- {id:"lamp",t:"Project: bedside lamp",e:"🛠️",when:"Winter to spring",weeks:"8 weeks",from:"11-23",to:"01-31",d:"Design and make a lamp from recycled materials, with CAD and a working LED circuit.",rows:[
+ {id:"lamp",t:"Project: bedside lamp",e:"🛠️",when:"Winter to spring",weeks:"8 weeks",from:"11-23",to:"01-20",d:"Design and make a lamp from recycled materials, with CAD and a working LED circuit.",rows:[
   ["Your project",[{t:"Bedside lamp",d:"The brief, the steps and examples of finished lamps",u:"junior-project-lamp.html",e:"🛠️"},{t:"Learning log",d:"What to record every lesson",u:"junior-projects.html#plog",e:"📓"}]],
   ["Help while you make it",[{t:"Onshape guide",d:"Sketches and features, with a lamp base example",u:"junior-onshape.html#ofeat",e:"📐"},nElec("Wiring your LED and choosing the resistor"),nDes]],
   ["Play",[safety,{t:"Safety signs",d:"Know your signs before you use the workshop",u:"junior-safety.html#signs",e:"⚠️"}]]]},
- {id:"materials",t:"Materials",e:"🪵",when:"Spring",weeks:"3 to 4 weeks",from:"02-01",to:"02-28",d:"Wood, metals, plastics and smart materials, and how to choose the right one.",rows:[
+ {id:"materials",t:"Materials",e:"🪵",when:"Spring",weeks:"3 to 4 weeks",from:"01-21",to:"02-28",d:"Wood, metals, plastics and smart materials, and how to choose the right one.",rows:[
   ["Learn",[{t:"Materials notes",d:"Woods, metals, plastics and their properties",u:"junior-materials.html",e:"🪵"}]],
   ["Play",[{t:"Materials lab",d:"Sort it, mystery tests, pick the material, top trumps",u:"junior-materials-lab.html",e:"🔬"},words("Materials",1)]]]},
  {id:"structures",t:"Structures and bridges",e:"🌉",when:"Summer",weeks:"6 to 7 weeks",from:"03-01",to:"04-11",d:"How structures carry loads, then build a model bridge and test it.",rows:[
