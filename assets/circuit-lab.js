@@ -16,7 +16,7 @@ var S = {
 };
 var LEVELS = window.CIRCUIT_LEVELS || [];
 var WCOL = ["#1d5fd1","#1f9a3d","#e8a400","#8a3fc7","#e05a8a","#0aa1a1"], wci = 0, WALL = ["#d0231c","#1b1f24","#1d5fd1","#1f9a3d","#e8a400","#8a3fc7","#e05a8a","#f4f4f4"];
-var PALETTE_ALL = ["bb","battery","cell","switch","ptm","ptb","micro","dpdt","relay","resistor","pot","ldr","therm","led","bulb","buzzer","motor","diode","npn","meter","track"];
+var PALETTE_ALL = ["uno","bb","battery","cell","switch","ptm","ptb","micro","dpdt","relay","resistor","pot","ldr","therm","led","bulb","buzzer","motor","diode","npn","meter","track"];
 var TIPS = {
   battery:"Gives the push (voltage) that drives current round the circuit. The + end is the long plate on the symbol.",
   cell:"One 1.5 V cell. Two or more cells together make a battery.",
@@ -26,6 +26,7 @@ var TIPS = {
   micro:"A microswitch: COM connects to NC (normally closed) until the lever is pressed, then COM connects to NO (normally open). Tap to press.",
   dpdt:"Double pole, double throw: two switches that move together. Each middle pin (P) connects to its A pin or its B pin. Tap to flip.",
   relay:"An electromagnet switch. Current in the coil pulls the contacts across: each COM moves from NC to NO.",
+  uno:"An Arduino Uno microcontroller. Wire parts to its pins, then write code in the Code panel and press Run. Output pins give 5 V (HIGH) or 0 V (LOW) and can safely supply about 20 mA. GND is 0 V. The 5V pin can power your breadboard.",
   bb:"A breadboard joins parts without soldering. Each column of five holes (a to e, or f to j) is joined inside. The long + and − rails along the top and bottom are joined all the way along. Push a part's legs into holes in different columns.",
   resistor:"Limits the current. Bigger resistance means less current. Choose its value below.",
   pot:"A variable resistor. Drag the knob slider to change the resistance between A and the wiper.",
@@ -43,11 +44,12 @@ var TIPS = {
 var NAMES = {}; Object.keys(E.DEFS).forEach(function(k){ NAMES[k] = E.DEFS[k].n; });
 
 /* ---------- history ---------- */
-function snap(c){ return JSON.stringify({parts:c.parts.map(function(p){ return {id:p.id,t:p.t,x:p.x,y:p.y,rot:p.rot,f:p.f,p:p.p,s:p.s,lock:p.lock,hide:p.hide,label:p.label}; }), wires:c.wires.map(function(w){ return {id:w.id,a:w.a,b:w.b,c:w.c,lock:w.lock}; })}); }
+function snap(c){ return JSON.stringify({parts:c.parts.map(function(p){ return {id:p.id,t:p.t,x:p.x,y:p.y,rot:p.rot,f:p.f,p:p.p,s:p.t === "uno" ? {pins:null} : p.s,lock:p.lock,hide:p.hide,label:p.label}; }), wires:c.wires.map(function(w){ return {id:w.id,a:w.a,b:w.b,c:w.c,lock:w.lock}; })}); }
 function load(json){ var o = typeof json === "string" ? JSON.parse(json) : JSON.parse(JSON.stringify(json)); return {parts:o.parts || [], wires:o.wires || []}; }
 function commit(){ S.hist.push(snap(S.c)); if(S.hist.length > 60) S.hist.shift(); S.fut = []; }
-function undo(){ if(!S.hist.length) return; S.fut.push(snap(S.c)); S.c = load(S.hist.pop()); S.sel = null; changed(); }
-function redo(){ if(!S.fut.length) return; S.hist.push(snap(S.c)); S.c = load(S.fut.pop()); S.sel = null; changed(); }
+function keepPins(fn){ var u = uno(), pins = u && u.s.pins, run = u && u.s.run; fn(); var n = uno(); if(n && pins){ n.s.pins = pins; n.s.run = run; } }
+function undo(){ if(!S.hist.length) return; keepPins(function(){ S.fut.push(snap(S.c)); S.c = load(S.hist.pop()); }); S.sel = null; changed(); }
+function redo(){ if(!S.fut.length) return; keepPins(function(){ S.hist.push(snap(S.c)); S.c = load(S.fut.pop()); }); S.sel = null; changed(); }
 
 /* ---------- geometry helpers ---------- */
 function key(q){ return q[0] + "," + q[1]; }
@@ -154,7 +156,20 @@ Lab.build = function(spec){
 };
 
 /* ---------- solving and rendering ---------- */
-function solve(){ E.solve(S.c, S.env); S.solved = true; buildPaths(); }
+function solve(){ solveAll(); S.solved = true; S.needSolve = false; buildPaths(); }
+/* PWM pins switch on and off very fast. Solve with them on and off, then average what the parts see. */
+function solveAll(){
+  var uno = E.of(S.c, "uno")[0], duty = null;
+  if(uno && uno.s.pins) uno.s.pins.forEach(function(st){ if(st && st.m === 1 && st.pwm !== null && st.pwm !== undefined && st.pwm > 0 && st.pwm < 255) duty = (duty === null ? 0 : duty) + st.pwm / 255; });
+  if(duty === null){ E.pwmPhase = undefined; E.solve(S.c, S.env); return; }
+  var n = uno.s.pins.filter(function(st){ return st && st.m === 1 && st.pwm > 0 && st.pwm < 255; }).length; duty /= n;
+  E.pwmPhase = 1; E.solve(S.c, S.env);
+  var hi = S.c.parts.map(function(p){ return JSON.parse(JSON.stringify(p.r || {})); }), hw = S.c.wires.map(function(w){ return w._i || 0; });
+  E.pwmPhase = 0; E.solve(S.c, S.env); E.pwmPhase = undefined;
+  S.c.parts.forEach(function(p, i){ var h = hi[i], r = p.r || {}; ["i","v","b","p","speed","ic","ib","im"].forEach(function(k){ if(typeof h[k] === "number") r[k] = h[k] * duty + (r[k] || 0) * (1 - duty); });
+    if(p.t === "led") r.on = !p.s.blown && r.i > 0.0015; if(p.t === "buzzer") r.on = !!h.on; if(p.t === "motor") r.on = r.speed !== 0; if(p.t === "bulb") r.on = r.b > 0.04; });
+  S.c.wires.forEach(function(w, i){ w._i = hw[i] * duty + (w._i || 0) * (1 - duty); });
+}
 function changed(noHistory){ cleanWires(S.c); solve(); S.dirty = true; updatePanels(); checkGoals(); saveSandbox(); }
 function buildPaths(){
   var out = [];
@@ -244,6 +259,8 @@ function drawUI(){
 var last = 0, acc = 0, audio = null, osc = null;
 function frame(t){
   var dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+  if(S.ard) runArduino(dt);
+  if(S.needSolve){ solve(); S.dirty = true; checkGoalsSoon(); }
   if(S.solved && S.c.parts.length){
     var ev = E.step(S.c, S.env, dt);
     if(ev.length){ buildPaths(); S.dirty = true; ev.forEach(onEvent); acc = 1; }
@@ -296,6 +313,148 @@ function sound(on){
     else if(!on && osc){ osc.stop(); osc = null; }
   }catch(e){}
 }
+
+/* ---------- Arduino: hardware bridge, run/stop, code panel ---------- */
+var AS = window.ArduinoSim, P2T = E.UNO_PIN2T;
+function uno(){ return E.of(S.c, "uno")[0] || null; }
+function pinState(k){ var u = uno(); if(!u) return null; if(!u.s.pins){ u.s.pins = []; for(var i = 0; i < 20; i++) u.s.pins.push({m:0, v:0, pwm:null}); } return u.s.pins[k]; }
+function pinVolts(k){ var u = uno(); if(!u) return 0; if(S.needSolve) solve(); var v = S.c._v || [], n = u._n || []; return (v[n[P2T[k]]] || 0) - (v[n[0]] || 0); }
+function setPin(k, st){ var cur = pinState(k); if(!cur) return; var ch = cur.m !== st.m || cur.v !== st.v || cur.pwm !== st.pwm; cur.m = st.m; cur.v = st.v; cur.pwm = st.pwm; if(st.tone !== undefined) cur.tone = st.tone; if(ch){ S.needSolve = true; S.dirty = true; } }
+var HW = {
+  pinMode:function(k, m){ var c = pinState(k); if(!c) return; setPin(k, {m:m === 1 ? 1 : m === 2 ? 2 : 0, v:m === 1 ? 0 : 0, pwm:null}); },
+  digitalWrite:function(k, v, line, quiet){
+    var c = pinState(k); if(!c) return;
+    if(c.m !== 1){
+      if(!quiet && S.ard) S.ard.warn("pm" + k, "Pin " + k + " hasn't been set as an OUTPUT, so digitalWrite only switches its weak pull-up on or off (a dim LED is the clue). Add pinMode(" + k + ", OUTPUT); to setup().");
+      setPin(k, {m:v ? 2 : 0, v:0, pwm:null}); return;
+    }
+    setPin(k, {m:1, v:v, pwm:null, tone:0});
+  },
+  digitalRead:function(k){ var c = pinState(k); if(!c) return 0; if(c.m === 1 && c.pwm === null) return c.v; return pinVolts(k) > 2.5 ? 1 : 0; },
+  analogRead:function(k){ var v = pinVolts(k); return Math.max(0, Math.min(1023, Math.round(v / 5 * 1023))); },
+  analogWrite:function(k, val){ var c = pinState(k); if(!c) return; if(c.m !== 1 && S.ard) S.ard.warn("pmw" + k, "Tip: set pin " + k + " as an OUTPUT with pinMode before using analogWrite."); setPin(k, {m:1, v:val > 0 ? 1 : 0, pwm:val === 0 || val === 255 ? null : val, tone:0}); if(val === 255) pinState(k).v = 1; },
+  tone:function(k, f, dur){ setPin(k, {m:1, v:1, pwm:128, tone:f}); pinState(k).toneEnd = dur ? S.ard.t + dur : 0; },
+  noTone:function(k){ setPin(k, {m:1, v:0, pwm:null, tone:0}); },
+  pulseIn:function(k, level, timeout){ var f = Lab.pulseIn; return f ? f(k, level, timeout) : 0; },
+  serial:function(t){ serialOut(t); },
+  notice:function(t){ serialOut("⚠ " + t + "\n", "note"); },
+  now:function(){ return S.ard ? S.ard.t : 0; }
+};
+Lab.HW = HW; Lab.pinVolts = pinVolts; Lab.pinState = pinState;
+var serialBuf = [], serialDirty = false;
+function serialOut(text, cls){
+  cls = cls || ""; var parts = text.split("\n");
+  parts.forEach(function(part, i){
+    var last = serialBuf[serialBuf.length - 1];
+    if(!last){ last = {t:"", c:cls}; serialBuf.push(last); }
+    if(part){ if(last.c !== cls){ if(last.t === ""){ last.c = cls; } else { last = {t:"", c:cls}; serialBuf.push(last); } } last.t += part; }
+    if(i < parts.length - 1) serialBuf.push({t:"", c:""});
+  });
+  if(serialBuf.length > 400) serialBuf.splice(0, serialBuf.length - 400);
+  serialDirty = true;
+}
+function renderSerial(){
+  if(!serialDirty) return; serialDirty = false; var el = $("lserial"); if(!el) return;
+  var atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 8;
+  var lines = serialBuf.length && serialBuf[serialBuf.length - 1].t === "" ? serialBuf.slice(0, -1) : serialBuf;
+  el.innerHTML = lines.map(function(l){ return '<div' + (l.c ? ' class="' + l.c + '"' : '') + '>' + (esc(l.t) || "&nbsp;") + '</div>'; }).join("");
+  if(atEnd) el.scrollTop = el.scrollHeight;
+}
+function runArduino(dt){
+  var u = uno();
+  if(!u){ stopArduino("The Arduino was removed, so the program stopped."); return; }
+  var ok = S.ard.advance(dt * 1000);
+  /* tones with a set length */
+  (u.s.pins || []).forEach(function(st, k){ if(st && st.toneEnd && S.ard.t >= st.toneEnd){ st.toneEnd = 0; HW.noTone(k); } });
+  if(!ok){
+    if(S.ard.error){ showCodeError(S.ard.error); serialOut("✖ " + S.ard.error.toString() + "\n", "err"); }
+    stopArduino(null, true);
+  }
+  /* pin overload warnings */
+  if(u.r && u.r.over && u.r.over.length) u.r.over.forEach(function(k){ S.ard && S.ard.warn("over" + k, "Pin " + k + " is giving " + Math.round(Math.abs(u.r.pinI[k]) * 1000) + " mA. An Arduino pin can safely supply about 20 mA (40 mA at most). Add a resistor, or use a transistor for bigger loads."); });
+  if(u.r && u.r.short5 && S.ard) S.ard.warn("short5", "The 5V pin is shorted to GND! On a real board this could damage the USB port or the Arduino.");
+  renderSerial();
+}
+function runCode(){
+  var u = uno();
+  if(!u){ T.toast("Add an Arduino Uno from the parts box first."); return; }
+  var src = Lab.code.get(); hideCodeError();
+  var prog;
+  try { prog = AS.compile(src); } catch(e){ if(e instanceof AS.CErr){ showCodeError(e); T.toast("Fix the error in your code first."); return; } throw e; }
+  stopArduino(null, true, true);
+  serialBuf = []; serialDirty = true;
+  u.s.pins = null; pinState(0); u.s.run = true;
+  S.ard = new AS.Runner(prog, HW); S.ard.start(); S.ardEvents = {};
+  S.needSolve = true; S.dirty = true; syncRun(); checkGoalsSoon();
+  if(Lab.onRun) Lab.onRun();
+}
+function stopArduino(msg, keepErr, silent){
+  var u = uno();
+  if(u){ u.s.pins = null; u.s.run = false; }
+  var was = !!S.ard; S.ard = null; S.needSolve = true; S.dirty = true; syncRun();
+  if(msg) T.toast(msg);
+  if(was && !silent) renderSerial();
+}
+function syncRun(){
+  var r = $("lrun"), st = $("lstop"), lab = $("lstat"); if(!r) return;
+  r.textContent = S.ard ? "↻ Restart" : "▶ Run"; st.disabled = !S.ard;
+  if(lab) lab.textContent = S.ard ? "Running" : "Stopped"; if(lab) lab.className = "rstat " + (S.ard ? "on" : "");
+}
+Lab.runCode = runCode; Lab.stopArduino = stopArduino;
+
+/* ---- code editor (text) ---- */
+var STARTER = "// Blink: flash the LED on pin 13\n\nvoid setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);  // LED on\n  delay(1000);             // wait 1 second\n  digitalWrite(13, LOW);   // LED off\n  delay(1000);\n}\n";
+Lab.code = {
+  key:function(){ return S.level ? "tech-lab-code-" + S.level.id : "tech-lab-code"; },
+  get:function(){ return Lab.code.mode() === "blocks" && Lab.blocks ? Lab.blocks.code() : $("ltext").value; },
+  mode:function(){ return $("lcode").getAttribute("data-mode") || "text"; },
+  load:function(){ var saved = T.ld(Lab.code.key(), null); $("ltext").value = saved && saved.text !== undefined ? saved.text : (S.level && S.level.code) || STARTER; gutter(); if(Lab.blocks) Lab.blocks.load(saved && saved.blocks, saved ? saved.mode : (S.level && S.level.codeMode) || "blocks"); else setMode(saved && saved.mode === "text" ? "text" : "text"); },
+  save:function(){ T.sv(Lab.code.key(), {text:$("ltext").value, blocks:Lab.blocks ? Lab.blocks.save() : null, mode:Lab.code.mode()}); }
+};
+function setMode(m){
+  $("lcode").setAttribute("data-mode", m);
+  [].forEach.call(document.querySelectorAll("#lcmode [data-m]"), function(b){ b.setAttribute("aria-pressed", b.dataset.m === m); });
+  $("lblocks").hidden = m !== "blocks"; $("ltextwrap").hidden = m !== "text";
+  if(m === "blocks" && Lab.blocks) Lab.blocks.resize();
+}
+Lab.setMode = setMode;
+function gutter(){ var n = $("ltext").value.split("\n").length, h = ""; for(var i = 1; i <= n; i++) h += '<div' + (codeErrLine === i ? ' class="eline"' : '') + '>' + i + '</div>'; $("lgut").innerHTML = h; $("lgut").scrollTop = $("ltext").scrollTop; }
+var codeErrLine = 0;
+function showCodeError(e){
+  codeErrLine = e.line; var box = $("lerr"); box.hidden = false;
+  box.innerHTML = '<b>⚠ Line ' + e.line + ':</b> ' + esc(e.message) + (Lab.code.mode() === "blocks" ? ' <button class="btn small" id="lerrtext">Show the code</button>' : '');
+  if($("lerrtext")) $("lerrtext").onclick = function(){ $("ltext").value = Lab.code.get(); setMode("text"); gutter(); };
+  gutter();
+  if(Lab.code.mode() === "text"){ var ta = $("ltext"), lines = ta.value.split("\n"), pos = 0; for(var i = 0; i < e.line - 1 && i < lines.length; i++) pos += lines[i].length + 1; ta.focus(); ta.setSelectionRange(pos, pos + (lines[e.line - 1] || "").length); ta.scrollTop = Math.max(0, (e.line - 4) * 20); }
+}
+function hideCodeError(){ codeErrLine = 0; $("lerr").hidden = true; gutter(); }
+function openCode(on){
+  document.body.classList.toggle("codeopen", on); $("lcodebtn").setAttribute("aria-pressed", on); $("lcode").hidden = !on;
+  T.sv("tech-lab-codeopen", on); S.dirty = true;
+  if(on){ setMode(Lab.code.mode()); if(Lab.blocks) setTimeout(Lab.blocks.resize, 30); }
+}
+Lab.openCode = openCode;
+function initCode(){
+  var ta = $("ltext");
+  ta.addEventListener("input", function(){ hideCodeError(); gutter(); clearTimeout(ta._s); ta._s = setTimeout(Lab.code.save, 400); });
+  ta.addEventListener("scroll", function(){ $("lgut").scrollTop = ta.scrollTop; });
+  ta.addEventListener("keydown", function(e){
+    if(e.key === "Tab"){ e.preventDefault(); var a = ta.selectionStart; ta.setRangeText("  ", a, ta.selectionEnd, "end"); gutter(); }
+    else if(e.key === "Enter"){ var p = ta.selectionStart, lineStart = ta.value.lastIndexOf("\n", p - 1) + 1, ind = ta.value.slice(lineStart, p).match(/^\s*/)[0]; if(/\{\s*$/.test(ta.value.slice(lineStart, p))) ind += "  "; e.preventDefault(); ta.setRangeText("\n" + ind, p, ta.selectionEnd, "end"); gutter(); }
+    else if((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); runCode(); }
+  });
+  $("lrun").onclick = runCode; $("lstop").onclick = function(){ stopArduino(); };
+  $("lcodebtn").onclick = function(){ openCode(!document.body.classList.contains("codeopen")); };
+  $("lsclear").onclick = function(){ serialBuf = []; serialDirty = true; renderSerial(); };
+  [].forEach.call(document.querySelectorAll("#lcmode [data-m]"), function(b){ b.onclick = function(){
+    var m = b.dataset.m; if(m === Lab.code.mode()) return;
+    if(m === "text" && Lab.blocks){ $("ltext").value = Lab.blocks.code(); gutter(); }
+    if(m === "blocks" && Lab.blocks && Lab.blocks.dirtyText && !confirm("Switch to blocks? Changes you typed in the text code will be replaced by the blocks.")) return;
+    setMode(m); Lab.code.save();
+  }; });
+  syncRun();
+}
+Lab.initCode = initCode;
 
 /* ---------- pointer handling ---------- */
 function toGrid(svg, ev){
@@ -495,6 +654,15 @@ function readingHtml(p){
       if(isA && Math.abs(r.i || 0) > 1) s += '<tr><td colspan="2" class="warn">⚠ An ammeter has almost no resistance. Here it is acting like a short circuit. Connect it in series, in the path of the current.</td></tr>';
       if(!isA && Math.abs(r.v || 0) > 0.05 && S.c.parts.some(function(o){ return o !== p && o.r && (o.t === "led" || o.t === "bulb" || o.t === "buzzer" || o.t === "motor") && Math.abs(o.r.i || 0) < 0.0002 && Math.abs(o.r.v || 0) < 0.05; }) && Math.abs(r.i || 0) < 1e-5) s += '<tr><td colspan="2" class="tip">If nothing works with the voltmeter in place, it may be in series. A voltmeter goes across a part.</td></tr>';
       break;
+    case "uno":
+      row("Program", S.ard ? "running" : "stopped");
+      var pins = p.s.pins || [], used = [];
+      pins.forEach(function(st, k){ if(st && (st.m === 1 || st.m === 2)) used.push(k); });
+      used.forEach(function(k){ var st = pins[k], nm = k >= 14 ? "A" + (k - 14) : "D" + k; row(nm, st.m === 2 ? "input with pull-up" : st.tone ? "tone " + st.tone + " Hz" : st.pwm !== null && st.pwm !== undefined ? "PWM " + st.pwm + " (" + Math.round(st.pwm / 2.55) + "%)" : st.v ? "HIGH (5 V)" : "LOW (0 V)"); });
+      if(r.over && r.over.length) s += '<tr><td colspan="2" class="warn">⚠ Pin ' + r.over.join(", ") + ' is overloaded. Keep each pin under 20 mA.</td></tr>';
+      if(r.short5) s += '<tr><td colspan="2" class="warn">⚠ 5V is shorted to GND.</td></tr>';
+      s += '<tr><td colspan="2"><button class="btn small" data-a="code">&lt;/&gt; Open the code</button></td></tr>';
+      break;
     case "track": row("Carriage", Math.round(p.s.x * 100) + "% along"); row("Motor current", fmtI(r.im || 0)); row("Left limit", p.s.x <= 0.005 ? "pressed" : "released"); row("Right limit", p.s.x >= 0.995 ? "pressed" : "released"); break;
   }
   return '<table class="rd">' + s + '</table>';
@@ -528,7 +696,7 @@ function updatePanels(){
   else if(S.wpath) box.innerHTML = '<div class="ph"><b>〰 Drawing a wire</b></div><p class="tip">Click empty dots to add bends. Click a part\'s end, a joint or another wire to finish.</p><p class="tip">Double-click (or press Enter) to stop here. Right-click or Esc cancels.</p>';
   else box.innerHTML = '<p class="tip">' + (S.tool === "wire" ? "Click a part's end to start a wire, click to add bends, then click another end to finish. Or drag from end to end." :
     "Tap a part to see its readings and settings. Tap a switch to flip it; press and hold a push button. Drag a part to move it. Click a part's end to start a wire. Hover over an end to see its name.") + '</p>';
-  [].forEach.call(box.querySelectorAll("[data-a]"), function(b){ b.onclick = function(){ var a = b.dataset.a; if(a === "rot") rotateSel(); if(a === "flip") flipSel(); if(a === "del") deleteSel(); if(a === "mid"){ var pp = partById(S.sel); pp.s.x = 0.5; changed(); } updatePanels(); }; });
+  [].forEach.call(box.querySelectorAll("[data-a]"), function(b){ b.onclick = function(){ var a = b.dataset.a; if(a === "rot") rotateSel(); if(a === "flip") flipSel(); if(a === "del") deleteSel(); if(a === "mid"){ var pp = partById(S.sel); pp.s.x = 0.5; changed(); } if(a === "code") openCode(true); updatePanels(); }; });
   [].forEach.call(box.querySelectorAll("select[data-k]"), function(sel){ sel.onchange = function(){ var pp = partById(S.sel); commit(); pp.p[sel.dataset.k] = isNaN(+sel.value) ? sel.value : +sel.value; changed(); updatePanels(); }; });
   [].forEach.call(box.querySelectorAll("select[data-ks]"), function(sel){ sel.onchange = function(){ var pp = partById(S.sel); commit(); pp.s[sel.dataset.ks] = sel.value; changed(); updatePanels(); }; });
   [].forEach.call(box.querySelectorAll("[data-wc]"), function(b){ b.onclick = function(){ var w = wireById(S.selW); if(!w) return; commit(); wireRun(w).forEach(function(x){ if(!x.lock) x.c = b.dataset.wc; }); changed(); updatePanels(); }; });
@@ -640,6 +808,7 @@ function checkGoals(){
   S.goals = res;
   var gl = $("lgoals");
   if(gl) gl.innerHTML = (L.goals || []).map(function(g, i){ return '<li class="'+(res[i]?"ok":"")+'"><span>'+(res[i]?"✓":"○")+'</span>'+g.t+'</li>'; }).join("");
+  var g2 = $("lgoals2"); if(g2) g2.innerHTML = (L.goals || []).map(function(g, i){ return '<li class="'+(res[i]?"ok":"")+'"><span>'+(res[i]?"✓":"○")+'</span>'+g.t+'</li>'; }).join("");
   var b2sOk = true;
   if(L.kind === "b2s"){ b2sOk = S.c.parts.filter(function(p){ return p.hide; }).every(function(p){ return S.b2s[p.id] === p.t; }); }
   var qOk = (L.questions || []).every(function(q, i){ return S.answered[i] === true; });
@@ -710,11 +879,12 @@ function wireQuestions(L){
 
 /* ---------- screens ---------- */
 function showLevels(){
+  if(S.ard) stopArduino(null, false, true);
   S.mode = "levels"; S.level = null; sound(false);
   $("lscreen").hidden = false; $("lwork").hidden = true;
   var pr = T.ld("tech-circuit", {done:{}});
-  var grp = [[1, "1st year"], [2, "2nd year"]];
-  var KIND = {build:"Build it", s2b:"Schematic → build", b2s:"Build → schematic", fault:"Spot the fault", explore:"Explore"};
+  var grp = [[1, "1st year"], [2, "2nd year"], [3, "Arduino coding"]].filter(function(g){ return LEVELS.some(function(l){ return l.year === g[0]; }); });
+  var KIND = {build:"Build it", s2b:"Schematic → build", b2s:"Build → schematic", fault:"Spot the fault", explore:"Explore", code:"Build and code"};
   $("lscreen").innerHTML = grp.map(function(g){
     var ls = LEVELS.filter(function(l){ return l.year === g[0]; }), d = ls.filter(function(l){ return pr.done[l.id]; }).length;
     return '<div class="group"><h2>' + g[1] + '</h2><span class="tag">' + d + ' of ' + ls.length + ' done</span></div><div class="cards">' + ls.map(function(l, i){
@@ -724,6 +894,7 @@ function showLevels(){
   $("crumbx").textContent = "";
 }
 function startLevel(id){
+  if(S.ard) stopArduino(null, false, true);
   var L = LEVELS.filter(function(l){ return l.id === id; })[0]; if(!L){ location.hash = "#levels"; return; }
   if(L.init) L.init();
   S.mode = "level"; S.level = L; S.board = L.board || [20, 12]; S.zoom = 1; S.pan = [0, 0];
@@ -733,8 +904,8 @@ function startLevel(id){
   if(L.view) S.view = L.view;
   S.tool = L.tool || "move";
   workScreen();
-  var KIND = {build:"Build it", s2b:"Schematic → build", b2s:"Build → schematic", fault:"Spot the fault", explore:"Explore"};
-  $("linfo").innerHTML = '<div class="lhead"><span class="lk">'+KIND[L.kind]+' · '+(L.year === 1 ? "1st" : "2nd")+' year</span><h2>'+esc(L.title)+'</h2></div><div class="lintro">'+L.intro+'</div>' +
+  var KIND = {build:"Build it", s2b:"Schematic → build", b2s:"Build → schematic", fault:"Spot the fault", explore:"Explore", code:"Build and code"};
+  $("linfo").innerHTML = '<div class="lhead"><span class="lk">'+KIND[L.kind]+' · '+(L.year === 1 ? "1st year" : L.year === 2 ? "2nd year" : "Arduino")+'</span><h2>'+esc(L.title)+'</h2></div><div class="lintro">'+L.intro+'</div>' +
     (L.goals && L.goals.length ? '<h3>Goals</h3><ul class="goals" id="lgoals"></ul>' : '') +
     (L.target ? '<div class="target"><h3>Target schematic</h3>'+(L.targetHidden ? '<button class="btn small" id="tshow">Show me the schematic</button><div id="tbox" hidden></div>' : '<div id="tbox"></div>')+'</div>' : '') +
     (L.questions ? '<div id="lqs" hidden><h3>Questions</h3>'+questionsHtml(L)+'</div>' : '') +
@@ -747,13 +918,17 @@ function startLevel(id){
     S.c = save.c; S.sel = save.sel; S.b2s = save.b2s; S.zoom = save.zoom; S.pan = save.pan; S.board = save.board;
     if($("tshow")) $("tshow").onclick = function(){ $("tbox").hidden = false; this.remove(); };
   }
+  $("ltask").hidden = !L.arduino; if(L.arduino){ $("ltask").innerHTML = '<summary>📋 ' + esc(L.title) + '</summary><div class="in"><div class="lintro">' + L.intro + '</div><ul class="goals" id="lgoals2"></ul>' + (L.hint ? '<details class="hint"><summary>💡 Hint</summary><p>' + L.hint + '</p></details>' : '') + '</div>'; $("ltask").open = true; }
   if(L.questions) wireQuestions(L);
   $("lreset").onclick = function(){ startLevel(L.id); };
   document.title = L.title + ": Circuit lab";
   $("crumbx").innerHTML = '<span class="gt">&rsaquo;</span>' + esc(L.title);
-  renderPalette(); syncTools(); changed(); updatePanels(); fitContent();
+  renderPalette(); syncTools(); changed(); updatePanels(); fitContent(); Lab.code.load(); codeVisibility();
 }
+function codeVisibility(){ var show = !S.level || !!S.level.arduino; $("lcodebtn").hidden = !show; if(!show) openCode(false); else if(S.level && S.level.arduino) openCode(true); else openCode(!!T.ld("tech-lab-codeopen", false)); }
 function startSandbox(){
+  if(S.ard) stopArduino(null, false, true);
+  if($("ltask")) $("ltask").hidden = true;
   S.mode = "sandbox"; S.level = null; S.board = [40, 24]; S.zoom = 1; S.pan = [0, 0];
   var saved = T.ld("tech-lab-sandbox", null);
   S.c = saved ? load(saved) : {parts:[], wires:[]};
@@ -773,7 +948,7 @@ function startSandbox(){
     $("lres").innerHTML = '<div class="note">You sent a <b>' + Dr.ohms(sent.v) + '</b> resistor from the colour code game. <button class="btn small" id="lresadd">Add it</button></div>';
     $("lresadd").onclick = function(){ addPart("resistor", {r:sent.v}); T.sv("tech-lab-resistor", null); $("lres").innerHTML = ""; };
   }
-  renderPalette(); syncTools(); changed(); updatePanels(); fitContent();
+  renderPalette(); syncTools(); changed(); updatePanels(); fitContent(); Lab.code.load(); codeVisibility();
 }
 var saveT = null;
 function saveSandbox(){ if(S.mode !== "sandbox") return; clearTimeout(saveT); saveT = setTimeout(function(){ T.sv("tech-lab-sandbox", JSON.parse(snap(S.c))); }, 400); }
@@ -810,6 +985,7 @@ Lab.init = function(){
     else if(e.key === "w") { S.tool = "wire"; syncTools(); updatePanels(); }
     else if(e.key === "m") { S.tool = "move"; syncTools(); updatePanels(); }
   });
+  initCode();
   window.addEventListener("hashchange", route);
   route();
   requestAnimationFrame(frame);

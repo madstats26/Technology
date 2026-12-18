@@ -110,6 +110,25 @@ var REAL = {
    '<text x="-17" y="7" text-anchor="middle" style="font:800 9px Archivo,sans-serif;fill:'+(A?"#7a5c00":"#14283c")+'">V</text><text x="17" y="7" text-anchor="middle" style="font:800 9px Archivo,sans-serif;fill:'+(A?"#14283c":"#7a5c00")+'">A</text>'+
    '<circle cx="-17" cy="13" r="2.5" fill="'+(A?"#7a5c00":"#d0231c")+'"/><circle cx="17" cy="13" r="2.5" fill="'+(A?"#d0231c":"#7a5c00")+'"/>'; },
  bb:function(p){ return bbDraw(p, false); },
+ uno:function(p){
+   var x0 = -9.6*G, y0 = -7.9*G, W = 19.2*G, H = 15.8*G, s = '', pins = p.s.pins || [], d13 = pins[13] && pins[13].m === 1 && (pins[13].v || pins[13].pwm > 20), on = !!p.s.run;
+   s += '<rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" rx="14" fill="#0f7c8c" stroke="#095866" stroke-width="2"/>';
+   s += '<rect x="'+(x0-26)+'" y="'+(-5.4*G)+'" width="'+(2.4*G)+'" height="'+(2.6*G)+'" rx="4" fill="url(#gMetal)" stroke="#666"/>';
+   s += '<rect x="'+(x0-18)+'" y="'+(2.6*G)+'" width="'+(2.1*G)+'" height="'+(2.4*G)+'" rx="4" fill="#1b1f24"/>';
+   s += '<rect x="'+(-8.55*G)+'" y="'+(-7.45*G)+'" width="'+(7.1*G)+'" height="'+(0.9*G)+'" rx="3" fill="#15181b"/><rect x="'+(-0.45*G)+'" y="'+(-7.45*G)+'" width="'+(7.9*G)+'" height="'+(0.9*G)+'" rx="3" fill="#15181b"/>';
+   s += '<rect x="'+(-7.45*G)+'" y="'+(6.55*G)+'" width="'+(4.9*G)+'" height="'+(0.9*G)+'" rx="3" fill="#15181b"/><rect x="'+(-0.45*G)+'" y="'+(6.55*G)+'" width="'+(5.9*G)+'" height="'+(0.9*G)+'" rx="3" fill="#15181b"/>';
+   s += '<rect x="'+(-1*G)+'" y="'+(1.6*G)+'" width="'+(7.5*G)+'" height="'+(1.9*G)+'" rx="3" fill="#1b1f24"/><text x="'+(2.75*G)+'" y="'+(2.7*G)+'" text-anchor="middle" class="rtxt light">ATMEGA328P</text>';
+   s += '<text x="'+(-4.2*G)+'" y="'+(0.3*G)+'" text-anchor="middle" class="unot">UNO</text><text x="'+(-4.2*G)+'" y="'+(1.25*G)+'" text-anchor="middle" class="unos">ARDUINO</text>';
+   s += '<text x="'+(3.5*G)+'" y="'+(-5.2*G)+'" text-anchor="middle" class="unos">DIGITAL (PWM ~)</text><text x="'+(2.5*G)+'" y="'+(5.75*G)+'" text-anchor="middle" class="unos">ANALOG IN</text><text x="'+(-5*G)+'" y="'+(5.75*G)+'" text-anchor="middle" class="unos">POWER</text>';
+   /* LEDs: L (pin 13), ON */
+   s += '<rect x="'+(-6.4*G)+'" y="'+(-4.9*G)+'" width="14" height="9" rx="2" fill="'+(d13?"#ffd21a":"#7a6a2a")+'"/>'+(d13?glow(-6.4*G+7,-4.9*G+4,14,"#ffd21a",1):'')+'<text x="'+(-6.4*G+22)+'" y="'+(-4.9*G+9)+'" class="unol">L</text>';
+   s += '<rect x="'+(-6.4*G)+'" y="'+(-3.9*G)+'" width="14" height="9" rx="2" fill="#38d86a"/>'+glow(-6.4*G+7,-3.9*G+4,12,"#38d86a",0.8)+'<text x="'+(-6.4*G+22)+'" y="'+(-3.9*G+9)+'" class="unol">ON</text>';
+   if(on) s += '<text x="'+(6*G)+'" y="'+(-3.6*G)+'" text-anchor="middle" class="unol">▶ running</text>';
+   var tp = E.DEFS.uno.t, tn = E.DEFS.uno.tn;
+   tp.forEach(function(q, i){ var x = q[0]*G, y = q[1]*G, nm = tn[i].replace(" (~ PWM)", "").replace(/^D(\d+).*/, function(m0, n){ return ([3,5,6,9,10,11].indexOf(+n) >= 0 ? "~" : "") + n; }).replace(" TX","").replace(" RX","");
+     s += '<rect x="'+(x-6)+'" y="'+(y-6)+'" width="12" height="12" fill="#000" stroke="#444"/>';
+     s += '<text x="'+x+'" y="'+(y + (q[1] < 0 ? 24 : -15))+'" text-anchor="middle" class="unop">'+nm+'</text>'; });
+   return s; },
  bulb:function(p){ var r = p.r || {}, b = p.s.blown ? 0 : (r.b || 0), s = lead(-40,0,-12,0)+lead(12,0,40,0);
    if(b > 0.03) s += glow(0, -14, 18 + 30*Math.min(1,b), "#ffd84a", b);
    s += '<rect x="-12" y="0" width="24" height="12" rx="2" fill="url(#gMetal)" stroke="#666"/><path d="M-12 4 H12 M-12 8 H12" stroke="#888"/>'+
@@ -179,6 +198,9 @@ var SCH = {
  buzzer:function(){ return sl(-40,0,-14,0)+sl(14,0,40,0)+'<path d="M-14 8 V0 M14 8 V0" />'+'<path d="M-16 8 H16 M-16 8 A16 16 0 0 1 16 8" class="nofill"/>'+txt(-20,-4,"+","stxt tiny"); },
  motor:function(){ return sl(-40,0,-18,0)+sl(18,0,40,0)+'<circle r="18" class="nofill"/>'+txt(0,6,"M","stxt big"); },
  bb:function(p){ return bbDraw(p, true); },
+ uno:function(p){ var s = '<rect x="'+(-9*G)+'" y="'+(-6.2*G)+'" width="'+(18*G)+'" height="'+(12.4*G)+'" rx="6" class="nofill"/>'+txt(0,-0.2*G,"Arduino Uno","stxt big")+txt(0,0.6*G,"(microcontroller)","stxt tiny");
+   E.DEFS.uno.t.forEach(function(q, i){ var x = q[0]*G, y = q[1]*G, nm = E.DEFS.uno.tn[i].replace(" (~ PWM)", "").replace(" TX", "").replace(" RX", ""); s += sl(x, y, x, y < 0 ? -6.2*G : 6.2*G) + '<text x="'+x+'" y="'+(y < 0 ? -5.6*G : 5.85*G)+'" text-anchor="middle" class="stxt tiny" transform="rotate(-90 '+x+' '+(y < 0 ? -5.6*G : 5.85*G)+')" dy="4" style="text-anchor:'+(y < 0 ? "end" : "start")+'">'+nm+'</text>'; });
+   return s; },
  meter:function(p){ return sl(-40,0,-18,0)+sl(18,0,40,0)+'<circle r="18" class="nofill"/>'+txt(0,6,p.s.mode === "A" ? "A" : "V","stxt big")+txt(-28,-8,"+","stxt"); },
  npn:function(){ return '<circle cx="-4" r="24" class="nofill"/>'+sl(-40,0,-14,0)+sl(-14,-13,-14,13,' class="thick"')+sl(-14,-6,0,-18)+sl(0,-18,0,-40)+
    '<line x1="-14" y1="6" x2="-2" y2="16" marker-end="url(#mArr)"/>'+sl(0,18,0,40)+txt(-34,-6,"B","stxt tiny")+txt(9,-30,"C","stxt tiny")+txt(9,34,"E","stxt tiny"); },
@@ -268,5 +290,5 @@ Dr.paths = function(p){
 };
 /* hit box half-sizes (grid units) at rotation 0 */
 Dr.box = {cell:[1,0.45], battery:[2,0.75], switch:[1,0.5], ptm:[1,0.55], ptb:[1,0.55], micro:[1,1.1], dpdt:[2,1.1], resistor:[1,0.35], pot:[1,1], ldr:[1,0.5],
-  therm:[1,0.45], led:[1,0.6], bulb:[1,0.9], buzzer:[1,0.6], motor:[1,0.6], diode:[1,0.35], npn:[1,1], relay:[3.7,1.1], track:[6.8,2.4], meter:[1,0.95], bb:[12.7,8.6]};
+  therm:[1,0.45], led:[1,0.6], bulb:[1,0.9], buzzer:[1,0.6], motor:[1,0.6], diode:[1,0.35], npn:[1,1], relay:[3.7,1.1], track:[6.8,2.4], meter:[1,0.95], bb:[12.7,8.6], uno:[10.3,8]};
 })();

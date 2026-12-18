@@ -82,6 +82,35 @@ var D = E.DEFS = {
   D.bb = {n:"Breadboard", t:t, tn:tn, cat:"Boards", norot:true, bb:true, stamp:function(){}, nets:function(){ return nets; }};
 })();
 
+/* Arduino Uno: top header D13..D0, bottom header power and A0..A5. Pin numbers: D0-D13 = 0-13, A0-A5 = 14-19 */
+(function(){
+  var t = [], tn = [];
+  function add(x, y, n){ t.push([x, y]); tn.push(n); }
+  add(-8, -7, "GND");
+  for(var d = 13; d >= 8; d--) add(-7 + (13 - d), -7, "D" + d + ([11,10,9].indexOf(d) >= 0 ? " (~ PWM)" : ""));
+  for(d = 7; d >= 0; d--) add(7 - d, -7, "D" + d + ([6,5,3].indexOf(d) >= 0 ? " (~ PWM)" : "") + (d === 1 ? " TX" : d === 0 ? " RX" : ""));
+  add(-7, 7, "3.3V"); add(-6, 7, "5V"); add(-5, 7, "GND"); add(-4, 7, "GND"); add(-3, 7, "Vin");
+  for(var a = 0; a < 6; a++) add(a, 7, "A" + a);
+  var PIN2T = []; for(var p = 0; p <= 13; p++) PIN2T[p] = 14 - p; for(p = 14; p <= 19; p++) PIN2T[p] = p + 6;
+  E.UNO_PIN2T = PIN2T;
+  D.uno = {n:"Arduino Uno", t:t, tn:tn, cat:"Boards", norot:true, s:{pins:null},
+    nets:function(){ return [[0, 17, 18]]; },
+    stamp:function(p, tt, els){
+      var g = tt[0];
+      els.push({k:"V", a:tt[16], b:g, v:5, r:0.05, part:p, role:"v5"});
+      els.push({k:"V", a:tt[15], b:g, v:3.3, r:0.5, part:p, role:"v33"});
+      var pins = p.s.pins; if(!pins) return;
+      for(var k = 0; k < 20; k++){
+        var st = pins[k]; if(!st) continue; var node = tt[PIN2T[k]];
+        if(st.m === 1){
+          var v = st.v ? 5 : 0;
+          if(st.pwm !== null && st.pwm !== undefined) v = E.pwmPhase === undefined ? 5 * st.pwm / 255 : (st.pwm >= 255 ? 5 : st.pwm <= 0 ? 0 : 5 * E.pwmPhase);
+          els.push({k:"V", a:node, b:g, v:v, r:25, part:p, role:"p" + k});
+        } else if(st.m === 2) els.push({k:"V", a:node, b:g, v:5, r:35000, part:p, role:"p" + k});
+      }
+    }};
+})();
+
 /* ---------- geometry ---------- */
 E.termPos = function(p){
   var d = D[p.t], rot = (p.rot || 0) & 3;
@@ -236,6 +265,7 @@ E.read = function(p, v){
     case "pot": r.vw = V(2); r.i = e.aw ? e.aw.i : 0; break;
     case "npn": var q = e.main || {}; r.ib = q.ib || 0; r.ic = q.ic || 0; r.mode = q.mode || "off"; r.vbe = V(0) - V(2); r.vce = V(1) - V(2); r.on = r.ic > 0.0005; break;
     case "relay": r.icoil = e.coil ? e.coil.i : 0; break;
+    case "uno": r.pinI = {}; r.over = []; Object.keys(e).forEach(function(k){ if(k.charAt(0) === "p" && e[k].k === "V"){ var pi = +k.slice(1), cur = e[k].i; r.pinI[pi] = cur; if(Math.abs(cur) > 0.04) r.over.push(pi); } }); r.i5 = e.v5 ? e.v5.i : 0; r.short5 = r.i5 > 0.5; break;
     case "track": r.im = e.motor ? e.motor.i : 0; r.vm = V(3) - V(4); r.speed = Math.abs(r.im) > 0.02 ? r.vm / 6 : 0; break;
   }
   if(p.t === "ldr" || p.t === "therm" || p.t === "resistor"){ r.R = Math.abs(r.i) > 1e-12 ? r.v / r.i : null; }
