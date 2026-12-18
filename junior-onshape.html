@@ -72,6 +72,13 @@ pre{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(
 .linkrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
 .linkrow a{font:600 .92rem "Public Sans",sans-serif;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:4px;text-decoration:none}
 .linkrow a:hover{background:var(--ink);color:var(--bg)}
+.vid{position:relative;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:4px;overflow:hidden;background:#000;margin:10px 0 6px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mm{border:3px solid var(--bad);border-radius:4px;padding:12px 14px;margin:14px 0;background:rgba(179,38,30,.07)}.mm h3{margin-top:0;color:var(--bad)}
+.step{border-top:1px solid var(--line);padding:14px 0 6px;margin-top:6px}.step h3{margin:0 0 6px;display:flex;gap:10px;align-items:center}
+.step h3 b{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.95rem}
+.step .qimg{border-radius:4px;max-width:min(100%,620px)}.step .small{max-width:min(100%,320px)}.step .dim{max-width:min(100%,460px)}
+.done{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--mute);margin:8px 0;cursor:pointer}.done input{width:18px;height:18px}
+.dim{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:4px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -87,7 +94,75 @@ pre{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(
 <h3>The parts of a document</h3>
 <ul class="nl"><li><b>Part Studio</b>: where you sketch and build individual parts.</li><li><b>Assembly</b>: where you put parts together and make them move.</li><li><b>Drawing</b>: where you make a dimensioned working drawing from a part or assembly.</li></ul>
 <h3>Good habits</h3>
-<ul class="nl"><li>Give each document, part and feature a clear name.</li><li>Work in millimetres and keep your units consistent.</li><li>Save versions at important points so you can go back.</li><li>Model one part at a time, then assemble.</li></ul><div class="note">This page is a guide. Your teacher's brief, instructions and deadlines always come first, and menus can look slightly different from the screenshots and steps your class uses.</div></section>
+<ul class="nl"><li>Give each document, part and feature a clear name.</li><li><b>Always work in millimetres (mm).</b> Check your workspace units before you start.</li><li>Save versions at important points so you can go back.</li><li>Model one part at a time, then assemble.</li></ul><div class="note">This page is a guide. Your teacher's brief, instructions and deadlines always come first, and menus can look slightly different from the screenshots and steps your class uses.</div></section>
+<section id="ofirst"><h2>Your first model: a block with a hole</h2>
+<p>Follow these steps to make your first 3D part in Onshape: a 75 × 50 × 25 mm block with a 25 mm hole through it. Watch the video first, then work through the steps with Onshape open beside this page.</p>
+<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/2utLjjkXpIg" title="Introduction to Onshape video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<p class="tag">Video not loading? <a href="https://www.youtube.com/watch?v=2utLjjkXpIg" target="_blank" rel="noopener">Watch it on YouTube &#8599;</a></p>
+
+<div class="mm"><h3>&#9888; Always work in millimetres (mm)</h3>
+<p>In Technology every size is in <b>millimetres</b>. Before you start, check that Onshape is set to mm:</p>
+<ul class="nl"><li>In your document, open the <b>document menu</b> (the &#9776; icon at the top left, beside the document name) and choose <b>Workspace units</b>. Set <b>Length</b> to <b>Millimeter</b>.</li>
+<li>To make mm the default for every new document, open your account menu (your name, top right) &rarr; <b>My account</b> &rarr; <b>Preferences</b> and set the units to <b>Millimeter</b>.</li>
+<li>If you're ever unsure, type the units in with the number, for example <b>75 mm</b>.</li></ul>
+<p style="margin-bottom:0"><b>Warning sign:</b> if you see sizes like 25.4, 50.8 or 76.2, your part has been made in inches and converted. Change the units to mm and re-enter your sizes.</p></div>
+
+<div class="prog"><i data-g="first"></i></div>
+<p class="tag" style="margin-top:-8px">Tick each step as you finish it. Your ticks are saved on this device.</p>
+
+<div class="step"><h3><b>1</b>Create a new document</h3>
+<p>On the <b>My Onshape</b> page, click the blue <b>Create</b> button and choose <b>Document…</b></p>
+<img class="qimg" src="assets/onshape/01-create.jpg" alt="My Onshape page with the blue Create button at the top left" loading="lazy">
+<img class="qimg small" src="assets/onshape/02-new-doc-menu.jpg" alt="Create menu open with Document at the top" loading="lazy">
+<label class="done"><input type="checkbox" class="tick" data-g="first" data-i="1"> Done</label></div>
+
+<div class="step"><h3><b>2</b>Name it</h3>
+<p>Give the document a clear name, for example <b>First block</b>, then click <b>Create</b>. Onshape saves your work automatically, so there's no save button.</p>
+<img class="qimg" src="assets/onshape/03-name.jpg" alt="New document box with a name typed in and the Create button" loading="lazy">
+<p class="tag">Now check your units are set to mm (see the red box above).</p>
+<label class="done"><input type="checkbox" class="tick" data-g="first" data-i="2"> Done</label></div>
+
+<div class="step"><h3><b>3</b>Move around the model</h3>
+<p>You'll be in the <b>Part Studio</b>. Get used to moving around before you draw:</p>
+<ul class="nl"><li><b>Rotate (orbit):</b> hold the right mouse button and drag.</li><li><b>Pan:</b> hold Ctrl and the right mouse button (or hold the middle button) and drag.</li><li><b>Zoom:</b> scroll the mouse wheel.</li><li><b>Lost?</b> Click the faces of the view cube at the top right, or press <b>F</b> to zoom to fit.</li></ul>
+<label class="done"><input type="checkbox" class="tick" data-g="first" data-i="3"> Done</label></div>
+
+<div class="step"><h3><b>4</b>Start a sketch on the Top plane</h3>
+<p>Click <b>Sketch</b> in the toolbar at the top left. Then hover over the <b>Top</b> plane until it glows orange and click it.</p>
+<img class="qimg small" src="assets/onshape/04-sketch-button.jpg" alt="Sketch button and the feature list showing Origin, Top, Front and Right" loading="lazy">
+<img class="qimg" src="assets/onshape/05-top-plane.jpg" alt="The Top plane highlighted in orange" loading="lazy">
+<label class="done"><input type="checkbox" class="tick" data-g="first" data-i="4"> Done</label></div>
+
+<div class="step"><h3><b>5</b>Draw a centre point rectangle</h3>
+<p>Click the small arrow beside the rectangle tool and choose <b>Center point rectangle</b>. <b>Left-click</b> on the origin (the dot in the middle) to place the centre, move the mouse out and click again to place a corner. Don't worry about the size yet.</p>
+<img class="qimg" src="assets/onshape/06-centre-rectangle.jpg" alt="Rectangle tool menu with Center point rectangle selected" loading="lazy">
+<img class="qimg" src="assets/onshape/07-click-origin.jpg" alt="Cursor on the origin point in the sketch" loading="lazy">
+<label class="done"><input type="checkbox" class="tick" data-g="first" data-i="5"> Done</label></div>
+
+<div class="step"><h3><b>6</b>Add a circle and dimension everything in mm</h3>
+<p>Pick the <b>Center point circle</b> tool (beside the rectangle), click the origin and click again to draw a circle.</p>
+<p>Now choose the <b>Dimension</b> tool (shortcut <b>D</b>). Click an edge, click to place the number, type the size and press Enter:</p>
+<ul class="nl"><li>Width: <b>75 mm</b></li><li>Height: <b>50 mm</b></li><li>Circle diameter: <b>25 mm</b></li></ul>
+<svg class="dim" viewBox="0 0 420 260" role="img" aria-label="Sketch: 75 by 50 millimetre rectangle with a 25 millimetre diameter circle in the centre"><g fill="none" stroke="#14283c" stroke-width="2"><rect x="110" y="70" width="200" height="133"/><circle cx="210" cy="136.5" r="33"/></g><g stroke="#0b6e99" stroke-width="1.4" fill="#0b6e99" font-family="Archivo,sans-serif" font-size="16"><line x1="110" y1="45" x2="310" y2="45"/><line x1="110" y1="38" x2="110" y2="66"/><line x1="310" y1="38" x2="310" y2="66"/><line x1="335" y1="70" x2="335" y2="203"/><line x1="314" y1="70" x2="342" y2="70"/><line x1="314" y1="203" x2="342" y2="203"/><line x1="233" y1="113" x2="275" y2="232"/><text x="190" y="38" stroke="none">75 mm</text><text x="345" y="142" stroke="none">50 mm</text><text x="270" y="250" stroke="none">Ø25 mm</text></g><circle cx="210" cy="136.5" r="3" fill="#14283c"/></svg>
+<p>When every line turns <b>black</b>, the sketch is <b>fully defined</b>: nothing can move. Blue lines still need a dimension or constraint.</p>
+<label class="done"><input type="checkbox" class="tick" data-g="first" data-i="6"> Done</label></div>
+
+<div class="step"><h3><b>7</b>Finish the sketch</h3>
+<p>Click the <b>green tick</b> on the sketch box. To see it in 3D, click the small arrow under the view cube and choose <b>Isometric</b>.</p>
+<img class="qimg small" src="assets/onshape/08-view-menu.jpg" alt="View cube menu with Isometric at the top" loading="lazy">
+<label class="done"><input type="checkbox" class="tick" data-g="first" data-i="7"> Done</label></div>
+
+<div class="step"><h3><b>8</b>Extrude it</h3>
+<p>Click <b>Extrude</b> in the toolbar. Click the area <b>between the rectangle and the circle</b>, so the circle becomes a hole. Set the <b>Depth</b> to <b>25 mm</b>, then click the <b>green tick</b>.</p>
+<img class="qimg small" src="assets/onshape/09-extrude-dialog.jpg" alt="Extrude box with Depth set to 25 mm and the green tick" loading="lazy">
+<img class="qimg" src="assets/onshape/10-extrude-preview.jpg" alt="The block extruded in 3D" loading="lazy">
+<div class="note"><b>Hole or no hole?</b> If you also click the inside of the circle, Onshape fills it in and you get a solid block. Click it again to take it back out.</div>
+<label class="done"><input type="checkbox" class="tick" data-g="first" data-i="8"> Done</label></div>
+
+<div class="step"><h3><b>9</b>Now try it yourself</h3>
+<ul class="nl"><li>Rename the part in the Parts list (bottom left) to <b>Block</b>.</li><li>Right-click <b>Extrude 1</b> in the feature list, choose <b>Edit</b>, and change the depth to <b>20 mm</b>.</li><li>Use <b>Fillet</b> to round the four top edges with a <b>3 mm</b> radius.</li><li>Challenge: sketch on the top face and cut a second hole using Extrude with <b>Remove</b>.</li></ul>
+<label class="done"><input type="checkbox" class="tick" data-g="first" data-i="9"> Done</label></div>
+<p class="tag">Screenshots from an Onshape guide made by a St. Joseph's student for open day. Thank you!</p></section>
 <section id="osk"><h2>Sketching</h2>
 <ol class="nl"><li>Choose a plane (Top, Front or Right) and start a <b>Sketch</b>.</li><li>Draw with the line, rectangle or circle tools.</li><li>Add <b>dimensions</b> with the dimension tool so the sketch has exact sizes.</li><li>Add <b>constraints</b> (for example, equal, parallel, perpendicular, concentric) so the shape keeps its rules.</li><li>A <b>fully defined</b> sketch is one that cannot move. Onshape shows under-defined parts in a different colour from fully defined ones, so keep adding dimensions and constraints until it is fully defined.</li><li>Finish the sketch (the green tick).</li></ol>
 <div class="note"><b>Tip:</b> draw the shape roughly first, then dimension it. Sketch on the plane that gives you the view you want.</div></section>
@@ -124,7 +199,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(
 var $=function(i){return document.getElementById(i)};
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var tabs=[["ostart", "Getting started"], ["osk", "Sketching"], ["ofeat", "Features"], ["oasm", "Assemblies"], ["odr", "Drawings"], ["qz", "Quick check"]];
+var tabs=[["ostart", "Getting started"], ["ofirst", "First model"], ["osk", "Sketching"], ["ofeat", "Features"], ["oasm", "Assemblies"], ["odr", "Drawings"], ["qz", "Quick check"]];
 function show(id){tabs.forEach(function(t){$(t[0]).classList.toggle("on",t[0]===id);$("t-"+t[0]).setAttribute("aria-selected",t[0]===id)})}
 tabs.forEach(function(t){var b=document.createElement("button");b.id="t-"+t[0];b.textContent=t[1];b.setAttribute("role","tab");b.onclick=function(){show(t[0]);try{history.replaceState(null,"","#"+t[0])}catch(e){}};$("tabs").appendChild(b)});
 show((tabs.filter(function(t){return "#"+t[0]===location.hash})[0]||tabs[0])[0]);window.addEventListener("hashchange",function(){var t=tabs.filter(function(t){return "#"+t[0]===location.hash})[0];if(t)show(t[0])});
