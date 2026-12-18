@@ -10,11 +10,13 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>
 /* ---------- layout ---------- */
-.labgrid{display:grid;gap:14px;grid-template-columns:300px minmax(0,1fr) 250px;align-items:start}
-@media (max-width:1180px){.labgrid{grid-template-columns:minmax(0,1fr) 250px}#linfo{grid-column:1 / -1}}
+.labgrid{display:grid;gap:12px;grid-template-columns:250px minmax(0,1fr) 228px;align-items:start}
+#linfo{font-size:.93rem}
+.wrap.wide{max-width:1640px}
+@media (max-width:1180px){.labgrid{grid-template-columns:minmax(0,1fr) 228px}#linfo{grid-column:1 / -1}}
 @media (max-width:760px){.labgrid{grid-template-columns:1fr}}
 #linfo,.lside .panel{margin:0}
-.lside{display:flex;flex-direction:column;gap:12px}
+.lside{display:flex;flex-direction:column;gap:12px;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}@media (max-width:760px){.lside{position:static;max-height:none}}
 .lmain{min-width:0}
 .tbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .tbar .grp{display:flex;gap:4px;flex-wrap:wrap;padding-right:6px;border-right:1px solid var(--line)}
@@ -24,7 +26,18 @@
 @media (min-width:1500px){.boards.v-both{grid-template-columns:1fr 1fr}}
 .bwrap{border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff;position:relative}
 .bwrap .vt{position:absolute;top:6px;left:8px;font:800 .7rem Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b6b7a;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:3px;pointer-events:none}
-.bwrap svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;max-height:78vh}
+.bwrap svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;max-height:calc(100vh - 150px)}
+/* focus mode: the board gets the space */
+body.labfocus .labgrid{grid-template-columns:minmax(0,1fr) 228px}body.labfocus #linfo{display:none}
+@media (max-width:760px){body.labfocus .labgrid{grid-template-columns:1fr}}
+body.labfocus .wrap.wide{max-width:none}
+.hov{fill:rgba(224,40,29,.18);stroke:#e0281d;stroke-width:2.5;pointer-events:none}
+.htip{pointer-events:none}.htip rect{fill:#14283c;opacity:.92}.htip text{font:700 11.5px "Public Sans",sans-serif;fill:#fff}
+.pghost{position:fixed;z-index:50;width:110px;height:60px;transform:translate(-50%,-50%);pointer-events:none;opacity:.75;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}.pghost svg{width:100%;height:100%}.pghost.over{opacity:1}
+.pcat{grid-column:1 / -1;font:800 .7rem Archivo,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:6px 0 0}
+#lpsearch{width:100%;font:inherit;padding:6px 10px;border:2px solid var(--line);border-radius:4px;margin:0 0 8px;background:var(--bg);color:var(--ink)}
+.pbtn{cursor:grab}
+.swatch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.swatch button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer}.swatch button[aria-pressed="true"]{outline:3px solid var(--acc);outline-offset:2px}
 .envbox{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 label.env{display:flex;gap:8px;align-items:center;font-size:.95rem}
 label.env input{flex:1}
@@ -39,7 +52,7 @@ label.env b{min-width:92px;font-family:Archivo,sans-serif}
 table.rd{font-size:.88rem;margin-top:6px}table.rd td{padding:4px 6px}
 td.warn{color:var(--bad);font-weight:700}
 .meter .mread{font:800 2rem ui-monospace,Menlo,Consolas,monospace;background:#0d1a12;color:#7dff9a;padding:8px 12px;border-radius:6px;text-align:right;letter-spacing:.04em;border:3px solid #3a3f46}
-#lpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;max-height:520px;overflow:auto}
+#lpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;max-height:46vh;min-height:200px;overflow:auto;align-content:start}
 .pbtn{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);background:var(--card);border-radius:6px;padding:4px;cursor:pointer;font:600 .75rem "Public Sans",sans-serif;color:var(--ink)}
 .pbtn:hover{border-color:var(--acc)}
 .pbtn svg{width:100%;height:44px;background:#fbfaf6;border-radius:4px}
@@ -161,7 +174,8 @@ details.hint{margin:10px 0;border:1px solid var(--line);border-radius:4px;backgr
     <button class="btn" id="lredo" title="Redo">↷</button>
     <button class="btn" id="lzout" title="Zoom out">−</button>
     <button class="btn" id="lzin" title="Zoom in">+</button>
-    <button class="btn" id="lzfit" title="Fit the board">⤢</button>
+    <button class="btn" id="lzfit" title="Zoom to fit the circuit">⤢</button>
+    <button class="btn" id="lfocus" title="Hide the instructions and make the board bigger">⛶ Big board</button>
    </div>
   </div>
   <div class="boards" id="lboards">
@@ -170,11 +184,11 @@ details.hint{margin:10px 0;border:1px solid var(--line);border-radius:4px;backgr
   </div>
   <button class="btn" id="lrepl" hidden>🔧 Replace blown parts</button>
   <div class="panel flat envbox" id="lenv" hidden></div>
-  <p class="tag">Drag from a part's end to draw a wire. Tap a switch to flip it; press and hold a push button. Red rings are loose ends. Yellow dots show conventional current flowing from + to −. Keys: W wire, M move, R rotate, Delete, Ctrl+Z undo.</p>
+  <p class="tag"><b>Wires:</b> click a part's end, click dots to add bends, click another end to finish (or drag end to end). Wires only join at their ends. <b>Parts:</b> drag to move, tap a switch to flip it, hold a push button. Red rings are loose ends. <b>Board:</b> scroll to zoom, drag empty space or use the middle mouse button to pan. <b>Keys:</b> W wire, M move, R rotate, Ctrl+D duplicate, Delete, Ctrl+Z undo, Esc cancel.</p>
  </div>
  <div class="lside">
+  <section class="panel" aria-label="Parts box"><h2 class="mini">Parts box</h2><input type="search" id="lpsearch" placeholder="Search parts…" aria-label="Search parts"><div id="lpal"></div><p class="tip" style="margin:6px 0 0">Drag a part onto the board, or click to add it.</p></section>
   <section class="panel" aria-label="Selected part"><div id="lprops"></div></section>
-  <section class="panel" aria-label="Parts box"><h2 class="mini">Parts box</h2><div id="lpal"></div></section>
  </div>
 </div>
 </div>

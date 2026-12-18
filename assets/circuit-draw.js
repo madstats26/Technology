@@ -100,6 +100,15 @@ var REAL = {
    if(p.s.blown) s += '<path d="M-6 -16 L-1 -8 L-5 -2 M3 -18 L1 -10" stroke="#ddd" stroke-width="1.5" fill="none"/><g class="smoke"><circle cx="0" cy="-26" r="6"/><circle cx="6" cy="-34" r="5"/><circle cx="-4" cy="-40" r="4"/></g>';
    s += txt(-24,-6,"+","rsign")+txt(26,-6,"−","rsign");
    return s; },
+ meter:function(p){ var r = p.r || {}, A = p.s.mode === "A", val = A ? Math.abs(r.i || 0) : (r.v || 0), shown;
+   if(A) shown = val < 1 ? (val*1000).toFixed(val < 0.01 ? 2 : 1) + " mA" : val.toFixed(2) + " A"; else shown = (Math.abs(val) < 0.005 ? 0 : val).toFixed(2) + " V";
+   return '<line x1="-40" y1="0" x2="-26" y2="0" stroke="#d0231c" stroke-width="4" stroke-linecap="round"/><line x1="26" y1="0" x2="40" y2="0" stroke="#1b1f24" stroke-width="4" stroke-linecap="round"/>'+
+   '<rect x="-27" y="-37" width="54" height="56" rx="7" fill="#f5c400" stroke="#8a6d00" stroke-width="1.5"/>'+
+   '<rect x="-22" y="-32" width="44" height="17" rx="2" fill="#0d1a12" stroke="#3a3f46"/>'+
+   '<text x="19" y="-19.5" text-anchor="end" style="font:700 10px ui-monospace,Menlo,Consolas,monospace;fill:#7dff9a">'+shown+'</text>'+
+   '<circle cx="0" cy="3" r="9" fill="#2a2f35" stroke="#000"/><line x1="0" y1="3" x2="'+(A?6:-6)+'" y2="-3" stroke="#fff" stroke-width="2"/>'+
+   '<text x="-17" y="7" text-anchor="middle" style="font:800 9px Archivo,sans-serif;fill:'+(A?"#7a5c00":"#14283c")+'">V</text><text x="17" y="7" text-anchor="middle" style="font:800 9px Archivo,sans-serif;fill:'+(A?"#14283c":"#7a5c00")+'">A</text>'+
+   '<circle cx="-17" cy="13" r="2.5" fill="'+(A?"#7a5c00":"#d0231c")+'"/><circle cx="17" cy="13" r="2.5" fill="'+(A?"#d0231c":"#7a5c00")+'"/>'; },
  bulb:function(p){ var r = p.r || {}, b = p.s.blown ? 0 : (r.b || 0), s = lead(-40,0,-12,0)+lead(12,0,40,0);
    if(b > 0.03) s += glow(0, -14, 18 + 30*Math.min(1,b), "#ffd84a", b);
    s += '<rect x="-12" y="0" width="24" height="12" rx="2" fill="url(#gMetal)" stroke="#666"/><path d="M-12 4 H12 M-12 8 H12" stroke="#888"/>'+
@@ -168,6 +177,7 @@ var SCH = {
  bulb:function(){ return sl(-40,0,-16,0)+sl(16,0,40,0)+'<circle r="16" class="nofill"/>'+sl(-11,-11,11,11)+sl(-11,11,11,-11); },
  buzzer:function(){ return sl(-40,0,-14,0)+sl(14,0,40,0)+'<path d="M-14 8 V0 M14 8 V0" />'+'<path d="M-16 8 H16 M-16 8 A16 16 0 0 1 16 8" class="nofill"/>'+txt(-20,-4,"+","stxt tiny"); },
  motor:function(){ return sl(-40,0,-18,0)+sl(18,0,40,0)+'<circle r="18" class="nofill"/>'+txt(0,6,"M","stxt big"); },
+ meter:function(p){ return sl(-40,0,-18,0)+sl(18,0,40,0)+'<circle r="18" class="nofill"/>'+txt(0,6,p.s.mode === "A" ? "A" : "V","stxt big")+txt(-28,-8,"+","stxt"); },
  npn:function(){ return '<circle cx="-4" r="24" class="nofill"/>'+sl(-40,0,-14,0)+sl(-14,-13,-14,13,' class="thick"')+sl(-14,-6,0,-18)+sl(0,-18,0,-40)+
    '<line x1="-14" y1="6" x2="-2" y2="16" marker-end="url(#mArr)"/>'+sl(0,18,0,40)+txt(-34,-6,"B","stxt tiny")+txt(9,-30,"C","stxt tiny")+txt(9,34,"E","stxt tiny"); },
  relay:function(p){ var on = p.s.on, s = '';
@@ -231,5 +241,5 @@ Dr.paths = function(p){
 };
 /* hit box half-sizes (grid units) at rotation 0 */
 Dr.box = {cell:[1,0.45], battery:[2,0.75], switch:[1,0.5], ptm:[1,0.55], ptb:[1,0.55], micro:[1,1.1], dpdt:[2,1.1], resistor:[1,0.35], pot:[1,1], ldr:[1,0.5],
-  therm:[1,0.45], led:[1,0.6], bulb:[1,0.9], buzzer:[1,0.6], motor:[1,0.6], diode:[1,0.35], npn:[1,1], relay:[3.7,1.1], track:[6.8,2.4]};
+  therm:[1,0.45], led:[1,0.6], bulb:[1,0.9], buzzer:[1,0.6], motor:[1,0.6], diode:[1,0.35], npn:[1,1], relay:[3.7,1.1], track:[6.8,2.4], meter:[1,0.95]};
 })();

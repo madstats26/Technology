@@ -58,6 +58,8 @@ var D = E.DEFS = {
      els.push({k:"R",a:t[0],b:t[1],r:300,part:p,role:"coil"});
      els.push({k:"R",a:t[3],b:t[2],r:on?ROPEN:RCLOSED,part:p,role:"c1nc"}); els.push({k:"R",a:t[3],b:t[4],r:on?RCLOSED:ROPEN,part:p,role:"c1no"});
      els.push({k:"R",a:t[6],b:t[5],r:on?ROPEN:RCLOSED,part:p,role:"c2nc"}); els.push({k:"R",a:t[6],b:t[7],r:on?RCLOSED:ROPEN,part:p,role:"c2no"}); }},
+ meter:{n:"Multimeter", t:[[-1,0],[1,0]], tn:["+ (red probe)","COM (black probe)"], s:{mode:"V"}, cat:"Meters", use:"toggle",
+   stamp:function(p,t,els){ two(p,t,els,p.s.mode === "A" ? 0.05 : 1e7); }},
  track:{n:"Motor drive with limit switches", t:[[-6,2],[-5,2],[-4,2],[-1,2],[1,2],[4,2],[5,2],[6,2]], tn:["L NC","L COM","L NO","M","M","R NO","R COM","R NC"], s:{x:0.5}, cat:"Outputs", norot:true,
    stamp:function(p,t,els){ var L = p.s.x <= 0.005, R = p.s.x >= 0.995;
      els.push({k:"R",a:t[1],b:t[0],r:L?ROPEN:RCLOSED,part:p,role:"lnc"}); els.push({k:"R",a:t[1],b:t[2],r:L?RCLOSED:ROPEN,part:p,role:"lno"});

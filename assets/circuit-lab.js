@@ -12,11 +12,11 @@ var S = {
   view:T.ld("tech-lab-view", "real"), tool:"move", sel:null, selW:null,
   flow:T.ld("tech-lab-flow", true), electron:false, sound:false,
   level:null, mode:"levels", hist:[], fut:[], probe:[], pending:null, drag:null,
-  zoom:1, pan:[0,0], goals:[], sticky:{}, answered:{}, b2s:{}, solved:false, dirty:true, paths:[], phase:{}, ang:{}
+  zoom:1, pan:[0,0], wpath:null, cur:null, hover:null, goals:[], sticky:{}, answered:{}, b2s:{}, solved:false, dirty:true, paths:[], phase:{}, ang:{}
 };
 var LEVELS = window.CIRCUIT_LEVELS || [];
-var WCOL = ["#1d5fd1","#1f9a3d","#e8a400","#8a3fc7","#e05a8a","#0aa1a1"], wci = 0;
-var PALETTE_ALL = ["battery","cell","switch","ptm","ptb","micro","dpdt","relay","resistor","pot","ldr","therm","led","bulb","buzzer","motor","diode","npn","track"];
+var WCOL = ["#1d5fd1","#1f9a3d","#e8a400","#8a3fc7","#e05a8a","#0aa1a1"], wci = 0, WALL = ["#d0231c","#1b1f24","#1d5fd1","#1f9a3d","#e8a400","#8a3fc7","#e05a8a","#f4f4f4"];
+var PALETTE_ALL = ["battery","cell","switch","ptm","ptb","micro","dpdt","relay","resistor","pot","ldr","therm","led","bulb","buzzer","motor","diode","npn","meter","track"];
 var TIPS = {
   battery:"Gives the push (voltage) that drives current round the circuit. The + end is the long plate on the symbol.",
   cell:"One 1.5 V cell. Two or more cells together make a battery.",
@@ -36,6 +36,7 @@ var TIPS = {
   motor:"Turns electrical energy into movement. Reverse the current and it spins the other way.",
   diode:"Lets current flow one way only: from the anode to the cathode (the end with the band).",
   npn:"A transistor is an electronic switch. A small current into the base (B) lets a bigger current flow from C to E.",
+  meter:"A multimeter you wire in, like a real one. Voltmeter (V): connect it across a part, in parallel. Ammeter (A): connect it in series, so the current flows through it. Tap it to switch between V and A.",
   track:"A motor moves the red carriage along a rail. Limit switches at each end are pressed when the carriage reaches them."
 };
 var NAMES = {}; Object.keys(E.DEFS).forEach(function(k){ NAMES[k] = E.DEFS[k].n; });
@@ -66,12 +67,13 @@ function wireColour(a, b){
   if(ta && (ta.p.t === "battery" || ta.p.t === "cell")) return ta.i === 0 ? "#d0231c" : "#1b1f24";
   return WCOL[(wci++) % WCOL.length];
 }
+var forceCol = null;
 function addWire(a, b, viaCorner, direct){
   if(same(a, b)) return false;
   var pts = [a];
   if(!direct && a[0] !== b[0] && a[1] !== b[1]) pts.push(viaCorner || [b[0], a[1]]);
   pts.push(b);
-  var col = wireColour(a, b), cp = connPoints(S.c), made = 0;
+  var col = forceCol || wireColour(a, b), cp = connPoints(S.c), made = 0;
   for(var i = 0; i < pts.length - 1; i++){
     var s = pts[i], e = pts[i+1];
     /* split the new segment at existing connection points that lie on it */
@@ -89,6 +91,47 @@ function addWire(a, b, viaCorner, direct){
   }
   return made > 0;
 }
+function allTerms(){ var o = []; S.c.parts.forEach(function(p){ E.termPos(p).forEach(function(q){ o.push(q); }); }); return o; }
+function crosses(a, b, terms){ return terms.some(function(q){ return onSeg(q, {a:a, b:b}); }); }
+function corner(a, b){
+  if(a[0] === b[0] || a[1] === b[1]) return null;
+  var c1 = [b[0], a[1]], c2 = [a[0], b[1]], t = allTerms();
+  if(!crosses(a, c1, t) && !crosses(c1, b, t)) return c1;
+  if(!crosses(a, c2, t) && !crosses(c2, b, t)) return c2;
+  return c1;
+}
+function routePath(pts){
+  var out = [pts[0].slice()];
+  for(var i = 1; i < pts.length; i++){ var a = out[out.length - 1], b = pts[i]; if(same(a, b)) continue; var c = corner(a, b); if(c) out.push(c); out.push(b.slice()); }
+  return out;
+}
+function onAnyWire(q){ return S.c.wires.some(function(w){ return onSeg(q, w); }); }
+function addPathWire(pts){
+  var full = routePath(pts); if(full.length < 2) return false;
+  var col = wireColour(full[0], full[full.length - 1]), made = 0;
+  splitAt(S.c, full[0]); splitAt(S.c, full[full.length - 1]);
+  for(var i = 0; i < full.length - 1; i++){
+    var x = full[i], y = full[i+1]; if(same(x, y)) continue;
+    if(S.c.wires.some(function(w){ return (same(w.a, x) && same(w.b, y)) || (same(w.a, y) && same(w.b, x)); })) continue;
+    S.c.wires.push({id:E.newId("w"), a:x.slice(), b:y.slice(), c:col}); made++;
+  }
+  return made > 0;
+}
+function finishPath(end){
+  var pts = S.wpath; S.wpath = null; if(end) pts = pts.concat([end]);
+  if(pts && pts.length >= 2){ commit(); if(addPathWire(pts)) changed(); else S.hist.pop(); }
+  S.dirty = true; updatePanels();
+}
+/* the run of wire segments joined only by plain bends (no parts, no branches) */
+function wireRun(w){
+  var use = E.terminalUse(S.c), run = [w], seen = {}; seen[w.id] = 1;
+  var stack = [w.a, w.b];
+  while(stack.length){
+    var q = stack.pop(), k = key(q); if(use[k] !== 2 || termAt(S.c, q)) continue;
+    S.c.wires.forEach(function(x){ if(!seen[x.id] && (same(x.a, q) || same(x.b, q))){ seen[x.id] = 1; run.push(x); stack.push(same(x.a, q) ? x.b : x.a); } });
+  }
+  return run;
+}
 function cleanWires(c){
   /* remove zero-length wires and duplicates */
   var seen = {};
@@ -100,7 +143,7 @@ Lab.build = function(spec){
   var c = {parts:[], wires:[]};
   (spec.parts || []).forEach(function(a){ var p = E.make(a[0], a[1], a[2], a[3] || 0, a[4] || {}, a[5] || {}); if(a[6]) p.id = a[6]; c.parts.push(p); });
   var save = S.c; S.c = c;
-  (spec.wires || []).forEach(function(line){ if(line.d){ addWire(line.d[0], line.d[1], null, true); return; } for(var i = 0; i < line.length - 1; i++) addWire(line[i], line[i+1], null); });
+  (spec.wires || []).forEach(function(line){ if(line.d){ addWire(line.d[0], line.d[1], null, true); return; } forceCol = wireColour(line[0], line[line.length - 1]); for(var i = 0; i < line.length - 1; i++) addWire(line[i], line[i+1], null); forceCol = null; });
   if(spec.lockWires) c.wires.forEach(function(w){ w.lock = true; });
   S.c = save;
   return c;
@@ -172,11 +215,18 @@ function views(){ var out = []; if(S.view !== "sch") out.push([$("svReal"), "rea
 function drawUI(){
   views().forEach(function(v){
     var g = v[0].querySelector(".ui"); if(!g) return; var h = '';
-    if(S.pending) h += '<circle cx="'+(S.pending[0]*G)+'" cy="'+(S.pending[1]*G)+'" r="11" class="pend"/>';
-    if(S.drag && S.drag.kind === "wire" && S.drag.cur){
-      var a = S.drag.start, b = S.drag.cur, pts = [a]; if(a[0] !== b[0] && a[1] !== b[1]) pts.push([b[0], a[1]]); pts.push(b);
-      h += '<polyline points="'+pts.map(function(q){ return q[0]*G + "," + q[1]*G; }).join(" ")+'" class="preview"/>';
-      h += '<circle cx="'+(b[0]*G)+'" cy="'+(b[1]*G)+'" r="7" class="pend"/>';
+    var wp = null;
+    if(S.wpath) wp = S.wpath.concat(S.cur ? [S.cur] : []);
+    else if(S.drag && S.drag.kind === "wire" && S.drag.cur && S.drag.moved) wp = [S.drag.start, S.drag.cur];
+    if(wp){
+      var full = routePath(wp);
+      h += '<polyline points="'+full.map(function(q){ return q[0]*G + "," + q[1]*G; }).join(" ")+'" class="preview"/>';
+      (S.wpath || []).forEach(function(q, i){ h += '<circle cx="'+(q[0]*G)+'" cy="'+(q[1]*G)+'" r="'+(i ? 5 : 9)+'" class="pend"/>'; });
+      var e = wp[wp.length - 1]; h += '<circle cx="'+(e[0]*G)+'" cy="'+(e[1]*G)+'" r="7" class="pend"/>';
+    }
+    if(S.hover && !(S.drag && S.drag.kind === "part")){
+      var hq = S.hover.q; h += '<rect x="'+(hq[0]*G-9)+'" y="'+(hq[1]*G-9)+'" width="18" height="18" rx="3" class="hov"/>';
+      if(S.hover.t){ var tw = S.hover.t.length * 6.6 + 14; h += '<g transform="translate('+(hq[0]*G+12)+','+(hq[1]*G-30)+')" class="htip"><rect width="'+tw+'" height="20" rx="4"/><text x="7" y="14">'+esc(S.hover.t)+'</text></g>'; }
     }
     S.probe.forEach(function(q, i){ h += '<g transform="translate('+(q[0]*G)+','+(q[1]*G)+')"><circle r="9" class="probe '+(i?"pblack":"pred")+'"/><text y="-13" text-anchor="middle" class="ptxt">'+(i?"COM":"V")+'</text></g>'; });
     g.innerHTML = h;
@@ -253,11 +303,15 @@ function attach(svg){
   svg.addEventListener("pointermove", function(ev){ move(svg, ev); });
   svg.addEventListener("pointerup", function(ev){ up(svg, ev); });
   svg.addEventListener("pointercancel", function(ev){ up(svg, ev, true); });
-  svg.addEventListener("wheel", function(ev){ if(!ev.ctrlKey && !ev.metaKey) return; ev.preventDefault(); zoomBy(ev.deltaY < 0 ? 1.15 : 1/1.15); }, {passive:false});
+  svg.addEventListener("wheel", function(ev){ ev.preventDefault(); var f = Math.exp(-ev.deltaY * (ev.ctrlKey ? 0.01 : 0.0015)); zoomAt(svg, ev, f); }, {passive:false});
+  svg.addEventListener("pointerleave", function(){ if(S.hover){ S.hover = null; drawUI(); } });
+  svg.addEventListener("contextmenu", function(ev){ ev.preventDefault(); if(S.wpath){ S.wpath = null; drawUI(); updatePanels(); } });
+  svg.addEventListener("dblclick", function(ev){ if(S.wpath && S.wpath.length >= 2) finishPath(); });
 }
 function down(svg, ev){
+  if(ev.button === 1){ svg.setPointerCapture(ev.pointerId); S.drag = {kind:"pan", sx:ev.clientX, sy:ev.clientY, px:S.pan[0], py:S.pan[1], svg:svg}; ev.preventDefault(); return; }
   if(ev.button > 0) return;
-  var g = toGrid(svg, ev), q = [Math.round(g[0]), Math.round(g[1])], near = Math.hypot(g[0]-q[0], g[1]-q[1]) < 0.34;
+  var g = toGrid(svg, ev), q = [Math.round(g[0]), Math.round(g[1])], near = Math.hypot(g[0]-q[0], g[1]-q[1]) < 0.45;
   var tPart = ev.target.closest && ev.target.closest("[data-part]"), tWire = ev.target.closest && ev.target.closest("[data-wire]");
   var p = tPart ? partById(tPart.getAttribute("data-part")) : null, w = tWire ? wireById(tWire.getAttribute("data-wire")) : null;
   var cp = connPoints(S.c), isConn = near && cp[key(q)], isTerm = near && termAt(S.c, q);
@@ -273,8 +327,14 @@ function down(svg, ev){
     if(p && !near){ S.sel = p.id; S.probe = []; updatePanels(); S.dirty = true; return; }
     S.probe.push(q); if(S.probe.length > 2) S.probe = [q]; S.dirty = true; updatePanels(); return;
   }
-  if(S.tool === "wire" || (S.pending && !p) || (isConn && S.tool === "move")){
-    if(S.pending){ commit(); if(addWire(S.pending, q)){ S.pending = null; changed(); } else { S.pending = null; S.hist.pop(); } S.dirty = true; return; }
+  if(S.wpath){
+    var last = S.wpath[S.wpath.length - 1];
+    if(same(q, last)){ if(S.wpath.length >= 2) finishPath(); return; }
+    if(isConn || isTerm || onAnyWire(q)){ finishPath(q); return; }
+    S.wpath.push(q); S.dirty = true; updatePanels(); return;
+  }
+  if(S.tool === "wire" || ((isConn || isTerm) && S.tool === "move")){
+    if(isConn && !isTerm && S.tool === "move"){ S.drag = {kind:"pointmaybe", start:q, cur:q, moved:false, snap:snap(S.c)}; return; }
     S.drag = {kind:"wire", start:q, cur:q, moved:false}; S.dirty = true; return;
   }
   if(p){
@@ -288,8 +348,15 @@ function down(svg, ev){
   S.drag = {kind:"pan", sx:ev.clientX, sy:ev.clientY, px:S.pan[0], py:S.pan[1], svg:svg};
 }
 function move(svg, ev){
-  var d = S.drag; if(!d) return;
-  var g = toGrid(svg, ev), q = [Math.round(g[0]), Math.round(g[1])];
+  var d = S.drag, g = toGrid(svg, ev), q = [Math.round(g[0]), Math.round(g[1])];
+  if(!d || d.kind === "wire"){
+    var near = Math.hypot(g[0]-q[0], g[1]-q[1]) < 0.45, hv = null;
+    if(near){ var ta = termAt(S.c, q); if(ta){ var nm = E.DEFS[ta.p.t].tn[ta.i]; hv = {q:q, t:NAMES[ta.p.t] + (nm ? ": " + nm : "")}; } else if(connPoints(S.c)[key(q)]) hv = {q:q, t:"Wire joint"}; else if(S.wpath || S.tool === "wire") hv = {q:q, t:""}; }
+    var changedHover = JSON.stringify(hv) !== JSON.stringify(S.hover), changedCur = !S.cur || !same(q, S.cur);
+    S.hover = hv; S.cur = q;
+    if(!d){ if(changedHover || (S.wpath && changedCur)) drawUI(); return; }
+  }
+  if(d.kind === "pointmaybe"){ if(same(q, d.cur)) return; d.kind = "point"; }
   if(d.kind === "wire"){ if(!same(q, d.cur)){ d.cur = q; d.moved = true; S.dirty = true; } }
   else if(d.kind === "point"){
     if(!same(q, d.cur)){ var from = d.cur; S.c.wires.forEach(function(w){ if(!w.lock){ if(same(w.a, from)) w.a = q.slice(); if(same(w.b, from)) w.b = q.slice(); } }); d.cur = q; d.moved = true; solve(); S.dirty = true; }
@@ -315,9 +382,11 @@ function move(svg, ev){
 function up(svg, ev, cancel){
   var d = S.drag; S.drag = null; if(!d) return;
   if(d.kind === "wire"){
-    if(!cancel && d.moved && !same(d.start, d.cur)){ commit(); if(addWire(d.start, d.cur)) changed(); else S.hist.pop(); }
-    else if(!d.moved) S.pending = d.start;
+    if(!cancel && d.moved && !same(d.start, d.cur)){ commit(); if(addPathWire([d.start, d.cur])) changed(); else S.hist.pop(); }
+    else if(!d.moved && !cancel){ S.wpath = [d.start]; updatePanels(); }
     S.dirty = true;
+  } else if(d.kind === "pointmaybe"){
+    if(!cancel){ S.wpath = [d.start]; updatePanels(); } S.dirty = true;
   } else if(d.kind === "point"){
     if(d.moved){ S.hist.push(d.snap); S.fut = []; changed(); }
   } else if(d.kind === "part"){
@@ -326,14 +395,35 @@ function up(svg, ev, cancel){
     else {
       if(use === "push"){ p.s.pressed = false; changed(); }
       else if(use === "toggle" && S.sel === p.id || use === "toggle" && S.tool === "move"){
-        if(p.t === "switch") p.s.closed = !p.s.closed; else if(p.t === "dpdt") p.s.pos = 1 - p.s.pos; else if(p.t === "micro") p.s.pressed = !p.s.pressed;
+        if(p.t === "switch") p.s.closed = !p.s.closed; else if(p.t === "dpdt") p.s.pos = 1 - p.s.pos; else if(p.t === "micro") p.s.pressed = !p.s.pressed; else if(p.t === "meter") p.s.mode = p.s.mode === "A" ? "V" : "A";
         changed();
       }
       S.sel = p.id; S.selW = null; updatePanels(); S.dirty = true;
     }
   }
 }
-function zoomBy(f){ S.zoom = Math.max(0.5, Math.min(3, S.zoom * f)); S.dirty = true; }
+function zoomBy(f){ S.zoom = Math.max(0.5, Math.min(4, S.zoom * f)); S.dirty = true; }
+function zoomAt(svg, ev, f){
+  var r = svg.getBoundingClientRect(), v = vb(), fx = (ev.clientX - r.left) / r.width, fy = (ev.clientY - r.top) / r.height;
+  var x = v[0] + fx * v[2], y = v[1] + fy * v[3], z = Math.max(0.5, Math.min(4, S.zoom * f)); if(z === S.zoom) return;
+  S.zoom = z; var w = S.board[0], h = S.board[1], W = (w + 1) * G / z, H = (h + 1) * G / z;
+  S.pan = [x - fx * W + W/2 - w * G / 2, y - fy * H + H/2 - h * G / 2]; S.dirty = true;
+}
+/* zoom so the circuit fills the board */
+function fitContent(){
+  if(!S.c.parts.length){ S.zoom = 1.5; S.pan = [0, 0]; S.dirty = true; return; }
+  var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  S.c.parts.forEach(function(p){ var b = Dr.box[p.t] || [1, 0.5], vert = (p.rot & 1) === 1, bx = vert ? b[1] : b[0], by = vert ? b[0] : b[1]; x0 = Math.min(x0, p.x - bx); x1 = Math.max(x1, p.x + bx); y0 = Math.min(y0, p.y - by); y1 = Math.max(y1, p.y + by); });
+  S.c.wires.forEach(function(w){ [w.a, w.b].forEach(function(q){ x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }); });
+  var w = S.board[0], h = S.board[1], cw = (x1 - x0 + 3), ch = (y1 - y0 + 3);
+  S.zoom = Math.max(1, Math.min(2.4, Math.min((w + 1) / cw, (h + 1) / ch) * 0.92));
+  S.pan = [((x0 + x1) / 2) * G - w * G / 2, ((y0 + y1) / 2) * G - h * G / 2]; S.dirty = true;
+}
+function duplicateSel(){
+  var p = partById(S.sel); if(!p || p.lock) return;
+  var n = addPart(p.t, JSON.parse(JSON.stringify(p.p)), [p.x + 1, p.y + 2]); if(!n) return;
+  n.rot = p.rot; n.f = p.f; if(p.t === "resistor" || p.t === "pot" || p.t === "battery") n.s = JSON.parse(JSON.stringify(p.s)); changed();
+}
 
 /* ---------- adding, rotating, deleting parts ---------- */
 function freeSpot(t){
@@ -345,7 +435,7 @@ function freeSpot(t){
   }
   return [cx, cy];
 }
-function addPart(t, props){
+function addPart(t, props, pos){
   var lim = S.level && S.level.palette && S.level.palette[t];
   if(S.level && S.level.palette){
     if(lim === undefined){ return; }
@@ -353,7 +443,7 @@ function addPart(t, props){
     if(typeof lim === "number" && have >= lim){ T.toast("You can only use " + lim + " " + NAMES[t].toLowerCase() + (lim > 1 ? "s" : "") + " in this level."); return; }
   }
   commit();
-  var at = freeSpot(t), pr = props || (S.level && S.level.defaults && S.level.defaults[t]) || {};
+  var at = pos || freeSpot(t), pr = props || (S.level && S.level.defaults && S.level.defaults[t]) || {};
   var p = E.make(t, at[0], at[1], 0, pr);
   S.c.parts.push(p); S.sel = p.id; S.selW = null; S.tool = "move"; syncTools(); changed();
   return p;
@@ -388,6 +478,12 @@ function readingHtml(p){
     case "ptm": case "ptb": row("Button", p.s.pressed ? "pressed" : "not pressed"); break;
     case "micro": row("Lever", p.s.pressed ? "pressed: COM → NO" : "released: COM → NC"); break;
     case "dpdt": row("Position", p.s.pos === 0 ? "A" : "B"); break;
+    case "meter": var isA = p.s.mode === "A";
+      row("Mode", isA ? "Ammeter: measures current" : "Voltmeter: measures voltage");
+      row("Reading", isA ? fmtI(Math.abs(r.i || 0)) : fmtV(r.v || 0));
+      if(isA && Math.abs(r.i || 0) > 1) s += '<tr><td colspan="2" class="warn">⚠ An ammeter has almost no resistance. Here it is acting like a short circuit. Connect it in series, in the path of the current.</td></tr>';
+      if(!isA && Math.abs(r.v || 0) > 0.05 && S.c.parts.some(function(o){ return o !== p && o.r && (o.t === "led" || o.t === "bulb" || o.t === "buzzer" || o.t === "motor") && Math.abs(o.r.i || 0) < 0.0002 && Math.abs(o.r.v || 0) < 0.05; }) && Math.abs(r.i || 0) < 1e-5) s += '<tr><td colspan="2" class="tip">If nothing works with the voltmeter in place, it may be in series. A voltmeter goes across a part.</td></tr>';
+      break;
     case "track": row("Carriage", Math.round(p.s.x * 100) + "% along"); row("Motor current", fmtI(r.im || 0)); row("Left limit", p.s.x <= 0.005 ? "pressed" : "released"); row("Right limit", p.s.x >= 0.995 ? "pressed" : "released"); break;
   }
   return '<table class="rd">' + s + '</table>';
@@ -405,6 +501,7 @@ function propsHtml(p){
     if(p.t === "resistor" && !p.lock) s += '<label class="fld">Value <select data-k="r">' + T.E12ALL.map(function(v){ return '<option value="'+v+'"'+(v === p.p.r ? " selected" : "")+'>'+Dr.ohms(v)+'</option>'; }).join("") + '</select></label>';
     if(p.t === "battery" && !p.lock) s += '<label class="fld">Voltage <select data-k="v">' + [3,4.5,6,9,12].map(function(v){ return '<option value="'+v+'"'+(v === p.p.v ? " selected" : "")+'>'+v+' V</option>'; }).join("") + '</select></label>';
     if(p.t === "led" && !p.lock) s += '<label class="fld">Colour <select data-k="c">' + Object.keys(E.LEDC).map(function(k){ return '<option value="'+k+'"'+(k === p.p.c ? " selected" : "")+'>'+E.LEDC[k].n+'</option>'; }).join("") + '</select></label>';
+    if(p.t === "meter") s += '<label class="fld">Measure <select data-ks="mode"><option value="V"'+(p.s.mode !== "A" ? " selected" : "")+'>Voltage (V)</option><option value="A"'+(p.s.mode === "A" ? " selected" : "")+'>Current (A)</option></select></label>';
     if(p.t === "pot" && !p.lock) s += '<label class="fld">Value <select data-k="r">' + [1000,10000,100000].map(function(v){ return '<option value="'+v+'"'+(v === p.p.r ? " selected" : "")+'>'+Dr.ohms(v)+'</option>'; }).join("") + '</select></label>';
   }
   if(p.t === "pot") s += '<label class="fld">Knob <input type="range" min="0" max="100" value="'+Math.round(p.s.knob*100)+'" data-knob="'+p.id+'"></label>';
@@ -416,11 +513,14 @@ function updatePanels(){
   var box = $("lprops"), p = partById(S.sel);
   if(S.tool === "meter") box.innerHTML = meterHtml();
   else if(p) box.innerHTML = propsHtml(p);
-  else if(S.selW){ var w = wireById(S.selW); box.innerHTML = '<div class="ph"><b>Wire</b></div><p class="tip">Current: <b>' + fmtI(Math.abs((w && w._i) || 0)) + '</b></p>' + (w && !w.lock ? '<div class="brow"><button class="btn small" data-a="del">🗑 Delete wire</button></div>' : ''); }
-  else box.innerHTML = '<p class="tip">' + (S.tool === "wire" ? "Drag from one point to another to add a wire. Or tap a point, then tap where the wire should end." :
-    "Tap a part to see its readings and settings. Tap a switch to flip it. Press and hold a push button. Drag a part to move it. Drag from a part's end (a terminal) to draw a wire.") + '</p>';
+  else if(S.selW){ var w = wireById(S.selW); box.innerHTML = '<div class="ph"><b>Wire</b></div><p class="tip">Current: <b>' + fmtI(Math.abs((w && w._i) || 0)) + '</b></p>' + (w && !w.lock ? '<div class="swatch">' + WALL.map(function(c){ return '<button data-wc="'+c+'" style="background:'+c+'" aria-label="Wire colour"'+(w.c === c ? ' aria-pressed="true"' : '')+'></button>'; }).join("") + '</div><div class="brow"><button class="btn small" data-a="del">🗑 Delete wire</button></div>' : ''); }
+  else if(S.wpath) box.innerHTML = '<div class="ph"><b>〰 Drawing a wire</b></div><p class="tip">Click empty dots to add bends. Click a part\'s end, a joint or another wire to finish.</p><p class="tip">Double-click (or press Enter) to stop here. Right-click or Esc cancels.</p>';
+  else box.innerHTML = '<p class="tip">' + (S.tool === "wire" ? "Click a part's end to start a wire, click to add bends, then click another end to finish. Or drag from end to end." :
+    "Tap a part to see its readings and settings. Tap a switch to flip it; press and hold a push button. Drag a part to move it. Click a part's end to start a wire. Hover over an end to see its name.") + '</p>';
   [].forEach.call(box.querySelectorAll("[data-a]"), function(b){ b.onclick = function(){ var a = b.dataset.a; if(a === "rot") rotateSel(); if(a === "flip") flipSel(); if(a === "del") deleteSel(); if(a === "mid"){ var pp = partById(S.sel); pp.s.x = 0.5; changed(); } updatePanels(); }; });
   [].forEach.call(box.querySelectorAll("select[data-k]"), function(sel){ sel.onchange = function(){ var pp = partById(S.sel); commit(); pp.p[sel.dataset.k] = isNaN(+sel.value) ? sel.value : +sel.value; changed(); updatePanels(); }; });
+  [].forEach.call(box.querySelectorAll("select[data-ks]"), function(sel){ sel.onchange = function(){ var pp = partById(S.sel); commit(); pp.s[sel.dataset.ks] = sel.value; changed(); updatePanels(); }; });
+  [].forEach.call(box.querySelectorAll("[data-wc]"), function(b){ b.onclick = function(){ var w = wireById(S.selW); if(!w) return; commit(); wireRun(w).forEach(function(x){ if(!x.lock) x.c = b.dataset.wc; }); changed(); updatePanels(); }; });
   [].forEach.call(box.querySelectorAll("[data-knob]"), function(r){ r.oninput = function(){ var pp = partById(r.dataset.knob); pp.s.knob = r.value / 100; solve(); S.dirty = true; updateReadings(); checkGoalsSoon(); saveSandbox(); }; });
   envPanel();
   var blown = S.c.parts.some(function(q){ return q.s.blown; });
@@ -455,16 +555,42 @@ function envPanel(){
     $("etorch").onclick = function(){ S.env.light = 0.95; envPanel(); solve(); S.dirty = true; updateReadings(); checkGoalsSoon(); }; }
   if(hasT) $("etemp").oninput = function(){ S.env.temp = +this.value; $("etv").textContent = this.value + " °C"; solve(); S.dirty = true; updateReadings(); checkGoalsSoon(); };
 }
+var PQ = "";
 function paletteHtml(){
   var list = S.level ? Object.keys(S.level.palette || {}) : PALETTE_ALL;
+  if(PQ){ var qq = PQ.toLowerCase(); list = list.filter(function(t){ return (NAMES[t] + " " + t + " " + (E.DEFS[t].cat || "")).toLowerCase().indexOf(qq) >= 0; }); if(!list.length) return '<p class="tip">No parts match.</p>'; }
   if(!list.length) return '<p class="tip">' + (S.level && S.level.kind === "fault" ? "No extra parts in this level. Fix the circuit with the wire, delete, rotate and flip tools." : "No parts to add in this level. Explore the circuit on the board.") + '</p>';
+  var lastCat = null, grouped = !S.level && !PQ;
+  if(grouped){ var order = ["Power","Switches","Resistors","Sensors","Outputs","Semiconductors","Meters"]; list = list.slice().sort(function(a, b){ return order.indexOf(E.DEFS[a].cat) - order.indexOf(E.DEFS[b].cat) || PALETTE_ALL.indexOf(a) - PALETTE_ALL.indexOf(b); }); }
   return list.map(function(t){
+    var head = ""; if(grouped && E.DEFS[t].cat !== lastCat){ lastCat = E.DEFS[t].cat; head = '<div class="pcat">' + esc(lastCat) + '</div>'; }
     var lim = S.level && S.level.palette ? S.level.palette[t] : null;
     var fake = E.make(t, 0, 0, 0, (S.level && S.level.defaults && S.level.defaults[t]) || {}), b = Dr.box[t] || [1, 0.5], w = Math.max(2, b[0]*2 + 0.4) * G, h = Math.max(1.4, b[1]*2 + 0.4) * G;
-    return '<button class="pbtn" data-t="'+t+'" title="Add a '+esc(NAMES[t].toLowerCase())+'"><svg class="'+(S.view === "sch" ? "schv" : "realv")+'" viewBox="'+(-w/2)+' '+(-h/2)+' '+w+' '+h+'" aria-hidden="true"><g class="pt">'+Dr.part(fake, S.view === "sch" ? "sch" : "real")+'</g></svg><span>'+esc(NAMES[t])+(typeof lim === "number" ? ' <i>×'+lim+'</i>' : '')+'</span></button>';
+    return head + '<button class="pbtn" data-t="'+t+'" title="Add a '+esc(NAMES[t].toLowerCase())+'"><svg class="'+(S.view === "sch" ? "schv" : "realv")+'" viewBox="'+(-w/2)+' '+(-h/2)+' '+w+' '+h+'" aria-hidden="true"><g class="pt">'+Dr.part(fake, S.view === "sch" ? "sch" : "real")+'</g></svg><span>'+esc(NAMES[t])+(typeof lim === "number" ? ' <i>×'+lim+'</i>' : '')+'</span></button>';
   }).join("");
 }
-function renderPalette(){ $("lpal").innerHTML = '<svg width="0" height="0" style="position:absolute">'+Dr.defs()+'</svg>' + paletteHtml(); [].forEach.call($("lpal").querySelectorAll(".pbtn"), function(b){ b.onclick = function(){ addPart(b.dataset.t); }; }); }
+function renderPalette(){
+  var sb = $("lpsearch"); if(sb) sb.hidden = !!(S.level && Object.keys(S.level.palette || {}).length < 7);
+  $("lpal").innerHTML = '<svg width="0" height="0" style="position:absolute">'+Dr.defs()+'</svg>' + paletteHtml();
+  [].forEach.call($("lpal").querySelectorAll(".pbtn"), function(b){
+    b.onclick = function(){ if(!b._ptr) addPart(b.dataset.t); b._ptr = false; };
+    b.addEventListener("pointerdown", function(ev){ if(ev.button > 0 || ev.pointerType === "touch") return; b._ptr = true; palDrag = {t:b.dataset.t, sx:ev.clientX, sy:ev.clientY, btn:b, ghost:null}; });
+  });
+}
+/* drag a part from the parts box onto the board */
+var palDrag = null;
+function boardUnder(x, y){ var el = document.elementFromPoint(x, y), sv = el && el.closest && el.closest("svg"); return sv && (sv.id === "svReal" || sv.id === "svSch") ? sv : null; }
+document.addEventListener("pointermove", function(ev){
+  var d = palDrag; if(!d) return;
+  if(!d.ghost && Math.hypot(ev.clientX - d.sx, ev.clientY - d.sy) > 6){ d.ghost = document.createElement("div"); d.ghost.className = "pghost"; d.ghost.innerHTML = d.btn.querySelector("svg").outerHTML; document.body.appendChild(d.ghost); }
+  if(d.ghost){ d.ghost.style.left = ev.clientX + "px"; d.ghost.style.top = ev.clientY + "px"; d.ghost.classList.toggle("over", !!boardUnder(ev.clientX, ev.clientY)); }
+});
+document.addEventListener("pointercancel", function(){ if(palDrag){ if(palDrag.ghost) palDrag.ghost.remove(); palDrag.btn._ptr = false; palDrag = null; } });
+document.addEventListener("pointerup", function(ev){
+  var d = palDrag; if(!d) return; palDrag = null;
+  if(d.ghost){ d.ghost.remove(); var sv = boardUnder(ev.clientX, ev.clientY); if(sv){ var g = toGrid(sv, ev); addPart(d.t, null, [Math.round(g[0]), Math.round(g[1])]); } }
+  else addPart(d.t);
+});
 function syncTools(){
   [].forEach.call(document.querySelectorAll("#ltools [data-tool]"), function(b){ b.setAttribute("aria-pressed", b.dataset.tool === S.tool); });
   [].forEach.call(document.querySelectorAll("#lviews [data-view]"), function(b){ b.setAttribute("aria-pressed", b.dataset.view === S.view); });
@@ -474,7 +600,7 @@ function syncTools(){
   $("wrapReal").hidden = S.view === "sch"; $("wrapSch").hidden = S.view === "real";
   $("lboards").setAttribute("data-tool", S.tool);
   if(S.tool !== "meter") S.probe = [];
-  S.pending = null; S.dirty = true;
+  S.wpath = null; S.dirty = true;
 }
 
 /* ---------- goals ---------- */
@@ -614,7 +740,7 @@ function startLevel(id){
   $("lreset").onclick = function(){ startLevel(L.id); };
   document.title = L.title + ": Circuit lab";
   $("crumbx").innerHTML = '<span class="gt">&rsaquo;</span>' + esc(L.title);
-  renderPalette(); syncTools(); changed(); updatePanels();
+  renderPalette(); syncTools(); changed(); updatePanels(); fitContent();
 }
 function startSandbox(){
   S.mode = "sandbox"; S.level = null; S.board = [26, 15]; S.zoom = 1; S.pan = [0, 0];
@@ -626,7 +752,7 @@ function startSandbox(){
   $("linfo").innerHTML = '<div class="lhead"><span class="lk">Sandbox</span><h2>Free build</h2></div><p class="lintro">Add any part from the parts box, wire it up and experiment. Your circuit is saved on this device.</p>' +
     (ex.length ? '<label class="fld">Load an example <select id="lex"><option value="">Choose…</option>' + ex.map(function(e, i){ return '<option value="'+i+'">'+esc(e.name)+'</option>'; }).join("") + '</select></label>' : '') +
     '<div class="brow"><button class="btn small" id="lclear">🗑 Clear the board</button></div><div id="lres"></div>';
-  if($("lex")) $("lex").onchange = function(){ var e = ex[+this.value]; if(!e) return; commit(); S.c = Lab.build(e.c); S.board = e.board || S.board; changed(); this.value = ""; };
+  if($("lex")) $("lex").onchange = function(){ var e = ex[+this.value]; if(!e) return; commit(); S.c = Lab.build(e.c); S.board = e.board || S.board; changed(); fitContent(); this.value = ""; };
   $("lclear").onclick = function(){ if(!S.c.parts.length) return; commit(); S.c = {parts:[], wires:[]}; S.sel = null; changed(); T.toast("Board cleared. Undo brings it back."); };
   document.title = "Sandbox: Circuit lab";
   $("crumbx").innerHTML = '<span class="gt">&rsaquo;</span>Sandbox';
@@ -636,7 +762,7 @@ function startSandbox(){
     $("lres").innerHTML = '<div class="note">You sent a <b>' + Dr.ohms(sent.v) + '</b> resistor from the colour code game. <button class="btn small" id="lresadd">Add it</button></div>';
     $("lresadd").onclick = function(){ addPart("resistor", {r:sent.v}); T.sv("tech-lab-resistor", null); $("lres").innerHTML = ""; };
   }
-  renderPalette(); syncTools(); changed(); updatePanels();
+  renderPalette(); syncTools(); changed(); updatePanels(); fitContent();
 }
 var saveT = null;
 function saveSandbox(){ if(S.mode !== "sandbox") return; clearTimeout(saveT); saveT = setTimeout(function(){ T.sv("tech-lab-sandbox", JSON.parse(snap(S.c))); }, 400); }
@@ -657,14 +783,19 @@ Lab.init = function(){
   $("lelec").onclick = function(){ S.electron = !S.electron; syncTools(); T.toast(S.electron ? "Showing electron flow: electrons move from − to +." : "Showing conventional current: from + to −."); };
   $("lsound").onclick = function(){ S.sound = !S.sound; syncTools(); };
   $("lundo").onclick = undo; $("lredo").onclick = redo;
-  $("lzin").onclick = function(){ zoomBy(1.25); }; $("lzout").onclick = function(){ zoomBy(0.8); }; $("lzfit").onclick = function(){ S.zoom = 1; S.pan = [0, 0]; S.dirty = true; };
+  $("lzin").onclick = function(){ zoomBy(1.25); }; $("lzout").onclick = function(){ zoomBy(0.8); }; $("lzfit").onclick = fitContent;
+  $("lfocus").onclick = function(){ var on = !document.body.classList.contains("labfocus"); document.body.classList.toggle("labfocus", on); T.sv("tech-lab-focus", on); this.setAttribute("aria-pressed", on); S.dirty = true; if(on) $("lboards").scrollIntoView({block:"nearest"}); };
+  if(T.ld("tech-lab-focus", false)){ document.body.classList.add("labfocus"); $("lfocus").setAttribute("aria-pressed", true); }
+  $("lpsearch").oninput = function(){ PQ = this.value.trim(); renderPalette(); };
   $("lrepl").onclick = replaceBlown;
   document.addEventListener("keydown", function(e){
     if(e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || $("lwork").hidden) return;
     if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z"){ e.preventDefault(); if(e.shiftKey) redo(); else undo(); }
     else if(e.key === "r" || e.key === "R") rotateSel();
     else if(e.key === "Delete" || e.key === "Backspace"){ if(S.sel || S.selW){ e.preventDefault(); deleteSel(); } }
-    else if(e.key === "Escape"){ S.pending = null; S.sel = null; S.selW = null; S.dirty = true; updatePanels(); }
+    else if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d"){ e.preventDefault(); duplicateSel(); }
+    else if(e.key === "Enter" && S.wpath){ e.preventDefault(); if(S.wpath.length >= 2) finishPath(); else { S.wpath = null; S.dirty = true; updatePanels(); } }
+    else if(e.key === "Escape"){ S.wpath = null; S.sel = null; S.selW = null; S.dirty = true; updatePanels(); }
     else if(e.key === "w") { S.tool = "wire"; syncTools(); updatePanels(); }
     else if(e.key === "m") { S.tool = "move"; syncTools(); updatePanels(); }
   });
