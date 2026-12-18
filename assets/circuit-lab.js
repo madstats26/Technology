@@ -448,7 +448,7 @@ function initCode(){
   $("lsclear").onclick = function(){ serialBuf = []; serialDirty = true; renderSerial(); };
   [].forEach.call(document.querySelectorAll("#lcmode [data-m]"), function(b){ b.onclick = function(){
     var m = b.dataset.m; if(m === Lab.code.mode()) return;
-    if(m === "text" && Lab.blocks){ $("ltext").value = Lab.blocks.code(); gutter(); }
+    if(m === "text" && Lab.blocks){ $("ltext").value = Lab.blocks.code(); Lab.blocks.dirtyText = false; gutter(); }
     if(m === "blocks" && Lab.blocks && Lab.blocks.dirtyText && !confirm("Switch to blocks? Changes you typed in the text code will be replaced by the blocks.")) return;
     setMode(m); Lab.code.save();
   }; });
