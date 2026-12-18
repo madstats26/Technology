@@ -18,6 +18,14 @@ var LIBRARY={
 "e": "📄"
 },
 {
+"u": "exams.html",
+"t": "My exams: Technology",
+"d": "",
+"k": "Notes",
+"c": "all",
+"e": "🎓"
+},
+{
 "u": "index.html",
 "t": "Home page",
 "d": "Technology revision for Junior Cycle Applied Technology and Leaving Certificate Technology students.",
@@ -236,7 +244,7 @@ var LIBRARY={
 {
 "u": "junior.html",
 "t": "Junior Cycle Applied Technology",
-"d": "Learn it, play it, practise it. Choose your year and the things for you come first.",
+"d": "Pick your year, then work through the units in the order you do them in class.",
 "k": "Hubs",
 "c": "junior",
 "e": "🏫"
@@ -354,6 +362,14 @@ var LIBRARY={
 "pt": "Design process",
 "c": "junior",
 "x": "PPTX"
+},
+{
+"u": "workbooks/sketch-it-in-3d-booklet.pdf",
+"t": "Sketch It In 3D! sketching and portfolio booklet (PDF)",
+"p": "junior-design.html",
+"pt": "Design process",
+"c": "all",
+"x": "PDF"
 },
 {
 "u": "workbooks/1st-year-energy-electronics-workbook.pdf",

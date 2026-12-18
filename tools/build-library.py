@@ -12,7 +12,9 @@ TITLES = {"project/2027-exemplar-folio-sections-1-3.docx": "2027 exemplar folio,
           "project/lamp/lamp-sample-project.pdf": "Sample lamp project by a previous student (PDF)",
           "workbooks/1st-year-energy-electronics-workbook.pdf": "Workbook, Book 1: Energy and Electronics (1st year, PDF)",
           "workbooks/2nd-year-systems-control-workbook.pdf": "Workbook, Book 2: Systems and Control (2nd year, PDF)",
-          "workbooks/mechanisms-workbook.pdf": "Mechanisms workbook (1st to 3rd year, PDF)"}
+          "workbooks/mechanisms-workbook.pdf": "Mechanisms workbook (1st to 3rd year, PDF)",
+          "workbooks/sketch-it-in-3d-booklet.pdf": "Sketch It In 3D! sketching and portfolio booklet (PDF)"}
+BOTH_CYCLES = {"workbooks/sketch-it-in-3d-booklet.pdf"}  # downloads linked from Junior and Senior pages
 PAGE_TITLES = {"index.html": "Home page", "ty.html": "TY Technology", "news.html": "Tech in the news"}
 EMOJI = {"circuit": "💡", "logic": "🔀", "mechanism": "⚙️", "material": "🪵", "structure": "🌉", "design": "✏️", "safety": "🦺",
          "exam": "🎓", "keyterm": "🃏", "resistor": "🌈", "views": "🧊", "onshape": "📐", "tinkercad": "🧩", "project": "🛠️",
@@ -57,7 +59,7 @@ for fn in sorted(f for f in glob.glob("*.html") if f != "teacher.html"):
         seen.add(href)
         t = TITLES.get(href) or re.sub(r"^Download (the )?", "", clean(text))[:120] or os.path.basename(href)
         downloads.append({"u": href, "t": t[0].upper() + t[1:], "p": fn, "pt": title,
-                          "c": cycle(fn), "x": href.rsplit(".", 1)[1].upper()})
+                          "c": "all" if href in BOTH_CYCLES else cycle(fn), "x": href.rsplit(".", 1)[1].upper()})
 
 papers = []
 for f in sorted(glob.glob("papers/*.pdf")):
