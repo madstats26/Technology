@@ -183,8 +183,87 @@ var LV = [
             {q:"Why is this useful for a burglar alarm?", o:["It keeps ringing even after the door is closed again","It saves battery","It is quieter"], a:0}],
  well:"A relay lets a small current switch a bigger one, and it can be wired to latch on."}
 ];
+/* ===================== ARDUINO CODING (year 3 group) ===================== */
+var LabS = function(){ return window.CircuitLab.S; };
+var ST = {};
+function resetST(){ ST = {flips:0, seen:{}, seq:[]}; }
+function running(){ return !!LabS().ard; }
+function U(c){ return c.parts.filter(function(p){ return p.t === "uno"; })[0]; }
+function pinOut(c, k){ var u = U(c), st = u && u.s.pins && u.s.pins[k]; return st && st.m === 1 ? (st.pwm !== null && st.pwm !== undefined ? st.pwm / 255 : st.v) : -1; }
+function lit(c, col){ return c.parts.filter(function(p){ return p.t === "led" && p.r && p.r.on && (!col || p.p.c === col); }); }
+function ardSafe(c){ var u = U(c); return !c.parts.some(function(p){ return p.t === "led" && (p.s.blown || (p.r && p.r.i > 0.025)); }) && !(u && u.r && u.r.over && u.r.over.length); }
+function ptm(c){ var b = c.parts.filter(function(p){ return p.t === "ptm"; })[0]; return b ? !!b.s.pressed : null; }
+function buzz(c){ return c.parts.some(function(p){ return p.t === "buzzer" && p.r && p.r.on; }); }
+function serialNumber(){ return /(^|\D)\d{1,4}(\D|$)/.test(window.CircuitLab.serialText ? window.CircuitLab.serialText() : ""); }
+function part(c, t){ return c.parts.filter(function(p){ return p.t === t; })[0]; }
+var ACC = "#lock";
+/* Arduino + breadboard with GND wired to the top − rail and 5V to the bottom + rail */
+function base(extra, wires){ return {parts:[["uno",11,12,0,{lock:true}],["bb",34,12,0,{lock:true}]].concat(extra || []),
+  wires:[[[3,5],[3,2],[21,2]],{d:[[21,2],[22,5]]},[[5,19],[5,22],[21,22]],{d:[[21,22],[22,20]]}].concat(wires || [])}; }
+var EMPTY = {blocks:{languageVersion:0, blocks:[{type:"ard_setup", x:20, y:20},{type:"ard_loop", x:20, y:140}]}};
+var TEMPLATE = "void setup() {\n  // runs once\n\n}\n\nvoid loop() {\n  // runs over and over\n\n}\n";
+var BOARD = [46, 24];
+function trafficLED(cx, col){ return [["led", cx, 9, 0, {c:col}], ["resistor", cx + 1, 6, 1, {r:220}]]; }
+
+LV.push(
+{id:"ard-blink", year:3, kind:"code", arduino:true, title:"Blink an LED", blurb:"Your first Arduino program.", board:BOARD,
+ intro:"<p>Put an <b>LED</b> and a <b>220 Ω resistor</b> into the breadboard and wire the LED to <b>pin 8</b>. Then write code to make it flash on and off.</p><p>The Arduino's GND is already wired to the blue <b>−</b> rail at the top of the breadboard.</p>",
+ start:base(), palette:{led:1, resistor:1}, defaults:{led:{c:"red"}, resistor:{r:220}}, blocks:EMPTY, code:TEMPLATE, init:resetST,
+ goals:[{t:"An LED on pin 8 lights up", sticky:true, f:function(c){ return running() && pinOut(c, 8) === 1 && lit(c).length > 0; }},
+        {t:"It flashes on and off at least 3 times", sticky:true, f:function(c){ if(!running()) return false; var on = pinOut(c, 8) === 1 && lit(c).length > 0, off = pinOut(c, 8) === 0 && !lit(c).length; if(on || off){ if(ST.last !== undefined && ST.last !== on) ST.flips++; ST.last = on; } return ST.flips >= 6; }},
+        {t:"The current is safe for the LED and the pin (under 25 mA)", sticky:true, f:function(c){ return running() && lit(c).length > 0 && ardSafe(c); }}],
+ hint:"LED: long leg (+) in the same column as a wire from pin 8. Short leg (−) in a column joined to the − rail by the resistor. Code: set pin 8 HIGH, wait 1 second, set pin 8 LOW, wait 1 second, all inside <b>forever</b>.",
+ well:"You've programmed an output. Every Arduino project starts with this!"},
+
+{id:"ard-traffic", year:3, kind:"code", arduino:true, title:"Traffic lights", blurb:"Red, green, amber: in the right order.", board:BOARD,
+ intro:"<p>The red, amber and green LEDs are already in the breadboard with their resistors. Wire each LED's <b>+ column</b> to an Arduino pin (try 4, 3 and 2).</p><p>Write code for an Irish traffic light: <b>red</b> → <b>green</b> → <b>amber</b> → back to <b>red</b>, with only one light on at a time.</p>",
+ start:base([].concat(trafficLED(27, "red"), trafficLED(31, "yellow"), trafficLED(35, "green"))), palette:{}, blocks:EMPTY, code:TEMPLATE, init:resetST,
+ goals:[{t:"Red, amber and green each light up", sticky:true, f:function(c){ if(!running()) return false; ["red","yellow","green"].forEach(function(k){ if(lit(c, k).length) ST.seen[k] = 1; }); return ST.seen.red && ST.seen.yellow && ST.seen.green; }},
+        {t:"One light at a time, in order: red, green, amber, red", sticky:true, f:function(c){ if(!running()) return false; var on = lit(c); if(on.length === 1){ var k = on[0].p.c; if(ST.seq[ST.seq.length - 1] !== k) ST.seq.push(k); } if(on.length > 1) ST.seq.push("x"); var q = ST.seq.join(","); return /red,green,yellow,red/.test(q); }},
+        {t:"Every LED current is safe", sticky:true, f:function(c){ return running() && lit(c).length > 0 && ardSafe(c); }}],
+ hint:"Use three <b>set pin</b> blocks for each step: one pin HIGH and the other two LOW. Then <b>wait</b>. Red 3 s, green 3 s, amber 1 s is a good start.",
+ well:"Sequencing outputs with timing is how real traffic controllers work."},
+
+{id:"ard-button", year:3, kind:"code", arduino:true, title:"Push-button LED", blurb:"Read an input, control an output.", board:BOARD,
+ intro:"<p>The LED is already in the breadboard. Wire its <b>+ column</b> to <b>pin 8</b>. Add a <b>push-to-make button</b>: one side to <b>pin 2</b>, the other side to the <b>− rail</b> (GND).</p><p>Write code so the LED is <b>on while the button is held</b> and off when you let go. Use <b>read digital pin 2 (with pull-up)</b>: it reads <b>LOW</b> when the button is pressed.</p>",
+ start:base(trafficLED(36, "green")), palette:{ptm:1}, blocks:EMPTY, code:TEMPLATE, init:resetST,
+ goals:[{t:"The LED lights while you hold the button", sticky:true, f:function(c){ var on = running() && ptm(c) === true && lit(c).length > 0; if(on) ST.onPressed = 1; return on; }},
+        {t:"The LED goes off when you let go", sticky:true, f:function(c){ return running() && ST.onPressed && ptm(c) === false && !lit(c).length; }}],
+ hint:"<b>if</b> read digital pin 2 (with pull-up) <b>=</b> LOW, set pin 8 HIGH, <b>else</b> set pin 8 LOW. Press and hold the red button on the board to test it.",
+ well:"With a pull-up, the pin rests at HIGH and the button pulls it LOW. No extra resistor needed!"},
+
+{id:"ard-night", year:3, kind:"code", arduino:true, title:"Automatic night light", blurb:"An LDR, analogRead and an if.", board:BOARD,
+ intro:"<p>Build a <b>voltage divider</b>: an <b>LDR</b> from the <b>+ rail</b> (5 V) to a column, and a <b>10 kΩ resistor</b> from that column to the <b>− rail</b>. Wire the column to <b>A0</b>. The LED is already in the breadboard: wire its + column to <b>pin 9</b>.</p><p>Print the A0 reading to the Serial Monitor, then turn the LED on when it gets dark.</p>",
+ start:base(trafficLED(38, "yellow")), palette:{ldr:1, resistor:1}, defaults:{resistor:{r:10000}}, blocks:EMPTY, code:TEMPLATE, init:resetST, light:0.8,
+ goals:[{t:"The light reading is printed to the Serial Monitor", sticky:true, f:function(){ return running() && serialNumber(); }},
+        {t:"The LED comes on when it's dark (cover the LDR)", sticky:true, f:function(c){ var ok = running() && LabS().env.light <= 0.25 && lit(c).length > 0; if(ok) ST.darkOn = 1; return ok; }},
+        {t:"The LED goes off when it's bright (shine the torch)", sticky:true, f:function(c){ return running() && ST.darkOn && LabS().env.light >= 0.6 && !lit(c).length; }}],
+ hint:"Look at the Serial Monitor while you move the light slider to find a good switching value. In the dark the LDR's resistance is high, so A0 reads <b>low</b>. Something like: <b>if read analog pin A0 &lt; 300</b> then LED on, else off.",
+ well:"Read a sensor, compare it with a threshold, switch an output: that's a control system."},
+
+{id:"ard-parking", year:3, kind:"code", arduino:true, title:"Parking sensor", blurb:"Ultrasonic distance and a warning buzzer.", board:BOARD,
+ intro:"<p>Add the <b>ultrasonic sensor</b> and a <b>buzzer</b>. Sensor: VCC to the + rail, GND to the − rail, <b>Trig to pin 7</b>, <b>Echo to pin 6</b>. Buzzer: + to <b>pin 10</b>, − to the − rail.</p><p>Measure the distance, print it, and sound the buzzer when the object is <b>closer than 20 cm</b>. Move the object with the distance slider.</p>",
+ start:base(), palette:{ultra:1, buzzer:1}, blocks:EMPTY, code:TEMPLATE, init:resetST,
+ goals:[{t:"The distance is printed to the Serial Monitor", sticky:true, f:function(){ return running() && serialNumber(); }},
+        {t:"The buzzer sounds when the object is closer than 20 cm", sticky:true, f:function(c){ var u = part(c, "ultra"), ok = running() && u && u.p.cm < 20 && buzz(c); if(ok) ST.near = 1; return ok; }},
+        {t:"It's silent when the object is more than 50 cm away", sticky:true, f:function(c){ var u = part(c, "ultra"); return running() && ST.near && u && u.p.cm > 50 && !buzz(c); }}],
+ hint:"Use the <b>distance in cm</b> block (Add-ons) with trig 7 and echo 6. Store it in a variable, print it, then <b>if</b> distance &lt; 20 set pin 10 HIGH, else LOW. Add a short <b>wait</b> (0.1 s) at the end.",
+ well:"Cars use exactly this: a sound pulse, an echo, and a calculation."},
+
+{id:"ard-barrier", year:3, kind:"code", arduino:true, title:"Car park barrier", blurb:"A button, a servo and an LCD.", board:BOARD,
+ intro:"<p>Make a barrier that opens when a button is pressed.</p><ul><li><b>Servo</b>: brown to −, red to +, orange to <b>pin 9</b>.</li><li><b>Push-to-make button</b>: <b>pin 2</b> and the − rail.</li><li><b>LCD</b>: GND to −, VCC to +, <b>SDA to A4</b>, <b>SCL to A5</b>.</li></ul><p>Start with the barrier down (0°). When the button is pressed: show <b>OPEN</b> on the LCD, raise the barrier to 90°, wait 3 seconds, then lower it again.</p>",
+ start:base(), palette:{servo:1, ptm:1, lcd:1}, blocks:EMPTY, code:TEMPLATE, init:resetST,
+ goals:[{t:"The barrier starts down (0°)", sticky:true, f:function(c){ var s = part(c, "servo"); var ok = running() && s && s.s.angle <= 5; if(ok) ST.closed = 1; return ok; }},
+        {t:"Pressing the button raises it to 90°", sticky:true, f:function(c){ var s = part(c, "servo"); if(running() && ptm(c)) ST.pressed = 1; var ok = running() && ST.closed && ST.pressed && s && s.s.angle >= 85; if(ok) ST.opened = 1; return ok; }},
+        {t:"The LCD shows OPEN while the barrier is up", sticky:true, f:function(c){ var s = part(c, "servo"), l = part(c, "lcd"); return running() && s && s.s.angle >= 85 && l && /open/i.test((l.s.lines || []).join(" ")); }},
+        {t:"It closes again by itself", sticky:true, f:function(c){ var s = part(c, "servo"); return running() && ST.opened && s && s.s.angle <= 5; }}],
+ hint:"In <b>when the Arduino starts</b>: set servo to 0. In <b>forever</b>: <b>if</b> read digital pin 2 (with pull-up) = LOW then: LCD print \"OPEN\", set servo to 90, wait 3 s, set servo to 0, LCD clear.",
+ well:"Input, process, output, with three different devices working together."}
+);
 window.CIRCUIT_LEVELS = LV;
 window.CIRCUIT_EXAMPLES = [
+ {name:"Arduino: blink an LED on a breadboard", c:{parts:[["uno",11,12],["bb",34,12],["led",28,9,0,{c:"red"}],["resistor",29,6,1,{r:220}]],
+   wires:[[[3,5],[3,2],[21,2]],{d:[[21,2],[22,5]]},{d:[[10,5],[27,8]]}]}, board:[46,24]},
  {name:"Switched LED", c:SWITCHED_LED},
  {name:"Night light (LDR and transistor)", c:NIGHT},
  {name:"Heat alarm (thermistor)", c:HEAT},

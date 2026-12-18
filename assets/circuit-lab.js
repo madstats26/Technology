@@ -273,6 +273,7 @@ function frame(t){
   if(S.dirty) render();
   animate(dt);
   acc += dt; if(acc > 0.25){ acc = 0; updateReadings(); }
+  if(S.ard && S.level){ S.gacc = (S.gacc || 0) + dt; if(S.gacc > 0.1){ S.gacc = 0; checkGoals(); } }
   requestAnimationFrame(frame);
 }
 function onEvent(e){
@@ -406,6 +407,7 @@ function syncRun(){
   if(lab) lab.textContent = S.ard ? "Running" : "Stopped"; if(lab) lab.className = "rstat " + (S.ard ? "on" : "");
 }
 Lab.runCode = runCode; Lab.stopArduino = stopArduino;
+Lab.serialText = function(){ return serialBuf.map(function(l){ return l.t; }).join("\n"); };
 
 /* ---- code editor (text) ---- */
 var STARTER = "// Blink: flash the LED on pin 13\n\nvoid setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);  // LED on\n  delay(1000);             // wait 1 second\n  digitalWrite(13, LOW);   // LED off\n  delay(1000);\n}\n";
@@ -897,7 +899,7 @@ function showLevels(){
     var ls = LEVELS.filter(function(l){ return l.year === g[0]; }), d = ls.filter(function(l){ return pr.done[l.id]; }).length;
     return '<div class="group"><h2>' + g[1] + '</h2><span class="tag">' + d + ' of ' + ls.length + ' done</span></div><div class="cards">' + ls.map(function(l, i){
       return '<a class="card lvl'+(pr.done[l.id]?" done":"")+'" href="#level='+l.id+'"><span class="lk">'+KIND[l.kind]+'</span><h3>'+(i+1)+'. '+esc(l.title)+'</h3><p>'+esc(l.blurb||"")+'</p><span class="yrs">'+(pr.done[l.id]?"✓ Done":"Not done yet")+'</span></a>'; }).join("") + '</div>';
-  }).join("") + '<div class="group"><h2>Sandbox</h2><span class="tag">Build anything with every part</span></div><div class="cards"><a class="card" href="#sandbox"><span class="icon">🧪</span><h3>Free build</h3><p>All the parts, the meter and current flow. Your circuit is saved on this device.</p></a></div>';
+  }).join("") + '<div class="group"><h2>Sandbox</h2><span class="tag">Build anything with every part</span></div><div class="cards"><a class="card" href="#sandbox"><span class="icon">🧪</span><h3>Free build</h3><p>Every part, including the Arduino, breadboard and add-ons, with Blocks and Text coding. Your circuit and code are saved on this device.</p></a></div>';
   document.title = "Circuit lab: Junior Cycle";
   $("crumbx").textContent = "";
 }
@@ -943,7 +945,7 @@ function startSandbox(){
   S.env = {light:0.7, temp:20}; S.hist = []; S.fut = []; S.sel = null; S.selW = null; S.tool = "move"; S.probe = [];
   workScreen();
   var ex = (window.CIRCUIT_EXAMPLES || []);
-  $("linfo").innerHTML = '<div class="lhead"><span class="lk">Sandbox</span><h2>Free build</h2></div><p class="lintro">Add any part from the parts box, wire it up and experiment. Your circuit is saved on this device.</p>' +
+  $("linfo").innerHTML = '<div class="lhead"><span class="lk">Sandbox</span><h2>Free build</h2></div><p class="lintro">Add any part from the parts box, wire it up and experiment. For an Arduino project, add an <b>Arduino Uno</b> and a <b>breadboard</b>, then open <b>&lt;/&gt; Code</b>. Your circuit and code are saved on this device.</p>' +
     (ex.length ? '<label class="fld">Load an example <select id="lex"><option value="">Choose…</option>' + ex.map(function(e, i){ return '<option value="'+i+'">'+esc(e.name)+'</option>'; }).join("") + '</select></label>' : '') +
     '<div class="brow"><button class="btn small" id="lclear">🗑 Clear the board</button></div><div id="lres"></div>';
   if($("lex")) $("lex").onchange = function(){ var e = ex[+this.value]; if(!e) return; commit(); S.c = Lab.build(e.c); S.board = e.board || S.board; changed(); fitContent(); this.value = ""; };
