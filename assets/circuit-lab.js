@@ -16,7 +16,7 @@ var S = {
 };
 var LEVELS = window.CIRCUIT_LEVELS || [];
 var WCOL = ["#1d5fd1","#1f9a3d","#e8a400","#8a3fc7","#e05a8a","#0aa1a1"], wci = 0, WALL = ["#d0231c","#1b1f24","#1d5fd1","#1f9a3d","#e8a400","#8a3fc7","#e05a8a","#f4f4f4"];
-var PALETTE_ALL = ["uno","bb","battery","cell","switch","ptm","ptb","micro","dpdt","relay","resistor","pot","ldr","therm","led","bulb","buzzer","motor","diode","npn","meter","track"];
+var PALETTE_ALL = ["uno","bb","servo","lcd","ultra","neo","battery","cell","switch","ptm","ptb","micro","dpdt","relay","resistor","pot","ldr","therm","led","bulb","buzzer","motor","diode","npn","meter","track"];
 var TIPS = {
   battery:"Gives the push (voltage) that drives current round the circuit. The + end is the long plate on the symbol.",
   cell:"One 1.5 V cell. Two or more cells together make a battery.",
@@ -38,6 +38,10 @@ var TIPS = {
   motor:"Turns electrical energy into movement. Reverse the current and it spins the other way.",
   diode:"Lets current flow one way only: from the anode to the cathode (the end with the band).",
   npn:"A transistor is an electronic switch. A small current into the base (B) lets a bigger current flow from C to E.",
+  servo:"A servo motor turns to an angle from 0° to 180° and holds it. Brown to GND, red to 5V, orange (signal) to an Arduino pin. Use the Servo library.",
+  lcd:"A 16 by 2 LCD screen with an I2C backpack. Wire GND, VCC to 5V, SDA to A4 and SCL to A5. Use the LiquidCrystal_I2C library to print text.",
+  ultra:"Measures distance with sound, like a bat. VCC to 5V, GND to GND, Trig and Echo to two Arduino pins. Use the slider to move the object. Time the echo with pulseIn().",
+  neo:"A strip of 8 colour LEDs you can set to any colour. GND, 5V, and DIN to an Arduino pin. Use the Adafruit_NeoPixel library.",
   meter:"A multimeter you wire in, like a real one. Voltmeter (V): connect it across a part, in parallel. Ammeter (A): connect it in series, so the current flows through it. Tap it to switch between V and A.",
   track:"A motor moves the red carriage along a rail. Limit switches at each end are pressed when the carriage reaches them."
 };
@@ -260,6 +264,7 @@ var last = 0, acc = 0, audio = null, osc = null;
 function frame(t){
   var dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
   if(S.ard) runArduino(dt);
+  if(Lab.onFrame) Lab.onFrame(dt);
   if(S.needSolve){ solve(); S.dirty = true; checkGoalsSoon(); }
   if(S.solved && S.c.parts.length){
     var ev = E.step(S.c, S.env, dt);
@@ -391,7 +396,7 @@ function runCode(){
 function stopArduino(msg, keepErr, silent){
   var u = uno();
   if(u){ u.s.pins = null; u.s.run = false; }
-  var was = !!S.ard; S.ard = null; S.needSolve = true; S.dirty = true; syncRun();
+  var was = !!S.ard; S.ard = null; S.needSolve = true; S.dirty = true; syncRun(); if(Lab.onStop) Lab.onStop();
   if(msg) T.toast(msg);
   if(was && !silent) renderSerial();
 }
@@ -727,11 +732,14 @@ function meterHtml(){
 function envPanel(){
   var hasL = S.c.parts.some(function(p){ return p.t === "ldr"; }), hasT = S.c.parts.some(function(p){ return p.t === "therm"; }), s = '';
   if(hasL) s += '<label class="env"><span>🌙</span><input type="range" id="elight" min="0" max="100" value="'+Math.round(S.env.light*100)+'" aria-label="Light level"><span>☀️</span><b id="elv">Light '+Math.round(S.env.light*100)+'%</b></label><div class="brow"><button class="btn small" id="ecover">✋ Cover the LDR</button><button class="btn small" id="etorch">🔦 Shine a torch</button></div>';
+  var us = S.c.parts.filter(function(p){ return p.t === "ultra"; });
+  if(us.length) s += '<label class="env"><span>📏</span><input type="range" id="edist" min="2" max="300" value="'+us[0].p.cm+'" aria-label="Distance to the object"><b id="edv">'+us[0].p.cm+' cm away</b></label>';
   if(hasT) s += '<label class="env"><span>🧊</span><input type="range" id="etemp" min="0" max="100" value="'+Math.round(S.env.temp)+'" aria-label="Temperature"><span>🔥</span><b id="etv">'+Math.round(S.env.temp)+' °C</b></label>';
   $("lenv").innerHTML = s; $("lenv").hidden = !s;
   if(hasL){ $("elight").oninput = function(){ S.env.light = this.value / 100; $("elv").textContent = "Light " + this.value + "%"; solve(); S.dirty = true; updateReadings(); checkGoalsSoon(); };
     $("ecover").onclick = function(){ S.env.light = 0.05; envPanel(); solve(); S.dirty = true; updateReadings(); checkGoalsSoon(); };
     $("etorch").onclick = function(){ S.env.light = 0.95; envPanel(); solve(); S.dirty = true; updateReadings(); checkGoalsSoon(); }; }
+  if(us.length) $("edist").oninput = function(){ var v = +this.value; us.forEach(function(p){ p.p.cm = v; }); $("edv").textContent = v + " cm away"; S.dirty = true; checkGoalsSoon(); };
   if(hasT) $("etemp").oninput = function(){ S.env.temp = +this.value; $("etv").textContent = this.value + " °C"; solve(); S.dirty = true; updateReadings(); checkGoalsSoon(); };
 }
 var PQ = "";
@@ -740,7 +748,7 @@ function paletteHtml(){
   if(PQ){ var qq = PQ.toLowerCase(); list = list.filter(function(t){ return (NAMES[t] + " " + t + " " + (E.DEFS[t].cat || "")).toLowerCase().indexOf(qq) >= 0; }); if(!list.length) return '<p class="tip">No parts match.</p>'; }
   if(!list.length) return '<p class="tip">' + (S.level && S.level.kind === "fault" ? "No extra parts in this level. Fix the circuit with the wire, delete, rotate and flip tools." : "No parts to add in this level. Explore the circuit on the board.") + '</p>';
   var lastCat = null, grouped = !S.level && !PQ;
-  if(grouped){ var order = ["Boards","Power","Switches","Resistors","Sensors","Outputs","Semiconductors","Meters"]; list = list.slice().sort(function(a, b){ return order.indexOf(E.DEFS[a].cat) - order.indexOf(E.DEFS[b].cat) || PALETTE_ALL.indexOf(a) - PALETTE_ALL.indexOf(b); }); }
+  if(grouped){ var order = ["Boards","Arduino add-ons","Power","Switches","Resistors","Sensors","Outputs","Semiconductors","Meters"]; list = list.slice().sort(function(a, b){ return order.indexOf(E.DEFS[a].cat) - order.indexOf(E.DEFS[b].cat) || PALETTE_ALL.indexOf(a) - PALETTE_ALL.indexOf(b); }); }
   return list.map(function(t){
     var head = ""; if(grouped && E.DEFS[t].cat !== lastCat){ lastCat = E.DEFS[t].cat; head = '<div class="pcat">' + esc(lastCat) + '</div>'; }
     var lim = S.level && S.level.palette ? S.level.palette[t] : null;

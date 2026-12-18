@@ -111,6 +111,16 @@ var D = E.DEFS = {
     }};
 })();
 
+/* Arduino add-on parts. Their behaviour comes from the running program (see arduino-libs.js). */
+D.servo = {n:"Servo motor", t:[[-1,1],[0,1],[1,1]], tn:["GND (brown)","5V (red)","Signal (orange)"], s:{angle:90}, cat:"Arduino add-ons",
+  stamp:function(p,t,els){ els.push({k:"R", a:t[1], b:t[0], r:p._moving ? 25 : 500, part:p, role:"main"}); }};
+D.lcd = {n:"LCD screen 16×2 (I2C)", t:[[-2,2],[-1,2],[0,2],[1,2]], tn:["GND","VCC (5V)","SDA (to A4)","SCL (to A5)"], s:{lines:["",""], back:false}, cat:"Arduino add-ons", norot:true,
+  stamp:function(p,t,els){ els.push({k:"R", a:t[1], b:t[0], r:p.s.back ? 200 : 2500, part:p, role:"main"}); els.push({k:"V", a:t[2], b:t[0], v:5, r:10000, part:p, role:"pua"}); els.push({k:"V", a:t[3], b:t[0], v:5, r:10000, part:p, role:"pub"}); }};
+D.ultra = {n:"Ultrasonic sensor (HC-SR04)", t:[[-2,1],[-1,1],[0,1],[1,1]], tn:["VCC (5V)","Trig","Echo","GND"], p:{cm:50}, cat:"Arduino add-ons", norot:true,
+  stamp:function(p,t,els){ els.push({k:"R", a:t[0], b:t[3], r:330, part:p, role:"main"}); }};
+D.neo = {n:"NeoPixel strip (8 LEDs)", t:[[-1,1],[0,1],[1,1]], tn:["GND","5V","DIN (data in)"], s:{px:null}, cat:"Arduino add-ons", norot:true,
+  stamp:function(p,t,els){ var I = 0.001; (p.s.px || []).forEach(function(c){ I += (c[0] + c[1] + c[2]) / 255 * 0.02; }); els.push({k:"R", a:t[1], b:t[0], r:5 / I, part:p, role:"main"}); }};
+
 /* ---------- geometry ---------- */
 E.termPos = function(p){
   var d = D[p.t], rot = (p.rot || 0) & 3;
@@ -178,6 +188,11 @@ E.solve = function(c, env){
   env = env || {light:0.7, temp:20};
   var cc = compile(c, env), N = cc.n, els = cc.els;
   c._cc = cc;
+  /* which nodes are joined by wires (a net): used to check what is wired to what */
+  var par = []; for(var pi = 0; pi < N; pi++) par[pi] = pi;
+  var fnd = function(x){ while(par[x] !== x){ par[x] = par[par[x]]; x = par[x]; } return x; };
+  els.forEach(function(e){ if(e.wire){ var ra = fnd(e.a), rb = fnd(e.b); if(ra !== rb) par[rb] = ra; } });
+  cc.net = par.map(function(_, i){ return fnd(i); });
   if(!N){ c._v = []; return cc; }
   /* ground: negative terminal of the first battery, otherwise node 0 */
   var gnd = 0;

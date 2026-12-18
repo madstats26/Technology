@@ -623,7 +623,7 @@ R.call = function*(e, env){
     case "micros": return {v:wrap(Math.floor(this.t * 1000), T.ulong), t:T.ulong};
     case "tone": this.need("tone", a, 2, line, 3); hw.tone(this.pin(a[0], line), a[1].v, a[2] ? a[2].v : 0); return {v:0, t:T.void};
     case "noTone": this.need("noTone", a, 1, line); hw.noTone(this.pin(a[0], line)); return {v:0, t:T.void};
-    case "pulseIn": this.need("pulseIn", a, 2, line, 3); var us = hw.pulseIn(this.pin(a[0], line), a[1].v, a[2] ? a[2].v : 1000000); yield {wait:Math.max(us, 1) / 1000}; return {v:us, t:T.ulong};
+    case "pulseIn": this.need("pulseIn", a, 2, line, 3); var pr = hw.pulseIn(this.pin(a[0], line), a[1].v, a[2] ? a[2].v : 1000000), us = typeof pr === "object" ? pr.us : pr; yield {wait:Math.max(typeof pr === "object" ? pr.wait : us, 1) / 1000}; return {v:us, t:T.ulong};
     case "map": this.need("map", a, 5, line); if(a[2].v === a[1].v) this.err(line, "map(): the 'from' range can't start and end at the same number."); return {v:wrap(Math.trunc((a[0].v - a[1].v) * (a[4].v - a[3].v) / (a[2].v - a[1].v)) + a[3].v, T.long), t:T.long};
     case "constrain": this.need("constrain", a, 3, line); var ct = promote(promote(a[0].t, a[1].t), a[2].t); return {v:wrap(Math.min(Math.max(a[0].v, a[1].v), a[2].v), ct), t:ct};
     case "min": this.need("min", a, 2, line); var mt = promote(a[0].t, a[1].t); return {v:Math.min(a[0].v, a[1].v), t:mt};
