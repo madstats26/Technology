@@ -236,7 +236,7 @@ var LIBRARY={
 {
 "u": "junior-views-lab.html",
 "t": "3D views and drawing lab",
-"d": "Turn 3D models and see their elevation, end view and plan. Match views, build models from views, fold cube nets and learn drawing conventions.",
+"d": "Turn 3D models and see their elevation, end view and plan. Match views, build models from views, draw them in isometric on grid or blank paper, fold cube nets and learn drawing con",
 "k": "Games and labs",
 "c": "junior",
 "e": "🧊"

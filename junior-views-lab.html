@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>3D views and drawing lab: Junior Cycle</title>
-<meta name="description" content="Turn 3D models and see their elevation, end view and plan. Match views, build models from views, fold cube nets and learn drawing conventions.">
+<meta name="description" content="Turn 3D models and see their elevation, end view and plan. Match views, build models from views, draw them in isometric on grid or blank paper, fold cube nets and learn drawing conventions.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <style>
@@ -30,6 +30,16 @@
 .cmp{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .cmp .vcard.ok{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
 .net svg{display:block;width:100%;max-width:360px;height:auto;margin:auto}
+.dw{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.dw{grid-template-columns:300px minmax(0,1fr)}}
+.paper svg{display:block;width:100%;height:auto;background:#fff;border:2px solid var(--ink);border-radius:10px;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.dtarget .vcard svg{height:90px}.dtarget .cmp{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dpic svg{display:block;width:100%;height:auto;background:#eef3f6;border:2px solid var(--ink);border-radius:10px}
+.lvls{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 10px}@media(min-width:760px){.lvls{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.lvls button{text-align:left;border:2px solid var(--ink);border-radius:8px;background:var(--card,#fff);color:#14283c;padding:8px 10px;cursor:pointer;font:600 .85rem "Public Sans",sans-serif}
+.lvls button b{display:block;font:800 .95rem Archivo,sans-serif}.lvls button[aria-pressed="true"]{background:#14283c;color:#fff}
+.dtools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.dtools .btn[aria-pressed="true"]{background:#14283c;color:#fff}
 .lsample svg{display:block;width:100%;max-width:360px;height:auto;margin:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
 </style>
 </head>
@@ -38,9 +48,9 @@
 <div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Applied Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
 <p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="junior.html">Junior Cycle</a><span class="gt">&rsaquo;</span>3D views and drawing</p>
 <h1>3D views and <span>drawing</span></h1>
-<p class="lead">Turn a model in 3D and watch its three views appear. Then match views, build models from their views, fold nets and learn the drawing rules.</p>
+<p class="lead">Turn a model in 3D and watch its three views appear. Then match views, build models from their views, draw them in isometric, fold nets and learn the drawing rules.</p>
 <nav class="tabs" aria-label="Views lab sections">
-<a href="#explore">Explore</a><a href="#which">Which view?</a><a href="#find">Find the model</a><a href="#build">Build it</a><a href="#nets">Cube nets</a><a href="#lines">Drawing rules</a>
+<a href="#explore">Explore</a><a href="#which">Which view?</a><a href="#find">Find the model</a><a href="#build">Build it</a><a href="#draw">Draw it</a><a href="#nets">Cube nets</a><a href="#lines">Drawing rules</a>
 </nav>
 
 <section class="view" id="explore"><div class="panel">
@@ -75,6 +85,18 @@
 <div class="ex" style="margin-top:12px"><div><h3>Your plan grid</h3><div class="bgrid" id="bgrid"></div><p class="tag">Front of the model ↓</p></div>
 <div><h3>Your model</h3><div class="m3d"><svg id="b3d" viewBox="0 0 320 260" role="img" aria-label="Your model"></svg></div></div></div>
 <h3>Your views</h3><div class="cmp" id="bmine"></div><div class="fbk" id="bfb"></div>
+</div></section>
+
+<section class="view" id="draw"><div class="panel">
+<h2>Draw it in isometric</h2>
+<p style="margin-top:0">Draw the model in isometric yourself, with your finger, a stylus or a mouse. Start at the <b style="color:#d0231c">red dot</b>: the lowest front corner of the model. The front (A) faces down to the left and the right side (B) faces down to the right.</p>
+<div class="lvls" id="dlv" role="group" aria-label="Level"></div>
+<div class="chips" id="dch" role="group" aria-label="Model"></div>
+<div class="dw" style="margin-top:10px">
+<div class="dtarget"><h3 style="margin-top:0" id="dth">The model</h3><div id="dtarget"></div><p class="tag" id="dtnote"></p></div>
+<div><div class="paper"><svg id="dsvg" viewBox="0 0 600 440" role="img" aria-label="Drawing paper"></svg></div>
+<div class="dtools" id="dtools"></div><div class="fbk" id="dfb"></div></div>
+</div>
 </div></section>
 
 <section class="view" id="nets"><div class="panel">
@@ -220,6 +242,118 @@ function netsAnswer(a){if(!NC||NC.done)return;NC.done=true;var ok=(a===1)===NC.a
  [].forEach.call($("nopts").children,function(b){b.disabled=true;if((b.dataset.a==="1")===NC.ans)b.classList.add("right");else if(+b.dataset.a===a)b.classList.add("wrong")});netDraw(true);T.record("views-nets",{score:NQ.streak,unit:" streak"});
  $("nfb").innerHTML=(ok?'<span class="good">✓ Correct.</span> ':'<span class="badc">✗ Not quite.</span> ')+(NC.ans?'Each square lands on a different face of the cube.':'Two squares (pink) would land on the same face, so it can\'t close up.')+' <button class="btn small" id="nnext">Next net</button>';$("nnext").onclick=netsNew}
 
+
+/* ===== DRAW IT (isometric) =====
+ Lattice point (a,b): screen x = ox + a*C30*s, y = oy + b*s/2, a+b even.  Model point (x,y,z) -> a=x-y, b=x+y-2z.
+ Viewer looks along -(1,1,1): +x is right (end view B), +y is front (elevation A), +z is up.
+ Triangles: ["L",i,b] = (i,b),(i,b+2),(i+1,b+1); ["R",i,b] = (i+1,b),(i+1,b+2),(i,b+1).
+ Unit edges: v,a,b = (a,b)-(a,b+2); d,a,b = (a,b)-(a+1,b+1); u,a,b = (a,b)-(a+1,b-1). */
+var C30=Math.cos(Math.PI/6),PW=600,PH=440;
+function triEdges(t){var i=t[1],b=t[2];return t[0]==="L"?["v,"+i+","+b,"d,"+i+","+b,"u,"+i+","+(b+2)]:["v,"+(i+1)+","+b,"u,"+i+","+(b+1),"d,"+i+","+(b+1)]}
+function triPts(t){var i=t[1],b=t[2];return t[0]==="L"?[[i,b],[i,b+2],[i+1,b+1]]:[[i+1,b],[i+1,b+2],[i,b+1]]}
+function edgePts(k){var p=k.split(","),a=+p[1],b=+p[2];return p[0]==="v"?[[a,b],[a,b+2]]:p[0]==="d"?[[a,b],[a+1,b+1]]:[[a,b],[a+1,b-1]]}
+function isoModel(m){var set={},tri={};m.v.forEach(function(p){set[p.join(",")]=1});
+ function put(t,id,n,k){var key=t.join(","),ca=t[1]+(t[0]==="L"?1/3:2/3),cb=t[2]+1,d=n==="t"?cb+3*k:n==="f"?(3*ca+6*k-cb)/2:(6*k-3*ca-cb)/2;
+  if(!tri[key]||tri[key].d<d)tri[key]={t:t,id:id,n:n,d:d}}
+ m.v.forEach(function(p){var x=p[0],y=p[1],z=p[2],a=x-y,B=x+y-2*z;
+  if(!set[[x,y,z+1].join(",")]){put(["R",a-1,B-2],"t"+(z+1),"t",z+1);put(["L",a,B-2],"t"+(z+1),"t",z+1)}
+  if(!set[[x,y+1,z].join(",")]){put(["L",a-1,B-1],"f"+(y+1),"f",y+1);put(["R",a-1,B],"f"+(y+1),"f",y+1)}
+  if(!set[[x+1,y,z].join(",")]){put(["R",a,B-1],"r"+(x+1),"r",x+1);put(["L",a,B],"r"+(x+1),"r",x+1)}});
+ var em={};Object.keys(tri).forEach(function(k){triEdges(tri[k].t).forEach(function(e){(em[e]=em[e]||[]).push(tri[k].id)})});
+ var edges=Object.keys(em).filter(function(e){return em[e].length<2||em[e][0]!==em[e][1]});
+ var amin=1e9,amax=-1e9,bmin=1e9,bmax=-1e9,vs=[];edges.forEach(function(e){edgePts(e).forEach(function(q){amin=Math.min(amin,q[0]);amax=Math.max(amax,q[0]);bmin=Math.min(bmin,q[1]);bmax=Math.max(bmax,q[1]);vs.push(q)})});
+ var mid=(amin+amax)/2,start=vs.sort(function(p,q){return q[1]-p[1]||Math.abs(p[0]-mid)-Math.abs(q[0]-mid)})[0];
+ return {tri:tri,edges:edges,start:start,amin:amin,amax:amax,bmin:bmin,bmax:bmax}}
+function isoPic(m,W,H){var A=isoModel(m),s=Math.min((W-30)/((A.amax-A.amin)*C30),(H-30)/((A.bmax-A.bmin)/2)),ox=W/2-(A.amin+A.amax)/2*C30*s,oy=H/2-(A.bmin+A.bmax)/4*s,
+ P=function(q){return (ox+q[0]*C30*s).toFixed(1)+","+(oy+q[1]*s/2).toFixed(1)},col={t:"#f2f4f6",f:"#c9ced4",r:"#97a1ab"},o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Isometric drawing of the model">';
+ Object.keys(A.tri).forEach(function(k){var T2=A.tri[k];o+='<polygon points="'+triPts(T2.t).map(P).join(" ")+'" fill="'+col[T2.n]+'" stroke="'+col[T2.n]+'" stroke-width=".8"/>'});
+ A.edges.forEach(function(e){var p=edgePts(e);o+='<line x1="'+P(p[0]).split(",")[0]+'" y1="'+P(p[0]).split(",")[1]+'" x2="'+P(p[1]).split(",")[0]+'" y2="'+P(p[1]).split(",")[1]+'" stroke="#14283c" stroke-width="2.2" stroke-linecap="round"/>'});
+ return o+'</svg>'}
+
+var DL=[["Level 1","Copy it: isometric paper",1,1],["Level 2","From the views: isometric paper",1,0],["Level 3","Copy it: blank paper",0,1],["Level 4","From the views: blank paper",0,0]];
+PG.draw=PG.draw||{};
+var DQ={lv:0,mi:0},DG=null;
+function drawInit(){$("dlv").innerHTML=DL.map(function(l,i){return '<button data-i="'+i+'" aria-pressed="'+(i===DQ.lv)+'"><b>'+l[0]+'</b>'+l[1]+'</button>'}).join("");
+ [].forEach.call($("dlv").children,function(b){b.onclick=function(){DQ.lv=+b.dataset.i;drawInit()}});
+ $("dch").innerHTML=MS.map(function(m,i){var r=PG.draw[DQ.lv+":"+m.name];return '<button class="chip" data-i="'+i+'" aria-pressed="'+(i===DQ.mi)+'" title="'+esc(m.name)+'">'+(i+1)+(r===1||r==="spot"?' ✓':r==="nearly"?' ~':'')+'</button>'}).join("");
+ [].forEach.call($("dch").children,function(b){b.onclick=function(){DQ.mi=+b.dataset.i;drawInit()}});drawNew()}
+function drawNew(){var m=MS[DQ.mi],L=DL[DQ.lv],A=isoModel(m),s=Math.min(58,(PW-110)/((A.amax-A.amin)*C30),(PH-100)/((A.bmax-A.bmin)/2));
+ DG={m:m,grid:!!L[2],copy:!!L[3],A:A,s:s,ox:PW/2-(A.amin+A.amax)/2*C30*s,oy:PH/2+8-(A.bmin+A.bmax)/4*s,segs:{},strokes:[],undo:[],tool:"pen",done:false,shown:false,fit:1,hint:false};
+ $("dth").textContent=DG.copy?"Copy this model":"Draw the model from these views";
+ drawTarget();drawTools();$("dfb").innerHTML="";paper()}
+function drawTarget(){if(DG.copy||DG.hint){$("dtarget").innerHTML='<div class="dpic">'+isoPic(DG.m,300,240)+'</div>'+(DG.copy?'':'<div class="cmp" style="margin-top:8px">'+threeViews(DG.m)+'</div>');
+  $("dtnote").textContent=DG.copy?"Count the cubes along each edge. Light top, mid front (left), dark right side.":"Hint used: the 3D picture is shown."}
+ else{$("dtarget").innerHTML='<div class="cmp">'+threeViews(DG.m)+'</div>';$("dtnote").innerHTML='Elevation (A) looks at the front. End view (B) looks from the right. Each square is one cube.'}}
+function drawTools(){var h='<button class="btn small" data-t="pen" aria-pressed="'+(DG.tool==="pen")+'">✏️ Pen</button>';
+ if(DG.grid)h+='<button class="btn small" data-t="erase" aria-pressed="'+(DG.tool==="erase")+'">🧽 Rubber</button>';
+ h+='<button class="btn small" id="dundo">↶ Undo</button><button class="btn small" id="dclear">Clear</button>';
+ if(!DG.copy&&!DG.hint)h+='<button class="btn small" id="dhint">💡 Show the 3D</button>';
+ h+='<button class="btn cta" id="dfin">'+(DG.grid?"✓ Check my drawing":"✓ Finish and compare")+'</button>';
+ $("dtools").innerHTML=h;[].forEach.call(document.querySelectorAll("#dtools [data-t]"),function(b){b.onclick=function(){DG.tool=b.dataset.t;drawTools()}});
+ $("dundo").onclick=function(){var u=DG.undo.pop();if(!u)return;if(u[0]==="add")u[1].forEach(function(k){delete DG.segs[k]});else if(u[0]==="del")u[1].forEach(function(k){DG.segs[k]=1});else DG.strokes.pop();DG.done=false;DG.shown=false;$("dfb").innerHTML="";paper()};
+ $("dclear").onclick=function(){if(!Object.keys(DG.segs).length&&!DG.strokes.length)return;if(!confirm("Clear your drawing and start again?"))return;DG.segs={};DG.strokes=[];DG.undo=[];DG.done=false;DG.shown=false;$("dfb").innerHTML="";paper()};
+ if($("dhint"))$("dhint").onclick=function(){DG.hint=true;drawTarget();drawTools()};
+ $("dfin").onclick=DG.grid?gridCheck:blankFinish}
+function L2S(a,b){return [DG.ox+a*C30*DG.s,DG.oy+b*DG.s/2]}
+function S2L(x,y){var a0=Math.round((x-DG.ox)/(C30*DG.s)),b0=Math.round((y-DG.oy)/(DG.s/2)),best=null,bd=1e9;
+ for(var a=a0-1;a<=a0+1;a++)for(var b=b0-2;b<=b0+2;b++){if((a+b)%2)continue;var p=L2S(a,b),d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=[a,b]}}return {p:best,d:bd}}
+function ln(p,q,st){return '<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" '+st+'/>'}
+function edgeLine(k,st){var e=edgePts(k);return ln(L2S(e[0][0],e[0][1]),L2S(e[1][0],e[1][1]),st)}
+function paper(){var o='<rect width="'+PW+'" height="'+PH+'" fill="#fff"/>',sw=C30*DG.s,sh=DG.s/2;
+ if(DG.grid){var a0=Math.ceil(-DG.ox/sw)-1,a1=Math.floor((PW-DG.ox)/sw)+1,b0=Math.ceil(-DG.oy/sh)-2,b1=Math.floor((PH-DG.oy)/sh)+2,path="",dots="";
+  for(var a=a0;a<=a1;a++)for(var b=b0;b<=b1;b++){if((a+b)%2)continue;var p=L2S(a,b),q=L2S(a,b+2),r=L2S(a+1,b+1),t=L2S(a+1,b-1);
+   path+="M"+p[0].toFixed(1)+" "+p[1].toFixed(1)+"L"+q[0].toFixed(1)+" "+q[1].toFixed(1)+"M"+p[0].toFixed(1)+" "+p[1].toFixed(1)+"L"+r[0].toFixed(1)+" "+r[1].toFixed(1)+"M"+p[0].toFixed(1)+" "+p[1].toFixed(1)+"L"+t[0].toFixed(1)+" "+t[1].toFixed(1);
+   dots+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="1.7"/>'}
+  o+='<path d="'+path+'" stroke="#d6e2ec" stroke-width="1" fill="none"/><g fill="#9fb3c4">'+dots+'</g>'}
+ else{var c=[PW-70,PH-24],u=DG.s;o+='<g stroke="#b8c4ce" stroke-width="1.2" fill="none">'+[[0,0,C30,-.5],[0,0,-C30,-.5],[0,0,0,-1],[C30,-.5,C30,-1.5],[-C30,-.5,-C30,-1.5],[0,-1,C30,-1.5],[0,-1,-C30,-1.5],[C30,-1.5,0,-2],[-C30,-1.5,0,-2]].map(function(l){return ln([c[0]+l[0]*u,c[1]+l[1]*u],[c[0]+l[2]*u,c[1]+l[3]*u],"")}).join("")+'</g><text x="'+(c[0]-C30*u-6)+'" y="'+(c[1]-u*.5)+'" text-anchor="end" style="font:600 11px Archivo,sans-serif;fill:#8a98a6">1 cube ≈</text>'}
+ if(DG.shown){var miss=DG.A.edges.filter(function(k){return !DG.segs[k]});
+  if(DG.grid)o+=miss.map(function(k){return edgeLine(k,'stroke="#1b7fd1" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"')}).join("")}
+ if(DG.grid)o+=Object.keys(DG.segs).map(function(k){var col=!DG.done?"#14283c":DG.A.edges.indexOf(k)>=0?"#1a8a4a":"#d0231c";return edgeLine(k,'stroke="'+col+'" stroke-width="3.4" stroke-linecap="round"')}).join("");
+ else o+=DG.strokes.map(function(st){return '<polyline points="'+st.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")+'" fill="none" stroke="#14283c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'}).join("");
+ if(!DG.grid&&DG.shown){var sp=L2S(DG.A.start[0],DG.A.start[1]),f=DG.fit;o+='<g transform="translate('+sp[0]+' '+sp[1]+') scale('+f+') translate('+(-sp[0])+' '+(-sp[1])+')">'+DG.A.edges.map(function(k){return edgeLine(k,'stroke="#d0231c" stroke-opacity=".75" stroke-width="'+(3/f).toFixed(2)+'" stroke-linecap="round"')}).join("")+'</g>'}
+ var st=L2S(DG.A.start[0],DG.A.start[1]);o+='<circle cx="'+st[0]+'" cy="'+st[1]+'" r="7" fill="#d0231c"/><text x="'+(st[0]+12)+'" y="'+(st[1]+18)+'" style="font:800 13px Archivo,sans-serif;fill:#d0231c">Start</text>';
+ o+='<line id="dtmp" stroke="#f5a400" stroke-width="3" stroke-linecap="round" x1="0" y1="0" x2="0" y2="0" visibility="hidden"/><polyline id="dlive" fill="none" stroke="#14283c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points=""/>';
+ $("dsvg").innerHTML=o}
+function svgPt(ev){var sv=$("dsvg"),r=sv.getBoundingClientRect();return [(ev.clientX-r.left)*PW/r.width,(ev.clientY-r.top)*PH/r.height]}
+function unitSegs(p,q){var da=q[0]-p[0],db=q[1]-p[1],out=[],a,b,i;if(!da&&!db)return out;
+ if(!da&&db%2===0){for(b=Math.min(p[1],q[1]);b<Math.max(p[1],q[1]);b+=2)out.push("v,"+p[0]+","+b);return out}
+ var lo=da>0?p:q,n=Math.abs(da);if(Math.abs(db)!==n)return null;var dir=(da>0?db:-db)>0?"d":"u";
+ for(i=0,a=lo[0],b=lo[1];i<n;i++){out.push(dir+","+a+","+b);a++;b+=dir==="d"?1:-1}return out}
+function nearestSeg(x,y){var best=null,bd=DG.s*.3;Object.keys(DG.segs).forEach(function(k){var e=edgePts(k),p=L2S(e[0][0],e[0][1]),q=L2S(e[1][0],e[1][1]),mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,
+ dx=q[0]-p[0],dy=q[1]-p[1],t=Math.max(0,Math.min(1,((x-p[0])*dx+(y-p[1])*dy)/(dx*dx+dy*dy))),d=Math.hypot(p[0]+t*dx-x,p[1]+t*dy-y);if(d<bd){bd=d;best=k}});return best}
+function drawEvents(){var sv=$("dsvg"),down=null,live=null;
+ sv.addEventListener("pointerdown",function(ev){if(!DG)return;ev.preventDefault();var p=svgPt(ev);try{sv.setPointerCapture(ev.pointerId)}catch(e){}
+  if(DG.grid){if(DG.tool==="erase"){var k=nearestSeg(p[0],p[1]);if(k){delete DG.segs[k];DG.undo.push(["del",[k]]);DG.done=false;DG.shown=false;$("dfb").innerHTML="";paper()}return}
+   var n=S2L(p[0],p[1]);if(n.d>DG.s*.5)return;down=n.p}
+  else{live=[p];DG.shown=false}});
+ sv.addEventListener("pointermove",function(ev){if(!DG)return;var p=svgPt(ev);
+  if(DG.grid&&down){var n=S2L(p[0],p[1]),a=L2S(down[0],down[1]),b=L2S(n.p[0],n.p[1]),ok=unitSegs(down,n.p),t=$("dtmp");t.setAttribute("x1",a[0]);t.setAttribute("y1",a[1]);t.setAttribute("x2",b[0]);t.setAttribute("y2",b[1]);t.setAttribute("stroke",ok&&ok.length?"#f5a400":"#e3b8b5");t.setAttribute("visibility","visible")}
+  if(!DG.grid&&live){var l=live[live.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>1.5){live.push(p);$("dlive").setAttribute("points",live.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}).join(" "))}}});
+ function up(ev){if(!DG)return;var p=svgPt(ev);
+  if(DG.grid&&down){var n=S2L(p[0],p[1]),u=unitSegs(down,n.p);down=null;
+   if(u===null)$("dfb").innerHTML='<span class="badc">Isometric lines only go straight up and down or at 30°. Try again.</span>';
+   else if(u.length){var add=u.filter(function(k){return !DG.segs[k]});add.forEach(function(k){DG.segs[k]=1});if(add.length){DG.undo.push(["add",add]);DG.done=false;DG.shown=false;$("dfb").innerHTML=""}}paper()}
+  if(!DG.grid&&live){if(live.length>1){DG.strokes.push(live);DG.undo.push(["stroke"])}live=null;$("dfb").innerHTML="";paper()}}
+ sv.addEventListener("pointerup",up);sv.addEventListener("pointercancel",up)}
+function drawRecord(){var n=Object.keys(PG.draw).filter(function(k){return PG.draw[k]===1||PG.draw[k]==="spot"}).length;save();T.record("views-draw",{score:n,unit:" drawn"})}
+function gridCheck(){var mine=Object.keys(DG.segs);if(!mine.length){$("dfb").innerHTML='<span class="badc">Draw your model first, starting at the red dot.</span>';return}
+ var ans=DG.A.edges,miss=ans.filter(function(k){return !DG.segs[k]}),extra=mine.filter(function(k){return ans.indexOf(k)<0});DG.done=true;paper();
+ if(!miss.length&&!extra.length){PG.draw[DQ.lv+":"+DG.m.name]=DG.hint?"nearly":1;drawRecord();
+  $("dfb").innerHTML='<span class="good">✓ Spot on! Every line is right.</span>'+(DG.hint?' <span class="tag">(You used the 3D hint, so try it again without it.)</span>':'')+' <button class="btn small" id="dnext">Next model →</button>';$("dnext").onclick=dnext;drawInit2();return}
+ $("dfb").innerHTML='<span class="badc">Not yet.</span> '+(extra.length?'<b style="color:#d0231c">'+extra.length+'</b> line'+(extra.length>1?'s':'')+' in red shouldn\'t be there. ':'')+(miss.length?miss.length+' line'+(miss.length>1?'s are':' is')+' missing. ':'')+'Remember: no lines across a flat face, and draw every step and corner. <button class="btn small" id="dshow">Show the missing lines</button>';
+ $("dshow").onclick=function(){DG.shown=true;paper();$("dshow").remove()}}
+function blankFinish(){if(!DG.strokes.length){$("dfb").innerHTML='<span class="badc">Draw your model first, starting at the red dot.</span>';return}
+ DG.shown=true;DG.fit=1;paper();
+ $("dfb").innerHTML='<p style="margin:0 0 6px">The correct drawing is in <b style="color:#d0231c">red</b> on top of yours, starting from the same corner. Check every edge, step and corner. <button class="btn small" id="dfit">Resize to fit my drawing</button> <button class="btn small" id="dhide">Hide the answer</button></p><p style="margin:0">How did you do? <button class="btn small" data-r="spot">✓ Spot on</button> <button class="btn small" data-r="nearly">~ Nearly: a line or two out</button> <button class="btn small" data-r="notyet">✗ Not yet</button></p>';
+ $("dfit").onclick=function(){var ys=[],xs=[];DG.strokes.forEach(function(st){st.forEach(function(p){xs.push(p[0]);ys.push(p[1])})});var hm=Math.max.apply(0,ys)-Math.min.apply(0,ys),wm=Math.max.apply(0,xs)-Math.min.apply(0,xs),
+  ha=(DG.A.bmax-DG.A.bmin)*DG.s/2,wa=(DG.A.amax-DG.A.amin)*C30*DG.s;DG.fit=Math.max(.3,Math.min(3,((hm/ha)+(wm/wa))/2));paper()};
+ $("dhide").onclick=function(){DG.shown=!DG.shown;$("dhide").textContent=DG.shown?"Hide the answer":"Show the answer";paper()};
+ [].forEach.call(document.querySelectorAll("#dfb [data-r]"),function(b){b.onclick=function(){var r=b.dataset.r,k=DQ.lv+":"+DG.m.name;if(r==="spot"&&DG.hint)r="nearly";if(PG.draw[k]!=="spot"||r==="spot")PG.draw[k]=r;drawRecord();drawInit2();
+  b.parentNode.innerHTML=(r==="spot"?'<span class="good">✓ Brilliant.</span>':r==="nearly"?'<b>Nearly there.</b> Look at where the red lines and yours differ, then try once more.':'<b>Keep going.</b> Try it on isometric paper first (level '+(DQ.lv-1)+'), then come back.')+' <button class="btn small" id="dagain">Try again</button> <button class="btn small" id="dnext">Next model →</button>';
+  $("dagain").onclick=drawNew;$("dnext").onclick=dnext}})}
+function drawInit2(){var r=PG.draw;[].forEach.call($("dch").children,function(b,i){var v=r[DQ.lv+":"+MS[i].name];b.textContent=(i+1)+(v===1||v==="spot"?' ✓':v==="nearly"?' ~':'')})}
+function dnext(){DQ.mi=(DQ.mi+1)%MS.length;drawInit();var el=$("dch");if(el.scrollIntoView)el.scrollIntoView({block:"nearest"})}
+
 /* ===== DRAWING RULES ===== */
 function lineSvg(k){var y=20,s='<svg viewBox="0 0 360 40">';
  if(k==="outline")s+='<line x1="20" y1="20" x2="340" y2="20" stroke="#14283c" stroke-width="4"/>';
@@ -248,14 +382,14 @@ function lineQ(){var Q=LQ[lm];if(LS.i>=LS.qs.length){T.record("views-rules",{sco
   $("lfb").innerHTML=(ok?'<span class="good">✓ Correct.</span>':'<span class="badc">✗ It\'s: '+esc(it[2])+'.</span>')+' <button class="btn small" id="lnext">Next</button>';$("lnext").onclick=function(){LS.i++;lineQ()}}})}
 
 /* ===== ROUTER ===== */
-var V=["explore","which","find","build","nets","lines"],inited={};
+var V=["explore","which","find","build","draw","nets","lines"],inited={};
 function route(){var id=location.hash.slice(1);if(V.indexOf(id)<0)id="explore";
  V.forEach(function(v){$(v).classList.toggle("on",v===id)});
  [].forEach.call(document.querySelectorAll(".tabs a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+id?"page":"false")});
- if(!inited[id]){if(id==="explore")exploreInit();if(id==="which")whichInit();if(id==="find")findInit();if(id==="build")buildInit();
+ if(!inited[id]){if(id==="explore")exploreInit();if(id==="which")whichInit();if(id==="find")findInit();if(id==="build")buildInit();if(id==="draw"){drawEvents();drawInit()}
   if(id==="nets"){[].forEach.call($("nopts").children,function(b){b.onclick=function(){netsAnswer(+b.dataset.a)}});netsNew()}if(id==="lines")linesInit()}
  inited[id]=1;window.scrollTo(0,0)}
-window.ViewsTest={MS:MS,BT:BT,foldable:foldable,sig:sig,depthGrid:depthGrid,setBuild:function(m){BH=[[0,0,0,0],[0,0,0,0],[0,0,0,0]];m.v.forEach(function(p){BH[p[1]][p[0]]=Math.max(BH[p[1]][p[0]],p[2]+1)});bupdate()},target:function(){return BC}};
+window.ViewsTest={isoModel:isoModel,DG:function(){return DG},drawNew:drawNew,DQ:DQ,MS:MS,BT:BT,foldable:foldable,sig:sig,depthGrid:depthGrid,setBuild:function(m){BH=[[0,0,0,0],[0,0,0,0],[0,0,0,0]];m.v.forEach(function(p){BH[p[1]][p[0]]=Math.max(BH[p[1]][p[0]],p[2]+1)});bupdate()},target:function(){return BC}};
 window.addEventListener("hashchange",route);route();
 })();
 </script>
