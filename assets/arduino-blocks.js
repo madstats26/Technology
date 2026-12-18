@@ -9,7 +9,7 @@ var DPINS = [], APINS = [], PWM = [["~3","3"],["~5","5"],["~6","6"],["~9","9"],[
 for(var i = 0; i <= 13; i++) DPINS.push([String(i), String(i)]);
 for(i = 0; i <= 5; i++){ DPINS.push(["A" + i, "A" + i]); APINS.push(["A" + i, "A" + i]); }
 
-var C = {out:"#2a8b5f", inp:"#8f4fc4", ctl:"#d38b1f", ser:"#2b6fb3", lib:"#c0392b", start:"#b8860b"};
+var C = {out:"#16a34a", inp:"#8b5cf6", ctl:"#f59e0b", ser:"#0ea5e9", lib:"#ef4444", start:"#e8a400", logic:"#3b82f6", math:"#6366f1", vars:"#db2777"};
 B.defineBlocksWithJsonArray([
  {type:"ard_setup", message0:"when the Arduino starts %1 %2", args0:[{type:"input_dummy"},{type:"input_statement", name:"DO"}], colour:C.start, tooltip:"These blocks run once, when the Arduino is switched on or reset. (setup)"},
  {type:"ard_loop", message0:"forever %1 %2", args0:[{type:"input_dummy"},{type:"input_statement", name:"DO"}], colour:C.start, tooltip:"These blocks run over and over again, forever. (loop)"},
@@ -25,9 +25,9 @@ B.defineBlocksWithJsonArray([
  {type:"ard_wait", message0:"wait %1 %2", args0:[{type:"input_value", name:"T", check:"Number"}, {type:"field_dropdown", name:"U", options:[["seconds","s"],["milliseconds","ms"]]}], inputsInline:true, previousStatement:null, nextStatement:null, colour:C.ctl, tooltip:"Pause before doing the next block."},
  {type:"ard_print", message0:"print to serial monitor %1 %2", args0:[{type:"input_value", name:"V"}, {type:"field_dropdown", name:"NL", options:[["with new line","ln"],["without new line",""]]}], inputsInline:true, previousStatement:null, nextStatement:null, colour:C.ser, tooltip:"Shows a value or text in the Serial Monitor. Great for checking readings."},
  {type:"ard_join", message0:"join %1 %2", args0:[{type:"input_value", name:"A"}, {type:"input_value", name:"B"}], inputsInline:true, output:"String", colour:C.ser},
- {type:"ard_map", message0:"map %1 from %2 – %3 to %4 – %5", args0:[{type:"input_value", name:"V", check:"Number"},{type:"input_value", name:"A", check:"Number"},{type:"input_value", name:"B", check:"Number"},{type:"input_value", name:"C", check:"Number"},{type:"input_value", name:"D", check:"Number"}], inputsInline:true, output:"Number", colour:"#5b67a5", tooltip:"Changes a number from one range to another, e.g. 0–1023 into 0–255."},
- {type:"ard_constrain", message0:"keep %1 between %2 and %3", args0:[{type:"input_value", name:"V", check:"Number"},{type:"input_value", name:"A", check:"Number"},{type:"input_value", name:"B", check:"Number"}], inputsInline:true, output:"Number", colour:"#5b67a5"},
- {type:"ard_random", message0:"random number from %1 to %2", args0:[{type:"input_value", name:"A", check:"Number"},{type:"input_value", name:"B", check:"Number"}], inputsInline:true, output:"Number", colour:"#5b67a5"}
+ {type:"ard_map", message0:"map %1 from %2 – %3 to %4 – %5", args0:[{type:"input_value", name:"V", check:"Number"},{type:"input_value", name:"A", check:"Number"},{type:"input_value", name:"B", check:"Number"},{type:"input_value", name:"C", check:"Number"},{type:"input_value", name:"D", check:"Number"}], inputsInline:true, output:"Number", colour:C.math, tooltip:"Changes a number from one range to another, e.g. 0–1023 into 0–255."},
+ {type:"ard_constrain", message0:"keep %1 between %2 and %3", args0:[{type:"input_value", name:"V", check:"Number"},{type:"input_value", name:"A", check:"Number"},{type:"input_value", name:"B", check:"Number"}], inputsInline:true, output:"Number", colour:C.math},
+ {type:"ard_random", message0:"random number from %1 to %2", args0:[{type:"input_value", name:"A", check:"Number"},{type:"input_value", name:"B", check:"Number"}], inputsInline:true, output:"Number", colour:C.math}
 ]);
 
 /* ---------- generator: blocks -> Arduino C ---------- */
@@ -111,13 +111,13 @@ function sortPins(a, b){ var na = /^A/.test(a) ? 14 + +a.slice(1) : +a, nb = /^A
 /* ---------- toolbox and workspace ---------- */
 function sh(n){ return {shadow:{type:"math_number", fields:{NUM:n}}}; }
 var TOOLBOX = {kind:"categoryToolbox", contents:[
-  {kind:"category", name:"Output", colour:C.out, contents:[
+  {kind:"category", name:"💡 Output", colour:C.out, contents:[
     {kind:"block", type:"ard_dwrite"}, {kind:"block", type:"ard_led_builtin"},
     {kind:"block", type:"ard_awrite", inputs:{V:sh(128)}},
     {kind:"block", type:"ard_tone", inputs:{F:sh(440)}}, {kind:"block", type:"ard_notone"}]},
-  {kind:"category", name:"Input", colour:C.inp, contents:[
+  {kind:"category", name:"🎛️ Input", colour:C.inp, contents:[
     {kind:"block", type:"ard_dread"}, {kind:"block", type:"ard_aread"}, {kind:"block", type:"ard_hl"}, {kind:"block", type:"ard_millis"}]},
-  {kind:"category", name:"Control", colour:C.ctl, contents:[
+  {kind:"category", name:"🔁 Control", colour:C.ctl, contents:[
     {kind:"block", type:"ard_setup"}, {kind:"block", type:"ard_loop"},
     {kind:"block", type:"ard_wait", inputs:{T:sh(1)}},
     {kind:"block", type:"controls_if"}, {kind:"block", type:"controls_if", extraState:{hasElse:true}},
@@ -125,17 +125,17 @@ var TOOLBOX = {kind:"categoryToolbox", contents:[
     {kind:"block", type:"controls_whileUntil"},
     {kind:"block", type:"controls_for", inputs:{FROM:sh(1), TO:sh(10), BY:sh(1)}},
     {kind:"block", type:"controls_flow_statements"}]},
-  {kind:"category", name:"Logic", colour:"#4d8ac4", contents:[
+  {kind:"category", name:"⚖️ Logic", colour:C.logic, contents:[
     {kind:"block", type:"logic_compare"}, {kind:"block", type:"logic_operation"}, {kind:"block", type:"logic_negate"}, {kind:"block", type:"logic_boolean"}]},
-  {kind:"category", name:"Maths", colour:"#5b67a5", contents:[
+  {kind:"category", name:"➗ Maths", colour:C.math, contents:[
     {kind:"block", type:"math_number"}, {kind:"block", type:"math_arithmetic", inputs:{A:sh(1), B:sh(1)}}, {kind:"block", type:"math_modulo", inputs:{DIVIDEND:sh(10), DIVISOR:sh(3)}},
     {kind:"block", type:"ard_map", inputs:{V:sh(0), A:sh(0), B:sh(1023), C:sh(0), D:sh(255)}},
     {kind:"block", type:"ard_constrain", inputs:{V:sh(0), A:sh(0), B:sh(255)}},
     {kind:"block", type:"ard_random", inputs:{A:sh(1), B:sh(6)}}]},
-  {kind:"category", name:"Serial", colour:C.ser, contents:[
+  {kind:"category", name:"💬 Serial", colour:C.ser, contents:[
     {kind:"block", type:"ard_print", inputs:{V:{shadow:{type:"text", fields:{TEXT:"Hello"}}}}}, {kind:"block", type:"text"},
     {kind:"block", type:"ard_join", inputs:{A:{shadow:{type:"text", fields:{TEXT:"Reading: "}}}}}]},
-  {kind:"category", name:"Variables", colour:"#a55b80", custom:"VARIABLE"}
+  {kind:"category", name:"📦 Variables", colour:C.vars, custom:"VARIABLE"}
 ]};
 Lab.blockToolbox = TOOLBOX;
 var BLINK = {blocks:{languageVersion:0, blocks:[
@@ -146,7 +146,11 @@ var BLINK = {blocks:{languageVersion:0, blocks:[
 var ws = null;
 function inject(){
   if(ws) return ws;
-  ws = B.inject("lblocks", {toolbox:TOOLBOX, media:"assets/vendor/blockly/media/", trashcan:true, zoom:{controls:true, wheel:true, startScale:0.85, maxScale:2, minScale:0.4}, move:{scrollbars:true, drag:true, wheel:false}, grid:{spacing:24, length:2, colour:"#e3e7ea", snap:true}, renderer:"zelos", theme:B.Themes.Classic});
+  var theme = B.Theme.defineTheme("techlab", {base:B.Themes.Classic, startHats:true,
+    blockStyles:{logic_blocks:{colourPrimary:C.logic}, loop_blocks:{colourPrimary:C.ctl}, math_blocks:{colourPrimary:C.math}, text_blocks:{colourPrimary:C.ser}, variable_blocks:{colourPrimary:C.vars}, procedure_blocks:{colourPrimary:"#14b8a6"}},
+    componentStyles:{workspaceBackgroundColour:"#f6f8fb", toolboxBackgroundColour:"#14283c", toolboxForegroundColour:"#ffffff", flyoutBackgroundColour:"#e8eef4", flyoutForegroundColour:"#14283c", flyoutOpacity:0.98, scrollbarColour:"#a9b6c3", scrollbarOpacity:0.7, insertionMarkerColour:"#0b6e99", insertionMarkerOpacity:0.4, cursorColour:"#0b6e99"},
+    fontStyle:{family:'"Public Sans", system-ui, sans-serif', weight:"700", size:12.5}});
+  ws = B.inject("lblocks", {toolbox:TOOLBOX, media:"assets/vendor/blockly/media/", trashcan:true, sounds:false, zoom:{controls:true, wheel:true, startScale:0.9, maxScale:2, minScale:0.4, scaleSpeed:1.15}, move:{scrollbars:true, drag:true, wheel:false}, grid:{spacing:28, length:3, colour:"#dbe3ea", snap:true}, renderer:"zelos", theme:theme});
   ws.addChangeListener(function(e){ if(e.isUiEvent) return; Lab.blocks.dirtyText = false; clearTimeout(ws._t); ws._t = setTimeout(function(){ Lab.code.save(); }, 400); });
   return ws;
 }

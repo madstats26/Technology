@@ -15,6 +15,11 @@ function txt(x, y, s, cls, anchor){ return '<text x="'+x+'" y="'+y+'" class="'+(
 
 /* shared SVG defs (gradients and filters), added once per board */
 Dr.defs = function(){ return '<defs>'+
+ '<linearGradient id="gUno" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14a3ad"/><stop offset=".55" stop-color="#00838c"/><stop offset="1" stop-color="#006a72"/></linearGradient>'+
+ '<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#d8a93a"/><stop offset="1" stop-color="#9c7419"/></linearGradient>'+
+ '<linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfd"/><stop offset=".45" stop-color="#c8ced4"/><stop offset="1" stop-color="#8c949c"/></linearGradient>'+
+ '<linearGradient id="gBB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdf9"/><stop offset="1" stop-color="#eeede4"/></linearGradient>'+
+ '<filter id="fShadow" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#14283c" flood-opacity=".22"/></filter>'+
  '<linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f4f6"/><stop offset=".5" stop-color="#b8bec5"/><stop offset="1" stop-color="#7d858e"/></linearGradient>'+
  '<linearGradient id="gBlack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5058"/><stop offset=".5" stop-color="#25292e"/><stop offset="1" stop-color="#0d0f11"/></linearGradient>'+
  '<linearGradient id="gRes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e4bd"/><stop offset=".45" stop-color="#e2c28c"/><stop offset="1" stop-color="#b38c52"/></linearGradient>'+
@@ -143,23 +148,60 @@ var REAL = {
    return s; },
  bb:function(p){ return bbDraw(p, false); },
  uno:function(p){
-   var x0 = -9.6*G, y0 = -7.9*G, W = 19.2*G, H = 15.8*G, s = '', pins = p.s.pins || [], d13 = pins[13] && pins[13].m === 1 && (pins[13].v || pins[13].pwm > 20), on = !!p.s.run;
-   s += '<rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" rx="14" fill="#0f7c8c" stroke="#095866" stroke-width="2"/>';
-   s += '<rect x="'+(x0-26)+'" y="'+(-5.4*G)+'" width="'+(2.4*G)+'" height="'+(2.6*G)+'" rx="4" fill="url(#gMetal)" stroke="#666"/>';
-   s += '<rect x="'+(x0-18)+'" y="'+(2.6*G)+'" width="'+(2.1*G)+'" height="'+(2.4*G)+'" rx="4" fill="#1b1f24"/>';
-   s += '<rect x="'+(-8.55*G)+'" y="'+(-7.45*G)+'" width="'+(7.1*G)+'" height="'+(0.9*G)+'" rx="3" fill="#15181b"/><rect x="'+(-0.45*G)+'" y="'+(-7.45*G)+'" width="'+(7.9*G)+'" height="'+(0.9*G)+'" rx="3" fill="#15181b"/>';
-   s += '<rect x="'+(-7.45*G)+'" y="'+(6.55*G)+'" width="'+(4.9*G)+'" height="'+(0.9*G)+'" rx="3" fill="#15181b"/><rect x="'+(-0.45*G)+'" y="'+(6.55*G)+'" width="'+(5.9*G)+'" height="'+(0.9*G)+'" rx="3" fill="#15181b"/>';
-   s += '<rect x="'+(-1*G)+'" y="'+(1.6*G)+'" width="'+(7.5*G)+'" height="'+(1.9*G)+'" rx="3" fill="#1b1f24"/><text x="'+(2.75*G)+'" y="'+(2.7*G)+'" text-anchor="middle" class="rtxt light">ATMEGA328P</text>';
-   s += '<text x="'+(-4.2*G)+'" y="'+(0.3*G)+'" text-anchor="middle" class="unot">UNO</text><text x="'+(-4.2*G)+'" y="'+(1.25*G)+'" text-anchor="middle" class="unos">ARDUINO</text>';
-   s += '<text x="'+(3.5*G)+'" y="'+(-5.2*G)+'" text-anchor="middle" class="unos">DIGITAL (PWM ~)</text><text x="'+(2.5*G)+'" y="'+(5.75*G)+'" text-anchor="middle" class="unos">ANALOG IN</text><text x="'+(-5*G)+'" y="'+(5.75*G)+'" text-anchor="middle" class="unos">POWER</text>';
-   /* LEDs: L (pin 13), ON */
-   s += '<rect x="'+(-6.4*G)+'" y="'+(-4.9*G)+'" width="14" height="9" rx="2" fill="'+(d13?"#ffd21a":"#7a6a2a")+'"/>'+(d13?glow(-6.4*G+7,-4.9*G+4,14,"#ffd21a",1):'')+'<text x="'+(-6.4*G+22)+'" y="'+(-4.9*G+9)+'" class="unol">L</text>';
-   s += '<rect x="'+(-6.4*G)+'" y="'+(-3.9*G)+'" width="14" height="9" rx="2" fill="#38d86a"/>'+glow(-6.4*G+7,-3.9*G+4,12,"#38d86a",0.8)+'<text x="'+(-6.4*G+22)+'" y="'+(-3.9*G+9)+'" class="unol">ON</text>';
-   if(on) s += '<text x="'+(6*G)+'" y="'+(-3.6*G)+'" text-anchor="middle" class="unol">▶ running</text>';
-   var tp = E.DEFS.uno.t, tn = E.DEFS.uno.tn;
-   tp.forEach(function(q, i){ var x = q[0]*G, y = q[1]*G, nm = tn[i].replace(" (~ PWM)", "").replace(/^D(\d+).*/, function(m0, n){ return ([3,5,6,9,10,11].indexOf(+n) >= 0 ? "~" : "") + n; }).replace(" TX","").replace(" RX","");
-     s += '<rect x="'+(x-6)+'" y="'+(y-6)+'" width="12" height="12" fill="#000" stroke="#444"/>';
-     s += '<text x="'+x+'" y="'+(y + (q[1] < 0 ? 24 : -15))+'" text-anchor="middle" class="unop">'+nm+'</text>'; });
+   var x0 = -9.6*G, y0 = -7.9*G, x1 = 9.6*G, y1 = 7.9*G, s = '', pins = p.s.pins || [], on = !!p.s.run;
+   var lit = function(k){ var st = pins[k]; return st && st.m === 1 && (st.v || (st.pwm > 0)); };
+   /* board */
+   s += '<path d="M'+(x0+18)+' '+y0+' H'+(x1-46)+' L'+x1+' '+(y0+46)+' V'+(y1-18)+' Q'+x1+' '+y1+' '+(x1-18)+' '+y1+' H'+(x0+18)+' Q'+x0+' '+y1+' '+x0+' '+(y1-18)+' V'+(y0+18)+' Q'+x0+' '+y0+' '+(x0+18)+' '+y0+' Z" fill="url(#gUno)" stroke="#035a61" stroke-width="3" filter="url(#fShadow)"/>';
+   s += '<path d="M'+(x0+28)+' '+(y0+10)+' H'+(x1-50)+' L'+(x1-10)+' '+(y0+50)+' V'+(y1-28)+' Q'+(x1-10)+' '+(y1-10)+' '+(x1-28)+' '+(y1-10)+' H'+(x0+28)+' Q'+(x0+10)+' '+(y1-10)+' '+(x0+10)+' '+(y1-28)+' V'+(y0+28)+' Q'+(x0+10)+' '+(y0+10)+' '+(x0+28)+' '+(y0+10)+' Z" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>';
+   /* traces */
+   s += '<g stroke="rgba(0,60,66,.35)" stroke-width="3" fill="none"><path d="M'+(-6*G)+' '+(-3*G)+' H'+(-2.2*G)+' L'+(-1.2*G)+' '+(-2*G)+' V'+(1.2*G)+'"/><path d="M'+(7.2*G)+' '+(1.2*G)+' V'+(-2.5*G)+' L'+(6*G)+' '+(-3.6*G)+' H'+(2*G)+'"/><path d="M'+(-8*G)+' '+(1.6*G)+' H'+(-4*G)+' L'+(-3*G)+' '+(2.6*G)+'"/></g>';
+   /* mounting holes */
+   [[8.6,-5.3],[8.6,5.6],[-8.5,6]].forEach(function(h){ s += '<circle cx="'+(h[0]*G)+'" cy="'+(h[1]*G)+'" r="13" fill="#f3f1ea" stroke="#d9d4c3" stroke-width="3"/><circle cx="'+(h[0]*G)+'" cy="'+(h[1]*G)+'" r="7" fill="#e7e2d5"/>'; });
+   /* USB-B socket and power jack */
+   s += '<rect x="'+(x0-34)+'" y="'+(-5.7*G)+'" width="'+(2.6*G)+'" height="'+(3.2*G)+'" rx="5" fill="url(#gSteel)" stroke="#6b7177" stroke-width="2"/><rect x="'+(x0-24)+'" y="'+(-5.05*G)+'" width="'+(1.5*G)+'" height="'+(1.9*G)+'" rx="3" fill="#3a3f45"/><rect x="'+(x0-18)+'" y="'+(-4.7*G)+'" width="'+(0.9*G)+'" height="'+(1.2*G)+'" rx="2" fill="#d9dde1"/>';
+   s += '<rect x="'+(x0-26)+'" y="'+(2.2*G)+'" width="'+(2.6*G)+'" height="'+(2.9*G)+'" rx="6" fill="url(#gBlack)" stroke="#000" stroke-width="1.5"/><circle cx="'+(x0+16)+'" cy="'+(3.65*G)+'" r="20" fill="#111" stroke="#444" stroke-width="2"/><circle cx="'+(x0+16)+'" cy="'+(3.65*G)+'" r="6" fill="url(#gSteel)"/>';
+   /* reset button */
+   s += '<rect x="'+(-7.3*G)+'" y="'+(-6.1*G)+'" width="34" height="34" rx="4" fill="url(#gSteel)" stroke="#6b7177"/><circle cx="'+(-7.3*G+17)+'" cy="'+(-6.1*G+17)+'" r="10" fill="#d0231c" stroke="#8a1610" stroke-width="2"/><text x="'+(-7.3*G+17)+'" y="'+(-6.1*G+52)+'" text-anchor="middle" class="unol">RESET</text>';
+   /* USB chip, crystal, capacitors */
+   s += '<rect x="'+(-7.1*G)+'" y="'+(-3.75*G)+'" width="'+(1.3*G)+'" height="'+(1.3*G)+'" rx="3" fill="#1b1f24"/><circle cx="'+(-7.1*G+8)+'" cy="'+(-3.75*G+8)+'" r="3" fill="#3d4349"/>';
+   s += '<rect x="'+(-3.4*G)+'" y="'+(2.35*G)+'" width="'+(1.9*G)+'" height="'+(0.8*G)+'" rx="15" fill="url(#gSteel)" stroke="#7d858e"/><text x="'+(-2.45*G)+'" y="'+(2.9*G)+'" text-anchor="middle" class="unoc">16.000</text>';
+   [[-4.4,1.5],[-4.4,2.1],[7.6,2.8],[7.6,3.4]].forEach(function(c){ s += '<rect x="'+(c[0]*G)+'" y="'+(c[1]*G)+'" width="20" height="11" rx="2" fill="#c9a66b" stroke="#8a6d3b"/>'; });
+   /* ICSP header */
+   s += '<rect x="'+(8.05*G)+'" y="'+(-1.25*G)+'" width="'+(1.1*G)+'" height="'+(1.65*G)+'" rx="3" fill="#15181b"/>';
+   for(var ic = 0; ic < 6; ic++) s += '<rect x="'+(8.05*G + 9 + (ic % 2) * 18)+'" y="'+(-1.25*G + 9 + Math.floor(ic / 2) * 18)+'" width="9" height="9" fill="url(#gGold)"/>';
+   /* ATmega328P chip */
+   var cx0 = -0.6*G, cw = 7.8*G, cy0 = 1.35*G, ch = 2*G;
+   for(var lg = 0; lg < 14; lg++){ var lx = cx0 + 18 + lg * (cw - 36) / 13; s += '<rect x="'+(lx-4)+'" y="'+(cy0-9)+'" width="8" height="10" fill="url(#gSteel)"/><rect x="'+(lx-4)+'" y="'+(cy0+ch-1)+'" width="8" height="10" fill="url(#gSteel)"/>'; }
+   s += '<rect x="'+cx0+'" y="'+cy0+'" width="'+cw+'" height="'+ch+'" rx="4" fill="url(#gBlack)" stroke="#000"/><path d="M'+cx0+' '+(cy0+ch/2-12)+' a12 12 0 0 1 0 24" fill="#0d0f11"/><circle cx="'+(cx0+30)+'" cy="'+(cy0+ch-16)+'" r="5" fill="#2a2f35"/>';
+   s += '<text x="'+(cx0+cw/2)+'" y="'+(cy0+ch/2+2)+'" text-anchor="middle" class="unoc">ATMEGA328P</text><text x="'+(cx0+cw/2)+'" y="'+(cy0+ch/2+20)+'" text-anchor="middle" class="unoc dim">microcontroller</text>';
+   /* name */
+   s += '<text x="'+(-3.1*G)+'" y="'+(0.15*G)+'" text-anchor="middle" class="unot">UNO</text><text x="'+(-0.95*G)+'" y="'+(-0.95*G)+'" class="unor">R3</text>';
+   /* LEDs */
+   var led = function(x, y, col, onNow, name){ return (onNow ? glow(x + 9, y + 5, 22, col, 1) : '') + '<rect x="'+x+'" y="'+y+'" width="18" height="11" rx="2" fill="'+(onNow ? col : "#5f6b47")+'" stroke="rgba(0,0,0,.35)"/><text x="'+(x + 26)+'" y="'+(y + 10)+'" class="unol">'+name+'</text>'; };
+   s += led(-4.6*G, -5.75*G, "#ffcf33", lit(13), "L");
+   s += led(-4.6*G, -5.15*G, "#ffcf33", false, "TX");
+   s += led(-4.6*G, -4.55*G, "#ffcf33", false, "RX");
+   s += led(6.2*G, 4.4*G, "#4dff7c", true, "ON");
+   if(on) s += '<g transform="translate('+(2.4*G)+','+(-3.75*G)+')"><rect x="-58" y="-15" width="116" height="26" rx="13" fill="#1d7a4a" stroke="#0f4f2d"/><circle cx="-40" cy="-2" r="5" fill="#7dffa0"/><text x="6" y="3" text-anchor="middle" class="unol">RUNNING</text></g>';
+   /* headers */
+   s += '<rect x="'+(-8.55*G)+'" y="'+(-7.5*G)+'" width="'+(7.1*G)+'" height="'+G+'" rx="3" fill="#15181b"/><rect x="'+(-0.5*G)+'" y="'+(-7.5*G)+'" width="'+(8*G)+'" height="'+G+'" rx="3" fill="#15181b"/>';
+   s += '<rect x="'+(-7.5*G)+'" y="'+(6.5*G)+'" width="'+(5*G)+'" height="'+G+'" rx="3" fill="#15181b"/><rect x="'+(-0.5*G)+'" y="'+(6.5*G)+'" width="'+(6*G)+'" height="'+G+'" rx="3" fill="#15181b"/>';
+   var tp = E.DEFS.uno.t, tn = E.DEFS.uno.tn, P2T = E.UNO_PIN2T, t2p = {};
+   for(var k = 0; k <= 19; k++) t2p[P2T[k]] = k;
+   tp.forEach(function(q, i){
+     var x = q[0]*G, y = q[1]*G, raw = tn[i], pk = t2p[i], st = pk !== undefined ? pins[pk] : null;
+     var nm = raw.replace(" (~ PWM)", "").replace(" TX", "").replace(" RX", "").replace(/^D(\d+)$/, "$1"), pwm = /PWM/.test(raw);
+     var high = st && st.m === 1 && st.v && (st.pwm === null || st.pwm === undefined), pw = st && st.m === 1 && st.pwm > 0 && st.pwm < 255, pu = st && st.m === 2;
+     var fill = high ? "#3dff7a" : pw ? "#ffb02e" : "url(#gGold)";
+     if(high || pw) s += glow(x, y, 16, high ? "#3dff7a" : "#ffb02e", pw ? st.pwm / 255 : 1);
+     s += '<rect x="'+(x-8)+'" y="'+(y-8)+'" width="16" height="16" rx="2" fill="'+fill+'" stroke="'+(pu ? "#5ec0e8" : "#7a5a12")+'" stroke-width="'+(pu ? 3 : 1)+'"/><rect x="'+(x-3)+'" y="'+(y-3)+'" width="6" height="6" fill="rgba(0,0,0,.55)"/>';
+     var ly = q[1] < 0 ? y + 34 : y - 24;
+     s += '<text x="'+x+'" y="'+ly+'" text-anchor="middle" class="unop'+(pwm ? " pwm" : "")+'">'+(pwm ? "~" : "")+nm+'</text>';
+   });
+   s += '<text x="'+(3.5*G)+'" y="'+(-7*G+62)+'" text-anchor="middle" class="unos">DIGITAL (PWM ~)</text>';
+   s += '<line x1="'+(-0.3*G)+'" y1="'+(-7*G+52)+'" x2="'+(7.3*G)+'" y2="'+(-7*G+52)+'" stroke="rgba(255,255,255,.55)" stroke-width="2"/>';
+   s += '<text x="'+(-5*G)+'" y="'+(7*G-52)+'" text-anchor="middle" class="unos">POWER</text><text x="'+(2.5*G)+'" y="'+(7*G-52)+'" text-anchor="middle" class="unos">ANALOG IN</text>';
+   s += '<line x1="'+(-7.3*G)+'" y1="'+(7*G-44)+'" x2="'+(-2.7*G)+'" y2="'+(7*G-44)+'" stroke="rgba(255,255,255,.55)" stroke-width="2"/><line x1="'+(-0.3*G)+'" y1="'+(7*G-44)+'" x2="'+(5.3*G)+'" y2="'+(7*G-44)+'" stroke="rgba(255,255,255,.55)" stroke-width="2"/>';
    return s; },
  bulb:function(p){ var r = p.r || {}, b = p.s.blown ? 0 : (r.b || 0), s = lead(-40,0,-12,0)+lead(12,0,40,0);
    if(b > 0.03) s += glow(0, -14, 18 + 30*Math.min(1,b), "#ffd84a", b);
@@ -271,18 +313,20 @@ function bbDraw(p, sch){
     for(i = 0; i < W; i++){ var x = x0 + i*G; s += '<line x1="'+x+'" y1="'+(-5*G)+'" x2="'+x+'" y2="'+(-1*G)+'" class="bbl"/><line x1="'+x+'" y1="'+G+'" x2="'+x+'" y2="'+(5*G)+'" class="bbl"/>'; }
     [-8,-7,7,8].forEach(function(y){ s += '<line x1="'+x0+'" y1="'+(y*G)+'" x2="'+(x0+(W-1)*G)+'" y2="'+(y*G)+'" class="bbl"/>'; });
   } else {
-    s += '<rect x="'+(x0-30)+'" y="'+(-8.6*G)+'" width="'+(W*G+20)+'" height="'+(17.2*G)+'" rx="10" fill="#f7f7f2" stroke="#c9c9bf" stroke-width="2"/>';
-    s += '<rect x="'+(x0-30)+'" y="'+(-0.45*G)+'" width="'+(W*G+20)+'" height="'+(0.9*G)+'" fill="#e6e6dd"/>';
-    [[-8.5,"#d0231c"],[-6.5,"#1d5fd1"],[6.5,"#1d5fd1"],[8.5,"#d0231c"]].forEach(function(l){ s += '<line x1="'+(x0-10)+'" y1="'+(l[0]*G)+'" x2="'+(x0+(W-1)*G+10)+'" y2="'+(l[0]*G)+'" stroke="'+l[1]+'" stroke-width="2.5"/>'; });
-    [[-8,"+"],[-7,"−"],[7,"−"],[8,"+"]].forEach(function(l){ s += '<text x="'+(x0-18)+'" y="'+(l[0]*G+5)+'" text-anchor="middle" class="bbt" fill="'+(l[1]==="+"?"#d0231c":"#1d5fd1")+'">'+l[1]+'</text>'; });
-    var hole = function(x, y){ return '<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" rx="1.5" class="bbh"/>'; };
+    s += '<rect x="'+(x0-44)+'" y="'+(-8.8*G)+'" width="'+(W*G+48)+'" height="'+(17.6*G)+'" rx="12" fill="url(#gBB)" stroke="#c4c2b6" stroke-width="2" filter="url(#fShadow)"/>';
+    s += '<rect x="'+(x0-44)+'" y="'+(-0.42*G)+'" width="'+(W*G+48)+'" height="'+(0.84*G)+'" fill="#dedcd1"/><line x1="'+(x0-44)+'" y1="'+(-0.42*G)+'" x2="'+(x0+W*G+4)+'" y2="'+(-0.42*G)+'" stroke="#c9c7bb" stroke-width="2"/>';
+    s += '<rect x="'+(x0-44)+'" y="'+(-6.35*G)+'" width="'+(W*G+48)+'" height="3" fill="#e2e0d5"/><rect x="'+(x0-44)+'" y="'+(6.3*G)+'" width="'+(W*G+48)+'" height="3" fill="#e2e0d5"/>';
+    [[-8.55,"#d63a2f"],[-6.6,"#2f6fd6"],[6.6,"#2f6fd6"],[8.55,"#d63a2f"]].forEach(function(l){ s += '<line x1="'+(x0-6)+'" y1="'+(l[0]*G)+'" x2="'+(x0+(W-1)*G+6)+'" y2="'+(l[0]*G)+'" stroke="'+l[1]+'" stroke-width="3.5" stroke-linecap="round"/>'; });
+    [[-8,"+"],[-7,"−"],[7,"−"],[8,"+"]].forEach(function(l){ var c = l[1] === "+" ? "#d63a2f" : "#2f6fd6"; s += '<text x="'+(x0-24)+'" y="'+(l[0]*G+8)+'" text-anchor="middle" class="bbr" fill="'+c+'">'+l[1]+'</text><text x="'+(x0+(W-1)*G+24)+'" y="'+(l[0]*G+8)+'" text-anchor="middle" class="bbr" fill="'+c+'">'+l[1]+'</text>'; });
+    var hole = function(x, y){ return '<rect x="'+(x-6.5)+'" y="'+(y-6.5)+'" width="13" height="13" rx="2" fill="#2b2e31"/><rect x="'+(x-6.5)+'" y="'+(y+3.5)+'" width="13" height="3" rx="1" fill="#55595d"/>'; };
     for(i = 0; i < W; i++){
       var X = x0 + i*G;
       [-8,-7,7,8].forEach(function(y){ s += hole(X, y*G); });
       for(r = 0; r < 5; r++){ s += hole(X, (-5+r)*G); s += hole(X, (1+r)*G); }
-      if(i === 0 || (i + 1) % 5 === 0) s += '<text x="'+X+'" y="'+(-5.55*G)+'" text-anchor="middle" class="bbt">'+(i+1)+'</text><text x="'+X+'" y="'+(5.75*G)+'" text-anchor="middle" class="bbt">'+(i+1)+'</text>';
+      var big = i === 0 || (i + 1) % 5 === 0;
+      s += '<text x="'+X+'" y="'+(-5.55*G)+'" text-anchor="middle" class="bbn'+(big ? "" : " sm")+'">'+(i+1)+'</text><text x="'+X+'" y="'+(5.9*G)+'" text-anchor="middle" class="bbn'+(big ? "" : " sm")+'">'+(i+1)+'</text>';
     }
-    for(r = 0; r < 5; r++){ s += '<text x="'+(x0-18)+'" y="'+((-5+r)*G+4)+'" text-anchor="middle" class="bbt">'+L[r].toLowerCase()+'</text><text x="'+(x0-18)+'" y="'+((1+r)*G+4)+'" text-anchor="middle" class="bbt">'+L[5+r].toLowerCase()+'</text>'; }
+    for(r = 0; r < 5; r++){ ["-", "+"].forEach(function(side){ var xx = side === "-" ? x0 - 24 : x0 + (W-1)*G + 24; s += '<text x="'+xx+'" y="'+((-5+r)*G+6)+'" text-anchor="middle" class="bbt">'+L[r].toLowerCase()+'</text><text x="'+xx+'" y="'+((1+r)*G+6)+'" text-anchor="middle" class="bbt">'+L[5+r].toLowerCase()+'</text>'; }); }
   }
   bbCache[k] = s; return s;
 }

@@ -143,7 +143,7 @@ var B = window.Blockly, gen = Lab.blockGen, O = Lab.blockOrder;
 if(!B || !gen) return;
 var DP = []; for(var i = 2; i <= 13; i++) DP.push([String(i), String(i)]);
 var PWM = [["~9","9"],["~10","10"],["~3","3"],["~5","5"],["~6","6"],["~11","11"]];
-var COL = "#c0392b";
+var COL = "#ef4444";
 B.defineBlocksWithJsonArray([
   {type:"ard_servo", message0:"set servo on pin %1 to %2 degrees", args0:[{type:"field_dropdown", name:"PIN", options:PWM.concat(DP.filter(function(d){ return ["3","5","6","9","10","11"].indexOf(d[1]) < 0; }))}, {type:"input_value", name:"A", check:"Number"}], inputsInline:true, previousStatement:null, nextStatement:null, colour:COL, tooltip:"Turns the servo to an angle from 0 to 180 degrees. (Servo library)"},
   {type:"ard_lcd_print", message0:"LCD: print %1 at column %2 row %3", args0:[{type:"input_value", name:"V"}, {type:"input_value", name:"C", check:"Number"}, {type:"input_value", name:"R", check:"Number"}], inputsInline:true, previousStatement:null, nextStatement:null, colour:COL, tooltip:"Shows text or a number on the LCD. Columns go 0 to 15, rows 0 and 1. (LiquidCrystal_I2C library)"},
@@ -166,7 +166,7 @@ function neoUse(p){ var st = gen.st; st.inc["Adafruit_NeoPixel.h"] = 1; st.glob[
 F.ard_neo_set = function(b){ var n = neoUse(b.getFieldValue("PIN")); return n + ".setPixelColor(" + v(b, "I") + ", " + n + ".Color(" + v(b, "R") + ", " + v(b, "G") + ", " + v(b, "B") + "));\n"; };
 F.ard_neo_show = function(b){ var n = neoUse(b.getFieldValue("PIN")); return n + "." + b.getFieldValue("DO") + "();\n"; };
 function sh(n){ return {shadow:{type:"math_number", fields:{NUM:n}}}; }
-Lab.blockToolbox.contents.splice(6, 0, {kind:"category", name:"Add-ons", colour:COL, contents:[
+Lab.blockToolbox.contents.splice(6, 0, {kind:"category", name:"🧩 Add-ons", colour:COL, contents:[
   {kind:"block", type:"ard_servo", inputs:{A:sh(90)}},
   {kind:"block", type:"ard_lcd_print", inputs:{V:{shadow:{type:"text", fields:{TEXT:"Hello!"}}}, C:sh(0), R:sh(0)}},
   {kind:"block", type:"ard_lcd_clear"},

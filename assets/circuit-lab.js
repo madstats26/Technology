@@ -421,11 +421,25 @@ Lab.code = {
 function setMode(m){
   $("lcode").setAttribute("data-mode", m);
   [].forEach.call(document.querySelectorAll("#lcmode [data-m]"), function(b){ b.setAttribute("aria-pressed", b.dataset.m === m); });
-  $("lblocks").hidden = m !== "blocks"; $("ltextwrap").hidden = m !== "text";
+  $("lblocks").hidden = m !== "blocks"; $("ltextwrap").hidden = m !== "text"; if(m === "text") gutter();
   if(m === "blocks" && Lab.blocks) Lab.blocks.resize();
 }
 Lab.setMode = setMode;
-function gutter(){ var n = $("ltext").value.split("\n").length, h = ""; for(var i = 1; i <= n; i++) h += '<div' + (codeErrLine === i ? ' class="eline"' : '') + '>' + i + '</div>'; $("lgut").innerHTML = h; $("lgut").scrollTop = $("ltext").scrollTop; }
+/* syntax colours for the text editor */
+var KW = /^(if|else|for|while|do|switch|case|default|break|continue|return|const|static|volatile|true|false|unsigned|signed)$/, TY = /^(void|int|long|short|float|double|bool|boolean|byte|char|word|String|uint8_t|int8_t|uint16_t|int16_t|uint32_t|int32_t|size_t|Servo|LiquidCrystal_I2C|Adafruit_NeoPixel|NewPing)$/,
+  FN = /^(setup|loop|pinMode|digitalWrite|digitalRead|analogRead|analogWrite|delay|delayMicroseconds|millis|micros|tone|noTone|pulseIn|map|constrain|min|max|abs|sqrt|pow|random|randomSeed|Serial)$/, CN = /^(HIGH|LOW|INPUT|OUTPUT|INPUT_PULLUP|LED_BUILTIN|A[0-5]|PI|DEC|HEX|BIN|OCT|NEO_GRB|NEO_RGB|NEO_KHZ800)$/;
+function hlCode(src){
+  var out = "", re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(^[ \t]*#[^\n]*)|(\b\d+\.?\d*(?:[eE][+-]?\d+)?[uUlLfF]*\b|\b0[xX][0-9a-fA-F]+\b)|([A-Za-z_]\w*)/gm, last = 0, m;
+  while((m = re.exec(src))){
+    out += esc(src.slice(last, m.index)); last = re.lastIndex; var t = esc(m[0]), c = "";
+    if(m[1]) c = "hm"; else if(m[2]) c = "hs"; else if(m[3]) c = "hp"; else if(m[4]) c = "hn";
+    else if(m[5]) c = KW.test(m[5]) ? "hk" : TY.test(m[5]) ? "ht" : FN.test(m[5]) ? "hf" : CN.test(m[5]) ? "hc" : "";
+    out += c ? '<span class="' + c + '">' + t + '</span>' : t;
+  }
+  return out + esc(src.slice(last)) + "\n";
+}
+function hlSync(){ var ta = $("ltext"), pre = $("lhl"); if(!pre) return; pre.innerHTML = hlCode(ta.value); pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft; }
+function gutter(){ hlSync(); var n = $("ltext").value.split("\n").length, h = ""; for(var i = 1; i <= n; i++) h += '<div' + (codeErrLine === i ? ' class="eline"' : '') + '>' + i + '</div>'; $("lgut").innerHTML = h; $("lgut").scrollTop = $("ltext").scrollTop; }
 var codeErrLine = 0;
 function showCodeError(e){
   codeErrLine = e.line; var box = $("lerr"); box.hidden = false;
@@ -444,7 +458,7 @@ Lab.openCode = openCode;
 function initCode(){
   var ta = $("ltext");
   ta.addEventListener("input", function(){ hideCodeError(); gutter(); clearTimeout(ta._s); ta._s = setTimeout(Lab.code.save, 400); });
-  ta.addEventListener("scroll", function(){ $("lgut").scrollTop = ta.scrollTop; });
+  ta.addEventListener("scroll", function(){ $("lgut").scrollTop = ta.scrollTop; var pre = $("lhl"); pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft; });
   ta.addEventListener("keydown", function(e){
     if(e.key === "Tab"){ e.preventDefault(); var a = ta.selectionStart; ta.setRangeText("  ", a, ta.selectionEnd, "end"); gutter(); }
     else if(e.key === "Enter"){ var p = ta.selectionStart, lineStart = ta.value.lastIndexOf("\n", p - 1) + 1, ind = ta.value.slice(lineStart, p).match(/^\s*/)[0]; if(/\{\s*$/.test(ta.value.slice(lineStart, p))) ind += "  "; e.preventDefault(); ta.setRangeText("\n" + ind, p, ta.selectionEnd, "end"); gutter(); }
