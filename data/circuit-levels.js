@@ -260,6 +260,120 @@ LV.push(
  hint:"In <b>when the Arduino starts</b>: set servo to 0. In <b>forever</b>: <b>if</b> read digital pin 2 (with pull-up) = LOW then: LCD print \"OPEN\", set servo to 90, wait 3 s, set servo to 0, LCD clear.",
  well:"Input, process, output, with three different devices working together."}
 );
+/* ===================== PRACTICE: SENSING CIRCUITS (group 4) ===================== */
+/* the night-light layout with any sensor on top or bottom of the voltage divider, driving an LED or a buzzer */
+function divider(top, bottom, load){
+  var parts = [["battery",2,6,1,{v:9}], top, bottom, ["resistor",9,6,0,{r:1000}], ["npn",12,6,0]];
+  var wires = [[[2,4],[2,1],[6,1],[12,1]],[[6,1],[6,2]],[[6,4],[6,6],[6,7]],[[6,6],[8,6]],[[10,6],[11,6]],[[2,8],[2,10],[6,10],[12,10]],[[6,9],[6,10]],[[12,7],[12,10]]];
+  if(top[0] === "pot") wires.push([[5,3],[5,4],[6,4]]);
+  if(bottom[0] === "pot") wires.push([[5,8],[5,9],[6,9]]);
+  if(load === "buzzer"){ parts.push(["buzzer",12,3,1]); wires.push([[12,1],[12,2]],[[12,4],[12,5]]); }
+  else { parts.push(["led",12,4,1,{c:load}], ["resistor",12,2,1,{r:470}]); }
+  return {parts:parts, wires:wires, board:[15,11]};
+}
+/* sensor divider + transistor switching a relay; the relay switches a bulb or motor from the battery */
+function relayDriver(top, bottom, output){
+  var parts = [["battery",2,6,1,{v:9}], top, bottom, ["resistor",9,6,0,{r:1000}], ["npn",12,6,0], ["relay",15,4,0], ["diode",11,4,3], output === "motor" ? ["motor",18,8,1] : ["bulb",18,8,1]];
+  var wires = [[[2,4],[2,1],[6,1],[12,1],[16,1]],[[6,1],[6,2]],[[6,4],[6,6],[6,7]],[[6,6],[8,6]],[[10,6],[11,6]],[[2,8],[2,11],[6,11],[12,11],[18,11]],[[6,9],[6,11]],[[12,7],[12,11]],
+    [[12,3],[12,1]],[[11,3],[12,3]],[[11,5],[12,5]],[[16,3],[16,1]],[[18,3],[19,3],[19,7],[18,7]],[[18,9],[18,11]]];
+  if(top[0] === "pot") wires.push([[5,3],[5,4],[6,4]]);
+  if(bottom[0] === "pot") wires.push([[5,8],[5,9],[6,9]]);
+  return {parts:parts, wires:wires, board:[20,12]};
+}
+var FROST = divider(["resistor",6,3,1,{r:220000}], ["therm",6,8,1], "blue");
+var DRAWER = divider(["ldr",6,3,1], ["pot",6,8,1,{r:10000},{knob:0.5}], "buzzer");
+var OVERHEAT = divider(["therm",6,3,1], ["pot",6,8,1,{r:1000},{knob:0.5}], "red");
+var STREET = relayDriver(["pot",6,3,1,{r:100000},{knob:0.5}], ["ldr",6,8,1], "bulb");
+var FAN = relayDriver(["therm",6,3,1], ["pot",6,8,1,{r:1000},{knob:0.5}], "motor");
+function bulbOn(c){ return c.parts.some(function(p){ return p.t === "bulb" && p.r && p.r.on; }); }
+function diodeAcrossCoil(c){ var d = c.parts.filter(function(p){ return p.t === "diode"; })[0], r = relay(c); if(!d || !r || !d._n || !r._n) return false; var cc = c._cc && c._cc.net ? c._cc.net : null; var n = function(x){ return cc ? cc[x] : x; }; var dn = [n(d._n[0]), n(d._n[1])], rn = [n(r._n[0]), n(r._n[1])]; return dn[1] === rn[0] && dn[0] === rn[1]; }
+
+LV.push(
+{id:"p-frost", year:4, kind:"s2b", title:"Frost warning light", blurb:"A blue light that warns when it's freezing.", board:[15,11],
+ intro:"<p>Gardeners and road gritters use frost warnings to know when ice is coming. Build this one from the schematic: the blue LED must light when it's <b>freezing</b> (0 °C) and be off at room temperature (20 °C).</p><p>Use the <b>temperature slider</b> to test it.</p>",
+ target:FROST, palette:{battery:1, resistor:3, therm:1, npn:1, led:1}, defaults:{resistor:{r:220000}, led:{c:"blue"}}, temp:20,
+ goals:[{t:"The LED lights at 0 °C", f:function(c,h){ return has(c,"therm") && h.lit(sim(tempIs(0))); }},
+        {t:"It is off at 20 °C", f:function(c,h){ return has(c,"therm") && h.lit(sim(tempIs(0))) && !h.lit(sim(tempIs(20))); }}],
+ questions:[{q:"When the thermistor gets colder, its resistance…", o:["goes up","goes down","stays the same"], a:0, e:"It's an NTC thermistor: colder means more resistance."},
+            {q:"Why is the thermistor at the bottom of the divider here, but at the top in the heat alarm?", o:["So the base voltage rises when it gets cold, not hot","Because it only fits there","To use less current"], a:0}],
+ hint:"The 220 kΩ resistor goes on top (to +) and the thermistor on the bottom (to −). The middle feeds the base through a 1 kΩ resistor. The LED and its 470 Ω resistor go between + and the collector. Tap each resistor to set its value.",
+ well:"Moving the sensor to the bottom of the divider makes the output come on when its resistance goes up."},
+
+{id:"p-drawer", year:4, kind:"s2b", title:"Drawer alarm", blurb:"It sounds when light gets in.", board:[15,11], light:0.1,
+ intro:"<p>A light-activated alarm for a drawer or a jewellery box: inside it's dark and quiet, but when someone opens it and light gets in, the buzzer sounds.</p><p>Build it from the schematic, then test with the light slider. Adjust the potentiometer if it switches at the wrong point.</p>",
+ target:DRAWER, palette:{battery:1, ldr:1, pot:1, resistor:1, npn:1, buzzer:1}, defaults:{pot:{r:10000}, resistor:{r:1000}},
+ goals:[{t:"Silent in the dark (drawer shut)", f:function(c,h){ return has(c,"ldr") && !h.buzz(sim(lightIs(0.08))); }},
+        {t:"The buzzer sounds in the light (drawer open)", f:function(c,h){ return has(c,"ldr") && !h.buzz(sim(lightIs(0.08))) && h.buzz(sim(lightIs(0.9))); }}],
+ hint:"It's the night light upside down: the LDR goes on <b>top</b> (to +) and the potentiometer on the bottom. In bright light the LDR's resistance drops, so the base voltage rises.",
+ well:"Swap the LDR and potentiometer and a dark-activated circuit becomes a light-activated one."},
+
+{id:"p-overheat", year:4, kind:"s2b", title:"Overheat warning light", blurb:"A red LED for a hot motor or kettle.", board:[15,11], targetHidden:true,
+ intro:"<p>Design a warning light that comes on when something gets <b>too hot</b> (60 °C) and is off at 20 °C. Use a thermistor, a potentiometer, a transistor and a red LED.</p><p>Try to work it out from the heat alarm and night light. The schematic is there if you get stuck.</p>",
+ target:OVERHEAT, palette:{battery:1, therm:1, pot:1, resistor:2, npn:1, led:1}, defaults:{pot:{r:1000}, resistor:{r:1000}, led:{c:"red"}},
+ goals:[{t:"The LED comes on at 60 °C", f:function(c,h){ return has(c,"therm") && h.lit(sim(tempIs(60))); }},
+        {t:"It is off at 20 °C", f:function(c,h){ return has(c,"therm") && h.lit(sim(tempIs(60))) && !h.lit(sim(tempIs(20))); }},
+        {t:"The LED current is safe", f:function(c){ return safeLit(sim(tempIs(60))); }}],
+ hint:"Thermistor on top, potentiometer on the bottom. Base resistor 1 kΩ. The LED needs its own 470 Ω resistor between + and the collector. If it comes on too early or too late, turn the potentiometer.",
+ well:"You designed a sensing circuit from what you knew. That's real systems design."},
+
+{id:"p-street", year:4, kind:"s2b", title:"Automatic street lamp", blurb:"A transistor switches a relay, the relay switches the lamp.", board:[20,12],
+ intro:"<p>A transistor can't switch a big lamp on its own, so it switches a <b>relay</b>, and the relay's contacts switch the lamp. Build it from the schematic.</p><p>The <b>diode</b> across the relay coil protects the transistor from the voltage spike when the coil switches off. Real circuits always have one!</p>",
+ target:STREET, palette:{battery:1, pot:1, ldr:1, resistor:1, npn:1, relay:1, diode:1, bulb:1}, defaults:{pot:{r:100000}, resistor:{r:1000}}, light:0.8,
+ goals:[{t:"The lamp comes on in the dark", f:function(c){ return has(c,"relay") && bulbOn(sim(lightIs(0.08), 0.2)); }},
+        {t:"The lamp is off in daylight", f:function(c){ return has(c,"relay") && bulbOn(sim(lightIs(0.08), 0.2)) && !bulbOn(sim(lightIs(0.9), 0.2)); }},
+        {t:"A protection diode is across the relay coil (band towards +)", f:function(c){ return diodeAcrossCoil(c); }}],
+ hint:"The divider and transistor are the same as the night light. The relay coil goes between + and the collector, with the diode across it (the band end to +). Then wire + to COM1, and NO1 through the bulb to −.",
+ well:"Low-current sensing controls high-current switching: that's how real street lights work."},
+
+{id:"p-fan", year:4, kind:"s2b", title:"Automatic cooling fan", blurb:"A fan that switches on when it gets hot.", board:[20,12], targetHidden:true,
+ intro:"<p>Use what you learned from the street lamp to make a <b>cooling fan</b>: the motor should run when it's hot (50 °C) and stop at 20 °C. Use a thermistor, a transistor, a relay (with its protection diode) and a motor.</p>",
+ target:FAN, palette:{battery:1, therm:1, pot:1, resistor:1, npn:1, relay:1, diode:1, motor:1}, defaults:{pot:{r:1000}, resistor:{r:1000}},
+ goals:[{t:"The fan runs at 50 °C", f:function(c,h){ return has(c,"relay") && H().motor(sim(tempIs(50), 0.2)) !== 0; }},
+        {t:"It stops at 20 °C", f:function(c,h){ return has(c,"relay") && H().motor(sim(tempIs(50), 0.2)) !== 0 && H().motor(sim(tempIs(20), 0.2)) === 0; }},
+        {t:"The relay coil has its protection diode", f:function(c){ return diodeAcrossCoil(c); }}],
+ hint:"It's the street lamp with the thermistor on top of the divider (it's a heat sensor now) and the potentiometer on the bottom. Swap the bulb for the motor.",
+ well:"Sensor → transistor → relay → motor: a complete control system."}
+);
+
+/* ===================== PRACTICE: ARDUINO PROJECTS (group 5) ===================== */
+function pot(c){ return part(c, "pot"); }
+function ledI(c){ var l = c.parts.filter(function(p){ return p.t === "led"; })[0]; return l && l.r ? l.r.i : 0; }
+LV.push(
+{id:"pa-dimmer", year:5, kind:"code", arduino:true, title:"Dimmer switch", blurb:"A potentiometer controls LED brightness.", board:BOARD,
+ intro:"<p>Put a <b>potentiometer</b> in the breadboard: one outside leg to the <b>+ rail</b> (bottom), the other to the <b>− rail</b> (top), and the middle (wiper) to <b>A0</b>. The LED is ready: wire its + column to <b>pin 9</b> (a ~ PWM pin).</p><p>Read A0 (0 to 1023), turn it into a brightness (0 to 255) with <b>map</b>, and set pin 9 to that level. Turn the knob to test it.</p>",
+ start:base(trafficLED(38, "green")), palette:{pot:1}, defaults:{pot:{r:10000}}, blocks:EMPTY, code:TEMPLATE, init:resetST,
+ goals:[{t:"The LED is bright with the knob at one end", sticky:true, f:function(c){ var p = pot(c); if(!running() || !p) return false; var end = p.s.knob > 0.9 ? "hi" : p.s.knob < 0.1 ? "lo" : null; ST.br = ST.br || {}; ST.off = ST.off || {}; if(end && ledI(c) > 0.008) ST.br[end] = 1; if(end && ledI(c) < 0.0015) ST.off[end] = 1; return !!(ST.br.lo || ST.br.hi); }},
+        {t:"It dims to off with the knob at the other end", sticky:true, f:function(c){ var b = ST.br || {}, o = ST.off || {}; return running() && ((b.lo && o.hi) || (b.hi && o.lo)); }},
+        {t:"Somewhere in the middle it is half bright", sticky:true, f:function(c){ var p = pot(c); return running() && p && p.s.knob > 0.35 && p.s.knob < 0.65 && ledI(c) > 0.002 && ledI(c) < 0.008; }}],
+ hint:"Blocks: <b>set pin ~9 to level</b> ( <b>map</b> (read analog pin A0) from 0–1023 to 0–255 ). Put it in <b>forever</b>. Tap the potentiometer to get its knob slider.",
+ well:"analogWrite (PWM) switches the pin on and off very fast. The longer it's on, the brighter the LED."},
+
+{id:"pa-thermo", year:5, kind:"code", arduino:true, title:"Digital thermometer", blurb:"Read a thermistor and warn when it's hot.", board:BOARD,
+ intro:"<p>Make a voltage divider: a <b>10 kΩ resistor</b> from the <b>+ rail</b> to a column, and a <b>thermistor</b> from that column to the <b>− rail</b>. Wire the column to <b>A0</b>. Wire the red LED's + column to <b>pin 8</b>.</p><p>Print the A0 reading to the Serial Monitor. Then turn the LED on when it's hot. Watch how the reading changes as you move the temperature slider: <b>hotter = lower reading</b>.</p>",
+ start:base(trafficLED(38, "red")), palette:{therm:1, resistor:1}, defaults:{resistor:{r:10000}}, blocks:EMPTY, code:TEMPLATE, init:resetST, temp:20,
+ goals:[{t:"The reading is printed to the Serial Monitor", sticky:true, f:function(){ return running() && serialNumber(); }},
+        {t:"The warning LED comes on at 50 °C", sticky:true, f:function(c){ var ok = running() && LabS().env.temp >= 50 && lit(c).length > 0; if(ok) ST.hot = 1; return ok; }},
+        {t:"It goes off again at 20 °C", sticky:true, f:function(c){ return running() && ST.hot && LabS().env.temp <= 22 && !lit(c).length; }}],
+ hint:"At 20 °C the reading is about 570. At 50 °C it's about 270. So: <b>if read analog pin A0 &lt; 350</b> then set pin 8 HIGH, else LOW. Add a <b>wait 0.2 s</b> so the Serial Monitor isn't flooded.",
+ well:"This is how a digital thermometer works: a sensor, an analog reading, and a calculation."},
+
+{id:"pa-servo", year:5, kind:"code", arduino:true, title:"Servo dial", blurb:"Turn a knob, and the servo follows.", board:BOARD,
+ intro:"<p>Wire a <b>potentiometer</b> to <b>A0</b> (outside legs to the + and − rails, middle to A0). Add a <b>servo</b>: brown to −, red to +, orange to <b>pin 9</b>.</p><p>Make the servo point to the same position as the knob: map 0–1023 to 0–180 degrees.</p>",
+ start:base(), palette:{pot:1, servo:1}, defaults:{pot:{r:10000}}, blocks:EMPTY, code:TEMPLATE, init:resetST,
+ goals:[{t:"Knob all the way down: the servo goes to 0°", sticky:true, f:function(c){ var p = pot(c), s = part(c, "servo"); return running() && p && s && (p.s.knob < 0.05 || p.s.knob > 0.95) && (s.s.angle < 8 || s.s.angle > 172) && (ST.end = ST.end || (s.s.angle < 8 ? "lo" : "hi")); }},
+        {t:"Knob all the way up: the servo goes to 180°", sticky:true, f:function(c){ var p = pot(c), s = part(c, "servo"); return running() && ST.end && p && s && ((ST.end === "lo" && s.s.angle > 172) || (ST.end === "hi" && s.s.angle < 8)); }},
+        {t:"Knob in the middle: about 90°", sticky:true, f:function(c){ var p = pot(c), s = part(c, "servo"); return running() && p && s && Math.abs(p.s.knob - 0.5) < 0.1 && Math.abs(s.s.angle - 90) < 20; }}],
+ hint:"Add-ons: <b>set servo on pin ~9 to</b> ( <b>map</b> (read analog pin A0) from 0–1023 to 0–180 ). Add a short wait (0.05 s).",
+ well:"A sensor controlling an actuator in proportion: that's how a remote-control steering servo works."},
+
+{id:"pa-lightbar", year:5, kind:"code", arduino:true, title:"Light meter bar graph", blurb:"More light, more LEDs.", board:BOARD,
+ intro:"<p>Make the LDR voltage divider: <b>LDR</b> from the + rail to a column, <b>10 kΩ resistor</b> from that column to the − rail, and the column to <b>A0</b>. Add a <b>NeoPixel strip</b>: GND to −, 5V to +, DIN to <b>pin 6</b>.</p><p>Light up more LEDs as it gets brighter, like a bar graph: count from 0 to 7 and light each LED if the reading is high enough.</p>",
+ start:base(), palette:{ldr:1, resistor:1, neo:1}, defaults:{resistor:{r:10000}}, blocks:EMPTY, code:TEMPLATE, init:resetST, light:0.5,
+ goals:[{t:"Bright light: 6 or more LEDs are on", sticky:true, f:function(c){ var n = part(c, "neo"), k = n && n.s.px ? n.s.px.filter(function(x){ return x[0] + x[1] + x[2] > 20; }).length : 0; return running() && LabS().env.light >= 0.85 && k >= 6; }},
+        {t:"Dark: 2 or fewer LEDs are on", sticky:true, f:function(c){ var n = part(c, "neo"), k = n && n.s.px ? n.s.px.filter(function(x){ return x[0] + x[1] + x[2] > 20; }).length : 0; return running() && LabS().env.light <= 0.15 && n && n.s.px && k <= 2; }}],
+ hint:"Read A0 and <b>map</b> it from 0–1023 to 0–8: that's how many LEDs to light. Then <b>count with i from 0 to 7</b>: if i &lt; that number, set LED i to a colour, otherwise set it to 0, 0, 0. After the loop, <b>show</b>.",
+ well:"Turning a number into a picture: that's how volume meters and battery indicators work."}
+);
 window.CIRCUIT_LEVELS = LV;
 window.CIRCUIT_EXAMPLES = [
  {name:"Arduino: blink an LED on a breadboard", c:{parts:[["uno",11,12],["bb",34,12],["led",28,9,0,{c:"red"}],["resistor",29,6,1,{r:220}]],
@@ -269,6 +383,11 @@ window.CIRCUIT_EXAMPLES = [
  {name:"Heat alarm (thermistor)", c:HEAT},
  {name:"Motor reversing (DPDT)", c:REVERSE},
  {name:"Motor drive with limit switches", c:LIMITS, board:[23,15]},
- {name:"Latching alarm (relay)", c:LATCH, board:[22,13]}
+ {name:"Latching alarm (relay)", c:LATCH, board:[22,13]},
+ {name:"Frost warning light (thermistor)", c:FROST},
+ {name:"Drawer alarm (light-activated)", c:DRAWER},
+ {name:"Overheat warning light", c:OVERHEAT},
+ {name:"Automatic street lamp (relay + bulb)", c:STREET, board:[20,12]},
+ {name:"Automatic cooling fan (relay + motor)", c:FAN, board:[20,12]}
 ];
 })();

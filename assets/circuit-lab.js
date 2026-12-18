@@ -907,7 +907,7 @@ function showLevels(){
   S.mode = "levels"; S.level = null; sound(false);
   $("lscreen").hidden = false; $("lwork").hidden = true;
   var pr = T.ld("tech-circuit", {done:{}});
-  var grp = [[1, "1st year"], [2, "2nd year"], [3, "Arduino coding"]].filter(function(g){ return LEVELS.some(function(l){ return l.year === g[0]; }); });
+  var grp = [[1, "1st year"], [2, "2nd year"], [3, "Arduino coding"], [4, "Practice: sensing circuits"], [5, "Practice: Arduino projects"]].filter(function(g){ return LEVELS.some(function(l){ return l.year === g[0]; }); });
   var KIND = {build:"Build it", s2b:"Schematic → build", b2s:"Build → schematic", fault:"Spot the fault", explore:"Explore", code:"Build and code"};
   $("lscreen").innerHTML = grp.map(function(g){
     var ls = LEVELS.filter(function(l){ return l.year === g[0]; }), d = ls.filter(function(l){ return pr.done[l.id]; }).length;
@@ -929,7 +929,7 @@ function startLevel(id){
   S.tool = L.tool || "move";
   workScreen();
   var KIND = {build:"Build it", s2b:"Schematic → build", b2s:"Build → schematic", fault:"Spot the fault", explore:"Explore", code:"Build and code"};
-  $("linfo").innerHTML = '<div class="lhead"><span class="lk">'+KIND[L.kind]+' · '+(L.year === 1 ? "1st year" : L.year === 2 ? "2nd year" : "Arduino")+'</span><h2>'+esc(L.title)+'</h2></div><div class="lintro">'+L.intro+'</div>' +
+  $("linfo").innerHTML = '<div class="lhead"><span class="lk">'+KIND[L.kind]+' · '+(L.year === 1 ? "1st year" : L.year === 2 ? "2nd year" : L.year === 4 ? "Practice" : L.year === 5 ? "Arduino practice" : "Arduino")+'</span><h2>'+esc(L.title)+'</h2></div><div class="lintro">'+L.intro+'</div>' +
     (L.goals && L.goals.length ? '<h3>Goals</h3><ul class="goals" id="lgoals"></ul>' : '') +
     (L.target ? '<div class="target"><h3>Target schematic</h3>'+(L.targetHidden ? '<button class="btn small" id="tshow">Show me the schematic</button><div id="tbox" hidden></div>' : '<div id="tbox"></div>')+'</div>' : '') +
     (L.questions ? '<div id="lqs" hidden><h3>Questions</h3>'+questionsHtml(L)+'</div>' : '') +
