@@ -78,6 +78,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(
 .step h3 b{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.95rem}
 .step .qimg{border-radius:4px;max-width:min(100%,620px)}.step .small{max-width:min(100%,320px)}.step .dim{max-width:min(100%,460px)}
 .done{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--mute);margin:8px 0;cursor:pointer}.done input{width:18px;height:18px}
+nav button.vtab{background:var(--hi);color:#14283c;border-color:#14283c}nav button.vtab[aria-selected="true"]{background:#14283c;color:var(--hi)}.vbadge{display:inline-block;font-size:.72rem;font-weight:700;background:#b3261e;color:#fff;border-radius:3px;padding:1px 5px;margin-left:4px;vertical-align:1px}
 #tabs{flex-wrap:wrap;overflow:visible}@media (max-width:640px){#tabs{flex-wrap:nowrap;overflow-x:auto}}.nextp{text-align:right;border-top:1px solid var(--line);padding-top:14px;margin:18px 0 0}
 .dim{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:4px;margin:8px 0}
 </style>
@@ -214,9 +215,9 @@ pre{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(
 var $=function(i){return document.getElementById(i)};
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var tabs=[["ostart", "1 Start here"], ["osk", "2 Sketching"], ["ofeat", "3 Features"], ["ofirst", "4 First model"], ["omore", "5 More features"], ["oasm", "6 Assemblies"], ["odr", "7 Drawings"], ["qz", "✓ Quiz"]];
+var tabs=[["ostart", "1 Start here"], ["osk", "2 Sketching"], ["ofeat", "3 Features"], ["ofirst", "4 First model", 1], ["omore", "5 More features", 1], ["oasm", "6 Assemblies"], ["odr", "7 Drawings"], ["qz", "✓ Quiz"]];
 function show(id){tabs.forEach(function(t){$(t[0]).classList.toggle("on",t[0]===id);$("t-"+t[0]).setAttribute("aria-selected",t[0]===id)})}
-tabs.forEach(function(t){var b=document.createElement("button");b.id="t-"+t[0];b.textContent=t[1];b.setAttribute("role","tab");b.onclick=function(){show(t[0]);try{history.replaceState(null,"","#"+t[0])}catch(e){}};$("tabs").appendChild(b)});
+tabs.forEach(function(t){var b=document.createElement("button");b.id="t-"+t[0];b.textContent=t[1];if(t[2]){b.className="vtab";b.innerHTML=t[1]+' <span class="vbadge">\u25B6 Video</span>';b.title="Includes a video"}b.setAttribute("role","tab");b.onclick=function(){show(t[0]);try{history.replaceState(null,"","#"+t[0])}catch(e){}};$("tabs").appendChild(b)});
 tabs.forEach(function(t,i){if(i<tabs.length-1){var n=tabs[i+1],p=document.createElement("p");p.className="nextp";var b=document.createElement("button");b.className="cta";b.textContent="Next: "+n[1].replace(/^\S+ /,"")+" \u2192";b.onclick=function(){show(n[0]);try{history.replaceState(null,"","#"+n[0])}catch(e){}$("tabs").scrollIntoView({behavior:"smooth"})};p.appendChild(b);$(t[0]).appendChild(p)}});
 show((tabs.filter(function(t){return "#"+t[0]===location.hash})[0]||tabs[0])[0]);window.addEventListener("hashchange",function(){var t=tabs.filter(function(t){return "#"+t[0]===location.hash})[0];if(t)show(t[0])});
 /* tick lists saved on this device */
