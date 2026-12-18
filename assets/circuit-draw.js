@@ -109,6 +109,7 @@ var REAL = {
    '<circle cx="0" cy="3" r="9" fill="#2a2f35" stroke="#000"/><line x1="0" y1="3" x2="'+(A?6:-6)+'" y2="-3" stroke="#fff" stroke-width="2"/>'+
    '<text x="-17" y="7" text-anchor="middle" style="font:800 9px Archivo,sans-serif;fill:'+(A?"#7a5c00":"#14283c")+'">V</text><text x="17" y="7" text-anchor="middle" style="font:800 9px Archivo,sans-serif;fill:'+(A?"#14283c":"#7a5c00")+'">A</text>'+
    '<circle cx="-17" cy="13" r="2.5" fill="'+(A?"#7a5c00":"#d0231c")+'"/><circle cx="17" cy="13" r="2.5" fill="'+(A?"#d0231c":"#7a5c00")+'"/>'; },
+ bb:function(p){ return bbDraw(p, false); },
  bulb:function(p){ var r = p.r || {}, b = p.s.blown ? 0 : (r.b || 0), s = lead(-40,0,-12,0)+lead(12,0,40,0);
    if(b > 0.03) s += glow(0, -14, 18 + 30*Math.min(1,b), "#ffd84a", b);
    s += '<rect x="-12" y="0" width="24" height="12" rx="2" fill="url(#gMetal)" stroke="#666"/><path d="M-12 4 H12 M-12 8 H12" stroke="#888"/>'+
@@ -177,6 +178,7 @@ var SCH = {
  bulb:function(){ return sl(-40,0,-16,0)+sl(16,0,40,0)+'<circle r="16" class="nofill"/>'+sl(-11,-11,11,11)+sl(-11,11,11,-11); },
  buzzer:function(){ return sl(-40,0,-14,0)+sl(14,0,40,0)+'<path d="M-14 8 V0 M14 8 V0" />'+'<path d="M-16 8 H16 M-16 8 A16 16 0 0 1 16 8" class="nofill"/>'+txt(-20,-4,"+","stxt tiny"); },
  motor:function(){ return sl(-40,0,-18,0)+sl(18,0,40,0)+'<circle r="18" class="nofill"/>'+txt(0,6,"M","stxt big"); },
+ bb:function(p){ return bbDraw(p, true); },
  meter:function(p){ return sl(-40,0,-18,0)+sl(18,0,40,0)+'<circle r="18" class="nofill"/>'+txt(0,6,p.s.mode === "A" ? "A" : "V","stxt big")+txt(-28,-8,"+","stxt"); },
  npn:function(){ return '<circle cx="-4" r="24" class="nofill"/>'+sl(-40,0,-14,0)+sl(-14,-13,-14,13,' class="thick"')+sl(-14,-6,0,-18)+sl(0,-18,0,-40)+
    '<line x1="-14" y1="6" x2="-2" y2="16" marker-end="url(#mArr)"/>'+sl(0,18,0,40)+txt(-34,-6,"B","stxt tiny")+txt(9,-30,"C","stxt tiny")+txt(9,34,"E","stxt tiny"); },
@@ -201,6 +203,31 @@ SCH.track = (function(){ return function(p){ var L = p.s.x <= 0.005, R = p.s.x >
    [-240,-200,-160,-40,40,160,200,240].forEach(function(xx, i){ s += txt(xx+10, 72, lab[i], "stxt tiny", "start"); });
    return s; }; })();
 
+/* breadboard (shared by both views; the schematic one is faint) */
+var bbCache = {};
+function bbDraw(p, sch){
+  var k = sch ? "s" : "r"; if(bbCache[k]) return bbCache[k];
+  var s = '', W = 24, x0 = -12 * G, i, r, L = "ABCDEFGHIJ";
+  if(sch){
+    s += '<rect x="'+(x0-30)+'" y="'+(-8.6*G)+'" width="'+(W*G+20)+'" height="'+(17.2*G)+'" rx="10" class="bbs"/>';
+    for(i = 0; i < W; i++){ var x = x0 + i*G; s += '<line x1="'+x+'" y1="'+(-5*G)+'" x2="'+x+'" y2="'+(-1*G)+'" class="bbl"/><line x1="'+x+'" y1="'+G+'" x2="'+x+'" y2="'+(5*G)+'" class="bbl"/>'; }
+    [-8,-7,7,8].forEach(function(y){ s += '<line x1="'+x0+'" y1="'+(y*G)+'" x2="'+(x0+(W-1)*G)+'" y2="'+(y*G)+'" class="bbl"/>'; });
+  } else {
+    s += '<rect x="'+(x0-30)+'" y="'+(-8.6*G)+'" width="'+(W*G+20)+'" height="'+(17.2*G)+'" rx="10" fill="#f7f7f2" stroke="#c9c9bf" stroke-width="2"/>';
+    s += '<rect x="'+(x0-30)+'" y="'+(-0.45*G)+'" width="'+(W*G+20)+'" height="'+(0.9*G)+'" fill="#e6e6dd"/>';
+    [[-8.5,"#d0231c"],[-6.5,"#1d5fd1"],[6.5,"#1d5fd1"],[8.5,"#d0231c"]].forEach(function(l){ s += '<line x1="'+(x0-10)+'" y1="'+(l[0]*G)+'" x2="'+(x0+(W-1)*G+10)+'" y2="'+(l[0]*G)+'" stroke="'+l[1]+'" stroke-width="2.5"/>'; });
+    [[-8,"+"],[-7,"−"],[7,"−"],[8,"+"]].forEach(function(l){ s += '<text x="'+(x0-18)+'" y="'+(l[0]*G+5)+'" text-anchor="middle" class="bbt" fill="'+(l[1]==="+"?"#d0231c":"#1d5fd1")+'">'+l[1]+'</text>'; });
+    var hole = function(x, y){ return '<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" rx="1.5" class="bbh"/>'; };
+    for(i = 0; i < W; i++){
+      var X = x0 + i*G;
+      [-8,-7,7,8].forEach(function(y){ s += hole(X, y*G); });
+      for(r = 0; r < 5; r++){ s += hole(X, (-5+r)*G); s += hole(X, (1+r)*G); }
+      if(i === 0 || (i + 1) % 5 === 0) s += '<text x="'+X+'" y="'+(-5.55*G)+'" text-anchor="middle" class="bbt">'+(i+1)+'</text><text x="'+X+'" y="'+(5.75*G)+'" text-anchor="middle" class="bbt">'+(i+1)+'</text>';
+    }
+    for(r = 0; r < 5; r++){ s += '<text x="'+(x0-18)+'" y="'+((-5+r)*G+4)+'" text-anchor="middle" class="bbt">'+L[r].toLowerCase()+'</text><text x="'+(x0-18)+'" y="'+((1+r)*G+4)+'" text-anchor="middle" class="bbt">'+L[5+r].toLowerCase()+'</text>'; }
+  }
+  bbCache[k] = s; return s;
+}
 Dr.part = function(p, view){ var fn = (view === "sch" ? SCH : REAL)[p.t]; return fn ? fn(p) : ""; };
 
 /* label text placed beside a part (global coordinates, never rotated) */
@@ -241,5 +268,5 @@ Dr.paths = function(p){
 };
 /* hit box half-sizes (grid units) at rotation 0 */
 Dr.box = {cell:[1,0.45], battery:[2,0.75], switch:[1,0.5], ptm:[1,0.55], ptb:[1,0.55], micro:[1,1.1], dpdt:[2,1.1], resistor:[1,0.35], pot:[1,1], ldr:[1,0.5],
-  therm:[1,0.45], led:[1,0.6], bulb:[1,0.9], buzzer:[1,0.6], motor:[1,0.6], diode:[1,0.35], npn:[1,1], relay:[3.7,1.1], track:[6.8,2.4], meter:[1,0.95]};
+  therm:[1,0.45], led:[1,0.6], bulb:[1,0.9], buzzer:[1,0.6], motor:[1,0.6], diode:[1,0.35], npn:[1,1], relay:[3.7,1.1], track:[6.8,2.4], meter:[1,0.95], bb:[12.7,8.6]};
 })();

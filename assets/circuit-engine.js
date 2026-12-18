@@ -67,6 +67,21 @@ var D = E.DEFS = {
      els.push({k:"R",a:t[6],b:t[7],r:R?ROPEN:RCLOSED,part:p,role:"rnc"}); els.push({k:"R",a:t[6],b:t[5],r:R?RCLOSED:ROPEN,part:p,role:"rno"}); }}
 };
 
+/* breadboard: 24 columns, rows A-E and F-J, and two power rails at the top and bottom */
+(function(){
+  var COLS = 24, x0 = -12, t = [], tn = [], nets = [], i, r, ROWS = "ABCDEFGHIJ";
+  function add(x, y, name){ t.push([x, y]); tn.push(name); return t.length - 1; }
+  var rails = [[-8, "+ rail (top)"], [-7, "− rail (top)"], [7, "− rail (bottom)"], [8, "+ rail (bottom)"]];
+  rails.forEach(function(rl){ var g = []; for(i = 0; i < COLS; i++) g.push(add(x0 + i, rl[0], rl[1])); nets.push(g); });
+  for(i = 0; i < COLS; i++){
+    var top = [], bot = [];
+    for(r = 0; r < 5; r++) top.push(add(x0 + i, -5 + r, ROWS[r] + (i + 1)));
+    for(r = 0; r < 5; r++) bot.push(add(x0 + i, 1 + r, ROWS[5 + r] + (i + 1)));
+    nets.push(top, bot);
+  }
+  D.bb = {n:"Breadboard", t:t, tn:tn, cat:"Boards", norot:true, bb:true, stamp:function(){}, nets:function(){ return nets; }};
+})();
+
 /* ---------- geometry ---------- */
 E.termPos = function(p){
   var d = D[p.t], rot = (p.rot || 0) & 3;
@@ -92,7 +107,19 @@ function compile(c, env){
   var ids = {}, pts = [], els = [];
   function node(q){ var k = q[0] + "," + q[1]; if(!(k in ids)){ ids[k] = pts.length; pts.push(q); } return ids[k]; }
   c.wires.forEach(function(w){ els.push({k:"R", a:node(w.a), b:node(w.b), r:RW, wire:w}); });
-  c.parts.forEach(function(p){ var t = E.termPos(p).map(node); p._n = t; D[p.t].stamp(p, t, els, env); });
+  var joins = [];
+  c.parts.forEach(function(p){ var t = E.termPos(p).map(node); p._n = t; D[p.t].stamp(p, t, els, env); if(D[p.t].nets) D[p.t].nets(p).forEach(function(g){ joins.push(g.map(function(i){ return t[i]; })); }); });
+  if(joins.length){
+    /* join the nodes that are wired together inside a part (breadboard strips, shared pins) */
+    var par = pts.map(function(_, i){ return i; });
+    var find = function(a){ while(par[a] !== a){ par[a] = par[par[a]]; a = par[a]; } return a; };
+    joins.forEach(function(g){ for(var i = 1; i < g.length; i++){ var ra = find(g[0]), rb = find(g[i]); if(ra !== rb) par[rb] = ra; } });
+    var map = {}, n = 0, np = [], re = pts.map(function(_, i){ var r = find(i); if(!(r in map)){ map[r] = n++; np.push(pts[r]); } return map[r]; });
+    els.forEach(function(e){ if(e.k === "Q"){ e.b = re[e.b]; e.c = re[e.c]; e.e = re[e.e]; } else { e.a = re[e.a]; e.b = re[e.b]; } });
+    c.parts.forEach(function(p){ p._n = p._n.map(function(i){ return re[i]; }); });
+    Object.keys(ids).forEach(function(k){ ids[k] = re[ids[k]]; });
+    return {n:n, pts:np, ids:ids, els:els};
+  }
   return {n:pts.length, pts:pts, ids:ids, els:els};
 }
 
