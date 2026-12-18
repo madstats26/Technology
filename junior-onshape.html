@@ -97,7 +97,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(
 <h3>Good habits</h3>
 <ul class="nl"><li>Give each document, part and feature a clear name.</li><li><b>Always work in millimetres (mm).</b> Check your workspace units before you start.</li><li>Save versions at important points so you can go back.</li><li>Model one part at a time, then assemble.</li></ul><div class="note">This page is a guide. Your teacher's brief, instructions and deadlines always come first, and menus can look slightly different from the screenshots and steps your class uses.</div></section>
 <section id="ofirst"><h2>Your first model: a block with a hole</h2>
-<p>Follow these steps to make your first 3D part in Onshape: a 75 × 50 × 25 mm block with a 25 mm hole through it. Watch the video first, then work through the steps with Onshape open beside this page.</p>
+<p>Now put the sketching and features you've read about into practice. Follow these steps to make your first 3D part in Onshape: a 75 × 50 × 25 mm block with a 25 mm hole through it. Watch the video first, then work through the steps with Onshape open beside this page.</p>
 <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/2utLjjkXpIg" title="Introduction to Onshape video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 <p class="tag">Video not loading? <a href="https://www.youtube.com/watch?v=2utLjjkXpIg" target="_blank" rel="noopener">Watch it on YouTube &#8599;</a> &middot; You can stop at 7:45. The Revolve part is extra.</p>
 <div class="note"><b>Units:</b> in the video, sizes are typed without units. Make sure your document is set to <b>mm</b> before you copy along (see the red box below).</div>
@@ -214,7 +214,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(
 var $=function(i){return document.getElementById(i)};
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var tabs=[["ostart", "1 Start here"], ["ofirst", "2 First model"], ["osk", "3 Sketching"], ["ofeat", "4 Features"], ["omore", "5 More features"], ["oasm", "6 Assemblies"], ["odr", "7 Drawings"], ["qz", "✓ Quiz"]];
+var tabs=[["ostart", "1 Start here"], ["osk", "2 Sketching"], ["ofeat", "3 Features"], ["ofirst", "4 First model"], ["omore", "5 More features"], ["oasm", "6 Assemblies"], ["odr", "7 Drawings"], ["qz", "✓ Quiz"]];
 function show(id){tabs.forEach(function(t){$(t[0]).classList.toggle("on",t[0]===id);$("t-"+t[0]).setAttribute("aria-selected",t[0]===id)})}
 tabs.forEach(function(t){var b=document.createElement("button");b.id="t-"+t[0];b.textContent=t[1];b.setAttribute("role","tab");b.onclick=function(){show(t[0]);try{history.replaceState(null,"","#"+t[0])}catch(e){}};$("tabs").appendChild(b)});
 tabs.forEach(function(t,i){if(i<tabs.length-1){var n=tabs[i+1],p=document.createElement("p");p.className="nextp";var b=document.createElement("button");b.className="cta";b.textContent="Next: "+n[1].replace(/^\S+ /,"")+" \u2192";b.onclick=function(){show(n[0]);try{history.replaceState(null,"","#"+n[0])}catch(e){}$("tabs").scrollIntoView({behavior:"smooth"})};p.appendChild(b);$(t[0]).appendChild(p)}});
