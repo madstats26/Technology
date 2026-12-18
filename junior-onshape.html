@@ -80,6 +80,15 @@ pre{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(
 .done{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--mute);margin:8px 0;cursor:pointer}.done input{width:18px;height:18px}
 nav button.vtab{background:var(--hi);color:#14283c;border-color:#14283c}nav button.vtab[aria-selected="true"]{background:#14283c;color:var(--hi)}.vbadge{display:inline-block;font-size:.72rem;font-weight:700;background:#b3261e;color:#fff;border-radius:3px;padding:1px 5px;margin-left:4px;vertical-align:1px}
 #tabs{flex-wrap:wrap;overflow:visible}@media (max-width:640px){#tabs{flex-wrap:nowrap;overflow-x:auto}}.nextp{text-align:right;border-top:1px solid var(--line);padding-top:14px;margin:18px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tools button{font:600 .9rem "Public Sans",sans-serif;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:4px;cursor:pointer}.tools button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+nav button.htab{border-style:dashed}
+.yt{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 center/cover no-repeat;display:grid;place-items:center}.yt span{background:#c00;color:#fff;font:800 1.05rem Archivo,sans-serif;padding:12px 20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.4)}.yt:hover span{background:#e00}
+body.compact .step .qimg,body.compact .step .dim{max-width:min(100%,300px)}body.compact .lead,body.compact [data-units]{display:none}body.compact .wrap{max-width:640px}body.compact .step{padding-top:8px}
+.diag{display:block;width:100%;max-width:640px;height:auto;background:#fff;border:1px solid var(--line);border-radius:4px;margin:10px 0}
+.fix summary{font-weight:700}.fix .in p{margin:6px 0}
+.year{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:8px 0 4px}.year div{border:2px solid var(--line);border-radius:4px;padding:8px 10px;font-size:.92rem}.year b{display:block;font-family:Archivo,sans-serif}
+#cheat{display:none}
+@media print{body{background:#fff!important}body.printcheat .wrap>*:not(#cheat){display:none!important}body.printcheat #cheat{display:block!important;font-size:11pt;color:#000}#cheat h2{font-size:15pt}#cheat .cols{columns:2;column-gap:24px}#cheat h3{font-size:12.5pt;margin:10px 0 3px;break-after:avoid}#cheat ul,#cheat ol{break-inside:avoid}body.printcheat #cheat{font-size:12pt!important}#cheat ul,#cheat ol{margin:0 0 4px;padding-left:18px}#cheat li{margin:1px 0}}
 .dim{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:4px;margin:8px 0}
 </style>
 </head>
@@ -89,6 +98,7 @@ nav button.vtab{background:var(--hi);color:#14283c;border-color:#14283c}nav butt
 <h1>Onshape <span>guide</span></h1>
 <p class="lead">Sketch, build parts, make assemblies and produce working drawings.</p>
 <div data-units="onshape"></div>
+<div class="tools"><button id="compactBtn" aria-pressed="false" title="Smaller pictures, for working beside Onshape">&#8644; Compact view</button><button id="printBtn" title="A one-page summary to keep beside the computer">&#128424; Print cheat sheet</button></div>
 <nav role="tablist" id="tabs"></nav>
 <section id="ostart"><p><a class="cta" style="display:inline-block;text-decoration:none" href="https://cad.onshape.com/" target="_blank" rel="noopener">Open Onshape &#8599;</a> <span class="tag">Opens in a new tab</span></p>
 <h2>What is Onshape?</h2>
@@ -96,10 +106,12 @@ nav button.vtab{background:var(--hi);color:#14283c;border-color:#14283c}nav butt
 <h3>The parts of a document</h3>
 <ul class="nl"><li><b>Part Studio</b>: where you sketch and build individual parts.</li><li><b>Assembly</b>: where you put parts together and make them move.</li><li><b>Drawing</b>: where you make a dimensioned working drawing from a part or assembly.</li></ul>
 <h3>Good habits</h3>
-<ul class="nl"><li>Give each document, part and feature a clear name.</li><li><b>Always work in millimetres (mm).</b> Check your workspace units before you start.</li><li>Save versions at important points so you can go back.</li><li>Model one part at a time, then assemble.</li></ul><div class="note">This page is a guide. Your teacher's brief, instructions and deadlines always come first, and menus can look slightly different from the screenshots and steps your class uses.</div></section>
+<ul class="nl"><li>Give each document, part and feature a clear name.</li><li><b>Always work in millimetres (mm).</b> Check your workspace units before you start.</li><li>Save versions at important points so you can go back.</li><li>Model one part at a time, then assemble.</li><li>Share your document with Mr Madden when you hand work in (see <a href="#odr">Drawings</a>).</li></ul>
+<h3>Which tabs are for me?</h3>
+<div class="year"><div><b>1st year</b>Tabs 1 to 4: learn to sketch and extrude, then make your first model.</div><div><b>2nd year</b>Tabs 5 to 8: more features, assemblies, drawings and making it for real. The unit card above is the 2nd year Onshape unit.</div><div><b>3rd year</b>Use all the tabs to revise for your project, and <b>Problems?</b> when you get stuck.</div></div><div class="note">This page is a guide. Your teacher's brief, instructions and deadlines always come first, and menus can look slightly different from the screenshots and steps your class uses.</div></section>
 <section id="ofirst"><h2>Your first model: a block with a hole</h2>
 <p>Now put the sketching and features you've read about into practice. Follow these steps to make your first 3D part in Onshape: a 75 × 50 × 25 mm block with a 25 mm hole through it. Watch the video first, then work through the steps with Onshape open beside this page.</p>
-<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/2utLjjkXpIg" title="Introduction to Onshape video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<div class="vid" data-yt="2utLjjkXpIg" data-title="Introduction to Onshape video"></div>
 <p class="tag">Video not loading? <a href="https://www.youtube.com/watch?v=2utLjjkXpIg" target="_blank" rel="noopener">Watch it on YouTube &#8599;</a> &middot; You can stop at 7:45. The Revolve part is extra.</p>
 <div class="note"><b>Units:</b> in the video, sizes are typed without units. Make sure your document is set to <b>mm</b> before you copy along (see the red box below).</div>
 
@@ -168,7 +180,14 @@ nav button.vtab{background:var(--hi);color:#14283c;border-color:#14283c}nav butt
 <p class="tag">Screenshots from an Onshape guide made by a St. Joseph's student for open day. Thank you!</p></section>
 <section id="osk"><h2>Sketching</h2>
 <ol class="nl"><li>Choose a plane (Top, Front or Right) and start a <b>Sketch</b>.</li><li>Draw with the line, rectangle or circle tools.</li><li>Add <b>dimensions</b> with the dimension tool so the sketch has exact sizes.</li><li>Add <b>constraints</b> (for example, equal, parallel, perpendicular, concentric) so the shape keeps its rules.</li><li>A <b>fully defined</b> sketch is one that cannot move. Onshape shows under-defined parts in a different colour from fully defined ones, so keep adding dimensions and constraints until it is fully defined.</li><li>Finish the sketch (the green tick).</li></ol>
-<div class="note"><b>Tip:</b> draw the shape roughly first, then dimension it. Sketch on the plane that gives you the view you want.</div></section>
+<div class="note"><b>Tip:</b> draw the shape roughly first, then dimension it. Sketch on the plane that gives you the view you want.</div>
+<h3>Model like an engineer: design intent</h3>
+<p>Design intent means building your model so that it changes the way you expect when you edit a size later.</p>
+<ul class="nl"><li><b>Start at the origin.</b> Centre your first sketch on the origin, or put a corner on it. Then the part sits in a fixed place and mirrors and patterns work easily.</li>
+<li><b>Use symmetry.</b> Use the <b>Midpoint</b> and <b>Symmetric</b> constraints rather than measuring the same distance twice. Change one size and both sides follow.</li>
+<li><b>Use construction lines</b> for centre lines and guides. They help you place things but don't become part of the shape. Select a line and click <b>Construction</b> in the sketch toolbar.</li>
+<li><b>Name your features.</b> Right-click a feature in the list and choose <b>Rename</b>, for example &ldquo;Base&rdquo; or &ldquo;Cable hole&rdquo;. It makes changes easy later on.</li>
+<li><b>Save versions</b> before a big change. Use the <b>Create version</b> button in the top toolbar so you can always go back.</li></ul></section>
 <section id="ofeat"><h2>Features</h2>
 <p>A <b>feature</b> turns a sketch into a 3D shape.</p>
 <div class="scroll"><table><tr><th>Feature</th><th>What it does</th></tr>
@@ -180,10 +199,28 @@ nav button.vtab{background:var(--hi);color:#14283c;border-color:#14283c}nav butt
 <tr><td>Mirror, Pattern</td><td>Copies a feature (in a line, a circle or across a plane)</td></tr>
 <tr><td>Revolve</td><td>Spins a sketch around an axis to make round parts</td></tr></table></div>
 <h3>Example: a lamp base</h3>
-<ol class="nl"><li>Sketch a circle on the Top plane and dimension its diameter.</li><li>Extrude it to the base thickness.</li><li>Fillet the top edge for a smooth finish.</li><li>Add a hole for the cable or switch.</li></ol></section>
+<ol class="nl"><li>Sketch a circle on the Top plane and dimension its diameter.</li><li>Extrude it to the base thickness.</li><li>Fillet the top edge for a smooth finish.</li><li>Add a hole for the cable or switch.</li></ol>
+<h3>Extrude in more detail</h3>
+<p>The four options along the top of the Extrude box decide what happens to the material:</p>
+<svg class="diag" viewBox="0 0 640 190" role="img" aria-label="Extrude options: New makes a separate part, Add joins onto a part, Remove cuts into a part, Intersect keeps only the overlap">
+<g font-family="Archivo,sans-serif" font-size="15" text-anchor="middle" fill="#14283c"><text x="80" y="22">New</text><text x="240" y="22">Add</text><text x="400" y="22">Remove</text><text x="560" y="22">Intersect</text></g>
+<g stroke="#14283c" stroke-width="2"><rect x="20" y="110" width="120" height="40" fill="#cfe3ef"/><rect x="50" y="50" width="60" height="50" fill="#f5c400"/>
+<path d="M180 150V110h40V60h40v50h40v40z" fill="#cfe3ef"/>
+<path d="M340 150V110h40v30h40v-30h40v40z" fill="#cfe3ef"/><rect x="380" y="80" width="40" height="60" fill="none" stroke-dasharray="5 4" stroke="#b3261e"/>
+<rect x="500" y="90" width="80" height="60" fill="none" stroke-dasharray="5 4"/><rect x="530" y="60" width="80" height="60" fill="none" stroke-dasharray="5 4"/><rect x="530" y="90" width="50" height="30" fill="#cfe3ef"/></g>
+<g font-family="Public Sans,sans-serif" font-size="12.5" text-anchor="middle" fill="#5b6b7a"><text x="80" y="175">a separate new part</text><text x="240" y="175">joins on: one part</text><text x="400" y="175">cuts material away</text><text x="560" y="175">keeps only the overlap</text></g></svg>
+<div class="scroll"><table><tr><th>End type</th><th>Use it when</th></tr>
+<tr><td>Blind</td><td>You want an exact depth in mm (most of the time)</td></tr>
+<tr><td>Symmetric (tick box)</td><td>The shape should grow the same amount both sides of the sketch plane</td></tr>
+<tr><td>Up to face / Up to next</td><td>It should stop exactly at another face, even if that face moves later</td></tr>
+<tr><td>Through all</td><td>A cut should go right through the part, however thick it becomes</td></tr></table></div>
+<h3>Holes, revolves, fillets and chamfers</h3>
+<ul class="nl"><li><b>Hole:</b> use the <b>Hole</b> tool rather than extruding a circle with Remove. Put a point in a sketch, choose Hole, click the point and set the diameter and depth in mm. It can also make countersunk and counterbored holes for screws.</li>
+<li><b>Revolve:</b> draw half of the shape's outline plus a straight line for the axis to spin around. The outline must not cross the axis.</li>
+<li><b>Fillet and chamfer:</b> click the edges first, then set the size in mm. Add these near the end, once the main shape is finished.</li></ul></section>
 <section id="omore"><h2>Next steps: more features (video part 2)</h2>
 <p>Finished your first model? This second video shows more powerful features you'll use in your projects. Watch a chapter, then try it in your own Part Studio.</p>
-<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/CbCQCB2ts28" title="Onshape tutorial part 2 video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<div class="vid" data-yt="CbCQCB2ts28" data-title="Onshape tutorial part 2 video"></div>
 <p class="tag">Video not loading? <a href="https://www.youtube.com/watch?v=CbCQCB2ts28" target="_blank" rel="noopener">Watch it on YouTube &#8599;</a></p>
 <div class="note"><b>Units:</b> sizes in the video are typed without units. Keep your document in <b>mm</b>.</div>
 <div class="prog"><i data-g="more"></i></div>
@@ -203,11 +240,72 @@ nav button.vtab{background:var(--hi);color:#14283c;border-color:#14283c}nav butt
 <tr><td>Cylindrical</td><td>Rotates and slides along the same axis</td></tr>
 <tr><td>Planar</td><td>Moves on a flat surface</td></tr></table></div>
 <h3>Exploded view</h3>
-<p>An exploded view separates the parts so you can see how they fit together. Create it from your assembly, move the parts apart along their assembly directions, and include it in your folio.</p></section>
+<p>An exploded view separates the parts so you can see how they fit together. Create it from your assembly, move the parts apart along their assembly directions, and include it in your folio.</p>
+<h3>Mate connectors: how mates work</h3>
+<p>Every mate joins two <b>mate connectors</b>, one on each part. A mate connector is a small set of axes (a point plus a direction). When you hover over a face, edge or hole while adding a mate, Onshape shows dots where connectors can go: the centre of a hole, the middle of a face, a corner.</p>
+<svg class="diag" viewBox="0 0 640 200" role="img" aria-label="Two parts, each with a mate connector; the mate lines the connectors up so the parts snap together">
+<g stroke="#14283c" stroke-width="2"><rect x="30" y="100" width="180" height="60" fill="#cfe3ef"/><rect x="250" y="40" width="90" height="60" fill="#f5c400"/><rect x="420" y="100" width="180" height="60" fill="#cfe3ef"/><rect x="465" y="40" width="90" height="60" fill="#f5c400"/></g>
+<g stroke-width="3"><line x1="120" y1="100" x2="120" y2="70" stroke="#1d7a4a"/><line x1="120" y1="100" x2="150" y2="100" stroke="#b3261e"/><line x1="295" y1="100" x2="295" y2="130" stroke="#1d7a4a"/><line x1="295" y1="100" x2="325" y2="100" stroke="#b3261e"/></g>
+<circle cx="120" cy="100" r="5" fill="#14283c"/><circle cx="295" cy="100" r="5" fill="#14283c"/><circle cx="510" cy="100" r="5" fill="#14283c"/>
+<path d="M355 115h40" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b6e99"/></marker></defs>
+<g font-family="Public Sans,sans-serif" font-size="13" fill="#5b6b7a" text-anchor="middle"><text x="120" y="185">connector on the base</text><text x="295" y="30">connector on the block</text><text x="510" y="185">mated: the connectors line up</text></g></svg>
+<ol class="nl"><li>Choose the mate type first (for example Revolute for a hinge).</li><li>Click a connector on the first part, then on the second.</li><li>If a part faces the wrong way, use <b>Flip primary axis</b> or the rotate buttons in the mate box.</li><li>Drag the part to test it. Right-click a Revolute or Slider mate and choose <b>Animate</b> to watch it move.</li></ol></section>
 <section id="odr"><h2>Drawings</h2>
 <ol class="nl"><li>Create a <b>Drawing</b> from your part or assembly and choose a paper size and a scale.</li><li>Add the standard views: front, plan (top) and side.</li><li>Add an <b>isometric</b> view for a 3D picture.</li><li>Add <b>dimensions</b> that show the overall size and important features.</li><li>Fill in the title block (name, title, scale, date).</li><li>Export as a PDF to put in your folio.</li></ol>
 <h3>Drawing checklist</h3>
-<ul class="nl"><li>Are all the key dimensions shown, and only once each?</li><li>Is the scale stated?</li><li>Are the views lined up and labelled?</li><li>Is the title block complete?</li></ul></section>
+<ul class="nl"><li>Are all the key dimensions shown, and only once each?</li><li>Is the scale stated?</li><li>Are the views lined up and labelled?</li><li>Is the title block complete?</li></ul>
+<svg class="diag" viewBox="0 0 640 300" role="img" aria-label="A drawing sheet with the orthographic views, an isometric view and a title block in the bottom right">
+<rect x="10" y="10" width="620" height="280" fill="#fff" stroke="#14283c" stroke-width="2"/>
+<g stroke="#5b6b7a" stroke-dasharray="6 4" fill="none"><rect x="30" y="30" width="330" height="240"/><rect x="380" y="30" width="230" height="120"/></g>
+<g font-family="Public Sans,sans-serif" font-size="14" fill="#5b6b7a" text-anchor="middle"><text x="195" y="145">Orthographic views</text><text x="195" y="165" font-size="12">front, plan and end, lined up and dimensioned</text><text x="495" y="95">Isometric view</text></g>
+<g stroke="#14283c" stroke-width="1.5" fill="none"><rect x="380" y="170" width="230" height="100"/><line x1="380" y1="195" x2="610" y2="195"/><line x1="380" y1="220" x2="610" y2="220"/><line x1="380" y1="245" x2="610" y2="245"/><line x1="495" y1="220" x2="495" y2="270"/></g>
+<g font-family="Public Sans,sans-serif" font-size="12" fill="#14283c"><text x="388" y="188">Title: Lamp base</text><text x="388" y="213">Name: Your name &#183; Class</text><text x="388" y="238">Scale 1:1</text><text x="503" y="238">Date</text><text x="388" y="263">All sizes in mm</text><text x="503" y="263">Projection symbol</text></g></svg>
+<div class="note">Write <b>&ldquo;All dimensions in mm&rdquo;</b> in the title block, and show the projection symbol for the method your class uses.</div>
+<h3>Handing in your work</h3>
+<ol class="nl"><li>Click <b>Create version</b> (top toolbar) and name it <b>Submitted</b>. This freezes exactly what you hand in, and you can keep working afterwards.</li>
+<li>Click <b>Share</b> (top right), type Mr Madden's school email and give <b>Can view</b> access.</li>
+<li>Export your drawing as a PDF for your folio.</li></ol></section>
+<section id="oreal"><h2>Make it real: from screen to workshop</h2>
+<p>A model is only finished when it can be made. Check it, then export the right file for the machine.</p>
+<div class="prog"><i data-g="real"></i></div>
+<h3>1. Check before you export</h3>
+<label class="lo"><input type="checkbox" class="tick" data-g="real" data-i="1"> <span>The document units are <b>mm</b> and the sizes look right (no 25.4s).</span></label>
+<label class="lo"><input type="checkbox" class="tick" data-g="real" data-i="2"> <span>I measured the part: select it and read the size in the <b>Measure</b> box (bottom right). It fits the machine. Ask Mr Madden for the bed size.</span></label>
+<label class="lo"><input type="checkbox" class="tick" data-g="real" data-i="3"> <span>The part has a clear name and I've saved a version.</span></label>
+<h3>2. Laser cutter: export a DXF</h3>
+<ol class="nl"><li>Model flat parts at the real material thickness (for example 3 mm acrylic, extruded 3 mm).</li><li>Right-click the flat face you want to cut and choose <b>Export as DXF/DWG</b>.</li><li>Choose <b>DXF</b> and make sure the units are <b>millimetres</b>. The scale must be 1:1.</li><li>Open it in the laser software and check one size with the measuring tool before cutting.</li></ol>
+<div class="note"><b>Finger joints in 3 mm acrylic:</b> use a joint allowance of <b>0.15 mm</b> (<b>0.20 mm</b> for a dry press-fit with no glue). The allowance makes up for the material the laser burns away (the <b>kerf</b>). Without it, joints come out loose.</div>
+<label class="lo"><input type="checkbox" class="tick" data-g="real" data-i="4"> <span>DXF exported in mm and checked.</span></label>
+<h3>3. 3D printer: export an STL</h3>
+<ol class="nl"><li>In the <b>Parts</b> list (bottom left), right-click your part and choose <b>Export</b>.</li><li>Set the format to <b>STL</b> and the units to <b>Millimeter</b>, then export.</li><li>Open it in the slicer and check the size is right.</li></ol>
+<ul class="nl"><li>Put a large flat face on the print bed.</li><li>Walls at least <b>1.2 mm</b> thick.</li><li>Overhangs steeper than about 45&deg; need supports.</li><li>Parts that fit together or move need a gap of about <b>0.2 to 0.4 mm</b>. Holes often print slightly small.</li></ul>
+<label class="lo"><input type="checkbox" class="tick" data-g="real" data-i="5"> <span>STL exported in mm and checked in the slicer.</span></label></section>
+<section id="ohelp"><h2>Problems? Fix it here</h2>
+<p>Most Onshape problems have a simple cause. Find yours below before you ask for help.</p>
+<div class="fix">
+<details><summary>Extrude won't select my shape</summary><div class="in"><p>The sketch is not <b>closed</b>. There's a small gap at a corner, or two lines overlap. Edit the sketch, zoom in on each corner and drag the end points together until they snap. Delete any doubled lines.</p></div></details>
+<details><summary>My sketch lines are still blue</summary><div class="in"><p>The sketch is not <b>fully defined</b>. Add dimensions or constraints until every line turns black. Try dragging a line: whatever still moves needs a dimension or constraint.</p></div></details>
+<details><summary>My sizes show 25.4, 50.8 or 76.2</summary><div class="in"><p>The document is in <b>inches</b>. Open the document menu (&#9776;) &rarr; <b>Workspace units</b> &rarr; Length: <b>Millimeter</b>, then re-enter your sizes in mm.</p></div></details>
+<details><summary>My part is lying the wrong way</summary><div class="in"><p>It was sketched on the wrong plane. Right-click the sketch &rarr; <b>Edit</b>, click the plane box at the top of the sketch panel, pick the correct plane and click the green tick.</p></div></details>
+<details><summary>The extrude went the wrong way</summary><div class="in"><p>Edit the extrude and click the <b>flip arrow</b> beside the depth box, or tick <b>Symmetric</b>.</p></div></details>
+<details><summary>A feature has turned red</summary><div class="in"><p>Something it depended on was changed or deleted. Right-click it and choose <b>Edit</b>: the box shows what is missing. Reselect the face, edge or sketch and click the green tick.</p></div></details>
+<details><summary>I deleted or broke something</summary><div class="in"><p>Press <b>Ctrl + Z</b> to undo. For bigger mistakes, open <b>Version history</b> (the clock icon) and restore an earlier version.</p></div></details>
+<details><summary>My model has disappeared</summary><div class="in"><p>Press <b>F</b> to zoom to fit. If it's still missing, check the Parts list: an eye with a line through it means the part is hidden. Click the eye to show it again.</p></div></details>
+<details><summary>Parts in my assembly fly off when I drag them</summary><div class="in"><p>Fix the first part (right-click it &rarr; <b>Fix</b>) and give every other part a mate. A part with no mate is free to move anywhere.</p></div></details>
+<details><summary>I can't find my document</summary><div class="in"><p>On the My Onshape page, click <b>Created by me</b> or <b>Recently opened</b>, or use the search box. Give documents clear names so they're easy to find.</p></div></details>
+</div>
+<p class="tag">Still stuck? Write down what you tried, then ask Mr Madden.</p></section>
+<div id="cheat"><h2>Onshape cheat sheet &middot; Applied Technology &middot; Mr Madden</h2>
+<p><b>Always work in millimetres (mm).</b> Document menu (&#9776;) &rarr; Workspace units &rarr; Length: Millimeter.</p>
+<div class="cols">
+<h3>Moving around</h3><ul><li>Rotate: hold right mouse button and drag</li><li>Pan: Ctrl + right mouse button (or middle button)</li><li>Zoom: scroll wheel &middot; <b>F</b> = zoom to fit</li><li>View cube (top right): click a face; arrow &rarr; Isometric</li></ul>
+<h3>Sketch shortcuts</h3><ul><li><b>L</b> line &middot; <b>C</b> circle &middot; <b>R</b> centre point rectangle</li><li><b>D</b> dimension</li><li><b>Ctrl + Z</b> undo</li></ul>
+<h3>First model</h3><ol><li>Create &rarr; Document, name it</li><li>Sketch on the Top plane</li><li>Centre point rectangle from the origin</li><li>Dimension 75 &times; 50 mm, circle &Oslash;25 mm</li><li>Everything black = fully defined &rarr; green tick</li><li>Extrude 25 mm &rarr; green tick</li></ol>
+<h3>Extrude options</h3><ul><li>New: separate part &middot; Add: joins on</li><li>Remove: cuts away &middot; Intersect: keeps overlap</li><li>Blind = exact depth &middot; Through all = right through</li></ul>
+<h3>Making it</h3><ul><li>Laser: right-click flat face &rarr; Export as DXF/DWG, mm, 1:1</li><li>3 mm acrylic joints: 0.15 mm allowance (0.20 dry press-fit)</li><li>3D print: Parts list &rarr; right-click &rarr; Export &rarr; STL, Millimeter</li></ul>
+<h3>Quick fixes</h3><ul><li>Can't extrude &rarr; sketch not closed</li><li>Blue lines &rarr; add dimensions or constraints</li><li>25.4 / 50.8 &rarr; you're in inches</li><li>Lost model &rarr; press F</li></ul>
+<h3>Handing in</h3><ul><li>Create version &ldquo;Submitted&rdquo;</li><li>Share &rarr; Mr Madden's email &rarr; Can view</li></ul>
+</div></div>
 <section id="qz"><h2>Quick check</h2><div id="qzbox"></div></section>
 
 </div>
@@ -215,23 +313,38 @@ nav button.vtab{background:var(--hi);color:#14283c;border-color:#14283c}nav butt
 var $=function(i){return document.getElementById(i)};
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var tabs=[["ostart", "1 Start here"], ["osk", "2 Sketching"], ["ofeat", "3 Features"], ["ofirst", "4 First model", 1], ["omore", "5 More features", 1], ["oasm", "6 Assemblies"], ["odr", "7 Drawings"], ["qz", "✓ Quiz"]];
+var tabs=[["ostart", "1 Start here"], ["osk", "2 Sketching"], ["ofeat", "3 Features"], ["ofirst", "4 First model", 1], ["omore", "5 More features", 1], ["oasm", "6 Assemblies"], ["odr", "7 Drawings"], ["oreal", "8 Make it real"], ["qz", "✓ Quiz"], ["ohelp", "? Problems", 2]];
 function show(id){tabs.forEach(function(t){$(t[0]).classList.toggle("on",t[0]===id);$("t-"+t[0]).setAttribute("aria-selected",t[0]===id)})}
-tabs.forEach(function(t){var b=document.createElement("button");b.id="t-"+t[0];b.textContent=t[1];if(t[2]){b.className="vtab";b.innerHTML=t[1]+' <span class="vbadge">\u25B6 Video</span>';b.title="Includes a video"}b.setAttribute("role","tab");b.onclick=function(){show(t[0]);try{history.replaceState(null,"","#"+t[0])}catch(e){}};$("tabs").appendChild(b)});
+tabs.forEach(function(t){var b=document.createElement("button");b.id="t-"+t[0];b.textContent=t[1];if(t[2]===2){b.className="htab";b.title="Common problems and how to fix them"}else if(t[2]){b.className="vtab";b.innerHTML=t[1]+' <span class="vbadge">\u25B6 Video</span>';b.title="Includes a video"}b.setAttribute("role","tab");b.onclick=function(){show(t[0]);try{history.replaceState(null,"","#"+t[0])}catch(e){}};$("tabs").appendChild(b)});
 tabs.forEach(function(t,i){if(i<tabs.length-1){var n=tabs[i+1],p=document.createElement("p");p.className="nextp";var b=document.createElement("button");b.className="cta";b.textContent="Next: "+n[1].replace(/^\S+ /,"")+" \u2192";b.onclick=function(){show(n[0]);try{history.replaceState(null,"","#"+n[0])}catch(e){}$("tabs").scrollIntoView({behavior:"smooth"})};p.appendChild(b);$(t[0]).appendChild(p)}});
 show((tabs.filter(function(t){return "#"+t[0]===location.hash})[0]||tabs[0])[0]);window.addEventListener("hashchange",function(){var t=tabs.filter(function(t){return "#"+t[0]===location.hash})[0];if(t)show(t[0])});
-/* tick lists saved on this device */
+/* tick lists: saved on this device, and to the student's account when signed in */
+var RECS={first:["onshape-first-model","/9"],more:["onshape-more-features","/6"],real:["onshape-make-it-real","/5"]};
+function done(g){var all=document.querySelectorAll('.tick[data-g="'+g+'"]'),n=[].filter.call(all,function(c){return c.checked}).length;if(n===all.length&&RECS[g]&&!tk[g+"|rec"]){tk[g+"|rec"]=1;sv(KEY,tk);try{window.TECH.record(RECS[g][0],{score:n,unit:RECS[g][1]})}catch(e){}}}
 var KEY="jc-onshape",tk=ld(KEY,{});
 function tp(){[].forEach.call(document.querySelectorAll(".prog i"),function(bar){var g=bar.dataset.g,all=[].slice.call(document.querySelectorAll('.tick[data-g="'+g+'"]')),d=all.filter(function(c){return c.checked}).length;bar.style.width=(all.length?d/all.length*100:0)+"%";bar.parentNode.title=d+" of "+all.length})}
-[].forEach.call(document.querySelectorAll(".tick"),function(c){var k=c.dataset.g+"|"+c.dataset.i;c.checked=!!tk[k];c.onchange=function(){if(c.checked)tk[k]=1;else delete tk[k];sv(KEY,tk);tp()}});tp();
+[].forEach.call(document.querySelectorAll(".tick"),function(c){var k=c.dataset.g+"|"+c.dataset.i;c.checked=!!tk[k];c.onchange=function(){if(c.checked)tk[k]=1;else delete tk[k];sv(KEY,tk);tp();done(c.dataset.g)}});tp();
 /* quiz */
-var QZ=[["What units should you always use in Onshape for Technology?", ["Inches", "Centimetres", "Millimetres (mm)", "Whatever Onshape picks"], 2, "Always work in millimetres. Sizes like 25.4 or 50.8 mean the part was made in inches."], ["In Onshape, where do you build an individual part?", ["Part Studio", "Drawing", "Version history", "Assembly"], 0, "The Part Studio is for sketching and modelling parts."], ["What does the Extrude feature do?", ["Makes a drawing", "Hollows out a part", "Turns a sketch into a 3D shape", "Rounds an edge"], 2, "Extrude pulls a sketch out into a solid."], ["Which mate lets a part rotate around one axis, like a hinge?", ["Fastened", "Planar", "Revolute", "Slider"], 2, "A revolute mate is a rotating joint."], ["Which feature rounds an edge?", ["Chamfer", "Fillet", "Extrude", "Shell"], 1, "A fillet rounds; a chamfer cuts a slanted edge."], ["Why do you add dimensions and constraints to a sketch?", ["To make it look neater only", "To change the colour", "So the shape has exact size and keeps its rules", "To reduce file size"], 2, "A fully defined sketch cannot move out of shape."], ["What does an exploded view show?", ["The finished surface colours", "The parts separated, along the lines they assemble", "The circuit diagram", "The part at half size"], 1, "It shows how the parts fit together."]];
+var QZ=[["What units should you always use in Onshape for Technology?", ["Inches", "Centimetres", "Millimetres (mm)", "Whatever Onshape picks"], 2, "Always work in millimetres. Sizes like 25.4 or 50.8 mean the part was made in inches."],
+["This sketch only has one dimension and its lines are blue. What does it need?", ["More dimensions or constraints", "A different plane", "To be extruded first", "Nothing, it is finished"], 0, "Blue lines mean the sketch is not fully defined. Keep adding dimensions and constraints until everything is black.", "<svg viewBox=\"0 0 300 150\" class=\"diag\" style=\"max-width:300px\"><rect x=\"60\" y=\"30\" width=\"180\" height=\"90\" fill=\"none\" stroke=\"#2f6fd6\" stroke-width=\"3\"/><circle cx=\"150\" cy=\"75\" r=\"25\" fill=\"none\" stroke=\"#2f6fd6\" stroke-width=\"3\"/><text x=\"150\" y=\"22\" font-size=\"13\" text-anchor=\"middle\" fill=\"#14283c\">75 mm</text></svg>"],
+["Which Extrude option cut this slot out of the block?", ["New", "Add", "Remove", "Intersect"], 2, "Remove cuts material away from an existing part.", "<svg viewBox=\"0 0 300 150\" class=\"diag\" style=\"max-width:300px\"><path d=\"M40 130V70h80v40h60V70h80v60z\" fill=\"#cfe3ef\" stroke=\"#14283c\" stroke-width=\"2\"/><rect x=\"120\" y=\"40\" width=\"60\" height=\"70\" fill=\"none\" stroke=\"#b3261e\" stroke-dasharray=\"5 4\" stroke-width=\"2\"/></svg>"],
+["You click Extrude but can't select your shape. What is the most likely cause?", ["The sketch is not closed: there's a gap or overlapping line", "The units are wrong", "You need to save first", "The part is too big"], 0, "Extrude needs a closed region. Zoom in on the corners and join the end points."],
+["Which file do you export for the laser cutter?", ["STL", "DXF", "PDF", "JPEG"], 1, "A DXF is a flat 2D outline, at 1:1 scale in mm."],
+["Which file do you export for the 3D printer?", ["DXF", "Word document", "STL", "PNG"], 2, "An STL describes the 3D surface for the slicer. Export it in millimetres."],
+["What is a mate connector?", ["A screw that holds parts together", "A point and direction on a part that a mate lines up", "A type of sketch", "The file you hand in"], 1, "Every mate lines up one mate connector on each part."], ["In Onshape, where do you build an individual part?", ["Part Studio", "Drawing", "Version history", "Assembly"], 0, "The Part Studio is for sketching and modelling parts."], ["What does the Extrude feature do?", ["Makes a drawing", "Hollows out a part", "Turns a sketch into a 3D shape", "Rounds an edge"], 2, "Extrude pulls a sketch out into a solid."], ["Which mate lets a part rotate around one axis, like a hinge?", ["Fastened", "Planar", "Revolute", "Slider"], 2, "A revolute mate is a rotating joint."], ["Which feature rounds an edge?", ["Chamfer", "Fillet", "Extrude", "Shell"], 1, "A fillet rounds; a chamfer cuts a slanted edge."], ["Why do you add dimensions and constraints to a sketch?", ["To make it look neater only", "To change the colour", "So the shape has exact size and keeps its rules", "To reduce file size"], 2, "A fully defined sketch cannot move out of shape."], ["What does an exploded view show?", ["The finished surface colours", "The parts separated, along the lines they assemble", "The circuit diagram", "The part at half size"], 1, "It shows how the parts fit together."]];
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function mix(){QZ.forEach(function(q){var idx=shuf(q[1].map(function(_,i){return i}));q.o=idx})}mix();
 if(QZ.length){var qa=[],qd=false;
-function qr(){var h="";QZ.forEach(function(q,i){h+="<h3>"+(i+1)+". "+q[0]+"</h3>";q[1].forEach(function(o,j){var cls="opt";if(qd){if(j===q[2])cls+=" right";else if(j===qa[i])cls+=" wrong"}h+='<button class="'+cls+'" data-q="'+i+'" data-o="'+j+'" aria-pressed="'+(qa[i]===j)+'" '+(qd?"disabled":"")+'>'+o+'</button>'});if(qd)h+='<p class="exp">'+(qa[i]===q[2]?"Correct. ":"Not quite. ")+q[3]+"</p>"});
+function qr(){var h="";QZ.forEach(function(q,i){h+="<h3>"+(i+1)+". "+q[0]+"</h3>"+(q[4]||"");q.o.forEach(function(j){var o=q[1][j];var cls="opt";if(qd){if(j===q[2])cls+=" right";else if(j===qa[i])cls+=" wrong"}h+='<button class="'+cls+'" data-q="'+i+'" data-o="'+j+'" aria-pressed="'+(qa[i]===j)+'" '+(qd?"disabled":"")+'>'+o+'</button>'});if(qd)h+='<p class="exp">'+(qa[i]===q[2]?"Correct. ":"Not quite. ")+q[3]+"</p>"});
  if(!qd)h+='<p><button class="cta" id="qsub">Check my answers</button></p>';else{var s=0;QZ.forEach(function(q,i){if(qa[i]===q[2])s++});h='<p class="score">'+s+' / '+QZ.length+'</p>'+h+'<p><button class="cta" id="qagain">Try again</button></p>'}
  $("qzbox").innerHTML=h;[].forEach.call($("qzbox").querySelectorAll(".opt"),function(b){b.onclick=function(){if(qd)return;qa[+b.dataset.q]=+b.dataset.o;qr()}});
- if($("qsub"))$("qsub").onclick=function(){qd=true;qr();window.scrollTo(0,0)};if($("qagain"))$("qagain").onclick=function(){qa=[];qd=false;qr()}}
+ if($("qsub"))$("qsub").onclick=function(){qd=true;qr();window.scrollTo(0,0);var sc=0;QZ.forEach(function(q,i){if(qa[i]===q[2])sc++});try{window.TECH.record("onshape-quiz",{score:Math.round(sc/QZ.length*100),unit:"%"})}catch(e){}};if($("qagain"))$("qagain").onclick=function(){qa=[];qd=false;mix();qr()}}
  qr()}
+/* videos: load YouTube only when clicked */
+[].forEach.call(document.querySelectorAll(".vid[data-yt]"),function(v){var id=v.dataset.yt,b=document.createElement("button");b.className="yt";b.setAttribute("aria-label","Play video: "+v.dataset.title);b.style.backgroundImage="url(https://i.ytimg.com/vi/"+id+"/hqdefault.jpg)";b.innerHTML="<span>&#9654; Play video</span>";b.onclick=function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0";f.title=v.dataset.title;f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";f.allowFullscreen=true;v.innerHTML="";v.appendChild(f)};v.appendChild(b)});
+/* compact view and cheat sheet */
+(function(){var cb=$("compactBtn"),on=ld("jc-onshape-compact",false);function setC(x){document.body.classList.toggle("compact",x);cb.setAttribute("aria-pressed",x)}setC(on);cb.onclick=function(){on=!on;sv("jc-onshape-compact",on);setC(on)};
+$("printBtn").onclick=function(){document.body.classList.add("printcheat");window.print()};window.addEventListener("afterprint",function(){document.body.classList.remove("printcheat")})})();
 </script>
 <script src="assets/site.js"></script>
 <script src="data/units.js"></script>
