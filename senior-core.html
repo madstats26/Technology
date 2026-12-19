@@ -40,13 +40,15 @@ details.tp .in{padding:0 14px 14px}
 <section id="body"></section>
 </div>
 <script src="assets/site.js"></script>
-<script src="data/lc-core.js"></script>
+<script src="data/lc-core-more.js"></script>
+<script src="data/lc-core-materials.js"></script>
+<script src="data/lc-core-structures.js"></script>
 <script src="data/lc-core-energy.js"></script>
 <script src="data/lc-bank.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},T=window.TECH,E=T.esc,KEY="tech-lccore",S=T.ld(KEY,{});
-var AREAS=LC_CORE.concat([LC_CORE_ENERGY]).sort(function(a,b){return a.n-b.n});
+var AREAS=[LC_CORE_DESIGN,LC_CORE_QUALITY,LC_CORE_MATERIALS,LC_CORE_GRAPHICS,LC_CORE_ICT,LC_CORE_STRUCTURES,LC_CORE_ENERGY];
 function find(y,s,q){for(var i=0;i<BANK.length;i++){var b=BANK[i];if(b[0]===y&&b[1]===s&&b[2]===q)return b}return null}
 function pqHtml(list,label){var h='';list.forEach(function(r){var b=find(r[0],r[1],r[2]);if(!b)return;var imgs=[].concat(b[4]);
  h+='<details><summary>'+b[0]+' · Section '+b[1]+' · Question '+b[2]+' · '+b[3]+' marks</summary><div style="padding:0 12px 12px">'+imgs.map(function(s){return '<img loading="lazy" src="'+s+'" alt="'+b[0]+' Section '+b[1]+' question '+b[2]+'">'}).join("")+'<details><summary>Marking scheme</summary><pre>'+E(b[5])+'</pre></details></div></details>'});
