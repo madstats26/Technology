@@ -83,7 +83,7 @@ window.JC_PATH={
   ["Get ready for the mocks",[{t:"Mock papers",d:"Practice papers and solutions",u:"#mocks",e:"⏱️"},{t:"Exam practice",d:"Exam-style questions with marking",u:"junior-exam.html#practice",e:"🎓"}]],
   ["Play",[safety,{t:"Materials lab",d:"Pick the material, mystery tests, top trumps",u:"junior-materials-lab.html",e:"🔬"},{t:"Ornament maker",d:"Try out a motor, a gearbox and a cam together",u:"junior-mechanisms-lab.html#maker",e:"⚙️"}]]]},
  {id:"exam",t:"Exam revision",e:"🎓",when:"Summer",weeks:"May and June",from:"05-01",to:"06-30",d:"Get ready for the 90-minute written exam, worth 30%.",rows:[
-  ["Practise",[{t:"What comes up",d:"Topics from the 2022 to 2026 papers",u:"junior-exam.html#exam",e:"📊"},{t:"Exam practice",d:"Exam-style questions, wiring and sketches",u:"junior-exam.html#practice",e:"🎓"},{t:"Timed mock",d:"A full mock exam against the clock",u:"junior-exam.html#mock",e:"⏱️"},{t:"Past papers",d:"State exam papers and marking schemes",u:"#papers",e:"📄"},{t:"Mock papers",d:"Practice papers and solutions",u:"#mocks",e:"📝"},{t:"Practice quiz",d:"Questions on every strand, with explanations",u:"#practice",e:"❓"}]],
+  ["Practise",[{t:"Past papers",d:"Do a full paper, then mark it with the scheme",u:"#papers",e:"📄"},{t:"Learning outcomes",d:"Tick off what you can do; revise the rest",u:"#outcomes",e:"✅"},{t:"What comes up",d:"Topics from the 2022 to 2026 papers",u:"junior-exam.html#exam",e:"📊"},{t:"Exam practice",d:"Exam-style questions, wiring and sketches",u:"junior-exam.html#practice",e:"🎓"},{t:"Timed mock",d:"A full mock exam against the clock",u:"junior-exam.html#mock",e:"⏱️"},{t:"Past papers",d:"State exam papers and marking schemes",u:"#papers",e:"📄"},{t:"Mock papers",d:"Practice papers and solutions",u:"#mocks",e:"📝"},{t:"Practice quiz",d:"Questions on every strand, with explanations",u:"#practice",e:"❓"}]],
   ["Play",[{t:"All key terms",d:"Every word you need for the exam",u:"junior-keyterms.html?topic=all&year=3",e:"🃏"},{t:"Structures lab",d:"Forces, bridges, beams and stability",u:"junior-structures-lab.html",e:"🏗️"},logic]]]}
 ]};
 
@@ -93,6 +93,9 @@ window.JC_ANYTIME=[
  {t:"Practice quiz",d:"Questions on every strand",u:"#practice",e:"❓"},
  {t:"Key terms",d:"Every word, with definitions",u:"#terms",e:"📖"},
  {t:"Notes",d:"Short notes on the three strands",u:"#jnotes",e:"📝"},
+ {t:"Topic pages",d:"Notes, worked examples and a quiz for each topic",u:"#ctopics",e:"🗂️"},
+ {t:"Past papers",d:"Exam papers and marking schemes",u:"#papers",e:"📄"},
+ {t:"CBA planners",d:"Plan CBA 1 and CBA 2 step by step",u:"#jproj",e:"🧾"},
  {t:"Year plan",d:"What your class covers and when",u:"#jplan",e:"🗓️"},
  {t:"Learning outcomes",d:"Tick the ones you can do",u:"#outcomes",e:"✅"},
  {t:"Workbooks",d:"All three class workbooks (PDF)",u:"#workbooks",e:"📒"},

@@ -266,10 +266,34 @@ var LIBRARY={
 "e": "📚"
 },
 {
+"u": "senior-circuit-sim.html",
+"t": "Circuit simulator",
+"d": "Leaving Cert Technology circuit simulator: build the exam circuits (relay drivers, sensing circuits, motor reversing, limit switches, latches), measure them with a meter and calcul",
+"k": "Notes",
+"c": "senior",
+"e": "💡"
+},
+{
+"u": "senior-circuits-lab.html",
+"t": "Circuits lab · Leaving Cert Technology",
+"d": "Leaving Cert Technology circuit calculations: series, parallel and mixed resistor networks, voltmeter readings, the resistor colour code with tolerance, LED resistors and potential",
+"k": "Games and labs",
+"c": "senior",
+"e": "💡"
+},
+{
 "u": "senior-core-lab.html",
 "t": "Core lab · Leaving Cert Technology",
 "d": "Leaving Cert Technology core areas, hands-on: gear trains and levers, energy and efficiency, a Gantt chart builder for your project, Pareto charts for quality, and choosing materia",
 "k": "Games and labs",
+"c": "senior",
+"e": "📘"
+},
+{
+"u": "senior-core.html",
+"t": "Core notes · Leaving Cert Technology",
+"d": "Leaving Cert Technology core notes for all seven core areas, with formulas, worked examples from past papers, quick checks and the past questions for each topic.",
+"k": "Notes",
 "c": "senior",
 "e": "📘"
 },
@@ -290,10 +314,26 @@ var LIBRARY={
 "e": "🎓"
 },
 {
+"u": "senior-graphics-lab.html",
+"t": "Graphics lab · Leaving Cert Technology",
+"d": "Leaving Cert Technology graphics: a first-angle orthographic projection trainer with new blocks every time, and timed practice on every past Section A sketching and graphic-enhance",
+"k": "Games and labs",
+"c": "senior",
+"e": "📘"
+},
+{
 "u": "senior-ict-lab.html",
 "t": "ICT lab · Leaving Cert Technology",
 "d": "Interactive Leaving Cert ICT: binary and hex, file sizes and download times, network devices and topologies, Boolean searching, and cyber security scenarios.",
 "k": "Games and labs",
+"c": "senior",
+"e": "📘"
+},
+{
+"u": "senior-labs.html",
+"t": "Labs · Leaving Cert Technology",
+"d": "Every Leaving Cert Technology lab in one place, grouped by the part of the exam it trains, with the past questions each one covers and your progress.",
+"k": "Notes",
 "c": "senior",
 "e": "📘"
 },
@@ -304,6 +344,22 @@ var LIBRARY={
 "k": "Notes",
 "c": "senior",
 "e": "📘"
+},
+{
+"u": "senior-mech-lab.html",
+"t": "Structures and mechanisms lab · Leaving Cert Technology",
+"d": "Leaving Cert Technology structures and mechanisms: interactive levers and moments, a tower crane counterweight, forces in structures, animated cams with displacement graphs, naming",
+"k": "Games and labs",
+"c": "senior",
+"e": "📘"
+},
+{
+"u": "senior-onshape.html",
+"t": "Onshape Pro",
+"d": "Advanced CAD for your Leaving Cert project: variables, configurations, sheet metal, tracing photos, moving assemblies, exploded views and drawings for manufacture.",
+"k": "Notes",
+"c": "senior",
+"e": "📐"
 },
 {
 "u": "senior-options.html",
@@ -330,6 +386,14 @@ var LIBRARY={
 "e": "📘"
 },
 {
+"u": "senior-pm-lab.html",
+"t": "Project management lab · Leaving Cert Technology",
+"d": "Leaving Cert Technology project and quality management: a work breakdown structure builder, a critical path network builder that works out EST, LFT and float, and a fishbone diagra",
+"k": "Games and labs",
+"c": "senior",
+"e": "📘"
+},
+{
 "u": "senior-project.html",
 "t": "Project hub",
 "d": "Countdown, milestones, folio planner tied to the marking scheme, artefact checklist and weekly photo log for the 2027 Leaving Cert Technology project.",
@@ -340,7 +404,7 @@ var LIBRARY={
 {
 "u": "senior.html",
 "t": "Leaving Cert Technology Revision",
-"d": "Past papers, exam breakdown, project help and instantly marked practice questions.",
+"d": "For 6th year: past papers, what comes up most, worked calculations and instantly marked practice. Project help is in the Project hub.",
 "k": "Hubs",
 "c": "senior",
 "e": "📘"
@@ -355,6 +419,14 @@ var LIBRARY={
 }
 ],
 "downloads": [
+{
+"u": "workbooks/ty-circuit-lab-booklet.pdf",
+"t": "Circuit Lab booklet (PDF)",
+"p": "junior-circuit-lab.html",
+"pt": "Circuit lab",
+"c": "junior",
+"x": "PDF"
+},
 {
 "u": "project/design-process.pptx",
 "t": "Design process slides (PowerPoint)",
@@ -396,6 +468,14 @@ var LIBRARY={
 "x": "PDF"
 },
 {
+"u": "workbooks/onshape-design-in-3d-booklet.pdf",
+"t": "Onshape: Design in 3D Junior Cycle & TY · 22 pages · PDF · 7 modelling exercises",
+"p": "junior-onshape.html",
+"pt": "Onshape for Junior Cycle",
+"c": "junior",
+"x": "PDF"
+},
+{
 "u": "project/jc-portfolio-template.pptx",
 "t": "Portfolio template (PowerPoint)",
 "p": "junior-project-jc.html",
@@ -417,6 +497,14 @@ var LIBRARY={
 "p": "junior-project-lamp.html",
 "pt": "Bedside lamp",
 "c": "junior",
+"x": "PDF"
+},
+{
+"u": "workbooks/onshape-pro-lc-booklet.pdf",
+"t": "Onshape Pro booklet 18 pages · PDF · print and work through it",
+"p": "senior-onshape.html",
+"pt": "Onshape Pro",
+"c": "senior",
 "x": "PDF"
 },
 {

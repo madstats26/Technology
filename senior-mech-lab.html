@@ -164,7 +164,7 @@ function lDraw(){var c=+$("lc").value,F=+$("lL").value,dl=+$("ld").value,de=+$("
  o+='<line x1="'+xF+'" y1="'+(beamY+80)+'" x2="'+xL+'" y2="'+(beamY+80)+'" stroke="#d0231c" stroke-width="1.5" marker-start="url(#ahr)" marker-end="url(#ahr)"/>'+txt((xF+xL)/2,beamY+96,dl+" mm",{c:"#d0231c",s:12});
  if(c===1)o+='<line x1="'+xF+'" y1="'+(beamY+80)+'" x2="'+xE+'" y2="'+(beamY+80)+'" stroke="#0b6e99" stroke-width="1.5" marker-start="url(#ahb)" marker-end="url(#ahb)"/>'+txt((xF+xE)/2,beamY+96,de+" mm",{c:"#0b6e99",s:12});
  else o+='<line x1="'+xF+'" y1="'+(beamY+104)+'" x2="'+xE+'" y2="'+(beamY+104)+'" stroke="#0b6e99" stroke-width="1.5" marker-start="url(#ahb)" marker-end="url(#ahb)"/>'+txt((xF+xE)/2,beamY+120,de+" mm",{c:"#0b6e99",s:12});
- $("lfig").innerHTML=svg(W,270,o,"Lever");
+ $("lfig").innerHTML=svg(W,270,o,"Lever").replace('viewBox="0 0 '+W+' 270"','viewBox="'+Math.max(0,minX-70)+' 0 '+Math.min(W,maxX-minX+140)+' 270"');
  $("lwork").innerHTML="<b>Moments about the fulcrum:</b> effort × effort distance = load × load distance<br>Effort × "+de+" = "+F+" × "+dl+" = "+(F*dl)+" N mm → Effort = "+(F*dl)+" ÷ "+de+" = <b>"+rnd(E,2)+" N</b><br><b>MA</b> = load ÷ effort = "+F+" ÷ "+rnd(E,2)+" = <b>"+rnd(MA,2)+"</b> · <b>VR</b> = effort distance ÷ load distance = "+de+" ÷ "+dl+" = <b>"+rnd(VR,2)+"</b>"+(MA>1?" · The lever <b>multiplies force</b>.":MA<1?" · MA is less than 1: you push harder than the load, but the load moves further and faster.":"")+"<br><span class='tag'>Distances can stay in mm as long as both are in mm. They cancel out.</span>"}
 
 /* ===== CRANE ===== */

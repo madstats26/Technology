@@ -78,3 +78,9 @@ Exam papers and marking schemes are copyright of the State Examinations Commissi
   - `senior-graphics-lab.html` (orthographic trainer, first angle layout, timed sketching from past papers)
   - `senior-pm-lab.html` (WBS builder, critical path builder, network practice, fishbone builder)
 - **Circuit simulator** (`senior-circuit-sim.html`): the Junior Cycle circuit lab engine with a Leaving Cert set of levels (`data/circuit-levels-lc.js`): exam circuits, measure-and-calculate levels and Arduino control. `assets/circuit-lab.js` now reads optional `CIRCUIT_GROUPS` and `CIRCUIT_TITLE`, so the junior page is unchanged.
+- **Dashboard names for senior activities**: `data/game-names-lc.js` (loaded by `teacher.html` after the generated `data/game-names.js`).
+- **Leaving Cert printables** on `resources.html`: formula and units sheet, symbols and colour code, revision checklist, exam plan and Section A grid, and WBS, network and fishbone templates. Link straight to one with `resources.html#print-lcformulas` (or `lcsymbols`, `lccheck`, `lcgrid`, `lcwbs`, `lcnet`, `lcfish`).
+- **Mock papers**: `python3 tools/build-mocks.py` builds `mocks/senior-mock-N-paper.pdf` from past SEC questions in the bank. The marking schemes go to `build/` (not published). When you're ready to release them, copy them into `mocks/` and fill in `solutions` in `mocks.js`. Change the question lists at the top of the script to make new mocks.
+- **Leaving Cert search** on Learn, Revise, Labs and Core notes: index in `data/search-lc.js`. Rebuild with `node tools/build-search-lc.js` after changing notes, labs or the bank.
+- Revise: the tools sit in a collapsible menu (open on desktop, closed on phones). Practice is now quick quizzes, with full papers in the Exam builder.
+- Older pages (Home, Learn, Revise, Junior Cycle topic and project pages) now use the same header as the rest of the site.
