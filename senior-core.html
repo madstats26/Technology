@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Core notes · Leaving Cert Technology</title>
+<meta name="description" content="Leaving Cert Technology core notes for all seven core areas, with formulas, worked examples from past papers, quick checks and the past questions for each topic.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+details.tp{background:var(--card);border:2px solid var(--ink);border-radius:8px;margin:10px 0}
+details.tp>summary{cursor:pointer;padding:12px 14px;font:800 1.08rem Archivo,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.tp>summary::-webkit-details-marker{display:none}
+details.tp>summary::after{content:"+";font-size:1.4rem;color:var(--acc)}details.tp[open]>summary::after{content:"−"}
+details.tp>summary .ok{font:700 .75rem Archivo,sans-serif;color:var(--ok);margin-left:auto;padding-right:8px}
+details.tp .in{padding:0 14px 14px}
+.nl{padding-left:20px}.nl li{margin:7px 0}
+.formula{font:600 .95rem ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--acc);padding:6px 10px;margin:6px 0;overflow-x:auto}
+.worked{border:1px solid var(--line);border-left:5px solid var(--hi);padding:8px 12px;margin:10px 0;background:var(--bg)}.worked p{margin:4px 0}
+.sub{font:700 .8rem Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:16px 0 4px}
+.pq{display:flex;flex-wrap:wrap;gap:8px}
+.pq details{flex:1 1 100%;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.pq summary{cursor:pointer;padding:8px 12px;font-weight:700}
+.pq img{max-width:100%;height:auto;border:1px solid var(--line);display:block;margin:6px 0}
+.pq pre{white-space:pre-wrap;font:.85rem/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);padding:8px;max-height:420px;overflow:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chips a{font:700 .85rem Archivo,sans-serif;border:2px solid var(--ink);border-radius:4px;padding:5px 10px;text-decoration:none;color:var(--ink);background:var(--card)}
+.chips a[aria-current="page"]{background:var(--ink);color:var(--card)}
+.soon{border-left:5px solid var(--hi);padding:8px 12px;background:var(--bg);margin:0 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="senior-learn.html">Senior Cycle: Learn</a><span class="gt">&rsaquo;</span>Core notes</p>
+<h1>Core <span>notes</span></h1>
+<p class="lead">The seven core areas are examined in Section A and Section B. Each topic has notes, formulas, worked examples from past papers, a quick check and the past questions on it. Try each question on paper first, then open the marking scheme.</p>
+<nav class="chips" id="corenav" aria-label="Core areas"></nav>
+<section id="body"></section>
+</div>
+<script src="assets/site.js"></script>
+<script src="data/lc-core.js"></script>
+<script src="data/lc-core-energy.js"></script>
+<script src="data/lc-bank.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},T=window.TECH,E=T.esc,KEY="tech-lccore",S=T.ld(KEY,{});
+var AREAS=LC_CORE.concat([LC_CORE_ENERGY]).sort(function(a,b){return a.n-b.n});
+function find(y,s,q){for(var i=0;i<BANK.length;i++){var b=BANK[i];if(b[0]===y&&b[1]===s&&b[2]===q)return b}return null}
+function pqHtml(list,label){var h='';list.forEach(function(r){var b=find(r[0],r[1],r[2]);if(!b)return;var imgs=[].concat(b[4]);
+ h+='<details><summary>'+b[0]+' · Section '+b[1]+' · Question '+b[2]+' · '+b[3]+' marks</summary><div style="padding:0 12px 12px">'+imgs.map(function(s){return '<img loading="lazy" src="'+s+'" alt="'+b[0]+' Section '+b[1]+' question '+b[2]+'">'}).join("")+'<details><summary>Marking scheme</summary><pre>'+E(b[5])+'</pre></details></div></details>'});
+ return h?'<p class="sub">'+label+'</p><div class="pq">'+h+'</div>':''}
+function render(o){var k=o.id,h='<div class="panel"><h2>'+o.n+'. '+o.name+'</h2><p style="margin-top:0">'+o.intro+'</p>'+(o.summary?'<p class="soon">These are the short notes for now. Fuller notes, with the past questions for each topic, are on the way.</p>':'')+'<p><span class="tag" id="'+k+'-prog"></span></p></div>';
+ o.topics.forEach(function(t,ti){var id=k+"-"+t.id;
+  h+='<details class="tp" id="'+id+'"><summary><span>'+(ti+1)+'. '+t.t+'</span><span class="ok" data-ok="'+id+'"></span></summary><div class="in">';
+  h+='<ul class="nl">'+t.notes.map(function(n){return '<li>'+n+'</li>'}).join("")+'</ul>';
+  if(t.f&&t.f.length)h+='<p class="sub">Formulas</p>'+t.f.map(function(f){return '<div class="formula">'+f+'</div>'}).join("");
+  if(t.w&&t.w.length)h+='<p class="sub">Worked example'+(t.w.length>1?"s":"")+'</p>'+t.w.map(function(w){return '<div class="worked"><p><b>Q.</b> '+w[0]+'</p><p><b>A.</b> '+w[1]+'</p></div>'}).join("");
+  if(t.lab)h+='<p><a class="btn" href="'+t.lab+'">Try it in the lab →</a></p>';
+  if(t.c&&t.c.length)h+='<p class="sub">Quick check</p><div data-chk="'+id+'"></div><button class="btn" data-go="'+id+'">Check my answers</button><p class="fbk" data-fb="'+id+'"></p>';
+  if(t.pq)h+=pqHtml(t.pq,"Past questions on this topic");
+  h+='</div></details>'});
+ $("body").innerHTML=h;
+ o.topics.forEach(function(t){if(!t.c||!t.c.length)return;var id=k+"-"+t.id,box=document.querySelector('[data-chk="'+id+'"]');
+  box.innerHTML=t.c.map(function(c,ci){var opts=T.shuffle([c[1]].concat(c[2]));return '<fieldset style="border:0;padding:0;margin:10px 0"><legend style="font-weight:700">'+(ci+1)+'. '+c[0]+'</legend>'+opts.map(function(x){return '<label class="opt" style="display:flex;gap:8px"'+(x===c[1]?' data-r="1"':'')+'><input type="radio" name="'+id+ci+'" value="'+E(x)+'"> <span>'+x+'</span></label>'}).join("")+'<p class="tag" data-why hidden>'+c[3]+'</p></fieldset>'}).join("");
+  document.querySelector('[data-go="'+id+'"]').onclick=function(){var sc=0,fs=box.querySelectorAll("fieldset");
+   t.c.forEach(function(c,ci){var f=fs[ci],pick=f.querySelector("input:checked"),ok=pick&&pick.parentNode.hasAttribute("data-r");if(ok)sc++;
+    [].forEach.call(f.querySelectorAll("label"),function(l){l.classList.remove("right","wrong");if(l.hasAttribute("data-r"))l.classList.add("right");else if(l.querySelector("input").checked)l.classList.add("wrong")});f.querySelector("[data-why]").hidden=false});
+   document.querySelector('[data-fb="'+id+'"]').textContent=sc+" / "+t.c.length+(sc===t.c.length?" · All correct ✔":" · Read the notes again for the ones you missed.");
+   S[id]=Math.max(S[id]||0,sc/t.c.length);T.sv(KEY,S);T.record("lc-core-"+k,{score:sc});marks(o)}});
+ marks(o)}
+function marks(o){var n=0,m=0;o.topics.forEach(function(t){if(!t.c||!t.c.length)return;m++;var id=o.id+"-"+t.id,el=document.querySelector('[data-ok="'+id+'"]');if(S[id]===1){n++;el.textContent="✔ checked"}else if(S[id]){el.textContent=Math.round(S[id]*100)+"%"}});$(o.id+"-prog").textContent=n+" of "+m+" quick checks with full marks"}
+$("corenav").innerHTML=AREAS.map(function(o){return '<a href="#'+o.id+'">'+o.n+'. '+o.name+'</a>'}).join("");
+function route(){var h=location.hash.slice(1),id=h.split("-")[0],o=null;AREAS.forEach(function(a){if(a.id===id)o=a});if(!o)o=AREAS[0];
+ [].forEach.call(document.querySelectorAll("#corenav a"),function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+o.id?"page":"false")});
+ render(o);if(h.indexOf("-")>0&&$(h)){$(h).open=true;$(h).scrollIntoView()}}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
