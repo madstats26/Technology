@@ -68,3 +68,6 @@ Exam papers and marking schemes are copyright of the State Examinations Commissi
 - `senior-exam-builder.html`: build a paper from `data/lc-bank.js` (moved out of `senior.html`), timer, self-marking, answer trainer, results.
 - `senior-planner.html`: revision planner and grade/CAO points calculator.
 - `news.html` + `data/news.js`: Tech in the news. Stories with `status:"draft"` only show at `news.html?drafts=1`; change to `"published"` to show students.
+- **Revise reorganised** (`senior.html`): the header links are grouped (Practise, Project, Notes, Labs), with new links to Core notes and Option notes. The Project tab now points to the Project hub.
+- **Project hub** (`senior-project.html`) holds everything for the project: overview, folio planner, artefact, photo log, plus new **Project ideas**, **Exemplar folio** and **Marking and past briefs** tabs (moved from the Revise page). The duplicate checklist that was on the Revise page has been removed, along with an unfinished "Portfolio layout" placeholder. The hub's folio planner is the one checklist.
+- **Core notes** (`senior-core.html`): full notes for all seven core areas, with quick checks and the past questions for each topic. Data: `data/lc-core-*.js`.
