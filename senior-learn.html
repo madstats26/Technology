@@ -75,6 +75,7 @@ h4{font:700 1rem Archivo,sans-serif;margin:18px 0 4px}
 .badge{display:inline-block;font:700 .72rem Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;background:var(--hi);color:#14283c;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:middle}
 .sub{font:700 .85rem Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:18px 0 4px}
 .cwtbl td:nth-child(2){white-space:nowrap}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0}.ncard{display:flex;flex-direction:column;gap:4px;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:12px;text-decoration:none;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}.ncard:hover{transform:translate(-1px,-1px)}.ncard .ni{font-size:1.4rem}.ncard b{font:800 1.02rem Archivo,sans-serif}.ncard .ok{font:700 .8rem Archivo,sans-serif;color:var(--ok)}
 </style>
 </head>
 <body>
@@ -108,21 +109,23 @@ h4{font:700 1rem Archivo,sans-serif;margin:18px 0 4px}
 <tr><td>C: option, long</td><td>40</td><td>One of five option questions. In 2026: (a) 10, (b) 16, then (c) or (d) 14</td></tr></table></div>
 <h3>The seven core areas</h3>
 <ol class="nl" id="corelist"></ol>
-<div class="note">Source: the Leaving Certificate Technology syllabus on <a href="https://www.ncca.ie/media/2132/leaving_certifcate_technology_syllabus.pdf" target="_blank" rel="noopener">ncca.ie</a>. The Project tab on the <a href="senior.html">Revise page</a> has the marking criteria and the 2027 brief.</div>
+<div class="note">Source: the Leaving Certificate Technology syllabus on <a href="https://www.ncca.ie/media/2132/leaving_certifcate_technology_syllabus.pdf" target="_blank" rel="noopener">ncca.ie</a>. The <a href="senior-project.html#marking">Project hub</a> has the marking criteria and the 2027 brief.</div>
 </section>
 
 <section id="core">
 <h2>Core notes</h2>
-<p class="lead" style="margin-top:0">Pick a core area for a quick summary. <a href="senior-core.html"><b>Full core notes, with worked examples from past papers and the past questions for each topic, are here →</b></a></p>
-<div class="chips" id="corechips"></div>
-<div id="corebody"></div>
+<p class="lead" style="margin-top:0">Full notes for each of the seven core areas: worked examples from past papers, a quick check on every topic, and the past questions for each topic with the marking schemes.</p>
+<div class="ngrid" id="corecards"></div>
 </section>
 
 <section id="options">
 <h2>Option notes</h2>
-<p class="lead" style="margin-top:0">There are five options and each class studies two. Your class is studying <b>Information and Communications Technology</b> and <b>Electronics and Control</b>. <a href="senior-options.html"><b>Full notes for both, with quick checks and every past question, are here →</b></a> The short summaries below cover all five options.</p>
-<div class="chips" id="optchips"></div>
-<div id="optbody"></div>
+<p class="lead" style="margin-top:0">There are five options and each class studies two. Your class is studying <b>Electronics and Control</b> and <b>Information and Communications Technology</b>.</p>
+<div class="ngrid">
+<a class="ncard" href="senior-options.html#ec"><span class="ni">🔌</span><b>Electronics and Control</b><span class="tag">Section C, Question 2 · 8 topics, quick checks and every past question since 2019</span></a>
+<a class="ncard" href="senior-options.html#ict"><span class="ni">💻</span><b>Information and Communications Technology</b><span class="tag">Section C, Question 3 · 7 topics, quick checks and every past question since 2019</span></a>
+<a class="ncard" href="senior-labs.html"><span class="ni">🧪</span><b>Option labs</b><span class="tag">E&amp;C lab, ICT lab and the circuit simulator</span></a>
+</div>
 </section>
 
 <section id="formulas">
@@ -188,32 +191,10 @@ $("b6").onclick=function(){yr=6;$("b6").setAttribute("aria-pressed",true);$("b5"
 plan();
 /* course map list */
 $("corelist").innerHTML=D.core.map(function(c){return "<li><b>"+c.title+"</b><br><span class='tag'>"+c.also+"</span></li>"}).join("");
-/* core notes */
-var cdone=ld("lc-core",{}),cur=0,cans={};
-function chips(){var h="";D.core.forEach(function(c,i){h+='<button class="chip'+(cdone[c.id]?" done":"")+'" aria-pressed="'+(i===cur)+'" data-i="'+i+'">'+c.n+". "+c.title+'</button>'});$("corechips").innerHTML=h;
- [].forEach.call($("corechips").querySelectorAll(".chip"),function(b){b.onclick=function(){cur=+b.dataset.i;core()}})}
-function core(){chips();var c=D.core[cur],h="<h3>"+c.n+". "+c.title+"</h3>";
- c.notes.forEach(function(s){h+="<h4>"+s[0]+"</h4><ul class='nl'>"+s[1].map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>"});
- if(c.formulas.length){h+="<h4>Formulas</h4>"+c.formulas.map(function(f){return "<div class='formula'>"+f+"</div>"}).join("")}
- if(c.worked.length){h+="<h4>Worked examples</h4>"+c.worked.map(function(w){return "<div class='worked'><p><b>"+w[0]+"</b></p><p>"+w[1]+"</p></div>"}).join("")}
- h+="<h4>Quick check</h4>";
- c.check.forEach(function(q,qi){var o=[q[1]].concat(q[2]);var ord=cans[c.id+qi+"o"];if(!ord){ord=o.map(function(_,i){return i});for(var i=ord.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=ord[i];ord[i]=ord[j];ord[j]=t}cans[c.id+qi+"o"]=ord}
-  var a=cans[c.id+qi];h+="<p><b>"+(qi+1)+". "+q[0]+"</b></p>";
-  ord.forEach(function(oi){var cls="opt";if(a!==undefined){if(oi===0)cls+=" right";else if(oi===a)cls+=" wrong"}h+='<button class="'+cls+'" data-q="'+qi+'" data-o="'+oi+'"'+(a!==undefined?" disabled":"")+">"+o[oi]+"</button>"});
-  if(a!==undefined)h+="<p class='exp'>"+(a===0?"Correct. ":"Not quite. ")+q[3]+"</p>"});
- h+='<p><label class="chk"><input type="checkbox" id="cdn" '+(cdone[c.id]?"checked":"")+'> I have finished this area</label></p>';
- $("corebody").innerHTML=h;
- [].forEach.call($("corebody").querySelectorAll(".opt"),function(b){b.onclick=function(){cans[c.id+b.dataset.q]=+b.dataset.o;core()}});
- $("cdn").onchange=function(){if(this.checked)cdone[c.id]=1;else delete cdone[c.id];sv("lc-core",cdone);chips()}}
-core();
-/* options */
-var ocur=0;
-function opts(){var h="";D.opt.forEach(function(o,i){h+='<button class="chip" aria-pressed="'+(i===ocur)+'" data-i="'+i+'">'+o[0]+((o[0]==="Materials Technology"||o[0]==="Applied Control Systems")?'<span class="badge">In our scheme</span>':"")+'</button>'});$("optchips").innerHTML=h;
- [].forEach.call($("optchips").querySelectorAll(".chip"),function(b){b.onclick=function(){ocur=+b.dataset.i;opts()}});
- var o=D.opt[ocur];var b="<h3>"+o[0]+"</h3><p>"+o[1]+"</p><ul class='nl'>"+o[2].map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>";
- if(o[3].length)b+="<h4>Formulas and methods</h4>"+o[3].map(function(f){return "<div class='formula'>"+f+"</div>"}).join("");
- b+="<div class='note'><b>What the 2026 paper asked:</b> "+o[4]+"</div>";$("optbody").innerHTML=b}
-opts();
+/* core notes: cards linking to the full Core notes page, with quick-check progress */
+(function(){var S=ld("tech-lccore",{}),IC={design:"✏️",quality:"📊",materials:"🪵",graphics:"📐",ict:"🖥️",structures:"🏗️",electronics:"⚡"},TOP={design:4,quality:4,materials:6,graphics:4,ict:4,structures:7,electronics:7};
+ $("corecards").innerHTML=D.core.map(function(c){var id=c.id==="electronics"?"energy":c.id,n=0;for(var k in S)if(k.indexOf(id+"-")===0&&S[k]===1)n++;
+  return '<a class="ncard" href="senior-core.html#'+id+'"><span class="ni">'+IC[c.id]+'</span><b>'+c.n+'. '+c.title+'</b><span class="tag">'+c.also+'</span>'+(n?'<span class="ok">✔ '+n+' of '+TOP[c.id]+' quick checks with full marks</span>':'')+'</a>'}).join("")})();
 /* formulas */
 var seen={},fh="";D.core.forEach(function(c){if(c.formulas.length){fh+="<h4>"+c.title+"</h4>"+c.formulas.map(function(f){return "<div class='formula'>"+f+"</div>"}).join("")}});
 D.opt.forEach(function(o){if(o[3].length){fh+="<h4>Option: "+o[0]+"</h4>"+o[3].map(function(f){return "<div class='formula'>"+f+"</div>"}).join("")}});
