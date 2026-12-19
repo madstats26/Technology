@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Project management lab · Leaving Cert Technology</title>
+<meta name="description" content="Leaving Cert Technology project and quality management: a work breakdown structure builder, a critical path network builder that works out EST, LFT and float, and a fishbone diagram builder, all printable for the design folio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.method{border-left:5px solid var(--hi);background:var(--bg);padding:8px 12px;margin:8px 0;line-height:1.6}
+.why{border-left:5px solid #0b6e99;background:var(--bg);padding:8px 12px;margin:10px 0}
+.pqs{font-size:.88rem;color:var(--mute)}
+.gt{width:100%;border-collapse:collapse}.gt td,.gt th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+.gt input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:5px}
+.gt input.n{width:64px}
+.fig{overflow-x:auto}.fig svg{display:block;margin:0 auto;height:auto;max-width:none}#ffig svg{max-width:100%}
+textarea.fld,input.fld{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:8px}
+textarea.fld{min-height:180px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem}
+.fb{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0}.fb label{display:flex;flex-direction:column;gap:4px;font:700 .85rem Archivo,sans-serif}.fb textarea{min-height:80px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+@media print{body.printing .wrap>*:not(.printme){display:none!important}body.printing .printme{display:block!important}body.printing .printme .btn,body.printing .printme .row,body.printing .printme textarea,body.printing .printme .gt,body.printing .printme .fb,body.printing .printme .method,body.printing .printme .why,body.printing .printme .pqs{display:none!important}@page{size:A4 landscape;margin:10mm}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="senior-labs.html">Labs</a><span class="gt">&rsaquo;</span>Project management lab</p>
+<h1>Project management <span>lab</span></h1>
+<p class="lead">A work breakdown structure, a network diagram or a fishbone diagram is asked for in Section A most years, and your folio needs them too (section 2 and section 7). Build them here, print them, and practise reading networks.</p>
+<nav class="tabs" aria-label="Lab sections"><a href="#wbs">Work breakdown structure</a><a href="#cpa">Critical path</a><a href="#cpq">Network practice</a><a href="#fish">Fishbone diagram</a><a href="senior-core-lab.html#gantt">Gantt chart ↗</a></nav>
+
+<section class="view" id="wbs"><div class="panel">
+<h2>Work breakdown structure</h2>
+<p style="margin-top:0">Type one task per line. Indent with <b>two spaces</b> (or a tab) to put a task under the one above. The first line is the product. The diagram numbers each task for you.</p>
+<div class="row"><button class="btn" id="wex1" type="button">Example: menu holder (2020)</button><button class="btn" id="wex2" type="button">Example: park bench (2025)</button><button class="btn" id="wex3" type="button">Example: face shield (2021)</button><button class="btn cta" id="wprint" type="button">Print (A4 landscape)</button></div>
+<textarea class="fld" id="wtxt" spellcheck="false" aria-label="Work breakdown structure tasks"></textarea>
+<div class="fig" id="wfig"></div>
+<div class="why"><b>For full marks:</b> name the real parts and processes for the product in the picture (mark out, cut, drill, bend, finish, assemble, test), break it down at least two levels, and keep the boxes in a logical order.</div>
+<p class="pqs">Like: 2019 A5, 2020 A7, 2021 A5, 2025 A11. Folio section 7 (production planning).</p>
+</div></section>
+
+<section class="view" id="cpa"><div class="panel">
+<h2>Critical path builder</h2>
+<p style="margin-top:0">List each task, how long it takes and which tasks must finish before it can start. The builder does the forward and backward passes and finds the critical path.</p>
+<div class="scroll"><table class="gt" id="ctab"><thead><tr><th>Task</th><th>Description</th><th>Duration</th><th>Comes after (e.g. A, B)</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row"><button class="btn" id="cadd" type="button">Add a task</button><button class="btn" id="cex" type="button">Example: school project</button><button class="btn" id="cex2" type="button">Example: bridge</button><button class="btn cta" id="cprint" type="button">Print (A4 landscape)</button></div>
+<div class="fig" id="cfig"></div>
+<div class="method" id="cwork"></div>
+<div class="why"><b>Reading a node:</b> top row EST · duration · EFT, bottom row LST · float · LFT. <b>Forward pass</b>: EST = the largest EFT of the tasks before it. <b>Backward pass</b>: LFT = the smallest LST of the tasks after it. <b>Float</b> = LST − EST. Tasks with zero float are on the <b>critical path</b>: delay any of them and the whole project is late.</div>
+<p class="pqs">Like: 2024 A6 (EST, EFT, LST, LFT and how the critical path is found). Folio section 2.</p>
+</div></section>
+
+<section class="view" id="cpq"><div class="panel">
+<h2>Network practice</h2>
+<p style="margin-top:0">A new network every time. Work out the answer on paper, then check.</p>
+<div id="qbox"></div>
+</div></section>
+
+<section class="view" id="fish"><div class="panel">
+<h2>Fishbone (cause and effect) diagram</h2>
+<p style="margin-top:0">Write the problem, then list the possible causes under each heading (one per line). Use it in your folio to analyse a problem in testing (section 9).</p>
+<label style="font:700 .85rem Archivo,sans-serif">Problem (the effect)<input class="fld" id="fprob" maxlength="60"></label>
+<div class="fb" id="fcats"></div>
+<div class="row"><button class="btn" id="fex1" type="button">Example: poor soldering (2026)</button><button class="btn" id="fex2" type="button">Example: drone won't lift (2023)</button><button class="btn" id="fclear" type="button">Clear</button><button class="btn cta" id="fprint" type="button">Print (A4 landscape)</button></div>
+<div class="fig" id="ffig"></div>
+<p class="pqs">Like: 2023 A8, 2026 A11. Common headings: people, methods, machines, materials, environment, measurement.</p>
+</div></section>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/lab-kit.js"></script>
+<script>
+(function(){
+var T=window.TECH,L=T.lab,$=L.$,E=T.esc,INK='stroke="currentColor"';
+function printSec(id){var s=$(id);s.classList.add("printme");document.body.classList.add("printing");setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove("printing");s.classList.remove("printme")},300)},50)}
+function txt(x,y,t,o){o=o||{};return '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||"middle")+'" font-size="'+(o.s||12)+'" font-weight="'+(o.w||600)+'" fill="'+(o.c||"currentColor")+'">'+E(t)+'</text>'}
+function wrap(t,n){var w=String(t).split(/\s+/),lines=[],cur="";w.forEach(function(x){if((cur+" "+x).trim().length>n&&cur){lines.push(cur);cur=x}else cur=(cur+" "+x).trim()});if(cur)lines.push(cur);return lines.slice(0,3)}
+
+/* ===== WBS ===== */
+var WK="tech-lcwbs";
+var WEX={wex1:"Acrylic menu holder\n  Mark out\n    Measure and mark the sheet\n    Mark the bend line\n  Cut\n    Cut the sheet to size\n  Finish the edges\n    File the edges\n    Wet and dry, then polish\n  Bend\n    Heat on the strip heater\n    Bend to 90° in a former",
+ wex2:"Park bench\n  Research and design\n  Select materials\n  Make the product\n    Cut composite seat and backrest to size\n      Drill bolt holes\n    Produce concrete legs\n      Make the moulds\n      Pour the concrete\n    Assemble\n      Bolt the seat and backrest to the legs",
+ wex3:"Face shield\n  Research and design\n  Select materials\n  Make the product\n    Cut the plastic sheet\n      Punch or drill the holes\n    3D print the headband\n    Assemble the parts\n  Test and evaluate"};
+function wParse(t){var root=null,stack=[];t.split("\n").forEach(function(line){if(!line.trim())return;var ind=line.replace(/\t/g,"  ").match(/^ */)[0].length,lvl=Math.floor(ind/2),node={t:line.trim(),k:[]};
+ if(!root){root=node;stack=[root];return}lvl=Math.max(1,Math.min(lvl,stack.length));stack[lvl-1].k.push(node);stack=stack.slice(0,lvl);stack.push(node)});return root}
+function wDraw(){var t=$("wtxt").value;T.sv(WK,t);var r=wParse(t);if(!r){$("wfig").innerHTML="";return}
+ /* layout: leaves get columns; parents centre over children */
+ var BW=150,BH=50,GX=16,GY=46,col=0,maxD=0;
+ function lay(n,d,num){n.d=d;n.num=num;maxD=Math.max(maxD,d);if(!n.k.length){n.x=col++;return n.x}var xs=n.k.map(function(c,i){return lay(c,d+1,(num?num+".":"")+(i+1))});n.x=(xs[0]+xs[xs.length-1])/2;return n.x}
+ lay(r,0,"");var W=Math.max(1,col)*(BW+GX)+20,H=(maxD+1)*(BH+GY)+20,o='';
+ function X(n){return 10+n.x*(BW+GX)}function Y(n){return 10+n.d*(BH+GY)}
+ (function edges(n){n.k.forEach(function(c){var x1=X(n)+BW/2,y1=Y(n)+BH,x2=X(c)+BW/2,y2=Y(c),ym=y1+GY/2;o+='<polyline points="'+x1+','+y1+' '+x1+','+ym+' '+x2+','+ym+' '+x2+','+y2+'" fill="none" '+INK+' stroke-width="1.6"/>';edges(c)})})(r);
+ (function boxes(n){var ls=wrap(n.t,22);o+='<rect x="'+X(n)+'" y="'+Y(n)+'" width="'+BW+'" height="'+BH+'" rx="4" fill="'+(n.d===0?"#f5c400":n.d===1?"#cfe3f5":"var(--card)")+'" '+INK+' stroke-width="2"/>';
+  if(n.num)o+=txt(X(n)+6,Y(n)+13,n.num,{a:"start",s:10,w:800,c:"#0b6e99"});
+  ls.forEach(function(l,i){o+=txt(X(n)+BW/2,Y(n)+BH/2+5+(i-(ls.length-1)/2)*13-(n.num&&ls.length>2?0:0),l,{s:11.5,w:n.d===0?800:600})});n.k.forEach(boxes)})(r);
+ $("wfig").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" role="img" aria-label="Work breakdown structure" style="color:var(--ink)">'+o+'</svg>'}
+
+/* ===== CRITICAL PATH ===== */
+var CK="tech-lccpa";
+var CEX1=[["A","Research and brief",2,""],["B","Generate ideas",2,"A"],["C","Order materials",3,"A"],["D","Develop and CAD",3,"B"],["E","Build circuit",2,"D"],["F","Make the parts",4,"C, D"],["G","Assemble",2,"E, F"],["H","Test and evaluate",1,"G"]];
+var CEX2=[["A","Foundations",8,""],["B","Pillars",6,"A"],["C","Pre-cast beams",5,""],["D","Install beams",3,"B, C"],["E","Railings",2,"D"],["F","Road surface",3,"D"],["G","Safety inspection",1,"E, F"]];
+var C=T.ld(CK,null)||CEX1.map(function(r){return r.slice()});
+function cSave(){T.sv(CK,C)}
+function cTable(){$("ctab").tBodies[0].innerHTML=C.map(function(r,i){return '<tr><td><input class="n" data-i="'+i+'" data-k="0" value="'+E(r[0])+'" maxlength="3"></td><td><input data-i="'+i+'" data-k="1" value="'+E(r[1])+'"></td><td><input class="n" type="number" min="0" data-i="'+i+'" data-k="2" value="'+r[2]+'"></td><td><input data-i="'+i+'" data-k="3" value="'+E(r[3])+'"></td><td><button class="btn" data-del="'+i+'" type="button" aria-label="Delete task">✕</button></td></tr>'}).join("")}
+function solve(rows){var ids=rows.map(function(r){return String(r[0]).trim().toUpperCase()}),N={},err=[];rows.forEach(function(r,i){N[ids[i]]={id:ids[i],name:r[1],d:Math.max(0,+r[2]||0),pre:String(r[3]).toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean),suc:[]}});
+ Object.keys(N).forEach(function(k){N[k].pre=N[k].pre.filter(function(p){if(!N[p]){err.push("Task "+k+" comes after "+p+", but there's no task "+p+".");return false}return true});N[k].pre.forEach(function(p){N[p].suc.push(k)})});
+ /* topological order */
+ var order=[],vis={},tmp={},cyc=false;function visit(k){if(vis[k])return;if(tmp[k]){cyc=true;return}tmp[k]=1;N[k].pre.forEach(visit);tmp[k]=0;vis[k]=1;order.push(k)}Object.keys(N).forEach(visit);
+ if(cyc){err.push("There's a loop in the 'comes after' column. A task can't come after itself.");return {err:err}}
+ order.forEach(function(k){var n=N[k];n.es=n.pre.reduce(function(m,p){return Math.max(m,N[p].ef)},0);n.ef=n.es+n.d});
+ var dur=order.reduce(function(m,k){return Math.max(m,N[k].ef)},0);
+ order.slice().reverse().forEach(function(k){var n=N[k];n.lf=n.suc.length?n.suc.reduce(function(m,s){return Math.min(m,N[s].ls)},Infinity):dur;n.ls=n.lf-n.d;n.fl=n.ls-n.es});
+ order.forEach(function(k){var n=N[k];n.lvl=n.pre.reduce(function(m,p){return Math.max(m,N[p].lvl+1)},0)});
+ return {N:N,order:order,dur:dur,err:err}}
+function cDraw(){cSave();var R=solve(C);if(R.err&&R.err.length&&!R.N){$("cfig").innerHTML="";$("cwork").innerHTML=R.err.join("<br>");return}
+ var N=R.N,cols={},BW=124,BH=64,GX=58,GY=26;R.order.forEach(function(k){var l=N[k].lvl;(cols[l]=cols[l]||[]).push(k)});
+ var nc=Object.keys(cols).length,maxR=Math.max.apply(null,Object.keys(cols).map(function(l){return cols[l].length})),W=nc*(BW+GX)+80+BW,H=Math.max(maxR*(BH+GY)+40,150),o='';
+ Object.keys(cols).forEach(function(l){var arr=cols[l],tot=arr.length*(BH+GY)-GY,y0=(H-tot)/2;arr.forEach(function(k,i){N[k].x=40+(+l)*(BW+GX);N[k].y=y0+i*(BH+GY)})});
+ var sx=10,sy=H/2,ex=40+nc*(BW+GX),ey=H/2;
+ function crit(n){return n.fl===0}
+ R.order.forEach(function(k){var n=N[k];n.suc.forEach(function(s){var m=N[s],c=crit(n)&&crit(m)&&m.es===n.ef;o+='<line x1="'+(n.x+BW)+'" y1="'+(n.y+BH/2)+'" x2="'+(m.x-4)+'" y2="'+(m.y+BH/2)+'" stroke="'+(c?"#d0231c":"currentColor")+'" stroke-width="'+(c?3:1.6)+'" marker-end="url(#'+(c?"cr":"cn")+')"/>'})});
+ R.order.forEach(function(k){var n=N[k];if(!n.pre.length)o+='<line x1="'+(sx+26)+'" y1="'+sy+'" x2="'+(n.x-4)+'" y2="'+(n.y+BH/2)+'" stroke="'+(crit(n)?"#d0231c":"currentColor")+'" stroke-width="'+(crit(n)?3:1.6)+'" marker-end="url(#'+(crit(n)?"cr":"cn")+')"/>';if(!n.suc.length)o+='<line x1="'+(n.x+BW)+'" y1="'+(n.y+BH/2)+'" x2="'+(ex-4)+'" y2="'+ey+'" stroke="'+(crit(n)&&n.ef===R.dur?"#d0231c":"currentColor")+'" stroke-width="'+(crit(n)&&n.ef===R.dur?3:1.6)+'" marker-end="url(#'+(crit(n)&&n.ef===R.dur?"cr":"cn")+')"/>'});
+ o+='<circle cx="'+(sx+13)+'" cy="'+sy+'" r="13" fill="var(--hi)" '+INK+' stroke-width="2"/>'+txt(sx+13,sy+4,"Start",{s:8,w:800})+'<circle cx="'+(ex+13)+'" cy="'+ey+'" r="13" fill="var(--hi)" '+INK+' stroke-width="2"/>'+txt(ex+13,ey+4,"End",{s:8,w:800});
+ R.order.forEach(function(k){var n=N[k],x=n.x,y=n.y,c=crit(n),w3=BW/3;o+='<rect x="'+x+'" y="'+y+'" width="'+BW+'" height="'+BH+'" rx="4" fill="'+(c?"#fde3e1":"var(--card)")+'" stroke="'+(c?"#d0231c":"currentColor")+'" stroke-width="'+(c?2.6:1.8)+'"/>';
+  o+='<line x1="'+x+'" y1="'+(y+20)+'" x2="'+(x+BW)+'" y2="'+(y+20)+'" '+INK+'/><line x1="'+x+'" y1="'+(y+BH-20)+'" x2="'+(x+BW)+'" y2="'+(y+BH-20)+'" '+INK+'/>';
+  [1,2].forEach(function(j){o+='<line x1="'+(x+w3*j)+'" y1="'+y+'" x2="'+(x+w3*j)+'" y2="'+(y+20)+'" '+INK+'/><line x1="'+(x+w3*j)+'" y1="'+(y+BH-20)+'" x2="'+(x+w3*j)+'" y2="'+(y+BH)+'" '+INK+'/>'});
+  [n.es,n.d,n.ef].forEach(function(v,j){o+=txt(x+w3*j+w3/2,y+14,v,{s:11,w:800})});[n.ls,n.fl,n.lf].forEach(function(v,j){o+=txt(x+w3*j+w3/2,y+BH-6,v,{s:11,w:800,c:j===1&&v===0?"#d0231c":"currentColor"})});
+  o+=txt(x+BW/2,y+36,k+": "+(String(n.name).length>18?String(n.name).slice(0,17)+"…":n.name),{s:10.5,w:700})});
+ $("cfig").innerHTML='<svg viewBox="0 0 '+(W+20)+' '+H+'" width="'+(W+20)+'" role="img" aria-label="Network diagram" style="color:var(--ink)"><defs><marker id="cn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="cr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d0231c"/></marker></defs>'+o+'</svg>';
+ var cp=R.order.filter(function(k){return N[k].fl===0});
+ $("cwork").innerHTML=(R.err.length?R.err.join("<br>")+"<br>":"")+"<b>Shortest project time:</b> "+R.dur+" (the largest EFT). <b>Critical path:</b> "+cp.join(" → ")+". "+R.order.filter(function(k){return N[k].fl>0}).map(function(k){return k+" has "+N[k].fl+" of float"}).join("; ")+(R.order.some(function(k){return N[k].fl>0})?".":"")}
+
+/* network practice */
+function rndNet(){var n=L.ri(5,7),ids="ABCDEFG".slice(0,n).split(""),rows=[];ids.forEach(function(id,i){var pre=[];if(i>0){var cand=ids.slice(0,i);pre=T.shuffle(cand).slice(0,Math.min(cand.length,i<2?1:L.ri(1,2)))}if(i===1&&Math.random()<.5)pre=[];rows.push([id,"",L.ri(1,6),pre.join(", ")])});return rows}
+function tableHTML(rows){return '<div class="scroll"><table class="gt" style="max-width:420px"><tr><th>Task</th><th>Duration (days)</th><th>Comes after</th></tr>'+rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[2]+'</td><td>'+(r[3]||"–")+'</td></tr>'}).join("")+'</table></div>'}
+function qGen(){var rows,R;do{rows=rndNet();R=solve(rows)}while(!R.N||!R.order.some(function(k){return R.N[k].fl>0}));var N=R.N,t=L.ri(0,3),how="Forward pass (EST, EFT): "+R.order.map(function(k){return k+" "+N[k].es+"–"+N[k].ef}).join(", ")+". Backward pass (LST, LFT): "+R.order.map(function(k){return k+" "+N[k].ls+"–"+N[k].lf}).join(", ")+".";
+ if(t===0)return {fig:tableHTML(rows),q:"What is the shortest time to complete the project?",a:R.dur,u:"days",tol:0,m:how+" Shortest time = the largest EFT = <b>"+R.dur+" days</b>. Critical path: "+R.order.filter(function(k){return N[k].fl===0}).join(" → ")+"."};
+ var fk=T.pick(R.order.filter(function(k){return N[k].fl>0}).concat(R.order).slice(0,6));
+ if(t===1)return {fig:tableHTML(rows),q:"How much float does task <b>"+fk+"</b> have?",a:N[fk].fl,u:"days",tol:0,m:how+" Float of "+fk+" = LST − EST = "+N[fk].ls+" − "+N[fk].es+" = <b>"+N[fk].fl+" days</b>."};
+ if(t===2)return {fig:tableHTML(rows),q:"What is the earliest start time (EST) of task <b>"+fk+"</b>?",a:N[fk].es,u:"days",tol:0,m:"EST = the largest EFT of the tasks it comes after. "+how+" EST of "+fk+" = <b>"+N[fk].es+"</b>."};
+ return {fig:tableHTML(rows),q:"What is the latest finish time (LFT) of task <b>"+fk+"</b>?",a:N[fk].lf,u:"days",tol:0,m:"LFT = the smallest LST of the tasks that follow it (or the project time if none). "+how+" LFT of "+fk+" = <b>"+N[fk].lf+"</b>."}}
+
+/* ===== FISHBONE ===== */
+var FK="tech-lcfish",CATS=["People","Methods","Machines","Materials","Environment","Measurement"];
+var F=null;
+var FEX1={p:"Poor-quality soldering",c:{People:"Unskilled or inexperienced\nRushing",Methods:"No flux used\nIron not hot enough",Machines:"Dirty or worn soldering tip\nIron temperature not set",Materials:"Poor-quality solder\nOxidised component legs",Environment:"Low light level\nCramped bench",Measurement:"No inspection after soldering"}};
+var FEX2={p:"Drone fails to lift off",c:{People:"Pilot lacks expertise",Methods:"Wrong start-up sequence",Machines:"Damaged propellers\nWeak motors",Materials:"Frame too heavy\nBattery too heavy",Environment:"Strong wind\nCold weather drains battery",Measurement:"Battery charge not checked"}};
+function fForm(){$("fprob").value=F.p||"";$("fcats").innerHTML=CATS.map(function(c){return '<label>'+c+'<textarea class="fld" data-c="'+c+'" placeholder="One cause per line">'+E((F.c||{})[c]||"")+'</textarea></label>'}).join("")}
+function fDraw(){F.p=$("fprob").value;F.c={};[].forEach.call(document.querySelectorAll("#fcats textarea"),function(t){F.c[t.dataset.c]=t.value});T.sv(FK,F);
+ var W=980,H=470,sp=230,hx=820,o='',used=CATS.filter(function(c){return (F.c[c]||"").trim()}).length?CATS:CATS;
+ o+='<line x1="40" y1="'+sp+'" x2="'+hx+'" y2="'+sp+'" '+INK+' stroke-width="4"/><polygon points="'+hx+','+(sp-60)+' '+(W-10)+','+sp+' '+hx+','+(sp+60)+'" fill="#f5c400" '+INK+' stroke-width="2"/>';
+ wrap(F.p||"The problem",16).forEach(function(l,i,a){o+=txt(hx+70,sp+5+(i-(a.length-1)/2)*15,l,{s:13,w:800})});
+ used.forEach(function(c,i){var top=i%2===0,j=Math.floor(i/2),bx=200+j*230,tx=bx-110,ty=top?40:H-40;o+='<line x1="'+tx+'" y1="'+ty+'" x2="'+(bx+40)+'" y2="'+sp+'" '+INK+' stroke-width="2.4"/>';
+  o+='<rect x="'+(tx-60)+'" y="'+(top?ty-28:ty+4)+'" width="120" height="24" rx="4" fill="#cfe3f5" '+INK+' stroke-width="1.6"/>'+txt(tx,top?ty-11:ty+21,c,{s:12,w:800});
+  var items=(F.c[c]||"").split("\n").map(function(s){return s.trim()}).filter(Boolean).slice(0,4);
+  items.forEach(function(it,k){var f=(k+1)/(items.length+1),px=tx+(bx+40-tx)*f,py=ty+(sp-ty)*f;o+='<line x1="'+(px-70)+'" y1="'+py+'" x2="'+px+'" y2="'+py+'" '+INK+' stroke-width="1.2"/>'+txt(px-72,py-3,it.length>28?it.slice(0,27)+"…":it,{a:"end",s:10.5,w:500})})});
+ $("ffig").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Fishbone diagram" style="color:var(--ink);width:100%;min-width:720px">'+o+'</svg>'}
+
+L.tabs({wbs:function(){var t=T.ld(WK,null);$("wtxt").value=t||WEX.wex1;$("wtxt").oninput=wDraw;["wex1","wex2","wex3"].forEach(function(k){$(k).onclick=function(){$("wtxt").value=WEX[k];wDraw()}});$("wprint").onclick=function(){printSec("wbs")};wDraw()},
+ cpa:function(){cTable();cDraw();var tb=$("ctab").tBodies[0];tb.oninput=function(e){var t=e.target;if(t.dataset.i==null)return;C[+t.dataset.i][+t.dataset.k]=t.dataset.k==="2"?(+t.value||0):t.value;cDraw()};
+  tb.onclick=function(e){var b=e.target.closest("[data-del]");if(!b)return;C.splice(+b.dataset.del,1);cTable();cDraw()};
+  $("cadd").onclick=function(){var used=C.map(function(r){return String(r[0]).toUpperCase()}),id="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(function(x){return used.indexOf(x)<0})[0]||"?";C.push([id,"",1,C.length?C[C.length-1][0]:""]);cTable();cDraw()};
+  $("cex").onclick=function(){C=CEX1.map(function(r){return r.slice()});cTable();cDraw()};$("cex2").onclick=function(){C=CEX2.map(function(r){return r.slice()});cTable();cDraw()};$("cprint").onclick=function(){printSec("cpa")}},
+ cpq:function(){L.trainer($("qbox"),qGen,"lc-pm-network",{note:"Give a whole number of days."})},
+ fish:function(){F=T.ld(FK,null)||JSON.parse(JSON.stringify(FEX1));fForm();$("fprob").oninput=fDraw;$("fcats").oninput=fDraw;$("fex1").onclick=function(){F=JSON.parse(JSON.stringify(FEX1));fForm();fDraw()};$("fex2").onclick=function(){F=JSON.parse(JSON.stringify(FEX2));fForm();fDraw()};$("fclear").onclick=function(){F={p:"",c:{}};fForm();fDraw()};$("fprint").onclick=function(){printSec("fish")};fDraw()}});
+})();
+</script>
+</body>
+</html>

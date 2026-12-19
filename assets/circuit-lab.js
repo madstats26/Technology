@@ -907,14 +907,14 @@ function showLevels(){
   S.mode = "levels"; S.level = null; sound(false);
   $("lscreen").hidden = false; $("lwork").hidden = true;
   var pr = T.ld("tech-circuit", {done:{}});
-  var grp = [[1, "1st year"], [2, "2nd year"], [3, "Arduino coding"], [4, "Practice: sensing circuits"], [5, "Practice: Arduino projects"]].filter(function(g){ return LEVELS.some(function(l){ return l.year === g[0]; }); });
+  var grp = (window.CIRCUIT_GROUPS || [[1, "1st year"], [2, "2nd year"], [3, "Arduino coding"], [4, "Practice: sensing circuits"], [5, "Practice: Arduino projects"]]).filter(function(g){ return LEVELS.some(function(l){ return l.year === g[0]; }); });
   var KIND = {build:"Build it", s2b:"Schematic → build", b2s:"Build → schematic", fault:"Spot the fault", explore:"Explore", code:"Build and code"};
   $("lscreen").innerHTML = grp.map(function(g){
     var ls = LEVELS.filter(function(l){ return l.year === g[0]; }), d = ls.filter(function(l){ return pr.done[l.id]; }).length;
     return '<div class="group"><h2>' + g[1] + '</h2><span class="tag">' + d + ' of ' + ls.length + ' done</span></div><div class="cards">' + ls.map(function(l, i){
       return '<a class="card lvl'+(pr.done[l.id]?" done":"")+'" href="#level='+l.id+'"><span class="lk">'+KIND[l.kind]+'</span><h3>'+(i+1)+'. '+esc(l.title)+'</h3><p>'+esc(l.blurb||"")+'</p><span class="yrs">'+(pr.done[l.id]?"✓ Done":"Not done yet")+'</span></a>'; }).join("") + '</div>';
   }).join("") + '<div class="group"><h2>Sandbox</h2><span class="tag">Build anything with every part</span></div><div class="cards"><a class="card" href="#sandbox"><span class="icon">🧪</span><h3>Free build</h3><p>Every part, including the Arduino, breadboard and add-ons, with Blocks and Text coding. Your circuit and code are saved on this device.</p></a></div>';
-  document.title = "Circuit lab: Junior Cycle";
+  document.title = window.CIRCUIT_TITLE || "Circuit lab: Junior Cycle";
   $("crumbx").textContent = "";
 }
 function startLevel(id){
@@ -929,7 +929,7 @@ function startLevel(id){
   S.tool = L.tool || "move";
   workScreen();
   var KIND = {build:"Build it", s2b:"Schematic → build", b2s:"Build → schematic", fault:"Spot the fault", explore:"Explore", code:"Build and code"};
-  $("linfo").innerHTML = '<div class="lhead"><span class="lk">'+KIND[L.kind]+' · '+(L.year === 1 ? "1st year" : L.year === 2 ? "2nd year" : L.year === 4 ? "Practice" : L.year === 5 ? "Arduino practice" : "Arduino")+'</span><h2>'+esc(L.title)+'</h2></div><div class="lintro">'+L.intro+'</div>' +
+  $("linfo").innerHTML = '<div class="lhead"><span class="lk">'+KIND[L.kind]+' · '+(window.CIRCUIT_GROUPS ? ((window.CIRCUIT_GROUPS.filter(function(g){ return g[0] === L.year; })[0] || [0, ""])[1]) : (L.year === 1 ? "1st year" : L.year === 2 ? "2nd year" : L.year === 4 ? "Practice" : L.year === 5 ? "Arduino practice" : "Arduino"))+'</span><h2>'+esc(L.title)+'</h2></div><div class="lintro">'+L.intro+'</div>' +
     (L.goals && L.goals.length ? '<h3>Goals</h3><ul class="goals" id="lgoals"></ul>' : '') +
     (L.target ? '<div class="target"><h3>Target schematic</h3>'+(L.targetHidden ? '<button class="btn small" id="tshow">Show me the schematic</button><div id="tbox" hidden></div>' : '<div id="tbox"></div>')+'</div>' : '') +
     (L.questions ? '<div id="lqs" hidden><h3>Questions</h3>'+questionsHtml(L)+'</div>' : '') +

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Labs · Leaving Cert Technology</title>
+<meta name="description" content="Every Leaving Cert Technology lab in one place, grouped by the part of the exam it trains, with the past questions each one covers and your progress.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:10px 0 22px}
+.lcard{display:flex;flex-direction:column;gap:6px;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:14px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .1s}
+.lcard:hover{transform:translate(-2px,-2px)}
+.lcard h3{margin:0;font:800 1.15rem Archivo,sans-serif}.lcard .ic{font-size:1.6rem}
+.lcard ul{margin:2px 0 0;padding-left:18px;font-size:.92rem}.lcard ul li{margin:2px 0}
+.lcard .pq{font-size:.8rem;color:var(--mute)}
+.lcard .prog{font:700 .8rem Archivo,sans-serif;color:var(--ok)}
+.lcard.new{border-color:#0b6e99}.lcard .newtag{font:800 .7rem Archivo,sans-serif;letter-spacing:.06em;color:#fff;background:#0b6e99;border-radius:3px;padding:2px 6px;align-self:flex-start}
+.sec{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:18px}.sec h2{margin:0}.sec .tag{margin:0}
+.plan{border-left:5px solid var(--hi);background:var(--card);padding:10px 14px;margin:10px 0}
+.plan ol{margin:6px 0 0;padding-left:20px}.plan li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="senior-learn.html">Senior Cycle</a><span class="gt">&rsaquo;</span>Labs</p>
+<h1>Leaving Cert <span>labs</span></h1>
+<p class="lead">Every lab, grouped by the part of the exam it trains. The labs make new numbers and new questions every time, so you can't run out of practice, and each one shows the method so you learn how to get the marks.</p>
+<div class="plan"><b>Working towards a H1? A weekly lab routine:</b><ol>
+<li><b>Section A calculations (15 min):</b> one round each in the <a href="senior-circuits-lab.html#networks">Circuits lab</a> and the <a href="senior-mech-lab.html#calc">Structures and mechanisms lab</a> calculations. Aim for a streak of 5.</li>
+<li><b>Graphics (10 min):</b> one <a href="senior-graphics-lab.html#sketch">timed sketch</a> from a past paper, marked against the scheme.</li>
+<li><b>Your option (15 min):</b> one tab of the <a href="senior-ec-lab.html">E&amp;C lab</a> or the <a href="senior-ict-lab.html">ICT lab</a>, then one level of the <a href="senior-circuit-sim.html">circuit simulator</a>.</li>
+<li><b>Project:</b> keep your <a href="senior-core-lab.html#gantt">Gantt chart</a> up to date, and use the <a href="senior-pm-lab.html">Project management lab</a> for your WBS, network and fishbone.</li></ol></div>
+
+<div class="sec"><h2>Section A and B: the core</h2><span class="tag">Every year. 72 + 48 marks.</span></div>
+<div class="lgrid" id="core"></div>
+<div class="sec"><h2>Section C: your options</h2><span class="tag">40 marks. Our class: Electronics and Control, and ICT.</span></div>
+<div class="lgrid" id="opts"></div>
+<div class="sec"><h2>Project tools</h2><span class="tag">200 marks: half your grade.</span></div>
+<div class="lgrid" id="proj"></div>
+<div class="sec"><h2>Quick revision from Junior Cycle</h2><span class="tag">Good warm-ups for the basics.</span></div>
+<div class="lgrid" id="jc"></div>
+</div>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+var T=window.TECH,E=T.esc;
+var LABS={
+ core:[
+  {h:"senior-circuits-lab.html",ic:"🔋",t:"Circuits lab",n:1,g:["lc-circ-net","lc-circ-code","lc-circ-ohm"],b:["Circuit explorer: series and parallel, live","Resistor networks drawn the exam way","Colour code with tolerance","LED resistors, dividers, power and cost"],pq:"2018 A6 · 2019 A14 · 2020 A5, A11 · 2022 A5 · 2023 A3 · 2024 A5, A9 · 2025 A12 · 2026 A3, A14"},
+  {h:"senior-mech-lab.html",ic:"⚙️",t:"Structures and mechanisms lab",n:1,g:["lc-mech-calc","lc-mech-forces","lc-mech-cams","lc-mech-name"],b:["Levers and moments, crane counterweight","Trusses: member forces and support reactions","Belt drives and block and tackle","Cams with displacement graphs","Name the mechanism · calculations"],pq:"2018 A11, A12 · 2019 A4, A11 · 2021 A4, A11, A12 · 2022 A6, A12 · 2023 A5, A10, A13 · 2024 A7, A11 · 2025 A5 · 2026 A9, A13"},
+  {h:"senior-graphics-lab.html",ic:"📐",t:"Graphics lab",n:1,g:["lc-gfx-ortho","lc-gfx-layout","lc-gfx-sketch"],b:["Orthographic trainer: front, plan and end view","First angle layout","Timed practice on every past graphics question"],pq:"Two questions every year: 12 marks"},
+  {h:"senior-pm-lab.html",ic:"🗂️",t:"Project management lab",n:1,g:["lc-pm-network"],b:["Work breakdown structure builder","Critical path builder: EST, LFT, float","Network practice","Fishbone diagram builder"],pq:"2019 A5 · 2020 A7 · 2021 A5 · 2022 A7 · 2023 A8 · 2024 A6 · 2025 A11 · 2026 A11"},
+  {h:"senior-core-lab.html",ic:"⚡",t:"Core lab: energy, gears and quality",g:["lc-core-mech","lc-core-energy"],b:["Animated gear trains, simple and compound","Where does the energy go? Efficiency and cost","Pareto chart · choosing materials"],pq:"Energy and efficiency: 2018 A4 · 2019 B2 · 2023 A3 · 2026 A14"}],
+ opts:[
+  {h:"senior-ec-lab.html",ic:"🔌",t:"Electronics and Control lab",g:["ec-555","ec-calc","ec-divider","ec-logic"],b:["Sensor and transistor switch, with challenges","Op-amps: comparator and amplifier","Capacitor charging and the 555 timer","Logic circuits · exam calculations"],pq:"Section C, Question 2"},
+  {h:"senior-circuit-sim.html",ic:"🧪",t:"Circuit simulator",n:1,g:[],b:["Build the exam circuits: relay drivers, motor reversing, limit switches, latches","Measure with a meter, then calculate I<sub>B</sub>, I<sub>C</sub>, gain, power","Arduino: programmable control","Sandbox for testing your project's circuit"],pq:"2019 B2(b)(ii) · Section C, Question 2"},
+  {h:"senior-ict-lab.html",ic:"💻",t:"ICT lab",g:["ict-binary","ict-network","ict-search","ict-security","ict-storage"],b:["Binary and hex","File sizes and download times","Networks, topologies and protocols","Boolean search · security threats and fixes"],pq:"Section C, Question 3"}],
+ proj:[
+  {h:"senior-onshape.html",ic:"🧊",t:"Onshape Pro",b:["Variables, in-context design, sheet metal","Motion studies and drawings","Laser cutting and 3D printing"]},
+  {h:"senior-core-lab.html#gantt",ic:"📅",t:"Gantt chart builder",b:["Proposed and actual charts for folio sections 2 and 9","Prints on A4"]},
+  {h:"senior-pm-lab.html#fish",ic:"🐟",t:"Fishbone and network diagrams",b:["Analyse problems in testing (section 9)","Print for the folio"]},
+  {h:"senior-project.html",ic:"🛠️",t:"Project hub",b:["Milestones, folio planner, artefact checklist","Photo log, ideas, exemplar folio"]}],
+ jc:[
+  {h:"junior-resistors.html",ic:"🌈",t:"Resistor colour code game",b:["Fast colour code practice"]},
+  {h:"junior-logic-lab.html",ic:"🔀",t:"Logic gates lab",b:["Gates and truth tables"]},
+  {h:"junior-structures-lab.html",ic:"🌉",t:"Structures lab",b:["Bridge builder with a truck test","Struts and ties"]},
+  {h:"junior-materials-lab.html",ic:"🔬",t:"Materials lab",b:["Properties and choosing materials"]},
+  {h:"junior-mechanisms-lab.html",ic:"🔧",t:"Mechanisms lab",b:["Gear train builder, levers and cams basics"]}]};
+function plays(gs){var n=0,best=0;(gs||[]).forEach(function(g){var x=T.game(g);n+=x.plays||0;best=Math.max(best,x.best||0)});return n?n+" answered · best streak "+best:""}
+Object.keys(LABS).forEach(function(k){document.getElementById(k).innerHTML=LABS[k].map(function(l){var p=plays(l.g);
+ return '<a class="lcard'+(l.n?" new":"")+'" href="'+l.h+'">'+(l.n?'<span class="newtag">NEW</span>':'')+'<span class="ic">'+l.ic+'</span><h3>'+l.t+'</h3><ul>'+l.b.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>'+(l.pq?'<span class="pq">Past questions: '+l.pq+'</span>':'')+(p?'<span class="prog">✓ '+p+'</span>':'')+'</a>'}).join("")});
+})();
+</script>
+</body>
+</html>

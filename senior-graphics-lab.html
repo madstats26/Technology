@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Graphics lab · Leaving Cert Technology</title>
+<meta name="description" content="Leaving Cert Technology graphics: a first-angle orthographic projection trainer with new blocks every time, and timed practice on every past Section A sketching and graphic-enhancement question.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.method{border-left:5px solid var(--hi);background:var(--bg);padding:8px 12px;margin:8px 0;line-height:1.6}
+.why{border-left:5px solid #0b6e99;background:var(--bg);padding:8px 12px;margin:10px 0}
+.fig svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
+.mcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 10px}
+.mcgrid .opt{text-align:center}.mcgrid .opt svg{width:100%;max-width:150px;height:auto}
+.pqs{font-size:.88rem;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:8px 0}.ctl label{display:flex;flex-direction:column;gap:4px;font:700 .85rem Archivo,sans-serif}.ctl select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:7px}
+.timer{font:800 2.2rem Archivo,sans-serif;color:var(--acc)}
+.pq img{max-width:100%;height:auto;border:1px solid var(--line);display:block;margin:8px 0;background:#fff}
+.pq pre{white-space:pre-wrap;font:.85rem/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);padding:8px;max-height:360px;overflow:auto}
+.layout{display:grid;grid-template-columns:repeat(2,minmax(0,170px));gap:6px;justify-content:center}.layout div{border:2px dashed var(--line);border-radius:6px;min-height:70px;display:flex;align-items:center;justify-content:center;font:700 .9rem Archivo,sans-serif;text-align:center;padding:6px}
+ul.tips li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="senior-labs.html">Labs</a><span class="gt">&rsaquo;</span>Graphics lab</p>
+<h1>Graphics <span>lab</span></h1>
+<p class="lead">Every Section A has two graphics questions, 12 marks between them: orthographic views, an assembled or exploded sketch, or two techniques to enhance a drawing. They're the most reliable marks on the paper if you practise.</p>
+<nav class="tabs" aria-label="Lab sections"><a href="#ortho">Orthographic trainer</a><a href="#layout">First angle layout</a><a href="#sketch">Timed sketching practice</a></nav>
+
+<section class="view" id="ortho"><div class="panel">
+<h2>Orthographic trainer</h2>
+<p style="margin-top:0">A new block every time. Arrow <b>F</b> shows the direction for the front elevation and arrow <b>E</b> the end view. Pick the correct view. Only visible edges are shown.</p>
+<div class="ctl"><label>Which view?<select id="ov"><option value="">Mixed</option><option value="front">Front elevation</option><option value="plan">Plan</option><option value="end">End view</option></select></label></div>
+<div id="obox"></div>
+<div class="why"><b>How to check.</b> Front elevation: count the steps in <b>height</b> as you look along F. Plan: look straight down; every change in height is a line. In first angle the plan sits below the front elevation, with the <b>front</b> of the object at the <b>bottom</b>. End view: look along E and count the heights across.</div>
+</div></section>
+
+<section class="view" id="layout"><div class="panel">
+<h2>First angle layout</h2>
+<p style="margin-top:0">Irish exams use <b>first angle projection</b>. The views must be placed correctly and line up.</p>
+<div class="layout" aria-label="First angle layout"><div>Front elevation</div><div>End view<br><span class="tag">seen from the LEFT</span></div><div>Plan</div><div></div></div>
+<ul class="tips">
+<li>The <b>plan goes below</b> the front elevation, lined up with it.</li>
+<li>The end view is drawn on the <b>opposite side</b> from where you look: looking from the <b>left</b>, draw it on the <b>right</b>.</li>
+<li>Project heights across from the front elevation to the end view, and widths down to the plan, using light construction lines.</li>
+<li>Visible edges: thick continuous lines. Hidden detail: thin dashed lines. Centre lines: thin chain lines.</li>
+<li>Add the first-angle symbol and a title block if asked. Dimensions are in mm.</li>
+</ul>
+<div id="lbox"></div>
+</div></section>
+
+<section class="view" id="sketch"><div class="panel">
+<h2>Timed sketching practice</h2>
+<p style="margin-top:0">Every past Section A graphics question since 2018. Pick one (or get a random one), set the timer, sketch it on paper, then compare with the marking scheme. Aim for about <b>6 minutes</b>: 6 marks out of 160, in 150 minutes.</p>
+<div class="ctl"><label>Question<select id="sq"></select></label><button class="btn" id="srand" type="button">Random</button><button class="btn cta" id="sgo" type="button">Start 6-minute timer</button><span class="timer" id="stime">6:00</span></div>
+<div class="pq" id="spq"></div>
+<h3>What gets the marks</h3>
+<ul class="tips">
+<li><b>Pictorial or assembled views:</b> correct proportions first (light crating box), then the details; parts in the right order and position.</li>
+<li><b>Orthographic views:</b> two correct views, lined up, in first angle, with the right number of features.</li>
+<li><b>Graphic enhancement:</b> two <b>clearly different</b> techniques, each visible and named (tone and shading, line weight, colour rendering of a material, highlights, cast shadow, texture, a background). Show the material: wood grain, metal highlights, clear plastic.</li>
+<li>Practise with the <a href="workbooks/sketch-it-in-3d-booklet.pdf" target="_blank" rel="noopener">Sketch It In 3D! booklet (PDF)</a>.</li>
+</ul>
+</div></section>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/lab-kit.js"></script>
+<script src="data/lc-bank.js"></script>
+<script>
+(function(){
+var T=window.TECH,L=T.lab,$=L.$,INK='stroke="currentColor"';
+/* ---------- block model: h[x][y] heights. +x = front (towards F), +y = towards E. ---------- */
+function gen(){for(var tries=0;tries<200;tries++){var nx=T.pick([2,3,3]),ny=3,h=[];for(var x=0;x<nx;x++){h.push([]);for(var y=0;y<ny;y++){var v=L.ri(1,3);if(Math.random()<.18&&!(x===nx-1&&y===0))v=0;h[x].push(v)}}
+  var ok=true;for(var x2=0;x2<nx;x2++)if(Math.max.apply(null,h[x2])===0)ok=false;for(var y2=0;y2<ny;y2++){var m=0;for(var x3=0;x3<nx;x3++)m=Math.max(m,h[x3][y2]);if(!m)ok=false}
+  if(!ok)continue;var V=views(h);var keys=[V.front,V.plan,V.end,mirror(V.front),mirror(V.end),mirror(V.plan)].map(key);var uniq={};keys.forEach(function(k){uniq[k]=1});if(Object.keys(uniq).length<6)continue;return h}return [[1,2,3],[1,1,2]]}
+function views(h){var nx=h.length,ny=h[0].length,nz=3,F=[],P=[],E=[];
+ /* front: columns = y (left->right), rows z; value = depth (max x with h>z)+1, 0 = empty */
+ for(var z=0;z<nz;z++){F.push([]);E.push([]);for(var y=0;y<ny;y++){var d=0;for(var x=0;x<nx;x++)if(h[x][y]>z)d=x+1;F[z].push(d)}
+  for(var x2=nx-1;x2>=0;x2--){var d2=0;for(var y2=0;y2<ny;y2++)if(h[x2][y2]>z)d2=y2+1;E[z].push(d2)}}
+ /* plan: rows from back (x=0, top) to front (x=nx-1, bottom), columns y; value = height */
+ for(var x4=0;x4<nx;x4++){P.push(h[x4].slice())}
+ return {front:{g:F,up:true},end:{g:E,up:true},plan:{g:P,up:false}}}
+function mirror(v){return {g:v.g.map(function(r){return r.slice().reverse()}),up:v.up}}
+function key(v){return JSON.stringify(v.g)}
+function drawView(v,lab){var g=v.g,R=g.length,C=g[0].length,s=34,pad=12,W=C*s+pad*2,H=R*s+pad*2,o='';
+ function cell(r,c){if(r<0||c<0||r>=R||c>=C)return 0;return g[r][c]}
+ function Y(r){return v.up?pad+(R-1-r)*s:pad+r*s}
+ for(var r=0;r<R;r++)for(var c=0;c<C;c++){var val=cell(r,c);if(!val)continue;var x=pad+c*s,y=Y(r);o+='<rect x="'+x+'" y="'+y+'" width="'+s+'" height="'+s+'" fill="#e8eef5"/>';
+  var nb=[[r,c-1,x,y,x,y+s],[r,c+1,x+s,y,x+s,y+s]],up=v.up?[[r+1,c,x,y,x+s,y],[r-1,c,x,y+s,x+s,y+s]]:[[r-1,c,x,y,x+s,y],[r+1,c,x,y+s,x+s,y+s]];
+  nb.concat(up).forEach(function(n){if(cell(n[0],n[1])!==val)o+='<line x1="'+n[2]+'" y1="'+n[3]+'" x2="'+n[4]+'" y2="'+n[5]+'" '+INK+' stroke-width="2.6" stroke-linecap="square"/>'})}
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(lab||"view")+'" style="color:var(--ink)">'+o+'</svg>'}
+function iso(h){var nx=h.length,ny=h[0].length,s=40,c=Math.cos(Math.PI/6)*s,sn=Math.sin(Math.PI/6)*s,ox=0,oy=0,o='',cubes=[];
+ function P(x,y,z){return [ox+(y-x)*c,oy+(x+y)*sn-z*s]}
+ for(var x=0;x<nx;x++)for(var y=0;y<ny;y++)for(var z=0;z<h[x][y];z++)cubes.push([x,y,z]);
+ cubes.sort(function(a,b){return (a[0]+a[1]+a[2])-(b[0]+b[1]+b[2])||a[2]-b[2]});
+ function poly(pts,f){return '<polygon points="'+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")+'" fill="'+f+'" '+INK+' stroke-width="1.2" stroke-linejoin="round"/>'}
+ cubes.forEach(function(k){var x=k[0],y=k[1],z=k[2];
+  o+=poly([P(x,y,z+1),P(x+1,y,z+1),P(x+1,y+1,z+1),P(x,y+1,z+1)],"#f7f3e6");
+  o+=poly([P(x+1,y,z),P(x+1,y+1,z),P(x+1,y+1,z+1),P(x+1,y,z+1)],"#9cc3e6");
+  o+=poly([P(x,y+1,z),P(x+1,y+1,z),P(x+1,y+1,z+1),P(x,y+1,z+1)],"#c9def0")});
+ var f1=P(nx+1.6,ny/2,0.8),f2=P(nx+.25,ny/2,0.8),e1=P(nx/2,ny+1.6,0.8),e2=P(nx/2,ny+.25,0.8);
+ o+='<line x1="'+f1[0]+'" y1="'+f1[1]+'" x2="'+f2[0]+'" y2="'+f2[1]+'" stroke="#d0231c" stroke-width="3.5" marker-end="url(#ga)"/><text x="'+(f1[0]-12)+'" y="'+(f1[1]+18)+'" font-size="18" font-weight="800" fill="#d0231c">F</text>';
+ o+='<line x1="'+e1[0]+'" y1="'+e1[1]+'" x2="'+e2[0]+'" y2="'+e2[1]+'" stroke="#0b6e99" stroke-width="3.5" marker-end="url(#gb)"/><text x="'+(e1[0]+6)+'" y="'+(e1[1]+18)+'" font-size="18" font-weight="800" fill="#0b6e99">E</text>';
+ var bx=[P(0,0,3),P(nx,0,0),P(0,ny,0),P(nx,ny,0),f1,e1,P(nx+1.9,ny/2,0),P(nx/2,ny+1.9,0)],x0=Math.min.apply(null,bx.map(function(p){return p[0]}))-20,x1=Math.max.apply(null,bx.map(function(p){return p[0]}))+20,y0=Math.min.apply(null,bx.map(function(p){return p[1]}))-10,y1=Math.max.apply(null,bx.map(function(p){return p[1]}))+28;
+ return '<svg viewBox="'+x0.toFixed(0)+' '+y0.toFixed(0)+' '+(x1-x0).toFixed(0)+' '+(y1-y0).toFixed(0)+'" role="img" aria-label="Isometric view of a block" style="color:var(--ink)"><defs><marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d0231c"/></marker><marker id="gb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b6e99"/></marker></defs>'+o+'</svg>'}
+var NAME={front:"front elevation (looking along F)",plan:"plan (looking down from above)",end:"end view (looking along E)"};
+function oGen(){var h=gen(),V=views(h),w=$("ov").value||T.pick(["front","plan","end"]),right=V[w];
+ var others=["front","plan","end"].filter(function(k){return k!==w}).map(function(k){return V[k]});
+ var pool=[right,mirror(right)].concat(others),seen={},opts=[];pool.forEach(function(p){var k=key(p)+p.up;if(!seen[k]){seen[k]=1;opts.push(p)}});opts=opts.slice(0,4);
+ var sh=T.shuffle(opts.map(function(o,i){return i}));
+ return {fig:'<div class="fig">'+iso(h)+'</div>',q:"Which is the <b>"+NAME[w]+"</b>?",grid:true,opts:sh.map(function(i){return drawView(opts[i],"Option")}),a:sh.indexOf(0),
+  why:{front:"Look along F: the heights you see from left to right make the front elevation. One wrong option is the same view flipped, as if seen from behind.",plan:"From above, each change in height shows as a line. In first angle the front of the block (nearest F) is at the bottom of the plan.",end:"Look along E: the heights across make the end view. One wrong option is the view from the opposite end."}[w]}}
+
+var LQ=[["In first angle projection, where is the plan drawn?","Below the front elevation",["Above the front elevation","To the left of the front elevation","Anywhere, as long as it's labelled"],"Third angle (used in the USA) puts the plan above."],
+ ["You draw the end view looking from the LEFT of the object. Where does it go in first angle?","On the right of the front elevation",["On the left of the front elevation","Below the plan","Above the front elevation"],"First angle: the view goes on the opposite side from where you look."],
+ ["What line type shows hidden detail?","Thin dashed lines",["Thick continuous lines","Thin chain lines (long dash, dot)","Thick dashed lines"],"Chain lines are for centre lines."],
+ ["How are the front elevation and the end view kept the same height?","Project horizontal construction lines across from the front elevation",["Measure each view separately","Draw the end view first, larger","Use a different scale for each view"],"Projection keeps views aligned and in proportion."],
+ ["What units are dimensions given in on technical drawings?","Millimetres",["Centimetres","Metres","Inches"],"Don't write mm after every number; state it in the title block."],
+ ["In isometric drawing, horizontal edges are drawn at…","30° to the horizontal",["45° to the horizontal","60° to the horizontal","90° to the horizontal"],"Vertical edges stay vertical."],
+ ["Which drawing method shows the front face true shape with depth lines at 45°?","Oblique",["Isometric","Two-point perspective","First angle orthographic"],"Cabinet oblique halves the depth so it doesn't look stretched."],
+ ["The exam asks for 'two principal orthographic views'. Which pair is safest?","The front elevation and the plan, lined up",["Two isometric views","A front elevation and an exploded view","Two front elevations at different scales"],"Choose the front that shows the most detail."]];
+function lGen(){var q=T.pick(LQ),o=T.shuffle([q[1]].concat(q[2]));return {q:q[0],opts:o,a:o.indexOf(q[1]),why:q[3]}}
+
+/* ---------- timed sketching from the past-question bank ---------- */
+var GQ=[[2026,15,"Front elevation and plan of a climbing arch"],[2026,8,"Two techniques: cordless drill"],[2025,15,"Exploded pictorial view of a hinge"],[2025,8,"Two techniques: game controller"],[2024,15,"Two orthographic views of a fireside stool"],[2024,8,"Assembled view of a garden lantern"],[2023,15,"Two orthographic views of a chair"],[2023,9,"Enhance the parts of a wind turbine"],[2022,15,"Two techniques: handheld vacuum"],[2022,8,"Assembled view of a castor wheel"],[2021,15,"Two techniques: stapler materials"],[2021,13,"Assembled view of a games console"],[2020,15,"Two techniques: fire extinguisher"],[2020,13,"Assembled view of an LED bulb"],[2019,15,"Two techniques to enhance a device"],[2018,15,"Two techniques: fire extinguisher"],[2018,13,"Two orthographic views of an IC chip"]];
+var tmr=null,left=360;
+function fmt(t){return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}
+function sShow(i){var g=GQ[i],b=null;for(var k=0;k<BANK.length;k++){var x=BANK[k];if(x[0]===g[0]&&x[1]==="A"&&x[2]===g[1]){b=x;break}}
+ if(!b){$("spq").innerHTML="";return}var imgs=[].concat(b[4]);
+ $("spq").innerHTML='<h3>'+g[0]+' Section A, Question '+g[1]+' · 6 marks</h3>'+imgs.map(function(s){return '<img loading="lazy" src="'+s+'" alt="'+g[0]+' question '+g[1]+'">'}).join("")+'<details><summary>Marking scheme and suggested solution</summary><pre>'+T.esc(b[5])+'</pre></details>';
+ if(tmr){clearInterval(tmr);tmr=null}left=360;$("stime").textContent=fmt(left)}
+
+L.tabs({ortho:function(){var nx=L.mcq($("obox"),oGen,"lc-gfx-ortho");$("ov").onchange=function(){nx()}},
+ layout:function(){L.mcq($("lbox"),lGen,"lc-gfx-layout")},
+ sketch:function(){$("sq").innerHTML=GQ.map(function(g,i){return '<option value="'+i+'">'+g[0]+' Q'+g[1]+': '+g[2]+'</option>'}).join("");$("sq").onchange=function(){sShow(+$("sq").value)};
+  $("srand").onclick=function(){var i=L.ri(0,GQ.length-1);$("sq").value=i;sShow(i)};
+  $("sgo").onclick=function(){if(tmr)clearInterval(tmr);left=360;$("stime").textContent=fmt(left);tmr=setInterval(function(){left--;$("stime").textContent=fmt(Math.max(0,left));if(left<=0){clearInterval(tmr);tmr=null;T.toast&&T.toast("Time's up. Compare with the marking scheme.");T.record("lc-gfx-sketch",{score:1})}},1000)};sShow(0)}});
+})();
+</script>
+</body>
+</html>

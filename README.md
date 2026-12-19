@@ -71,3 +71,10 @@ Exam papers and marking schemes are copyright of the State Examinations Commissi
 - **Revise reorganised** (`senior.html`): the header links are grouped (Practise, Project, Notes, Labs), with new links to Core notes and Option notes. The Project tab now points to the Project hub.
 - **Project hub** (`senior-project.html`) holds everything for the project: overview, folio planner, artefact, photo log, plus new **Project ideas**, **Exemplar folio** and **Marking and past briefs** tabs (moved from the Revise page). The duplicate checklist that was on the Revise page has been removed, along with an unfinished "Portfolio layout" placeholder. The hub's folio planner is the one checklist.
 - **Core notes** (`senior-core.html`): full notes for all seven core areas, with quick checks and the past questions for each topic. Data: `data/lc-core-*.js`.
+- **Labs hub** (`senior-labs.html`): every Leaving Cert lab, grouped by exam section, with the past questions each one trains and the student's progress. Linked from Home, Learn and Revise.
+- **New labs** (shared helpers in `assets/lab-kit.js`):
+  - `senior-circuits-lab.html` (circuit explorer, resistor networks, colour code with tolerance, LEDs, dividers, Ohm's law)
+  - `senior-mech-lab.html` (levers and moments, crane, forces, trusses and reactions, pulleys, cams, naming mechanisms, calculations)
+  - `senior-graphics-lab.html` (orthographic trainer, first angle layout, timed sketching from past papers)
+  - `senior-pm-lab.html` (WBS builder, critical path builder, network practice, fishbone builder)
+- **Circuit simulator** (`senior-circuit-sim.html`): the Junior Cycle circuit lab engine with a Leaving Cert set of levels (`data/circuit-levels-lc.js`): exam circuits, measure-and-calculate levels and Arduino control. `assets/circuit-lab.js` now reads optional `CIRCUIT_GROUPS` and `CIRCUIT_TITLE`, so the junior page is unchanged.

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Structures and mechanisms lab · Leaving Cert Technology</title>
+<meta name="description" content="Leaving Cert Technology structures and mechanisms: interactive levers and moments, a tower crane counterweight, forces in structures, animated cams with displacement graphs, naming mechanisms, and calculations with new numbers every time.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:8px 0}
+.ctl label{display:flex;flex-direction:column;gap:4px;font:700 .85rem Archivo,sans-serif}
+.ctl select,.ctl input,.fld{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:7px}
+.ctl input[type=range]{padding:0;border:0}
+.method{border-left:5px solid var(--hi);background:var(--bg);padding:8px 12px;margin:8px 0;line-height:1.6}
+.fig svg{width:100%;max-width:620px;height:auto;display:block;margin:0 auto 6px}
+.why{border-left:5px solid #0b6e99;background:var(--bg);padding:8px 12px;margin:10px 0}
+.pqs{font-size:.88rem;color:var(--mute)}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}@media(max-width:700px){.two2{grid-template-columns:1fr}}
+.mcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 10px}
+.chipsel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.chipsel button{font:700 .85rem Archivo,sans-serif;border:2px solid var(--ink);border-radius:4px;padding:5px 10px;background:var(--card);color:var(--ink);cursor:pointer}.chipsel button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.opt svg{max-width:220px;height:auto;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="senior-labs.html">Labs</a><span class="gt">&rsaquo;</span>Structures and mechanisms lab</p>
+<h1>Structures and mechanisms <span>lab</span></h1>
+<p class="lead">Two or three Section A questions every year come from here: a moments or work-and-power calculation, a gear train, and "name the mechanism and describe how it works". Use the models to understand them, then drill the calculations.</p>
+<nav class="tabs" aria-label="Lab sections"><a href="#lever">Levers and moments</a><a href="#crane">Crane</a><a href="#forces">Forces and structures</a><a href="#truss">Trusses and reactions</a><a href="#pulleys">Pulleys</a><a href="#cams">Cams</a><a href="#name">Name the mechanism</a><a href="#calc">Calculations</a></nav>
+
+<section class="view" id="lever"><div class="panel">
+<h2>Levers and moments</h2>
+<p style="margin-top:0">Pick the class of lever, then move the load and the effort. The lever is balanced, so <b>clockwise moments = anticlockwise moments</b>.</p>
+<div class="ctl">
+<label>Class<select id="lc"><option value="1">First order (fulcrum in the middle)</option><option value="2">Second order (load in the middle)</option><option value="3">Third order (effort in the middle)</option></select></label>
+<label>Load: <span id="lLl"></span><input type="range" id="lL" min="50" max="1000" step="50" value="250"></label>
+<label>Load distance: <span id="ldl"></span><input type="range" id="ld" min="20" max="600" step="10" value="50"></label>
+<label>Effort distance: <span id="lel"></span><input type="range" id="le" min="20" max="600" step="10" value="250"></label>
+</div>
+<div class="fig" id="lfig"></div>
+<div class="method" id="lwork"></div>
+<div class="why"><b>Examples.</b> First order: seesaw, scissors, crowbar, pliers. Second order: wheelbarrow, nutcracker, bottle opener (MA always more than 1). Third order: tweezers, fishing rod, your forearm, a barbecue tongs (MA less than 1, but a big, fast movement at the load).</div>
+<p class="pqs">Like: 2026 A9 (static lever: effort and MA), 2024 A11 (forklift MA), 2021 A4 (torque).</p>
+</div></section>
+
+<section class="view" id="crane"><div class="panel">
+<h2>Tower crane counterweight</h2>
+<p style="margin-top:0">The counterweight's moment on one side balances the load's moment on the other. Change the numbers and see the biggest load the crane can lift.</p>
+<div class="ctl">
+<label>Counterweight (kg)<input type="number" id="cm" value="9850" step="50"></label>
+<label>Counterweight distance (m)<input type="number" id="cd" value="4.1" step="0.1"></label>
+<label>Jib length to the hook (m)<input type="number" id="cj" value="7.6" step="0.1"></label>
+<label>Factor of safety<select id="cf"><option value="1">None (balance only)</option><option value="1.5">1.5</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select></label>
+</div>
+<div class="fig" id="cfig"></div>
+<div class="method" id="cwork"></div>
+<p class="pqs">Starts on the numbers from 2022 Section A Q12. Also like 2023 A5(ii) (factor of safety).</p>
+</div></section>
+
+<section class="view" id="forces"><div class="panel">
+<h2>Forces and structures</h2>
+<p style="margin-top:0">Name the force or the structure type. These are 2- and 3-mark parts that come up again and again, as in 2019 B2(c), 2021 A6, 2022 A12(ii) and 2025 A9.</p>
+<div class="fig" id="ffig"></div>
+<div id="fbox"></div>
+</div></section>
+
+<section class="view" id="pulleys"><div class="panel">
+<h2>Belt drive</h2>
+<p style="margin-top:0">Change the pulley sizes and the motor speed. Cross the belt to reverse the direction.</p>
+<div class="ctl">
+<label>Driver diameter: <span id="pd1l"></span><input type="range" id="pd1" min="20" max="200" step="5" value="40"></label>
+<label>Driven diameter: <span id="pd2l"></span><input type="range" id="pd2" min="20" max="200" step="5" value="120"></label>
+<label>Motor speed (rpm)<input type="number" id="pn" value="1400" step="50"></label>
+<label>Belt<select id="px"><option value="0">Open (same direction)</option><option value="1">Crossed (opposite direction)</option></select></label>
+</div>
+<div class="fig" id="pfig"></div>
+<div class="method" id="pwork"></div>
+<p class="pqs">Like: 2021 A11 (velocity ratio and the jockey pulley), 2019 A13 (fixing a pulley to a motor shaft).</p>
+</div>
+<div class="panel">
+<h2>Lifting pulleys (block and tackle)</h2>
+<p style="margin-top:0">More rope sections supporting the load means less effort, but you pull more rope. Friction means the real effort is always a bit more than the ideal.</p>
+<div class="ctl">
+<label>Rope sections supporting the load<select id="bn"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>Load (kg)<input type="number" id="bm" value="90" step="5"></label>
+<label>Lift height (m)<input type="number" id="bh" value="0.5" step="0.1"></label>
+<label>Efficiency (%)<input type="range" id="be" min="50" max="100" step="5" value="80"></label>
+</div>
+<div class="two2"><div class="fig" id="bfig"></div><div class="method" id="bwork"></div></div>
+<p class="pqs">Like: 2019 A11 (work done raising a load with a pulley system, and mechanical advantage).</p>
+</div></section>
+
+<section class="view" id="truss"><div class="panel">
+<h2>Trusses and support reactions</h2>
+<p style="margin-top:0">An 8 m truss bridge, pinned at A and on a roller at B. Move the load and see the <b>support reactions</b> (worked out by taking moments) and the force in every member. <span style="color:#d0231c;font-weight:700">Red = strut (compression)</span>, <span style="color:#1d5fd1;font-weight:700">blue = tie (tension)</span>.</p>
+<div class="ctl">
+<label>Truss type<select id="tt"><option value="pratt">Pratt (verticals and diagonals)</option><option value="warren">Warren (triangles only)</option><option value="howe">Howe</option></select></label>
+<label>Load position<select id="tp"><option value="1">Joint 1 (2 m from A)</option><option value="2" selected>Joint 2 (4 m from A)</option><option value="3">Joint 3 (6 m from A)</option></select></label>
+<label>Load: <span id="twl"></span><input type="range" id="tw" min="10" max="120" step="5" value="40"></label>
+</div>
+<div class="fig" id="tfig"></div>
+<div class="method" id="twork"></div>
+<div class="why"><b>What to notice.</b> The top chord is squashed (struts) and the bottom chord is stretched (ties), just like a loaded beam. Move the load towards a support and that support takes more of it. The reactions always add up to the load. Pratt diagonals are ties; Howe diagonals are struts.</div>
+<p class="pqs">Moments and equilibrium: 2022 A12, 2026 A9. Struts, ties and triangulation: 2019 B2(c) and (d), 2022 A12(ii).</p>
+</div></section>
+
+<section class="view" id="cams"><div class="panel">
+<h2>Cams and followers</h2>
+<p style="margin-top:0">Pick a cam and watch the follower. The graph plots the follower's height (displacement) through one turn. Dwell = the flat parts, where the follower doesn't move.</p>
+<div class="ctl">
+<label>Cam profile<select id="kp"><option value="pear">Pear</option><option value="ecc">Eccentric (circular, off-centre)</option><option value="snail">Snail (drop)</option><option value="heart">Heart</option></select></label>
+<label>Speed<input type="range" id="ks" min="1" max="10" value="4"></label>
+<label>&nbsp;<button class="btn" id="kpause" type="button">Pause</button></label>
+</div>
+<div class="two2"><div class="fig" id="kfig"></div><div class="fig" id="kgraph"></div></div>
+<div class="method" id="kwork"></div>
+<h3>Which cam?</h3>
+<div id="kbox"></div>
+<p class="pqs">Like: 2026 A13 (sketch a cam for slow rise, quick drop), 2022 A6 (cam and follower, role of the spring), 2018 A11 (cam-operated ratchet).</p>
+</div></section>
+
+<section class="view" id="name"><div class="panel">
+<h2>Name the mechanism</h2>
+<p style="margin-top:0">Exam questions show a mechanism and ask you to name it, then describe how it works. Start from the <b>motion in</b> and the <b>motion out</b>.</p>
+<div id="nbox"></div>
+<div class="method"><b>Four types of motion:</b> rotary (turning), linear (straight line, one way), reciprocating (back and forth in a straight line), oscillating (swinging back and forth in an arc).</div>
+<p class="pqs">Like: 2019 A4, 2020 A4, 2023 A13 (worm and wheel), 2023 A6 (bevel gears), 2018 A11 (ratchet and pawl), 2026 A10 (reciprocating motion).</p>
+</div></section>
+
+<section class="view" id="calc"><div class="panel">
+<h2>Calculations</h2>
+<p style="margin-top:0">New numbers every time, modelled on past Section A questions. Pick a topic or leave it mixed.</p>
+<div class="chipsel" id="ctype"></div>
+<div id="cbox"></div>
+</div></section>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/lab-kit.js"></script>
+<script>
+(function(){
+var T=window.TECH,L=T.lab,$=L.$,rnd=L.rnd,INK='stroke="currentColor"';
+function svg(w,h,inner,lab){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+(lab||"Diagram")+'" style="color:var(--ink)"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d0231c"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b6e99"/></marker></defs>'+inner+'</svg>'}
+function arrow(x1,y1,x2,y2,c,w){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(c||"currentColor")+'" stroke-width="'+(w||3)+'" marker-end="url(#'+(c==="#d0231c"?"ahr":c==="#0b6e99"?"ahb":"ah")+')"/>'}
+function txt(x,y,t,o){o=o||{};return '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||"middle")+'" font-size="'+(o.s||13)+'" font-weight="'+(o.w||700)+'" fill="'+(o.c||"currentColor")+'">'+t+'</text>'}
+function chips(el,keys,cb){el.innerHTML=['Mixed'].concat(keys).map(function(k){var v=k==="Mixed"?"":k;return '<button type="button" data-v="'+v+'" aria-pressed="'+(v==="")+'">'+k+'</button>'}).join("");el.onclick=function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(el.children,function(x){x.setAttribute("aria-pressed",x===b)});cb(b.dataset.v)}}
+
+/* ===== LEVER ===== */
+function lDraw(){var c=+$("lc").value,F=+$("lL").value,dl=+$("ld").value,de=+$("le").value;
+ if(c===2&&dl>=de){de=Math.min(600,dl+50);$("le").value=de}if(c===3&&de>=dl){dl=Math.min(600,de+50);$("ld").value=dl}
+ $("lLl").textContent=F+" N";$("ldl").textContent=dl+" mm";$("lel").textContent=de+" mm";
+ var E=F*dl/de,MA=F/E,VR=de/dl,W=620,H=230,beamY=120,s=W/1400,fx;
+ /* positions along beam (px) */
+ var xF,xL,xE;if(c===1){fx=W/2;xF=fx;xL=fx-dl*0.45;xE=fx+de*0.45}else if(c===2){xF=60;xL=xF+dl*0.9;xE=xF+de*0.9}else{xF=60;xE=xF+de*0.9;xL=xF+dl*0.9}
+ var minX=Math.min(xF,xL,xE)-20,maxX=Math.max(xF,xL,xE)+20,o='';
+ o+='<rect x="'+minX+'" y="'+(beamY-7)+'" width="'+(maxX-minX)+'" height="14" rx="3" fill="#d9b679" '+INK+' stroke-width="2"/>';
+ o+='<polygon points="'+xF+','+(beamY+7)+' '+(xF-20)+','+(beamY+42)+' '+(xF+20)+','+(beamY+42)+'" fill="var(--hi)" '+INK+' stroke-width="2"/>'+txt(xF,beamY+60,"fulcrum");
+ var la=Math.min(80,20+F/14),ea=Math.min(80,20+E/14);
+ o+='<rect x="'+(xL-18)+'" y="'+(beamY-7-34)+'" width="36" height="34" fill="#7fb7e6" '+INK+' stroke-width="2"/>'+arrow(xL,beamY-50-la,xL,beamY-46,"#d0231c",4)+txt(xL,beamY-56-la,"Load "+F+" N",{c:"#d0231c"});
+ var up=c!==1;o+=up?arrow(xE,beamY+10+ea+20,xE,beamY+12,"#0b6e99",4)+txt(xE,beamY+46+ea,"Effort "+rnd(E,1)+" N",{c:"#0b6e99"}):arrow(xE,beamY-12-ea-20,xE,beamY-10,"#0b6e99",4)+txt(xE,beamY-38-ea,"Effort "+rnd(E,1)+" N",{c:"#0b6e99"});
+ /* distance dimension lines */
+ o+='<line x1="'+xF+'" y1="'+(beamY+80)+'" x2="'+xL+'" y2="'+(beamY+80)+'" stroke="#d0231c" stroke-width="1.5" marker-start="url(#ahr)" marker-end="url(#ahr)"/>'+txt((xF+xL)/2,beamY+96,dl+" mm",{c:"#d0231c",s:12});
+ if(c===1)o+='<line x1="'+xF+'" y1="'+(beamY+80)+'" x2="'+xE+'" y2="'+(beamY+80)+'" stroke="#0b6e99" stroke-width="1.5" marker-start="url(#ahb)" marker-end="url(#ahb)"/>'+txt((xF+xE)/2,beamY+96,de+" mm",{c:"#0b6e99",s:12});
+ else o+='<line x1="'+xF+'" y1="'+(beamY+104)+'" x2="'+xE+'" y2="'+(beamY+104)+'" stroke="#0b6e99" stroke-width="1.5" marker-start="url(#ahb)" marker-end="url(#ahb)"/>'+txt((xF+xE)/2,beamY+120,de+" mm",{c:"#0b6e99",s:12});
+ $("lfig").innerHTML=svg(W,270,o,"Lever");
+ $("lwork").innerHTML="<b>Moments about the fulcrum:</b> effort × effort distance = load × load distance<br>Effort × "+de+" = "+F+" × "+dl+" = "+(F*dl)+" N mm → Effort = "+(F*dl)+" ÷ "+de+" = <b>"+rnd(E,2)+" N</b><br><b>MA</b> = load ÷ effort = "+F+" ÷ "+rnd(E,2)+" = <b>"+rnd(MA,2)+"</b> · <b>VR</b> = effort distance ÷ load distance = "+de+" ÷ "+dl+" = <b>"+rnd(VR,2)+"</b>"+(MA>1?" · The lever <b>multiplies force</b>.":MA<1?" · MA is less than 1: you push harder than the load, but the load moves further and faster.":"")+"<br><span class='tag'>Distances can stay in mm as long as both are in mm. They cancel out.</span>"}
+
+/* ===== CRANE ===== */
+function cDraw(){var m=+$("cm").value||0,d=+$("cd").value||0,j=+$("cj").value||0,f=+$("cf").value||1,W=620,o='';
+ var Lkg=j?m*d/j:0,LN=Lkg*9.81,safe=Lkg/f;
+ var tx=230,base=250,top=70,sc=Math.min(36,360/Math.max(1,j)),sc2=Math.min(36,180/Math.max(1,d));
+ o+='<rect x="'+(tx-10)+'" y="'+top+'" width="20" height="'+(base-top)+'" fill="none" '+INK+' stroke-width="2"/>';for(var y=top;y<base;y+=20)o+='<line x1="'+(tx-10)+'" y1="'+y+'" x2="'+(tx+10)+'" y2="'+(y+20)+'" '+INK+' stroke-width="1"/>';
+ var xl=tx-d*sc2,xr=tx+j*sc;o+='<rect x="'+xl+'" y="'+(top-10)+'" width="'+(xr-xl)+'" height="10" fill="#f5c400" '+INK+' stroke-width="2"/><line x1="'+xl+'" y1="'+(top-10)+'" x2="'+tx+'" y2="'+(top-40)+'" '+INK+' stroke-width="1.5"/><line x1="'+tx+'" y1="'+(top-40)+'" x2="'+xr+'" y2="'+(top-10)+'" '+INK+' stroke-width="1.5"/><line x1="'+tx+'" y1="'+(top-40)+'" x2="'+tx+'" y2="'+top+'" '+INK+' stroke-width="2"/>';
+ o+='<rect x="'+(xl-22)+'" y="'+top+'" width="44" height="40" fill="#8c8c8c" '+INK+' stroke-width="2"/>'+txt(xl,top+58,m+" kg",{s:12});
+ o+='<line x1="'+xr+'" y1="'+top+'" x2="'+xr+'" y2="'+(top+90)+'" '+INK+' stroke-width="1.5"/><rect x="'+(xr-24)+'" y="'+(top+90)+'" width="48" height="34" fill="#7fb7e6" '+INK+' stroke-width="2"/>'+txt(xr,top+142,rnd(Lkg,1)+" kg",{s:12,c:"#d0231c"});
+ o+='<line x1="'+xl+'" y1="'+(top-55)+'" x2="'+tx+'" y2="'+(top-55)+'" stroke="#0b6e99" stroke-width="1.5" marker-start="url(#ahb)" marker-end="url(#ahb)"/>'+txt((xl+tx)/2,top-62,d+" m",{c:"#0b6e99",s:12})+'<line x1="'+tx+'" y1="'+(top-55)+'" x2="'+xr+'" y2="'+(top-55)+'" stroke="#d0231c" stroke-width="1.5" marker-start="url(#ahr)" marker-end="url(#ahr)"/>'+txt((tx+xr)/2,top-62,j+" m",{c:"#d0231c",s:12});
+ o+='<line x1="40" y1="'+base+'" x2="'+(W-20)+'" y2="'+base+'" '+INK+' stroke-width="3"/>';
+ $("cfig").innerHTML=svg(W,270,o,"Tower crane");
+ $("cwork").innerHTML="Take moments about the tower: load × "+j+" = "+m+" × "+d+" = "+rnd(m*d,2)+" kg m<br>Maximum load = "+rnd(m*d,2)+" ÷ "+j+" = <b>"+rnd(Lkg,2)+" kg</b> = "+rnd(Lkg,2)+" × 9.81 = <b>"+rnd(LN,0)+" N</b> (the mark scheme also accepts g = 10)."+(f>1?"<br>With a factor of safety of "+f+": safe working load = "+rnd(Lkg,1)+" ÷ "+f+" = <b>"+rnd(safe,1)+" kg</b>. A factor of safety of "+f+" means the crane is designed to hold "+f+" times the load it's allowed to lift.":"")}
+
+/* ===== FORCES ===== */
+function bar(t){var o='';if(t==="tension")o='<rect x="120" y="45" width="180" height="20" fill="#d9b679" '+INK+' stroke-width="2"/>'+arrow(118,55,50,55,"#d0231c",4)+arrow(302,55,370,55,"#d0231c",4);
+ if(t==="compression")o='<rect x="120" y="45" width="180" height="20" fill="#d9b679" '+INK+' stroke-width="2"/>'+arrow(50,55,116,55,"#d0231c",4)+arrow(370,55,304,55,"#d0231c",4);
+ if(t==="shear")o='<rect x="90" y="30" width="120" height="22" fill="#d9b679" '+INK+' stroke-width="2"/><rect x="210" y="52" width="120" height="22" fill="#d9b679" '+INK+' stroke-width="2"/>'+arrow(150,10,150,28,"#d0231c",4)+arrow(270,98,270,76,"#d0231c",4);
+ if(t==="torsion")o='<rect x="110" y="44" width="200" height="22" rx="11" fill="#d9b679" '+INK+' stroke-width="2"/><path d="M95 30 A18 26 0 1 0 95 80" fill="none" stroke="#d0231c" stroke-width="3" marker-end="url(#ahr)"/><path d="M325 80 A18 26 0 1 0 325 30" fill="none" stroke="#d0231c" stroke-width="3" marker-end="url(#ahr)"/>';
+ if(t==="bending")o='<path d="M80 60 Q210 92 340 60" fill="none" stroke="#d9b679" stroke-width="18"/><path d="M80 60 Q210 92 340 60" fill="none" '+INK+' stroke-width="1"/><polygon points="80,70 68,92 92,92" fill="var(--hi)" '+INK+'/><polygon points="340,70 328,92 352,92" fill="var(--hi)" '+INK+'/>'+arrow(210,10,210,66,"#d0231c",4);
+ return svg(420,110,o,t)}
+var FQ=[["A suspension bridge cable holds up the deck.","tension"],["The concrete column under a motorway bridge.","compression"],["A bolt holding a bracket to a wall, with a heavy shelf pushing down on the bracket.","shear"],["The drive shaft between a car's gearbox and its wheels.","torsion"],["A plank across a stream with someone standing in the middle.","bending"],["A crane's lifting cable.","tension"],["The legs of a stool when someone sits on it.","compression"],["Scissors cutting through paper.","shear"],["Turning a screwdriver that's stuck in a screw.","torsion"],["A diving board with a swimmer at the end.","bending"],["The rope in a tug of war.","tension"],["A rivet joining two plates that are pulled in opposite directions.","shear"],["Wringing out a wet towel.","torsion"],["A shelf loaded with books between two brackets.","bending"],["The bottom of a beam that's supported at both ends and loaded in the middle.","tension"],["The top of a beam that's supported at both ends and loaded in the middle.","compression"]];
+var SQ=[["A cycle helmet carries loads through its thin outer skin.","Shell structure",["Frame structure","Mass (solid) structure","Cantilever"],"A shell uses a thin outer skin to carry the load."],
+ ["An electricity pylon made of steel members bolted together.","Frame structure",["Shell structure","Mass (solid) structure","Arch"],"A frame is a set of members joined together."],
+ ["A concrete dam that holds the water back by its own weight.","Mass (solid) structure",["Frame structure","Shell structure","Truss"],"Mass structures resist loads with their own weight."],
+ ["Why are diagonal members added to a rectangular gate?","Triangulation: a triangle can't change shape, so the gate stays rigid",["To make the gate heavier","To make it look better","To let the gate bend in the wind"],"Triangulation stops a frame collapsing into a parallelogram."],
+ ["Why is a steel I-beam used instead of a solid rectangular bar?","Strong and stiff for much less material, as the material sits far from the centre",["It is easier to paint","It is always cheaper to make","It bends more easily"],"The flanges carry most of the bending load."],
+ ["A balcony is fixed into the wall at one end only. What is it?","A cantilever",["A simply supported beam","A truss","A shell"],"A cantilever is supported at one end only."],
+ ["Why is corrugated sheet used for roofing?","Folding thin sheet into ridges makes it much stiffer",["It is lighter than flat sheet","It reflects more sunlight","It needs no fixings"],"Corrugation increases rigidity without adding much material."],
+ ["A 3D-printed lamp uses a thin skin over a lattice. Give one reason.","A rigid, strong shape for very little material",["It must be made from metal","It can't be printed in one piece","It needs a heavy base"],"Skin-frame structures combine a shell and a frame (2021 A6)."],
+ ["A lift has a factor of safety of 5. What does this mean?","It is designed to hold 5 times its maximum rated load before failing",["It can carry 5 people","It has 5 cables","It moves at 5 m/s"],"Factor of safety = failure load ÷ safe working load."],
+ ["A forklift has a low centre of gravity. Why?","It is more stable and less likely to tip when lifting",["It lifts higher","It goes faster","It uses less fuel"],"A low centre of gravity keeps the weight inside the base (2024 A11)."]];
+var FN=["tension","compression","shear","torsion","bending"];
+function fGen(){if(Math.random()<.6){var f=T.pick(FQ);var opts=T.shuffle(FN.slice());return {q:"What force acts? "+f[0],opts:opts.map(function(x){return x[0].toUpperCase()+x.slice(1)}),a:opts.indexOf(f[1]),why:({tension:"Tension is a pulling, stretching force.",compression:"Compression is a pushing, squashing force.",shear:"Shear is two offset forces trying to slide parts apart.",torsion:"Torsion is a twisting force.",bending:"Bending puts the top in compression and the bottom in tension."})[f[1]]+'<div class="fig" style="max-width:380px;margin:6px auto 0">'+bar(f[1])+'</div>'}}
+ var s=T.pick(SQ),o=T.shuffle([s[1]].concat(s[2]));return {q:s[0],opts:o,a:o.indexOf(s[1]),why:s[3]}}
+
+
+/* ===== PULLEYS ===== */
+var pRot=0,pAnim=null;
+function pDraw(){var d1=+$("pd1").value,d2=+$("pd2").value,n=+$("pn").value||0,x=$("px").value==="1",out=n*d1/d2;$("pd1l").textContent=d1+" mm";$("pd2l").textContent=d2+" mm";
+ var k=0.55,r1=d1*k/2+6,r2=d2*k/2+6,c1=[130,150],c2=[430,150],o='';
+ function tang(a,b,ra,rb,cross){var dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),th=Math.atan2(dy,dx),res=[];[1,-1].forEach(function(sg){var rr=cross?ra+rb:ra-rb,al=Math.acos(rr/d),ang=th+sg*al;var p1=[a[0]+ra*Math.cos(ang),a[1]+ra*Math.sin(ang)],ang2=cross?ang+Math.PI:ang,p2=[b[0]+rb*Math.cos(ang2),b[1]+rb*Math.sin(ang2)];res.push([p1,p2])});return res}
+ tang(c1,c2,r1,r2,x).forEach(function(l){o+='<line x1="'+l[0][0]+'" y1="'+l[0][1]+'" x2="'+l[1][0]+'" y2="'+l[1][1]+'" stroke="#333" stroke-width="5"/>'});
+ function wheel(c,r,rot,col,lab){var s='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+r+'" fill="'+col+'" '+INK+' stroke-width="2"/><circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+Math.max(4,r*.18)+'" fill="var(--card)" '+INK+' stroke-width="2"/>';
+  for(var i=0;i<3;i++){var a=rot+i*2*Math.PI/3;s+='<line x1="'+(c[0]+r*.22*Math.cos(a))+'" y1="'+(c[1]+r*.22*Math.sin(a))+'" x2="'+(c[0]+(r-4)*Math.cos(a))+'" y2="'+(c[1]+(r-4)*Math.sin(a))+'" '+INK+' stroke-width="2.5"/>'}return s+txt(c[0],c[1]+r+22,lab,{s:12})}
+ o+=wheel(c1,r1,pRot,"#f5c400","Driver "+d1+" mm · "+n+" rpm")+wheel(c2,r2,(x?-1:1)*pRot*d1/d2,"#7fb7e6","Driven "+d2+" mm · "+rnd(out,1)+" rpm");
+ o+='<path d="M'+(c1[0]-18)+' '+(c1[1]-r1-14)+' a22 22 0 0 1 36 0" fill="none" stroke="#d0231c" stroke-width="2.5" marker-end="url(#ahr)"/>';
+ o+=(x?'<path d="M'+(c2[0]+18)+' '+(c2[1]-r2-14)+' a22 22 0 0 0 -36 0" fill="none" stroke="#d0231c" stroke-width="2.5" marker-end="url(#ahr)"/>':'<path d="M'+(c2[0]-18)+' '+(c2[1]-r2-14)+' a22 22 0 0 1 36 0" fill="none" stroke="#d0231c" stroke-width="2.5" marker-end="url(#ahr)"/>');
+ $("pfig").innerHTML=svg(560,300,o,"Belt drive");
+ $("pwork").innerHTML="Velocity ratio = driven diameter ÷ driver diameter = "+d2+" ÷ "+d1+" = <b>"+rnd(d2/d1,3)+" : 1</b><br>Output speed = input × driver ÷ driven = "+n+" × "+d1+" ÷ "+d2+" = <b>"+rnd(out,1)+" rpm</b>, turning the <b>"+(x?"opposite":"same")+"</b> direction"+(x?" (crossed belt)":" (open belt)")+". "+(d2>d1?"Slower output, more torque.":d2<d1?"Faster output, less torque.":"Same speed.")+"<br><span class='tag'>A belt can slip if overloaded (a safety feature), which a chain or toothed belt can't. A spring-loaded jockey pulley keeps the belt tight as it stretches.</span>"}
+function bDraw(){var n=+$("bn").value,m=+$("bm").value||0,h=+$("bh").value||0,ef=+$("be").value/100,W=m*9.81,Ei=W/n,Er=Ei/ef,o='',top=30,ly=210;
+ var nT=Math.ceil(n/2),nB=Math.floor(n/2);for(var i=0;i<Math.max(nT,1);i++)o+='<circle cx="'+(90+i*34)+'" cy="'+(top+30)+'" r="15" fill="#f5c400" '+INK+' stroke-width="2"/>';
+ for(var j=0;j<nB;j++)o+='<circle cx="'+(107+j*34)+'" cy="'+(ly-30)+'" r="15" fill="#7fb7e6" '+INK+' stroke-width="2"/>';
+ o+='<rect x="60" y="'+(top-2)+'" width="'+(Math.max(nT,1)*34+30)+'" height="10" fill="#8c8c8c"/>';
+ for(var k=0;k<n;k++){var xx=82+k*17;o+='<line x1="'+xx+'" y1="'+(top+30)+'" x2="'+xx+'" y2="'+(nB?ly-30:ly)+'" stroke="#d0231c" stroke-width="2.5"/>'}
+ o+='<line x1="'+(82+n*17+12)+'" y1="'+(top+30)+'" x2="'+(82+n*17+12)+'" y2="'+(ly+30)+'" '+INK+' stroke-width="2.5" stroke-dasharray="5 3"/>'+arrow(82+n*17+12,ly+20,82+n*17+12,ly+50,"#0b6e99",3)+txt(82+n*17+12,ly+66,"effort",{c:"#0b6e99",s:12});
+ o+='<rect x="70" y="'+(ly-2)+'" width="'+Math.max(60,n*17+30)+'" height="34" fill="#cfe3f5" '+INK+' stroke-width="2"/>'+txt(70+Math.max(60,n*17+30)/2,ly+20,m+" kg",{s:12});
+ o+=txt(200,top+70,n+" rope section"+(n>1?"s":"")+" (red)",{s:12,a:"start",c:"#d0231c"});
+ $("bfig").innerHTML=svg(320,290,o,"Block and tackle");
+ $("bwork").innerHTML="Load = "+m+" × 9.81 = <b>"+rnd(W,1)+" N</b><br>Velocity ratio = rope sections = <b>"+n+"</b><br>Ideal effort = "+rnd(W,1)+" ÷ "+n+" = "+rnd(Ei,1)+" N<br>Real effort at "+Math.round(ef*100)+"% efficiency = "+rnd(Ei,1)+" ÷ "+ef+" = <b>"+rnd(Er,1)+" N</b><br>MA = load ÷ effort = "+rnd(W,1)+" ÷ "+rnd(Er,1)+" = <b>"+rnd(W/Er,2)+"</b> (efficiency = MA ÷ VR)<br>To lift it "+h+" m you pull "+n+" × "+h+" = <b>"+rnd(n*h,2)+" m</b> of rope.<br>Work done on the load = "+rnd(W,1)+" × "+h+" = <b>"+rnd(W*h,1)+" J</b>"}
+
+
+/* ===== TRUSS (solver from the Junior Cycle structures lab) ===== */
+var EA=1e4;
+function solveTruss(nodes,members,loads,fixed){
+ /* nodes: {key:[x,y]}, members: [[ka,kb]], loads: {key:[fx,fy]}, fixed: {key:"pin"|"roller"} */
+ var keys=Object.keys(nodes),idx={};keys.forEach(function(k,i){idx[k]=i});
+ var n=keys.length*2,K=[],F=new Float64Array(n);for(var i=0;i<n;i++)K.push(new Float64Array(n));
+ var info=members.map(function(m){var a=nodes[m[0]],b=nodes[m[1]],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),c=dx/L,s=dy/L,k=EA/L,ia=idx[m[0]]*2,ib=idx[m[1]]*2,
+  kk=[[c*c,c*s],[c*s,s*s]];
+  [[ia,ia,1],[ib,ib,1],[ia,ib,-1],[ib,ia,-1]].forEach(function(q){for(var r=0;r<2;r++)for(var cc=0;cc<2;cc++)K[q[0]+r][q[1]+cc]+=q[2]*k*kk[r][cc]});
+  return {L:L,c:c,s:s,k:k,ia:ia,ib:ib}});
+ Object.keys(loads).forEach(function(k){if(idx[k]===undefined)return;F[idx[k]*2]+=loads[k][0];F[idx[k]*2+1]+=loads[k][1]});
+ var free=[];for(var d=0;d<n;d++){var k2=keys[d>>1],f=fixed[k2];if(f==="pin")continue;if(f==="roller"&&(d&1))continue;free.push(d)}
+ var m=free.length,A=[],b=[],maxd=0;for(var i2=0;i2<m;i2++){var row=new Float64Array(m);for(var j=0;j<m;j++)row[j]=K[free[i2]][free[j]];A.push(row);b.push(F[free[i2]]);maxd=Math.max(maxd,row[i2])}
+ var mech=false;
+ for(var p=0;p<m;p++){var piv=p,mx=Math.abs(A[p][p]);for(var r2=p+1;r2<m;r2++)if(Math.abs(A[r2][p])>mx){mx=Math.abs(A[r2][p]);piv=r2}
+  if(mx<1e-7*Math.max(maxd,1)){mech=true;break}
+  if(piv!==p){var t=A[p];A[p]=A[piv];A[piv]=t;var tb=b[p];b[p]=b[piv];b[piv]=tb}
+  for(var r3=p+1;r3<m;r3++){var fct=A[r3][p]/A[p][p];if(!fct)continue;for(var c2=p;c2<m;c2++)A[r3][c2]-=fct*A[p][c2];b[r3]-=fct*b[p]}}
+ if(mech)return {mech:true};
+ var x=new Float64Array(m);for(var i3=m-1;i3>=0;i3--){var sm=b[i3];for(var j2=i3+1;j2<m;j2++)sm-=A[i3][j2]*x[j2];x[i3]=sm/A[i3][i3]}
+ var u=new Float64Array(n);free.forEach(function(d,i){u[d]=x[i]});
+ var big=0;for(var q=0;q<n;q++)big=Math.max(big,Math.abs(u[q]));
+ if(big>5)return {mech:true};
+ var forces=info.map(function(f){return f.k*((u[f.ib]-u[f.ia])*f.c+(u[f.ib+1]-u[f.ia+1])*f.s)});
+ return {mech:false,forces:forces,u:u,idx:idx,info:info};
+}
+
+function tDraw(){var ty=$("tt").value,pos=+$("tp").value,W=+$("tw").value;$("twl").textContent=W+" kN";
+ var nodes={},mem=[];for(var i=0;i<=4;i++)nodes["b"+i]=[i*2,0];for(var k=1;k<=3;k++)nodes["t"+k]=[k*2,2];
+ if(ty==="warren"){nodes={};for(var i2=0;i2<=4;i2++)nodes["b"+i2]=[i2*2,0];[1,3,5,7].forEach(function(x,q){nodes["t"+q]=[x,2]});
+  for(var a=0;a<4;a++)mem.push(["b"+a,"b"+(a+1)]);for(var c=0;c<3;c++)mem.push(["t"+c,"t"+(c+1)]);for(var d=0;d<4;d++){mem.push(["b"+d,"t"+d]);mem.push(["t"+d,"b"+(d+1)])}}
+ else{for(var a2=0;a2<4;a2++)mem.push(["b"+a2,"b"+(a2+1)]);mem.push(["t1","t2"],["t2","t3"]);mem.push(["b0","t1"],["t3","b4"]);[1,2,3].forEach(function(k2){mem.push(["b"+k2,"t"+k2])});
+  if(ty==="pratt"){mem.push(["t1","b2"],["t3","b2"])}else{mem.push(["b1","t2"],["b3","t2"])}}
+ var R=solveTruss(nodes,mem,(function(){var L={};L["b"+pos]=[0,-W];return L})(),{b0:"pin",b4:"roller"});
+ var X=function(x){return 60+x*60},Y=function(y){return 200-y*60},o='';
+ if(R.mech){$("tfig").innerHTML="";$("twork").textContent="This truss is a mechanism.";return}
+ mem.forEach(function(m,i){var A=nodes[m[0]],B=nodes[m[1]],N=R.forces[i],col=Math.abs(N)<.05?"#999":N>0?"#1d5fd1":"#d0231c",w=2+Math.min(7,Math.abs(N)/W*6);
+  o+='<line x1="'+X(A[0])+'" y1="'+Y(A[1])+'" x2="'+X(B[0])+'" y2="'+Y(B[1])+'" stroke="'+col+'" stroke-width="'+w.toFixed(1)+'" stroke-linecap="round"/>';
+  var mx=(X(A[0])+X(B[0]))/2,my=(Y(A[1])+Y(B[1]))/2;o+='<rect x="'+(mx-19)+'" y="'+(my-9)+'" width="38" height="16" rx="3" fill="var(--card)" stroke="'+col+'"/>'+txt(mx,my+3,Math.abs(N)<.05?"0":rnd(Math.abs(N),1),{s:10,c:col})});
+ Object.keys(nodes).forEach(function(k3){var P=nodes[k3];o+='<circle cx="'+X(P[0])+'" cy="'+Y(P[1])+'" r="5" fill="var(--card)" '+INK+' stroke-width="2"/>'});
+ o+='<polygon points="'+X(0)+','+(Y(0)+6)+' '+(X(0)-14)+','+(Y(0)+30)+' '+(X(0)+14)+','+(Y(0)+30)+'" fill="var(--hi)" '+INK+' stroke-width="2"/>'+txt(X(0)-24,Y(0)+24,"A",{s:14,w:800});
+ o+='<circle cx="'+X(8)+'" cy="'+(Y(0)+18)+'" r="11" fill="var(--hi)" '+INK+' stroke-width="2"/><line x1="'+(X(8)-18)+'" y1="'+(Y(0)+30)+'" x2="'+(X(8)+18)+'" y2="'+(Y(0)+30)+'" '+INK+' stroke-width="2"/>'+txt(X(8)+26,Y(0)+24,"B",{s:14,w:800});
+ var px=X(pos*2);o+='<line x1="'+px+'" y1="'+(Y(0)+8)+'" x2="'+px+'" y2="'+(Y(0)+64)+'" stroke="#111" stroke-width="4" marker-end="url(#ah)"/>';
+ o='<g>'+o+'</g>';var ra=W*(8-pos*2)/8,rb=W*pos*2/8;
+ o+='<line x1="'+X(0)+'" y1="'+(Y(0)+80)+'" x2="'+X(0)+'" y2="'+(Y(0)+40)+'" stroke="#1d7a4a" stroke-width="4" marker-end="url(#ah)"/>'+txt(X(0),Y(0)+96,"R_A = "+rnd(ra,1)+" kN",{s:12,c:"#1d7a4a"})+'<line x1="'+X(8)+'" y1="'+(Y(0)+80)+'" x2="'+X(8)+'" y2="'+(Y(0)+40)+'" stroke="#1d7a4a" stroke-width="4" marker-end="url(#ah)"/>'+txt(X(8),Y(0)+96,"R_B = "+rnd(rb,1)+" kN",{s:12,c:"#1d7a4a"})+txt(px+40,Y(0)+70,W+" kN",{s:13,c:"#111",w:800});
+ $("tfig").innerHTML=svg(600,320,o,"Truss");
+ var mxN=0,mxI=0;R.forces.forEach(function(f,i){if(Math.abs(f)>Math.abs(mxN)){mxN=f;mxI=i}});
+ $("twork").innerHTML="<b>Reactions, by taking moments about A:</b> R<sub>B</sub> × 8 = "+W+" × "+pos*2+" → R<sub>B</sub> = "+rnd(W*pos*2,1)+" ÷ 8 = <b>"+rnd(rb,2)+" kN</b>.<br>Vertical forces balance: R<sub>A</sub> = "+W+" − "+rnd(rb,2)+" = <b>"+rnd(ra,2)+" kN</b>.<br>Most heavily loaded member: <b>"+mem[mxI].join("–")+"</b>, "+rnd(Math.abs(mxN),1)+" kN in "+(mxN>0?"tension (a tie)":"compression (a strut)")+"."}
+
+/* ===== CAMS ===== */
+function ease(u){return .5-.5*Math.cos(Math.PI*u)}
+var CAM={pear:{d:function(t){if(t<.5)return 0;var u=(t-.5)/.5;return .5-.5*Math.cos(2*Math.PI*u)},desc:"Pear: dwell for half a turn, then a smooth rise and fall. Used for engine valves: closed most of the time, open briefly."},
+ ecc:{d:function(t){return .5-.5*Math.cos(2*Math.PI*t)},desc:"Eccentric: a circle turning off-centre. A smooth, continuous rise and fall with no dwell (simple harmonic motion)."},
+ snail:{d:function(t){return t<.96?t/.96:1-(t-.96)/.04},desc:"Snail (drop): a slow, steady rise over almost a full turn, then a <b>sudden drop</b>. It can only turn one way, or the follower jams on the step. This is the answer to 2026 A13."},
+ heart:{d:function(t){return t<.5?t/.5:(1-t)/.5},desc:"Heart: a uniform (steady-speed) rise for half a turn, then a uniform fall. The graph is two straight lines."}};
+var kt=0,kAnim=null,kRun=true;
+function camPath(f,cx,cy,R0,A,rot){var p="";for(var i=0;i<=180;i++){var t=i/180,phi=Math.PI/2-2*Math.PI*t+rot,r=R0+A*f(t),x=cx+r*Math.cos(phi),y=cy-r*Math.sin(phi);p+=(i?"L":"M")+rnd(x,1)+" "+rnd(y,1)}return p+"Z"}
+function kDraw(){var c=CAM[$("kp").value],f=c.d,cx=140,cy=235,R0=55,A=45,rot=2*Math.PI*kt,d=f(kt),o='';
+ o+='<path d="'+camPath(f,cx,cy,R0,A,rot)+'" fill="#f5c400" '+INK+' stroke-width="2"/><circle cx="'+cx+'" cy="'+cy+'" r="6" fill="currentColor"/><line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+30*Math.cos(-rot))+'" y2="'+(cy+30*Math.sin(-rot))+'" '+INK+' stroke-width="3"/>';
+ var tip=cy-R0-A*d;o+='<rect x="'+(cx-40)+'" y="40" width="22" height="60" fill="none" '+INK+' stroke-width="2"/><rect x="'+(cx+18)+'" y="40" width="22" height="60" fill="none" '+INK+' stroke-width="2"/>';
+ o+='<rect x="'+(cx-8)+'" y="'+(tip-100)+'" width="16" height="100" fill="#7fb7e6" '+INK+' stroke-width="2"/><circle cx="'+cx+'" cy="'+(tip-6)+'" r="7" fill="#7fb7e6" '+INK+' stroke-width="2"/>';
+ o+='<path d="M'+(cx+8)+' '+(tip-92)+' l18 5 l-18 5 l18 5 l-18 5 l18 5" fill="none" stroke="#d0231c" stroke-width="2"/>'+txt(cx+52,30,"follower",{s:12,a:"start"})+txt(cx+52,46,"in a guide, held",{s:11,a:"start",w:400})+txt(cx+52,60,"down by a spring",{s:11,a:"start",w:400})+txt(cx,cy+R0+A+22,"turns anticlockwise",{s:11,w:400});
+ $("kfig").innerHTML=svg(300,370,o,"Cam and follower");
+ var g='',gx=40,gy=200,gw=240,gh=150;g+='<line x1="'+gx+'" y1="'+gy+'" x2="'+(gx+gw+10)+'" y2="'+gy+'" '+INK+' stroke-width="2"/><line x1="'+gx+'" y1="'+gy+'" x2="'+gx+'" y2="'+(gy-gh-10)+'" '+INK+' stroke-width="2"/>';
+ [0,90,180,270,360].forEach(function(a){var x=gx+gw*a/360;g+='<line x1="'+x+'" y1="'+gy+'" x2="'+x+'" y2="'+(gy+5)+'" '+INK+'/>'+txt(x,gy+18,a+"°",{s:10,w:400})});
+ var p="";for(var i=0;i<=120;i++){var t=i/120;p+=(i?"L":"M")+rnd(gx+gw*t,1)+" "+rnd(gy-gh*f(t),1)}g+='<path d="'+p+'" fill="none" stroke="#0b6e99" stroke-width="3"/>';
+ g+='<circle cx="'+(gx+gw*kt)+'" cy="'+(gy-gh*d)+'" r="6" fill="#d0231c"/>'+txt(gx+gw/2,gy+36,"angle of cam rotation",{s:11})+'<text x="16" y="'+(gy-gh/2)+'" transform="rotate(-90 16 '+(gy-gh/2)+')" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">displacement</text>';
+ $("kgraph").innerHTML=svg(300,250,g,"Displacement graph");$("kwork").innerHTML=c.desc}
+function miniGraph(f){var p="";for(var i=0;i<=60;i++){var t=i/60;p+=(i?"L":"M")+rnd(10+180*t,1)+" "+rnd(80-60*f(t),1)}return svg(200,90,'<line x1="10" y1="80" x2="195" y2="80" '+INK+'/><line x1="10" y1="80" x2="10" y2="12" '+INK+'/><path d="'+p+'" fill="none" stroke="#0b6e99" stroke-width="3"/>',"graph")}
+var KQ=[["Which cam gives a slow rise, then a sudden drop?","snail"],["Which cam gives a long dwell, then a quick rise and fall (like an engine valve)?","pear"],["Which cam gives a rise and fall at a steady (uniform) speed?","heart"],["Which cam gives a smooth, continuous rise and fall with no dwell?","ecc"],["A toy fishing rod must rise slowly, then drop quickly as the handle turns. Which cam?","snail"]];
+var KN={pear:"Pear",ecc:"Eccentric",snail:"Snail (drop)",heart:"Heart"};
+function kGen(){var keys=T.shuffle(Object.keys(CAM));if(Math.random()<.5){var q=T.pick(KQ);return {q:q[0],opts:keys.map(function(k){return KN[k]}),a:keys.indexOf(q[1]),why:CAM[q[1]].desc}}
+ var k=T.pick(keys);return {q:"Which cam produces this displacement graph?",fig:'<div class="fig" style="max-width:260px;margin:0 auto">'+miniGraph(CAM[k].d)+'</div>',opts:keys.map(function(x){return KN[x]}),a:keys.indexOf(k),why:CAM[k].desc}}
+
+/* ===== NAME THE MECHANISM ===== */
+var MQ=[["Rotary motion in. Rotary motion out at 90°, with a very large speed reduction. The output can't drive the input (self-locking).","Worm and wheel","Each turn of the worm moves the wheel one tooth, so a 40-tooth wheel gives 40:1. Used in hoists, winches and guitar tuners."],
+ ["Rotary motion in. Rotary motion out at 90°, with the two gears the same size or similar.","Bevel gears","Cone-shaped gears that turn the drive through 90°, as in a hand drill or the chuck of a drill (2023 A6)."],
+ ["Rotary motion in. Linear motion out along a toothed bar.","Rack and pinion","Used in car steering, pillar drill feeds and sliding gates."],
+ ["Rotary motion in. Reciprocating motion out, with the shape of the motion set by a profile.","Cam and follower","The cam's profile decides how the follower rises, dwells and falls. A spring keeps the follower in contact."],
+ ["Rotary motion in. Reciprocating motion out through a connecting rod, and it can work in reverse (engines).","Crank and slider","Used in engines, pumps and sewing machines."],
+ ["Lets a wheel turn one way only; a hinged catch drops into the teeth to stop it running back.","Ratchet and pawl","Used in winches, ratchet spanners, cable ties and clocks."],
+ ["Rotary motion transferred between shafts that are far apart, same direction, and it can slip if overloaded.","Belt and pulley","A V-belt grips the pulley groove; a jockey pulley keeps it tight (2021 A11)."],
+ ["Rotary motion transferred between shafts some distance apart, with no slipping, as on a bicycle.","Chain and sprocket","A positive drive: it can't slip, but it needs lubrication and tensioning."],
+ ["Two meshing gears with angled teeth, chosen because they're quieter and stronger than straight-cut gears.","Helical gears","More teeth are in contact at a time, so the drive is smoother, quieter and stronger (2018 A7, 2021 A10)."],
+ ["A gear between the driver and the driven gear so they turn the same direction, without changing the ratio.","Idler gear","It changes direction only."],
+ ["Two gears fixed on the same shaft, used to give a big reduction in a small space.","Compound gear train","Multiply the ratios of each stage."],
+ ["A lever that turns motion through 90°, as used in a bicycle brake.","Bell crank","A type of linkage."],
+ ["A linkage where the output moves in the opposite direction to the input.","Reverse motion linkage","The fixed pivot is in the middle."],
+ ["Fixes a gear or pulley to a shaft so it can't slip, using a small metal piece in a slot.","Key and keyway","A grub screw on a flat (D-shaped) shaft is another way (2018 A14, 2023 A6)."]];
+var MN=MQ.map(function(m){return m[1]});
+function nGen(){var m=T.pick(MQ),others=T.shuffle(MN.filter(function(x){return x!==m[1]})).slice(0,3),o=T.shuffle([m[1]].concat(others));return {q:m[0],opts:o,a:o.indexOf(m[1]),why:m[2],grid:true}}
+
+/* ===== CALCULATIONS ===== */
+var g=9.81;
+var CG={"Moments and levers":function(){var t=L.ri(0,2);if(t===0){var F=T.pick([100,150,200,250,300,400,500]),dl=T.pick([25,40,50,60,75,80,100]),de=T.pick([150,200,250,300,400,500]);return {q:"A static lever has a "+F+" N load "+dl+" mm from the fulcrum and the effort "+de+" mm from the fulcrum. Calculate the effort.",a:F*dl/de,u:"N",m:"Effort × "+de+" = "+F+" × "+dl+" → effort = "+F*dl+" ÷ "+de+" = <b>"+rnd(F*dl/de,2)+" N</b>"}}
+  if(t===1){var m=T.pick([2,5,8,10,20,40]),d1=T.pick([0.2,0.3,0.4,0.5,0.6]),d2=T.pick([0.8,1,1.2,1.5,2]);return {q:"A "+m+" kg mass hangs "+d1+" m from a pivot. What mass must hang "+d2+" m on the other side to balance it?",a:m*d1/d2,u:"kg",m:"m × "+d2+" = "+m+" × "+d1+" → m = "+rnd(m*d1,3)+" ÷ "+d2+" = <b>"+rnd(m*d1/d2,3)+" kg</b>"}}
+  var T2=T.pick([50,80,120,150,206,250]),d=T.pick([250,300,400,500,700]);return {q:"A torque wrench is set to "+T2+" N m. The handle length is "+d+" mm. Calculate the force needed.",a:T2/(d/1000),u:"N",m:"Torque = force × distance → force = "+T2+" ÷ "+(d/1000)+" m = <b>"+rnd(T2/(d/1000),1)+" N</b>. Change mm to m first."}},
+ "Crane":function(){var m=T.pick([5000,6000,8000,9850,12000]),d=T.pick([3,3.5,4,4.1,5]),j=T.pick([7.6,8,10,12,15]);return {q:"A tower crane has a "+m+" kg counterweight "+d+" m from the tower. Find the maximum load at "+j+" m along the jib, in kg.",a:m*d/j,u:"kg",m:"Load × "+j+" = "+m+" × "+d+" → load = "+rnd(m*d,1)+" ÷ "+j+" = <b>"+rnd(m*d/j,2)+" kg</b> (× 9.81 = "+rnd(m*d/j*g,0)+" N)"}},
+ "Work, energy and power":function(){var t=L.ri(0,3);if(t===0){var m=T.pick([500,1000,2000,2500]),h=T.pick([10,12,15,20]),s=T.pick([10,15,20,30]),W=m*g*h;return {q:"A "+m+" kg lift is raised "+h+" m in "+s+" s. Calculate the power needed, in kW.",a:W/s/1000,u:"kW",m:"Force = "+m+" × 9.81 = "+rnd(m*g,1)+" N. Work = "+rnd(m*g,1)+" × "+h+" = "+rnd(W,0)+" J. Power = "+rnd(W,0)+" ÷ "+s+" = "+rnd(W/s,0)+" W = <b>"+rnd(W/s/1000,2)+" kW</b>"}}
+  if(t===1){var F=T.pick([600,800,1200,1500,2000]),h2=T.pick([3,4,5,6]),s2=T.pick([4,5,6,8,10]);return {q:"A crane lifts a "+F+" N load to a height of "+h2+" m in "+s2+" s. Calculate the power.",a:F*h2/s2,u:"W",m:"Work = F × d = "+F+" × "+h2+" = "+F*h2+" J. Power = "+F*h2+" ÷ "+s2+" = <b>"+rnd(F*h2/s2,2)+" W</b>"}}
+  if(t===2){var m3=T.pick([45,50,65,70,80]),h3=T.pick([5,8,10,11,15]),PE=rnd(m3*g*h3,2);return {q:"A winch lifts a "+m3+" kg load, which gains "+PE+" J of potential energy. Through what height was it lifted? (g = 9.81 m/s²)",a:h3,u:"m",m:"PE = m g h → h = "+PE+" ÷ ("+m3+" × 9.81) = <b>"+h3+" m</b>"}}
+  var m4=T.pick([2,5,10,20]),h4=T.pick([1.5,2,3,4]);return {q:"How much potential energy does a "+m4+" kg mass gain when lifted "+h4+" m?",a:m4*g*h4,u:"J",m:"PE = m g h = "+m4+" × 9.81 × "+h4+" = <b>"+rnd(m4*g*h4,2)+" J</b>"}},
+ "MA, VR and efficiency":function(){var t=L.ri(0,2);if(t===0){var kg=T.pick([500,1000,1800,2500]),E=T.pick([100,150,200,250]);return {q:"A forklift lifts "+kg+" kg with an effort of "+E+" N. Calculate the mechanical advantage. (g = 9.81 m/s²)",a:kg*g/E,u:"",m:"Load = "+kg+" × 9.81 = "+rnd(kg*g,1)+" N. MA = load ÷ effort = "+rnd(kg*g,1)+" ÷ "+E+" = <b>"+rnd(kg*g/E,2)+"</b>"}}
+  if(t===1){var n=T.pick([2,3,4,6]),L1=T.pick([300,400,600,900]),E2=rnd(L1/n*T.pick([1.1,1.2,1.25]),0);return {q:"A pulley system has "+n+" rope sections supporting the load. A "+L1+" N load is lifted with an effort of "+E2+" N. Calculate the efficiency.",a:(L1/E2)/n*100,u:"%",m:"MA = "+L1+" ÷ "+E2+" = "+rnd(L1/E2,3)+". VR = "+n+". Efficiency = MA ÷ VR × 100 = <b>"+rnd(L1/E2/n*100,1)+"%</b>"}}
+  var fl=T.pick([20,30,40,50,60,100]),sw=T.pick([4,5,8,10,12,20]);return {q:"A cable fails at "+fl+" kN. Its safe working load is "+sw+" kN. What is the factor of safety?",a:fl/sw,u:"",m:"Factor of safety = failure load ÷ safe working load = "+fl+" ÷ "+sw+" = <b>"+rnd(fl/sw,2)+"</b>"}},
+ "Gears":function(){var t=L.ri(0,3);if(t===0){var a=T.pick([8,10,12,15]),b=T.pick([24,30,36,40,45]),n=T.pick([450,600,900,1200]),vr=(b/a)*(b/a);return {q:"A compound train: driver A ("+a+" T) turns at "+n+" rpm and drives B ("+b+" T). C ("+a+" T), on the same shaft as B, drives D ("+b+" T). Find the speed of D.",a:n/vr,u:"rpm",m:"Ratio = ("+b+" ÷ "+a+") × ("+b+" ÷ "+a+") = "+rnd(vr,3)+" : 1. Output = "+n+" ÷ "+rnd(vr,3)+" = <b>"+rnd(n/vr,2)+" rpm</b>"}}
+  if(t===1){var w=T.pick([20,30,40,50,60]),n2=T.pick([60,120,300,600]);return {q:"A motor at "+n2+" rpm drives a single-start worm meshing with a "+w+"-tooth wheel. How many seconds does the wheel take for one revolution?",a:60/(n2/w),u:"s",m:"Ratio = "+w+" : 1, so the wheel turns at "+n2+" ÷ "+w+" = "+rnd(n2/w,3)+" rpm. One revolution takes 60 ÷ "+rnd(n2/w,3)+" = <b>"+rnd(60/(n2/w),2)+" s</b>"}}
+  if(t===2){var a2=T.pick([15,20]),b2=T.pick([60,75]),out=T.pick([12,17,20,24]),vr2=(b2/a2)*(b2/a2);return {q:"A compound train has two identical stages of "+a2+" T driving "+b2+" T. The output turns at "+out+" rpm. Find the speed of the input gear.",a:out*vr2,u:"rpm",m:"Ratio = ("+b2+" ÷ "+a2+")² = "+vr2+" : 1, so the input turns "+vr2+" times faster: "+vr2+" × "+out+" = <b>"+out*vr2+" rpm</b>"}}
+  var d1=T.pick([12,15,20]),d2=T.pick([48,60,80,96]),n3=T.pick([1500,2750,3000]);return {q:"A "+d1+"-tooth gear on a "+n3+" rpm motor drives a "+d2+"-tooth gear. Calculate the output speed.",a:n3*d1/d2,u:"rpm",m:"Ratio = "+d2+" ÷ "+d1+" = "+rnd(d2/d1,3)+". Output = "+n3+" ÷ "+rnd(d2/d1,3)+" = <b>"+rnd(n3*d1/d2,2)+" rpm</b>"}},
+ "Pulleys":function(){var a=T.pick([25,40,50,60,80]),b=T.pick([40,100,120,150,200]),n=T.pick([900,1400,1450,2800]);if(a===b)b+=20;return {q:"A "+a+" mm driver pulley on a "+n+" rpm motor drives a "+b+" mm pulley. Calculate the speed of the driven pulley.",a:n*a/b,u:"rpm",m:"Output = input × driver diameter ÷ driven diameter = "+n+" × "+a+" ÷ "+b+" = <b>"+rnd(n*a/b,2)+" rpm</b>"}}};
+
+L.tabs({lever:function(){["lc","lL","ld","le"].forEach(function(k){$(k).oninput=lDraw});lDraw()},
+ pulleys:function(){["pd1","pd2","pn","px"].forEach(function(k){$(k).oninput=pDraw});["bn","bm","bh","be"].forEach(function(k){$(k).oninput=bDraw});pDraw();bDraw()},
+ truss:function(){["tt","tp","tw"].forEach(function(k){$(k).oninput=tDraw});tDraw()},
+ crane:function(){["cm","cd","cj","cf"].forEach(function(k){$(k).oninput=cDraw});cDraw()},
+ forces:function(){L.mcq($("fbox"),fGen,"lc-mech-forces")},
+ cams:function(){$("kp").onchange=function(){kt=0;kDraw()};$("kpause").onclick=function(){kRun=!kRun;this.textContent=kRun?"Pause":"Play"};L.mcq($("kbox"),kGen,"lc-mech-cams");kDraw()},
+ name:function(){L.mcq($("nbox"),nGen,"lc-mech-name")},
+ calc:function(){var ty="",nx=L.trainer($("cbox"),function(){var k=ty||T.pick(Object.keys(CG));var q=CG[k]();q.topic=k;return q},"lc-mech-calc");chips($("ctype"),Object.keys(CG),function(v){ty=v;nx()})}},
+ function(id){if(id==="pulleys"){if(!pAnim)pAnim=setInterval(function(){pRot+=0.06;pDraw()},50)}else if(pAnim){clearInterval(pAnim);pAnim=null}
+  if(id==="cams"){if(!kAnim)kAnim=setInterval(function(){if(kRun){kt=(kt+.002*+$("ks").value)%1;kDraw()}},50)}else if(kAnim){clearInterval(kAnim);kAnim=null}});
+})();
+</script>
+</body>
+</html>

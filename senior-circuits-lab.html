@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Circuits lab · Leaving Cert Technology</title>
+<meta name="description" content="Leaving Cert Technology circuit calculations: series, parallel and mixed resistor networks, voltmeter readings, the resistor colour code with tolerance, LED resistors and potential dividers, with new numbers every time.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:8px 0}
+.ctl label{display:flex;flex-direction:column;gap:4px;font:700 .85rem Archivo,sans-serif}
+.ctl select,.ctl input,.fld{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:7px}
+.ctl input[type=range]{padding:0;border:0}
+.method{border-left:5px solid var(--hi);background:var(--bg);padding:8px 12px;margin:8px 0;line-height:1.6}
+.fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto 6px}
+.why{border-left:5px solid #0b6e99;background:var(--bg);padding:8px 12px;margin:10px 0}
+.pqs{font-size:.88rem;color:var(--mute)}
+.mcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 10px}
+.chipsel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.chipsel button{font:700 .85rem Archivo,sans-serif;border:2px solid var(--ink);border-radius:4px;padding:5px 10px;background:var(--card);color:var(--ink);cursor:pointer}.chipsel button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img class="crest" src="assets/crest.png" alt="St. Joseph's College crest" width="94" height="120"><b>St. Joseph's College</b><span class="sep">&middot;</span><span>Technology</span><span class="sep">&middot;</span><span>Mr Madden</span></div>
+<p class="crumbs"><a href="index.html">Home</a><span class="gt">&rsaquo;</span><a href="senior-labs.html">Labs</a><span class="gt">&rsaquo;</span>Circuits lab</p>
+<h1>Circuits <span>lab</span></h1>
+<p class="lead">There's a circuit calculation in Section A almost every year: total resistance, a voltmeter reading, a colour code with tolerance, or an LED resistor. Each one is worth 6 marks. Practise until they're automatic.</p>
+<nav class="tabs" aria-label="Lab sections"><a href="#explore">Circuit explorer</a><a href="#networks">Resistor networks</a><a href="#code">Colour code</a><a href="#ohm">LEDs, dividers and Ohm's law</a></nav>
+
+<section class="view" id="explore"><div class="panel">
+<h2>Circuit explorer</h2>
+<p style="margin-top:0">R1 is in series with R2 and R3, which are in parallel with each other. Move the sliders and watch the currents and voltages change. Every number on the drawing is worked out below.</p>
+<div class="ctl">
+<label>Supply: <span id="xvL"></span><input type="range" id="xv" min="3" max="24" step="1" value="12"></label>
+<label>R1: <span id="x1L"></span><input type="range" id="x1" min="0" max="22" value="10"></label>
+<label>R2: <span id="x2L"></span><input type="range" id="x2" min="0" max="22" value="13"></label>
+<label>R3: <span id="x3L"></span><input type="range" id="x3" min="0" max="22" value="13"></label>
+</div>
+<div class="fig" id="xfig"></div>
+<div class="method" id="xwork"></div>
+<div class="why"><b>Things to notice.</b> The current through R1 splits between R2 and R3, and the two branch currents add back up to it. R2 and R3 always have the <b>same voltage</b> across them. The parallel pair's resistance is always <b>less than the smaller</b> of the two. Make R2 = R3 and the pair is exactly half of one of them.</div>
+</div></section>
+
+<section class="view" id="networks"><div class="panel">
+<h2>Resistor networks</h2>
+<p style="margin-top:0">A new circuit every time, drawn the way the exam draws them. Pick a type or leave it mixed.</p>
+<div class="chipsel" id="ntype"></div>
+<div id="nbox"></div>
+<p class="pqs">Like: 2018 A6, 2019 A14, 2022 A5(ii), 2025 A12 (total resistance) · 2026 A3 (voltmeter reading).</p>
+</div></section>
+
+<section class="view" id="code"><div class="panel">
+<h2>Resistor colour code</h2>
+<div class="ctl" style="max-width:340px"><label>Question type<select id="ctype"><option value="">Value and tolerance (mixed)</option><option value="val">Find the value</option><option value="tol">Find the maximum or minimum (tolerance)</option><option value="bands">Choose the bands for a value</option></select></label></div>
+<div id="cbox"></div>
+<div class="method"><b>Colour code:</b> black 0 · brown 1 · red 2 · orange 3 · yellow 4 · green 5 · blue 6 · violet 7 · grey 8 · white 9. Band 1 and band 2 are digits, band 3 is the number of zeros, band 4 is the tolerance: brown ±1%, red ±2%, gold ±5%, silver ±10%.</div>
+<p class="pqs">Like: 2020 A5(ii), 2022 A5, 2024 A5.</p>
+</div></section>
+
+<section class="view" id="ohm"><div class="panel">
+<h2>LEDs, potential dividers and Ohm's law</h2>
+<div class="chipsel" id="otype"></div>
+<div id="obox"></div>
+<p class="pqs">Like: 2020 A5(i), 2020 A11, 2024 A9 (LED and divider), 2023 A3, 2026 A14 (power and cost).</p>
+</div></section>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/lab-kit.js"></script>
+<script>
+(function(){
+var T=window.TECH,L=T.lab,$=L.$,rnd=L.rnd;
+function fmtR(v){return v>=1000?(+(v/1000).toPrecision(4))+" kΩ":(+v.toPrecision(4))+" Ω"}
+function fmtI(a){return a<1?(+(a*1000).toPrecision(4))+" mA":(+a.toPrecision(4))+" A"}
+function fmtV(v){return (+v.toPrecision(4))+" V"}
+function par(a,b){return a*b/(a+b)}
+
+/* ---------- schematic drawing: wires first, then parts on top ---------- */
+var INK='stroke="currentColor"',W2='stroke-width="2.2"';
+function wire(pts){return '<polyline points="'+pts.map(function(p){return p.join(",")}).join(" ")+'" fill="none" '+INK+' '+W2+' stroke-linejoin="round"/>'}
+function dot(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="currentColor"/>'}
+function resH(x,y,lab,sub,below){return '<rect x="'+(x-26)+'" y="'+(y-9)+'" width="52" height="18" fill="var(--card)" '+INK+' '+W2+'/><text x="'+x+'" y="'+(below?y+28:y-15)+'" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">'+lab+'</text>'+(sub?'<text x="'+x+'" y="'+(y+26)+'" text-anchor="middle" font-size="12" fill="#0b6e99" font-weight="700">'+sub+'</text>':'')}
+function resV(x,y,lab,sub){return '<rect x="'+(x-9)+'" y="'+(y-26)+'" width="18" height="52" fill="var(--card)" '+INK+' '+W2+'/><text x="'+(x+15)+'" y="'+(y-2)+'" font-size="13" font-weight="700" fill="currentColor">'+lab+'</text>'+(sub?'<text x="'+(x+15)+'" y="'+(y+14)+'" font-size="12" fill="#0b6e99" font-weight="700">'+sub+'</text>':'')}
+function batt(x,y,lab){return '<rect x="'+(x-16)+'" y="'+(y-12)+'" width="32" height="24" fill="var(--card)"/><line x1="'+(x-16)+'" y1="'+(y-5)+'" x2="'+(x+16)+'" y2="'+(y-5)+'" '+INK+' stroke-width="2.6"/><line x1="'+(x-8)+'" y1="'+(y+5)+'" x2="'+(x+8)+'" y2="'+(y+5)+'" '+INK+' stroke-width="5"/><text x="'+(x-22)+'" y="'+(y+5)+'" text-anchor="end" font-size="14" font-weight="800" fill="currentColor">'+lab+'</text><text x="'+(x+12)+'" y="'+(y-10)+'" font-size="11" fill="currentColor">+</text>'}
+function meter(x,y,l){return '<circle cx="'+x+'" cy="'+y+'" r="14" fill="var(--card)" '+INK+' '+W2+'/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">'+l+'</text>'}
+function svg(h,inner){return '<svg viewBox="0 0 560 '+h+'" role="img" aria-label="Circuit diagram" style="color:var(--ink)">'+inner+'</svg>'}
+
+/* topology drawings. r = labels array, s = optional sub-labels, v = supply label */
+function drawSeries(R,v,vm,s){var n=R.length,xs=n===2?[200,360]:[170,290,410],o='';s=s||[];
+ o+=wire([[60,70],[500,70],[500,230],[60,230],[60,70]]);
+ if(vm!=null){var x=xs[vm];o+=wire([[x-40,70],[x-40,26],[x+40,26],[x+40,70]])+dot(x-40,70)+dot(x+40,70)+meter(x,26,"V")}
+ xs.forEach(function(x,i){o+=resH(x,70,R[i],s[i],i===vm)});o+=batt(60,150,v);return svg(260,o)}
+function drawPar(R,v,s){var n=R.length,xs=n===2?[300,460]:[240,360,480],o='';s=s||[];
+ o+=wire([[60,60],[xs[n-1],60]])+wire([[60,240],[xs[n-1],240]])+wire([[60,60],[60,240]]);
+ xs.forEach(function(x,i){o+=wire([[x,60],[x,240]]);if(i<n-1)o+=dot(x,60)+dot(x,240)});
+ xs.forEach(function(x,i){o+=resV(x,150,R[i],s[i])});o+=batt(60,150,v);return svg(270,o)}
+function drawMixA(R,v,s,vm){var o='';s=s||[];
+ o+=wire([[60,60],[460,60],[460,240],[60,240],[60,60]])+wire([[320,60],[320,240]])+dot(320,60)+dot(320,240);
+ if(vm){o+=wire([[130,60],[130,18],[230,18],[230,60]])+dot(130,60)+dot(230,60)+meter(180,18,"V")}
+ o+=resH(180,60,R[0],s[0],vm)+resV(320,150,R[1],s[1])+resV(460,150,R[2],s[2])+batt(60,150,v);return svg(270,o)}
+function drawMixB(R,v,s){var o='';s=s||[];
+ o+=wire([[60,60],[460,60],[460,250],[60,250],[60,60]])+wire([[320,60],[320,250]])+dot(320,60)+dot(320,250);
+ o+=resH(180,60,R[0],s[0])+resV(320,110,R[1],s[1])+resV(320,200,R[2],s[2])+resV(460,155,R[3],s[3])+batt(60,155,v);return svg(280,o)}
+
+/* ---------- explorer ---------- */
+var E12;E12=[100,120,150,180,220,270,330,390,470,560,680,820,1000,1200,1500,1800,2200,2700,3300,3900,4700,5600,6800];
+function xDraw(){var V=+$("xv").value,r1=E12[+$("x1").value],r2=E12[+$("x2").value],r3=E12[+$("x3").value];
+ $("xvL").textContent=V+" V";$("x1L").textContent=fmtR(r1);$("x2L").textContent=fmtR(r2);$("x3L").textContent=fmtR(r3);
+ var rp=par(r2,r3),rt=r1+rp,I=V/rt,v1=I*r1,vp=I*rp,i2=vp/r2,i3=vp/r3;
+ $("xfig").innerHTML=drawMixA(["R1 "+fmtR(r1),"R2 "+fmtR(r2),"R3 "+fmtR(r3)],V+" V",[fmtV(v1)+", "+fmtI(I),fmtI(i2),fmtI(i3)]);
+ $("xwork").innerHTML="<b>1. Parallel pair:</b> R<sub>p</sub> = R2 × R3 ÷ (R2 + R3) = "+r2+" × "+r3+" ÷ "+(r2+r3)+" = <b>"+fmtR(rp)+"</b><br><b>2. Total:</b> R<sub>T</sub> = R1 + R<sub>p</sub> = "+r1+" + "+rnd(rp,1)+" = <b>"+fmtR(rt)+"</b><br><b>3. Supply current:</b> I = V ÷ R<sub>T</sub> = "+V+" ÷ "+rnd(rt,1)+" = <b>"+fmtI(I)+"</b><br><b>4. Voltages:</b> V<sub>R1</sub> = I × R1 = <b>"+fmtV(v1)+"</b>; V<sub>pair</sub> = I × R<sub>p</sub> = <b>"+fmtV(vp)+"</b> (check: "+rnd(v1,3)+" + "+rnd(vp,3)+" = "+V+" V)<br><b>5. Branch currents:</b> I<sub>2</sub> = "+rnd(vp,3)+" ÷ "+r2+" = <b>"+fmtI(i2)+"</b>; I<sub>3</sub> = "+rnd(vp,3)+" ÷ "+r3+" = <b>"+fmtI(i3)+"</b> (they add to "+fmtI(i2+i3)+")"}
+
+/* ---------- network trainer ---------- */
+var NT={"Series":function(){var k=Math.random()<.5,set=k?[1,2,3,4,5,6,8,10,12,15,20]:[10,20,30,40,50,60,80,100,120,150],n=Math.random()<.5?2:3,R=[];for(var i=0;i<n;i++)R.push(T.pick(set));var mul=k?1000:1,V=T.pick([6,9,12,24]),u=k?" kΩ":" Ω",lab=R.map(function(r,i){return "R"+(i+1)+" = "+r+u}),tot=R.reduce(function(a,b){return a+b},0)*mul,mode=T.pick(["rt","i","vm"]),vm=L.ri(0,n-1);
+  if(mode==="rt")return {fig:drawSeries(lab,V+" V"),q:"Calculate the total resistance of the circuit.",a:tot/mul,u:u.trim(),m:"Series: R<sub>T</sub> = "+R.join(" + ")+" = <b>"+tot/mul+u+"</b>"};
+  if(mode==="i"){var I=V/tot;return {fig:drawSeries(lab,V+" V"),q:"Calculate the current drawn from the "+V+" V supply"+(k?", in mA.":", in A."),a:k?I*1000:I,u:k?"mA":"A",m:"R<sub>T</sub> = "+R.join(" + ")+" = "+tot/mul+u+". I = V ÷ R<sub>T</sub> = "+V+" ÷ "+tot+" Ω = <b>"+fmtI(I)+"</b>"}}
+  var vr=V*R[vm]*mul/tot;return {fig:drawSeries(lab,V+" V",vm),q:"Calculate the voltmeter reading.",a:vr,u:"V",m:"The voltmeter is across R"+(vm+1)+". V = V<sub>in</sub> × R"+(vm+1)+" ÷ R<sub>T</sub> = "+V+" × "+R[vm]+" ÷ "+tot/mul+" = <b>"+rnd(vr,3)+" V</b>. (Or find I = "+V+" ÷ "+tot+" Ω, then V = I × R"+(vm+1)+".)"}},
+ "Parallel":function(){var k=Math.random()<.5,set=k?[2,3,4,6,8,10,12,15,20,24,30]:[10,20,30,40,60,80,100,120,150,200],n=Math.random()<.65?2:3,R=[];for(var i=0;i<n;i++)R.push(T.pick(set));var u=k?" kΩ":" Ω",mul=k?1000:1,V=T.pick([6,9,12,24]),lab=R.map(function(r,i){return "R"+(i+1)+" = "+r+u}),inv=R.reduce(function(a,r){return a+1/r},0),rt=1/inv,mode=T.pick(["rt","rt","ib"]);
+  var how=n===2?"R<sub>T</sub> = R1 × R2 ÷ (R1 + R2) = "+R[0]+" × "+R[1]+" ÷ "+(R[0]+R[1])+" = <b>"+rnd(rt,3)+u+"</b>":"1/R<sub>T</sub> = "+R.map(function(r){return "1/"+r}).join(" + ")+" = "+rnd(inv,5)+", so R<sub>T</sub> = <b>"+rnd(rt,3)+u+"</b>";
+  if(mode==="rt")return {fig:drawPar(lab,V+" V"),q:"Calculate the total resistance of the circuit.",a:rt,u:u.trim(),m:how+". Check: it's less than the smallest resistor."};
+  var b=L.ri(0,n-1),ib=V/(R[b]*mul);return {fig:drawPar(lab,V+" V"),q:"Calculate the current through R"+(b+1)+(k?", in mA.":", in A."),a:k?ib*1000:ib,u:k?"mA":"A",m:"In parallel every branch has the full "+V+" V across it. I = V ÷ R"+(b+1)+" = "+V+" ÷ "+R[b]*mul+" Ω = <b>"+fmtI(ib)+"</b>"}},
+ "Series and parallel":function(){var k=Math.random()<.6,u=k?" kΩ":" Ω",mul=k?1000:1,set=k?[1,2,3,4,5,6,8,10,12]:[10,20,30,40,60,80,100,120],r1=T.pick(set),r2=T.pick(set),r3=T.pick(set),V=T.pick([6,9,12,24]),rp=par(r2,r3),rt=r1+rp,lab=["R1 = "+r1+u,"R2 = "+r2+u,"R3 = "+r3+u],mode=T.pick(["rt","rt","i","vm"]);
+  var how="Parallel pair: "+r2+" × "+r3+" ÷ ("+r2+" + "+r3+") = "+rnd(rp,3)+u+". Total = R1 + pair = "+r1+" + "+rnd(rp,3)+" = <b>"+rnd(rt,3)+u+"</b>";
+  if(mode==="rt")return {fig:drawMixA(lab,V+" V"),q:"Calculate the total resistance of the circuit.",a:rt,u:u.trim(),m:"Do the parallel part first. "+how};
+  if(mode==="i"){var I=V/(rt*mul);return {fig:drawMixA(lab,V+" V"),q:"Calculate the current from the supply"+(k?", in mA.":", in A."),a:k?I*1000:I,u:k?"mA":"A",m:how+". I = V ÷ R<sub>T</sub> = "+V+" ÷ "+rnd(rt*mul,1)+" Ω = <b>"+fmtI(I)+"</b>"}}
+  var v1=V*r1/rt;return {fig:drawMixA(lab,V+" V",null,true),q:"Calculate the voltmeter reading across R1.",a:v1,u:"V",m:how+". V<sub>R1</sub> = V × R1 ÷ R<sub>T</sub> = "+V+" × "+r1+" ÷ "+rnd(rt,3)+" = <b>"+rnd(v1,3)+" V</b>"}},
+ "Exam style (2025 A12)":function(){var u=" kΩ",set=[2,3,4,5,6,8,10,12],r1=T.pick(set),r2=T.pick(set),r3=T.pick(set),r4=T.pick([6,8,10,12,15,20,24]),V=12,s=r2+r3,rp=par(s,r4),rt=r1+rp;
+  return {fig:drawMixB(["R1 = "+r1+u,"R2 = "+r2+u,"R3 = "+r3+u,"R4 = "+r4+u],V+" V"),q:"Calculate the total resistance of the circuit shown.",a:rt,u:"kΩ",m:"1. R2 and R3 are in series: "+r2+" + "+r3+" = "+s+" kΩ.<br>2. That branch is in parallel with R4: "+s+" × "+r4+" ÷ ("+s+" + "+r4+") = "+rnd(rp,3)+" kΩ.<br>3. Add R1 in series: "+r1+" + "+rnd(rp,3)+" = <b>"+rnd(rt,3)+" kΩ</b>"}}};
+var ntype="";
+function chips(el,keys,cur,cb){el.innerHTML=['Mixed'].concat(keys).map(function(k){var v=k==="Mixed"?"":k;return '<button type="button" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+k+'</button>'}).join("");el.onclick=function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(el.children,function(x){x.setAttribute("aria-pressed",x===b)});cb(b.dataset.v)}}
+
+/* ---------- colour code ---------- */
+var COL=["black","brown","red","orange","yellow","green","blue","violet","grey","white"],HEX=["#111","#7b4a1e","#d0231c","#f07c12","#f4d000","#1f9a3d","#1d5fd1","#8a3fc7","#8c8c8c","#f4f4f4"],TOL=[["brown",1,"#7b4a1e"],["red",2,"#d0231c"],["gold",5,"#c9a227"],["silver",10,"#b8bcc2"]];
+function resSVG(b,t){var band=function(x,col,big){return '<rect x="'+x+'" y="'+(big?24:32)+'" width="14" height="'+(big?72:56)+'" fill="'+col+'" stroke="rgba(0,0,0,.3)"/>'};
+ return '<svg viewBox="0 0 360 120" role="img" aria-label="Resistor" style="max-width:360px"><rect x="0" y="56" width="360" height="8" rx="4" fill="#aaa"/><path d="M70 32 Q70 24 84 24 L112 24 Q120 24 124 32 L236 32 Q240 24 248 24 L276 24 Q290 24 290 32 L290 88 Q290 96 276 96 L248 96 Q240 96 236 88 L124 88 Q120 96 112 96 L84 96 Q70 96 70 88 Z" fill="#e2c28c" stroke="#8a6a3a" stroke-width="1.5"/>'+band(92,HEX[b[0]],1)+band(140,HEX[b[1]],0)+band(172,HEX[b[2]],0)+band(250,t[2],1)+'</svg>'}
+function randRes(){var d1=L.ri(1,9),d2=L.ri(0,9),m=L.ri(0,4);return [d1,d2,m]}
+function val(b){return (b[0]*10+b[1])*Math.pow(10,b[2])}
+function bandsTxt(b,t){return COL[b[0]]+", "+COL[b[1]]+", "+COL[b[2]]+(t?", "+t[0]:"")}
+var CG={val:function(){var b=randRes(),t=T.pick(TOL),v=val(b),k=v>=1000;return {fig:'<div class="fig">'+resSVG(b,t)+'</div>',q:"Bands: <b>"+bandsTxt(b,t)+"</b>. What is the resistance"+(k?", in kΩ?":", in Ω?"),a:k?v/1000:v,u:k?"kΩ":"Ω",tol:.001,m:COL[b[0]]+" = "+b[0]+", "+COL[b[1]]+" = "+b[1]+", "+COL[b[2]]+" = "+b[2]+" zero"+(b[2]===1?"":"s")+" → "+b[0]+b[1]+"0".repeat(b[2])+" Ω = <b>"+fmtR(v)+"</b>"}},
+ tol:function(){var b=randRes(),t=T.pick(TOL),v=val(b),mx=Math.random()<.5,k=v>=1000,res=v*(1+(mx?1:-1)*t[1]/100);return {fig:'<div class="fig">'+resSVG(b,t)+'</div>',q:"Bands: <b>"+bandsTxt(b,t)+"</b>. Accounting for tolerance, what is the <b>"+(mx?"maximum":"minimum")+"</b> possible value"+(k?", in kΩ?":", in Ω?"),a:k?res/1000:res,u:k?"kΩ":"Ω",tol:.002,m:"Nominal value = "+fmtR(v)+". "+t[0]+" = ±"+t[1]+"%, which is ±"+fmtR(v*t[1]/100)+". "+(mx?"Maximum":"Minimum")+" = "+fmtR(v)+(mx?" + ":" − ")+fmtR(v*t[1]/100)+" = <b>"+fmtR(res)+"</b>"}}};
+function bandsQ(){var b=randRes(),v=val(b),opts=[b],seen={};seen[b.join()]=1;
+ while(opts.length<4){var c=b.slice(),w=L.ri(0,2);if(w===2)c[2]=Math.max(0,Math.min(6,b[2]+T.pick([-1,1,2])));else if(w===1)c=[b[1]||1,b[0],b[2]];else c=[b[0],(b[1]+L.ri(1,9))%10,b[2]];if(!c[0])c[0]=1;if(!seen[c.join()]){seen[c.join()]=1;opts.push(c)}}
+ opts=T.shuffle(opts);return {q:"Which bands give <b>"+fmtR(v)+"</b>? (Ignore the tolerance band.)",opts:opts.map(function(o){return bandsTxt(o)}),a:opts.indexOf(b),grid:true,why:fmtR(v)+" = "+b[0]+b[1]+" followed by "+b[2]+" zero"+(b[2]===1?"":"s")+": "+bandsTxt(b)+"."}}
+
+/* ---------- LEDs, dividers, Ohm ---------- */
+var LEDS=[["red",1.8],["orange",2.0],["yellow",2.1],["green",3.0],["blue",3.2],["white",3.2]];
+var E12S=[10,12,15,18,22,27,33,39,47,56,68,82];function nextE12(r){for(var m=1;m<1e6;m*=10)for(var i=0;i<12;i++)if(E12S[i]*m>=r-1e-9)return E12S[i]*m;return r}
+function ledFig(V,c,R){var o=wire([[60,60],[460,60],[460,220],[60,220],[60,60]])+resH(200,60,R||"R")+'<g transform="translate(360,60)"><polygon points="-14,-13 -14,13 10,0" fill="var(--card)" '+INK+' '+W2+'/><line x1="10" y1="-13" x2="10" y2="13" '+INK+' '+W2+'/><path d="M2 -18 l9 -10 M8 -18 l9 -10" '+INK+' stroke-width="1.6"/><text x="0" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">'+c+' LED</text></g>'+batt(60,140,V+" V");return svg(250,o)}
+function divFig(V,r1,r2,q){var o=wire([[60,40],[300,40],[300,240],[60,240],[60,40]])+wire([[300,140],[420,140]])+dot(300,140)+'<circle cx="424" cy="140" r="4" fill="var(--card)" '+INK+' '+W2+'/><text x="434" y="145" font-size="13" font-weight="700" fill="currentColor">V<tspan font-size="10" dy="3">out</tspan></text>'+resV(300,90,"R1",r1)+resV(300,190,"R2",r2)+batt(60,140,V+" V");return svg(270,o)}
+var OG={"LED resistor":function(){var l=T.pick(LEDS),V=T.pick([5,6,9,12]),I=T.pick([10,15,20,25]),R=(V-l[1])/(I/1000);return {fig:'<div class="fig">'+ledFig(V,l[0])+'</div>',q:"A "+l[0]+" LED has a forward voltage of "+l[1]+" V and needs "+I+" mA. Calculate the protective resistor for a "+V+" V supply.",a:R,u:"Ω",m:"R = (V<sub>s</sub> − V<sub>LED</sub>) ÷ I = ("+V+" − "+l[1]+") ÷ "+(I/1000)+" = "+rnd(V-l[1],2)+" ÷ "+(I/1000)+" = <b>"+rnd(R,1)+" Ω</b>. Use the next standard value up ("+nextE12(R)+" Ω) so the current stays at or below "+I+" mA."}},
+ "Two LEDs in series":function(){var l=T.pick(LEDS.slice(0,3)),V=T.pick([9,12]),I=20,R=(V-2*l[1])/0.02;return {q:"Two "+l[0]+" LEDs ("+l[1]+" V each at 20 mA) are wired in series on "+V+" V. Calculate the resistor needed.",a:R,u:"Ω",m:"In series the LED voltages add: 2 × "+l[1]+" = "+rnd(2*l[1],2)+" V. R = ("+V+" − "+rnd(2*l[1],2)+") ÷ 0.02 = <b>"+rnd(R,1)+" Ω</b>"}},
+ "Potential divider":function(){var V=T.pick([6,9,12]),r1=T.pick([1,2,3,4,5,10]),r2=T.pick([1,2,3,4,5,6,10]),find=Math.random()<.6;var vo=V*r2/(r1+r2);
+  if(find)return {fig:'<div class="fig">'+divFig(V,r1+" kΩ",r2+" kΩ")+'</div>',q:"Calculate V<sub>out</sub>.",a:vo,u:"V",m:"V<sub>out</sub> = V<sub>in</sub> × R2 ÷ (R1 + R2) = "+V+" × "+r2+" ÷ "+(r1+r2)+" = <b>"+rnd(vo,3)+" V</b>"};
+  var R1=T.pick([100,120,150,200,220]),Vt=T.pick([6,9,12]),Vo=Vt-T.pick([1,2,3]);var R2=R1*Vo/(Vt-Vo);return {fig:'<div class="fig">'+divFig(Vt,R1+" Ω","?")+'</div>',q:"R1 = "+R1+" Ω. Find R2 so that V<sub>out</sub> = "+Vo+" V from a "+Vt+" V supply.",a:R2,u:"Ω",m:"R1 drops "+Vt+" − "+Vo+" = "+(Vt-Vo)+" V, so I = "+(Vt-Vo)+" ÷ "+R1+". R2 drops "+Vo+" V: R2 = "+Vo+" ÷ I = "+R1+" × "+Vo+" ÷ "+(Vt-Vo)+" = <b>"+rnd(R2,2)+" Ω</b>"}},
+ "Ohm's law":function(){var t=L.ri(0,2),V=T.pick([3,5,6,9,12,24,230]),R=T.pick([4,6,10,12,20,47,100,220,470]),I=V/R;
+  if(t===0)return {q:"A "+R+" Ω resistor is connected across "+V+" V. Calculate the current.",a:I,u:"A",tol:.02,m:"I = V ÷ R = "+V+" ÷ "+R+" = <b>"+rnd(I,4)+" A</b>"};
+  if(t===1){var i=T.pick([0.1,0.2,0.25,0.5,1.5,2]);return {q:"A current of "+i+" A flows through a "+R+" Ω resistor. What voltage is across it?",a:i*R,u:"V",m:"V = I × R = "+i+" × "+R+" = <b>"+rnd(i*R,3)+" V</b>"}}
+  var i2=T.pick([0.02,0.05,0.1,0.25,0.5]);return {q:"A device draws "+i2+" A from a "+V+" V supply. What is its resistance?",a:V/i2,u:"Ω",m:"R = V ÷ I = "+V+" ÷ "+i2+" = <b>"+rnd(V/i2,2)+" Ω</b>"}},
+ "Power and cost":function(){var t=L.ri(0,2);if(t===0){var V=T.pick([12,24,230,240]),I=T.pick([0.5,2,5,8,11]),Po=V*I*T.pick([.75,.8,.85,.9]);Po=Math.round(Po);return {q:"A "+V+" V motor draws "+I+" A and gives out "+Po+" W. Calculate its efficiency.",a:Po/(V*I)*100,u:"%",m:"Input = V × I = "+V+" × "+I+" = "+V*I+" W. Efficiency = "+Po+" ÷ "+V*I+" × 100 = <b>"+rnd(Po/(V*I)*100,1)+"%</b>"}}
+  if(t===1){var P=T.pick([800,1200,1500,2000,2200,3000]),h=T.pick([0.5,1,1.5,2]),d=T.pick([7,30]),c=T.pick([28,30,32,34.64,36]);var kwh=P/1000*h*d;return {q:"A "+P+" W appliance is used for "+h+" h a day. Electricity costs "+c+" cent per kWh. What does it cost over "+d+" days, in euro?",a:kwh*c/100,u:"€",m:"Energy = "+P/1000+" kW × "+h+" h × "+d+" = "+rnd(kwh,3)+" kWh. Cost = "+rnd(kwh,3)+" × "+c+" = "+rnd(kwh*c,2)+" cent = <b>€"+rnd(kwh*c/100,2)+"</b>"}}
+  var P2=T.pick([60,250,920,1150,2300,3000]);return {q:"An appliance is rated "+P2+" W at 230 V. Calculate the current it draws.",a:P2/230,u:"A",m:"I = P ÷ V = "+P2+" ÷ 230 = <b>"+rnd(P2/230,3)+" A</b>. The fuse should be the next size up (3 A, 5 A or 13 A)."}}};
+var otype="";
+
+L.tabs({
+ explore:function(){["xv","x1","x2","x3"].forEach(function(k){$(k).oninput=xDraw});xDraw()},
+ networks:function(){var nx=L.trainer($("nbox"),function(){var k=ntype||T.pick(Object.keys(NT));var q=NT[k]();q.topic=k;q.fig='<div class="fig">'+(q.fig||"")+'</div>';return q},"lc-circ-net");chips($("ntype"),Object.keys(NT),"",function(v){ntype=v;nx()})},
+ code:function(){function go(){if($("ctype").value==="bands")L.mcq($("cbox"),bandsQ,"lc-circ-code");else L.trainer($("cbox"),function(){var t2=$("ctype").value||T.pick(["val","tol"]);return CG[t2]()},"lc-circ-code",{note:"Give the exact value. 47 kΩ = 47 000 Ω."})}
+  $("ctype").onchange=go;go()},
+ ohm:function(){var ox=L.trainer($("obox"),function(){var k=otype||T.pick(Object.keys(OG));var q=OG[k]();q.topic=k;return q},"lc-circ-ohm");chips($("otype"),Object.keys(OG),"",function(v){otype=v;ox()})}
+});
+})();
+</script>
+</body>
+</html>
